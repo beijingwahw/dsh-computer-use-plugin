@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>整屏定位复核 · DSH</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.65 'Microsoft YaHei UI','Noto Sans CJK SC',sans-serif;color:#172d34;background:#f2f4ef;--green:#006858;--line:#d6dfda}
+body{max-width:1190px;margin:0 auto;padding:clamp(14px,3.4vw,46px)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(24px,3.4vw,35px);line-height:1.4;letter-spacing:.015em}
+header{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header span{letter-spacing:.09em;font:600 12px Consolas,monospace;color:#42625c}
+.intro{margin:6px 0 18px;color:#486260}
+main{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+figure,section{border:1px solid var(--line);background:white;border-radius:15px;overflow:hidden;min-width:0}
+figcaption,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+figcaption{padding:13px 17px}
+h2{font-size:16px}
+figcaption b{color:var(--green);font:600 14px Consolas,monospace}
+canvas{display:block;width:100%;height:auto}
+#source{cursor:crosshair}
+.tools{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{padding:clamp(15px,2vw,22px)}
+h3{font-size:15px}
+button{font:inherit;border-radius:8px;padding:6px 15px;background:white;border:1px solid #bccfc9;color:#21463e;cursor:pointer}
+button:hover{border-color:var(--green);color:var(--green)}
+button[aria-pressed=true]{background:#e6f4ee;border-color:#518d80;color:#005747}
+button:focus-visible,input:focus-visible,#source:focus-visible{outline:3px solid #ec9a38;outline-offset:-3px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 17px}
+input{width:100%;accent-color:var(--green);cursor:pointer;margin:12px 0 0}
+label{font-weight:bold}
+input,output{font:600 15px Consolas,monospace}
+#value{color:var(--green)}
+aside{display:grid;gap:12px;align-content:start;background:#143b38;color:white;padding:clamp(16px,2.1vw,25px);border-radius:15px}
+aside[data-ok=false]{background:#512f29}
+aside h2{font-size:20px}
+aside p{font-size:14px;color:#f2f3ed}
+.meters{display:flex;gap:18px;flex-wrap:wrap}
+.meters div{display:flex;flex-direction:column;min-width:90px}
+.meters span{font-size:13px;opacity:.84}
+.meters output{font-size:21px}
+small,footer{font-size:13px;color:#4e6661}
+footer{margin:14px 2px;align-items:flex-start;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:760px){main,.tools{grid-template-columns:1fr}header span{display:none}figcaption{padding:9px 14px}.meters{gap:13px}.meters div{min-width:80px}}
+</style>
+<header><h1>放大目标，保留整屏线索</h1><span>DSH &nbsp; / &nbsp; LOCAL LAB</span></header>
+<p class="intro">在原图选一个位置，再改变复核点的偏移。观察远处的标题、相邻行和两个坐标系里的误差。</p>
+<main>
+  <figure>
+    <figcaption><h2>原图</h2><b id="original"></b></figcaption>
+    <canvas id="source" width="960" height="540" tabindex="0" aria-label="原图。单击或使用方向键移动首次落点"></canvas>
+  </figure>
+  <figure>
+    <figcaption><h2>局部放大后的整屏</h2><b id="transformed"></b></figcaption>
+    <canvas id="view" width="960" height="540" aria-label="候选附近放大、外围压缩的同一幅界面"></canvas>
+  </figure>
+</main>
+<div class="tools">
+  <section>
+    <h3>首次落点</h3>
+    <div class="presets">
+      <button data-p="858,260">行末开关</button>
+      <button data-p="153,73">左侧标题</button>
+      <button data-p="923,42">右上角</button>
+    </div>
+    <div class="row"><label for="shift">复核点的水平偏移</label><output id="value" for="shift"></output></div>
+    <input id="shift" type="range" min="-24" max="24" value="5" step="1">
+    <small>偏移按放大后图像的像素计算。当前画布为 960 × 540。</small>
+  </section>
+  <aside id="check" aria-live="polite">
+    <div class="row"><h2 id="verdict"></h2><span>几何复核</span></div>
+    <div class="meters">
+      <div><span>原图误差</span><output id="error"></output></div>
+      <div><span>放大图误差</span><output id="zoomError"></output></div>
+      <div><span>各自上限</span><output>8.10 px</output></div>
+    </div>
+    <p id="explain"></p>
+  </aside>
+</div>
+<footer>
+  <span><i class="dot" style="background:#0079c8"></i>首次落点　<i class="dot" style="background:#cf4c18"></i>模拟复核点</span>
+  <span>示意界面由本页绘制。仅演示坐标计算，不调用模型、读取屏幕或执行点击。</span>
+</footer>
+<script>
+const el=id=>document.getElementById(id), W=960,H=540
+const scene=document.createElement('canvas')
+scene.width=W
+scene.height=H
+const g=scene.getContext('2d')
+function fill(x,y,w,h,color,r=0){
+  g.fillStyle=color
+  g.beginPath()
+  g.roundRect(x,y,w,h,r)
+  g.fill()
+}
+function text(s,x,y,size,color='#183545',weight=500){
+  g.fillStyle=color
+  g.font=weight+' '+size+'px "Microsoft YaHei UI",sans-serif'
+  g.fillText(s,x,y)
+}
+fill(0,0,W,H,'#edf1f4')
+fill(0,0,238,H,'#203d52')
+fill(28,48,39,39,'#79d4be',10)
+fill(38,58,19,19,'#203d52',6)
+text('工作空间',84,78,28,'white',700)
+;['工作概览','通知设置','协作成员','显示偏好','语言与地区'].forEach((s,i)=>{
+  if(i===1)fill(16,124+i*66,204,54,'#375d73',10)
+  text(s,40,160+i*66,22,i===1?'#9ce9d3':'#dfebef',600)
+})
+text('通知设置',284,64,32,'#183545',700)
+fill(831,21,112,45,'#fdfefe',9)
+text('帮助',854,51,21)
+text('?',913,51,22,'#2d6966',700)
+text('选择通过邮件接收的内容',284,110,20,'#657b85')
+fill(272,137,649,315,'white',16)
+;['每周摘要','项目更新','安全提醒','协作邀请'].forEach((s,i)=>{
+  const y=183+i*77
+  if(i)fill(302,y-39,586,1,'#d2dbe0')
+  text(s,306,y+8,24,'#223e4c',600)
+  text(['每周一','实时','实时','每天'][i],605,y+7,21,'#687e87')
+  const on=i!==1
+  fill(829,y-16,58,32,on?'#178274':'#aab8c2',16)
+  fill(on?858:834,y-11,22,22,'white',11)
+})
+fill(777,470,142,50,'#126f64',9)
+text('保存',823,504,23,'white',700)
+const pixels=g.getImageData(0,0,W,H).data
+let x=858,y=260
+function axis(n,focus) {
+  const a=new Float64Array(n+1)
+  for(let i=0;i<n;i++){
+    const z=(i-focus)/(.105*n)
+    a[i+1]=a[i]+1+2.5*Math.exp(-.5*z*z)
+  }
+  const scale=n/a[n]
+  for(let i=1;i<=n;i++)a[i]*=scale
+  const project=(a[focus]+a[focus+1])/2
+  function inv(v){
+    let l=0,r=n
+    while(r-l>1){
+      const m=(l+r)>>>1
+      if(a[m]<=v)l=m
+      else r=m
+    }
+    return l+(v-a[l])/(a[r]-a[l])
+  }
+  const indices=[],weights=[]
+  for(let i=0;i<n;i++){
+    const p=Math.max(0,Math.min(n-1,inv(i+.5)-.5))
+    const j=Math.min(n-2,Math.floor(p))
+    indices.push(j)
+    weights.push(p-j)
+  }
+  return {indices,weights,project,inv}
+}
+const left=el('source').getContext('2d'),right=el('view').getContext('2d')
+let ax,ay,warped
+function mark(c,x,y,review) {
+  c.save()
+  c.strokeStyle='white'
+  c.lineWidth=9
+  c.beginPath()
+  c.arc(x,y,review?6:24,0,Math.PI*2)
+  c.stroke()
+  c.lineWidth=5
+  c.strokeStyle=review?'#cf4c18':'#0079c8'
+  c.stroke()
+  c.restore()
+}
+function render(){
+  ax=axis(W,x)
+  ay=axis(H,y)
+  warped=right.createImageData(W,H)
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+    const d=(i+j*W)*4, k=(ay.indices[j]*W+ax.indices[i])*4, l=k+4*W
+    const u=ax.weights[i],v=ay.weights[j]
+    for(let c=0;c<3;c++){
+      const p=pixels[k+c]*(1-u)+u*pixels[k+4+c],q=pixels[l+c]*(1-u)+u*pixels[l+4+c]
+      warped.data[d+c]=Math.round(p+(q-p)*v)
+    }
+    warped.data[d+3]=255
+  }
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===[x,y].join(','))))
+  update()
+}
+function update(){
+  const offset=Number(el('shift').value)
+  const u=Math.floor(ax.project)+offset+.5,v=Math.floor(ay.project)+.5
+  const inside=u>=0&&u<W
+  left.drawImage(scene,0,0)
+  right.putImageData(warped,0,0)
+  mark(left,x+.5,y+.5,false)
+  mark(right,ax.project,ay.project,false)
+  const z=Math.hypot(ax.project-u,ay.project-v)
+  const e=inside?Math.hypot(ax.inv(u)-x-.5,ay.inv(v)-y-.5):Infinity
+  if(inside){
+    mark(left,ax.inv(u),ay.inv(v),true)
+    mark(right,u,v,true)
+  }
+  el('original').textContent=x+' , '+y
+  el('transformed').textContent=ax.project.toFixed(1)+' , '+ay.project.toFixed(1)
+  el('value').textContent=(offset>0?'+':'')+offset+' px'
+  el('error').textContent=inside?e.toFixed(2)+' px':'越界'
+  el('zoomError').textContent=z.toFixed(2)+' px'
+  const ok=e<=8.1&&z<=8.1
+  el('check').dataset.ok=String(ok)
+  el('verdict').textContent=ok?'两组误差都在范围内':'本次复核未通过'
+  el('explain').textContent=ok?'保留蓝圈位置。实际操作还要核对控件与当前画面。':
+    !inside?'复核点已超出图像。':e<=8.1?'映射回原图后误差较小，但放大图中的距离已超限。':'原图误差已超限，不能改点到橙色位置。'
+}
+function move(a,b){
+  x=Math.min(W-1,Math.max(0,a))
+  y=Math.min(H-1,Math.max(0,b))
+  render()
+}
+el('source').onclick=e=>{
+  const r=e.target.getBoundingClientRect()
+  move(Math.floor((e.clientX-r.left)*W/r.width),Math.floor((e.clientY-r.top)*H/r.height))
+}
+el('source').onkeydown=e=>{
+  const step={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]
+  if(step){e.preventDefault();move(x+step[0],y+step[1])}
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>move(...b.dataset.p.split(',').map(Number)))
+el('shift').oninput=update
+render()
+</script>
+</html>

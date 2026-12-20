@@ -1,0 +1,188 @@
+{
+  "$comment": "ΑΚΜΗ-5 死输出普查注册表 —— 「计算了却丢弃」缺陷族（fusion #22-#38）的历史对象全部入册。新增 producer 字段 = 加一行；删消费引用 = verify 红（除非豁免册登记理由）。",
+  "entries": [
+    {
+      "producer": "src/autonomy/evolutionEngine.ts",
+      "interface": "EvolutionReport",
+      "fields": [
+        {
+          "name": "distilledSkill"
+        },
+        {
+          "name": "lessons"
+        },
+        {
+          "name": "weightAdjustments"
+        },
+        {
+          "name": "nextRunAdvice"
+        }
+      ]
+    },
+    {
+      "producer": "src/autonomy/selfAudit.ts",
+      "interface": "SelfAuditReport",
+      "fields": [
+        {
+          "name": "verdict"
+        },
+        {
+          "name": "findings"
+        },
+        {
+          "name": "score"
+        },
+        {
+          "name": "advice"
+        }
+      ]
+    },
+    {
+      "producer": "src/visualDiff.ts",
+      "interface": "SpatialDisplacement",
+      "fields": [
+        {
+          "name": "w1"
+        },
+        {
+          "name": "w1Info"
+        },
+        {
+          "name": "infoRatio"
+        },
+        {
+          "name": "nearestIndex"
+        },
+        {
+          "name": "nearestDistance"
+        }
+      ]
+    },
+    {
+      "producer": "src/deliberation/dreamSearch.ts",
+      "interface": "DreamRankEntry",
+      "fields": [
+        {
+          "name": "expectationMet",
+          "consumers": [
+            "src/tools/dreamSearchTool.ts",
+            "src/sandbox/index.ts"
+          ],
+          "allOf": true
+        }
+      ]
+    },
+    {
+      "producer": "src/actionVerifier.ts",
+      "interface": "CombinedEffect",
+      "fields": [
+        {
+          "name": "unverifiable"
+        },
+        {
+          "name": "detected"
+        },
+        {
+          "name": "afterHash"
+        }
+      ]
+    },
+    {
+      "producer": "src/swarm.ts",
+      "interface": "SwarmReport",
+      "fields": [
+        {
+          "name": "federatedSkills"
+        }
+      ]
+    },
+    {
+      "producer": "src/verifiedFacts.ts",
+      "interface": "VerifiedFact",
+      "fields": [
+        {
+          "name": "criterion"
+        },
+        {
+          "name": "evidenceRef"
+        }
+      ]
+    },
+    {
+      "producer": "src/subtaskAggregate.ts",
+      "interface": "SubtaskAggregate",
+      "fields": [
+        {
+          "name": "anchor",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "userRequest",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "total",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "succeeded",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "failed",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "timeout",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "recovered",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "verifiedCriteria",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "verifiedSamples",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        },
+        {
+          "name": "decisive",
+          "consumers": [
+            "src/subtaskAggregate.ts",
+            "src/index.ts"
+          ]
+        }
+      ]
+    }
+  ]
+}

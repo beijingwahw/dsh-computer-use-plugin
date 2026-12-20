@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "SKIP",
+  "platform": "darwin",
+  "reason": "non-darwin-host",
+  "runId": "desktop-v18-win-20261221",
+  "evidenceCodeSha256": "3b2a2e1241a2695a80c5f1b309362753a28780c6f07363eda901f189da18428f",
+  "macPreflightCodeSha256": "74bb9dffec04137c368d35f6a04515c6d309df98ee93ffade25e79d8a77bef45",
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "checks": {
+    "kernel": false,
+    "textEditor": false,
+    "osascript": false,
+    "automationPermission": false,
+    "graphicalSession": false,
+    "browser": false
+  }
+}

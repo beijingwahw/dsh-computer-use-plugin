@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落点实验 · 轨迹回放</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f2;color:#143e34;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 30px}
+header,nav,.row,.transport,.brand,footer,.key{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #d1dad2;padding-bottom:16px}
+.brand{font-weight:700;letter-spacing:.04em}
+.brand i{width:26px;height:26px;display:grid;place-items:center;background:#184a3d;border-radius:8px}
+.brand i:after{content:'';width:12px;height:12px;border-radius:50%;background:#e1f4a7}
+a{color:#265d4e;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+nav{margin:24px 0 18px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,4vw,36px);letter-spacing:.01em;line-height:1.3}
+h2{font-size:18px}
+small,footer{font-size:13px;color:#537068}
+button,select{cursor:pointer;font:inherit;color:inherit;font-weight:550;background:#fff;border:1px solid #bbcfc4;border-radius:9px;min-height:42px;padding:7px 13px}
+select{width:292px;max-width:100%}
+button:hover{background:#e8f3dd}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #de6e34;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(285px,1fr);gap:16px}
+article,aside{border:1px solid #d6dfd9;border-radius:18px;background:white;padding:21px}
+aside{background:#133c34;color:#f8fff1;display:flex;flex-direction:column}
+aside small{color:#bed5c9}
+aside p{font-size:14px;line-height:1.75;color:#d1e4da}
+#surface{width:100%;display:block;height:clamp(235px,38vh,400px);margin:16px auto 10px;border-radius:11px;background:radial-gradient(circle at 1px 1px,#c3d2c9 .8px,transparent 1px) 0 0/16px 16px,#f0f5ef}
+#frame{font:13px ui-monospace,Consolas,monospace}
+#trail{fill:none;stroke:#d65921;stroke-linecap:round;stroke-linejoin:round}
+.key{justify-content:flex-start;flex-wrap:wrap;gap:6px 20px;font-size:12px;color:#40675d}
+.key span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;background:#1a6559;margin-right:6px}
+.key span:nth-child(2):before{background:#dc5921}
+.key span:nth-child(3):before{background:#d1ed91;border:1px solid #407445}
+.transport{margin-top:17px;gap:8px}
+input{width:100%;min-width:35px;height:25px;accent-color:#205849;cursor:pointer}
+#play{background:#184d3f;color:white;min-width:73px}
+#play:hover{background:#236853}
+#summary{background:#234e43;border-radius:12px;padding:17px 16px;margin:18px 0 10px}
+#summary b{display:block;color:#e0f89f;font-size:26px;letter-spacing:.01em}
+.stat{border-bottom:1px solid #346053;padding:11px 0}
+.stat b{font-weight:550;font-size:15px}
+#detail{margin-top:14px}
+#more{margin-top:auto;padding-top:18px}
+#more a{color:#e3f7ae}
+footer{gap:7px;margin-top:17px;align-items:flex-start;flex-wrap:wrap}
+@media(max-width:750px){
+main{padding:16px}
+.grid{grid-template-columns:minmax(0,1fr);gap:12px}
+nav{align-items:stretch;flex-direction:column;margin:17px 0 12px}
+article,aside{padding:15px}
+#surface{height:255px;margin-top:10px}
+select{width:100%}
+button{padding:7px 10px}
+#play{min-width:60px}
+.key{gap:4px 12px}
+h2{font-size:16px}
+#summary{margin-top:13px;padding:10px 14px}
+}
+</style>
+<main>
+<header><div class="brand"><i></i>落点实验</div><a href="browser-spatial-demo.html">动手试一试 ↗</a></header>
+<nav><div><h1>轨迹回放</h1><small>浏览器实测 · 按事件顺序查看</small></div><select id="pick" aria-label="选择任务"></select></nav>
+<div class="grid">
+<article>
+<div class="row"><h2 id="action"></h2><span id="frame"></span></div>
+<svg id="surface" role="img" aria-label="初始图形、鼠标轨迹和点击提交时的图形"></svg>
+<div class="key"><span>初始图形</span><span>鼠标轨迹</span><span>提交时的图形</span></div>
+<div class="transport">
+<button id="play">回放</button>
+<button id="prev" aria-label="上一步">←</button>
+<input id="seek" type="range" min="0" step="1" aria-label="事件进度">
+<button id="next" aria-label="下一步">→</button>
+</div>
+<div class="row" style="margin-top:10px"><small id="pos"></small><small id="phase"></small></div>
+</article>
+<aside>
+<div class="row"><h2>整次结果</h2><small id="tag"></small></div>
+<div id="summary"><small id="scoreLabel"></small><b id="score"></b></div>
+<div class="row stat"><small>手势移动次数</small><b id="moves"></b></div>
+<div class="row stat"><small>几何残差</small><b id="err"></b></div>
+<div class="row stat"><small>反馈纠偏</small><b id="bias"></b></div>
+<div class="row stat"><small>提交点击</small><b id="submit"></b></div>
+<p id="detail"></p>
+<div id="more"><a id="source">核查原始记录 ↗</a></div>
+</aside>
+</div>
+<footer><span>按记录的坐标和包围框重绘。折线表示鼠标路径，图形仅显示观测快照。</span><span>等间隔回放 · 非屏幕录像</span></footer>
+</main>
+<script id="data" type="application/json">[{"seed":88701,"case":"biased","proof":{"operation":"move","gesture":{"press":"acknowledged","moves":11,"corrected":true,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":0},"submit_verified":true},"trace":{"before":[["circle",143,121,32,32]],"events":[["mousedown",143,121,true,"board"],["mousemove",149,121,true,"board"],["mousemove",152,121,true,"board"],["mousemove",157,121,true,"board"],["mousemove",163,121,true,"board"],["mousemove",169,121,true,"board"],["mousemove",175,121,true,"board"],["mousemove",181,121,true,"board"],["mousemove",187,121,true,"board"],["mousemove",192,121,true,"board"],["mousemove",198,121,true,"board"],["mousemove",204,121,true,"board"],["mouseup",204,121,true,"board"],["click",204,121,true,"board"],["mousedown",73,283,true,"button"],["mouseup",73,283,true,"button"],["click",73,283,true,"button"]],"after":[["circle",207,121,32,32]]},"title":"纠正抓取偏移","source":"contrast","metric":"最终圆心偏差","score":"0 px","detail":"网页让圆形比鼠标多移 3 像素。第一次移动后，执行器读到偏差，随后缩短鼠标行程。鼠标移动 61 像素，圆形按要求移动 64 像素。"},{"case":"wide","proof":{"operation":"place","gesture":{"press":"acknowledged","moves":60,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":0.238},"submit_verified":true},"trace":{"before":[["rect",560.9859466552734,376.39599609375,124.81655883789062,116.20849609375],["circle",205.9044647216797,458.1723175048828,60.256256103515625,60.256256103515625]],"events":[["mousedown",206,458,true,"board"],["mousemove",212,457,true,"board"],["mousemove",218,455,true,"board"],["mousemove",224,454,true,"board"],["mousemove",230,453,true,"board"],["mousemove",236,451,true,"board"],["mousemove",242,450,true,"board"],["mousemove",247,448,true,"board"],["mousemove",253,447,true,"board"],["mousemove",259,446,true,"board"],["mousemove",265,444,true,"board"],["mousemove",271,443,true,"board"],["mousemove",277,442,true,"board"],["mousemove",283,440,true,"board"],["mousemove",289,439,true,"board"],["mousemove",295,438,true,"board"],["mousemove",301,436,true,"board"],["mousemove",307,435,true,"board"],["mousemove",313,433,true,"board"],["mousemove",318,432,true,"board"],["mousemove",324,431,true,"board"],["mousemove",330,429,true,"board"],["mousemove",336,428,true,"board"],["mousemove",342,427,true,"board"],["mousemove",348,425,true,"board"],["mousemove",354,424,true,"board"],["mousemove",360,423,true,"board"],["mousemove",366,421,true,"board"],["mousemove",372,420,true,"board"],["mousemove",378,418,true,"board"],["mousemove",384,417,true,"board"],["mousemove",389,416,true,"board"],["mousemove",395,414,true,"board"],["mousemove",401,413,true,"board"],["mousemove",407,412,true,"board"],["mousemove",413,410,true,"board"],["mousemove",419,409,true,"board"],["mousemove",425,408,true,"board"],["mousemove",431,406,true,"board"],["mousemove",437,405,true,"board"],["mousemove",443,403,true,"board"],["mousemove",449,402,true,"board"],["mousemove",455,401,true,"board"],["mousemove",460,399,true,"board"],["mousemove",466,398,true,"board"],["mousemove",472,397,true,"board"],["mousemove",478,395,true,"board"],["mousemove",484,394,true,"board"],["mousemove",490,393,true,"board"],["mousemove",496,391,true,"board"],["mousemove",502,390,true,"board"],["mousemove",508,388,true,"board"],["mousemove",514,387,true,"board"],["mousemove",520,386,true,"board"],["mousemove",526,384,true,"board"],["mousemove",531,383,true,"board"],["mousemove",537,382,true,"board"],["mousemove",543,380,true,"board"],["mousemove",549,379,true,"board"],["mousemove",555,378,true,"board"],["mousemove",561,376,true,"board"],["mouseup",561,376,true,"board"],["click",561,376,true,"board"],["mousedown",872,573,true,"button"],["mouseup",872,573,true,"button"],["click",872,573,true,"button"]],"after":[["rect",560.9859466552734,376.39599609375,124.81655883789062,116.20849609375],["circle",560.9044799804688,376.1723327636719,60.2562255859375,60.25628662109375]]},"title":"将圆形拖入矩形","source":"demo","metric":"演示页面核对","score":"通过","detail":"从圆心出发，逐点拖到矩形中心。图形须完整落在矩形内，且圆心偏差不超过 2 个 CSS 像素。"},{"seed":88321,"task":"drag-circle","proof":{"operation":"move","gesture":{"press":"acknowledged","moves":4,"corrected":true,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":0.566},"submit_verified":true},"trace":{"before":[["circle",59,96,26,26]],"events":[["mousedown",59,96,true,"board"],["mousemove",59,91,true,"board"],["mousemove",62,90,true,"board"],["mousemove",62,85,true,"board"],["mousemove",62,80,true,"board"],["mouseup",62,80,true,"board"],["click",62,80,true,"board"],["mousedown",80,201,true,"button"],["mouseup",80,201,true,"button"],["click",80,201,true,"button"]],"after":[["circle",59.400001525878906,77.4000015258789,26,26]]},"title":"移动圆形","source":"public","metric":"MiniWoB++ 原始奖励","score":"1.0000 / 1","detail":"检查位移方向和垂直于指定方向的偏差。"},{"seed":88328,"task":"drag-single-shape","proof":{"operation":"move","gesture":{"press":"acknowledged","moves":5,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":0},"submit_verified":true},"trace":{"before":[["rect",100,127,36,36]],"events":[["mousedown",100,127,true,"board"],["mousemove",106,127,true,"board"],["mousemove",112,127,true,"board"],["mousemove",117,127,true,"board"],["mousemove",123,127,true,"board"],["mousemove",129,127,true,"board"],["mouseup",129,127,true,"board"],["click",129,127,true,"board"],["mousedown",80,186,true,"button"],["mouseup",80,186,true,"button"],["click",80,186,true,"button"]],"after":[["rect",129,127,36,36]]},"title":"移动单个图形","source":"public","metric":"MiniWoB++ 原始奖励","score":"1.0000 / 1","detail":"按图形的包围框选起点，再核对实际位移。"},{"seed":88321,"task":"draw-line","proof":{"operation":"horizontal","gesture":{"press":"acknowledged","moves":32,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":0.094},"submit_verified":true},"trace":{"before":[["circle",105.2599868774414,85.90636444091797,8,8]],"events":[["mousedown",15,86,true,"board"],["mousemove",19,86,true,"board"],["mousemove",23,86,true,"board"],["mousemove",27,86,true,"board"],["mousemove",31,86,true,"board"],["mousemove",35,86,true,"board"],["mousemove",38,86,true,"board"],["mousemove",42,86,true,"board"],["mousemove",46,86,true,"board"],["mousemove",50,86,true,"board"],["mousemove",54,86,true,"board"],["mousemove",58,86,true,"board"],["mousemove",62,86,true,"board"],["mousemove",66,86,true,"board"],["mousemove",70,86,true,"board"],["mousemove",74,86,true,"board"],["mousemove",78,86,true,"board"],["mousemove",82,86,true,"board"],["mousemove",85,86,true,"board"],["mousemove",89,86,true,"board"],["mousemove",93,86,true,"board"],["mousemove",97,86,true,"board"],["mousemove",101,86,true,"board"],["mousemove",105,86,true,"board"],["mousemove",109,86,true,"board"],["mousemove",113,86,true,"board"],["mousemove",117,86,true,"board"],["mousemove",121,86,true,"board"],["mousemove",125,86,true,"board"],["mousemove",129,86,true,"board"],["mousemove",133,86,true,"board"],["mousemove",137,86,true,"board"],["mousemove",141,86,true,"board"],["mouseup",141,86,true,"board"],["click",141,86,true,"board"],["mousedown",80,185,true,"button"],["mouseup",80,185,true,"button"],["click",80,185,true,"button"]],"after":[["circle",105.2599868774414,85.90636444091797,8,8],["path",78,86,126,0]]},"title":"过点画线","source":"public","metric":"MiniWoB++ 原始奖励","score":"1.0000 / 1","detail":"逐点核对线条方向和到标记点的距离。虚框表示新图形的包围框。"},{"seed":88321,"task":"draw-circle","proof":{"operation":"ring","gesture":{"press":"acknowledged","moves":24,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":1.562},"submit_verified":true},"trace":{"before":[["circle",105.2599868774414,85.90636444091797,8,8]],"events":[["mousedown",132,86,true,"board"],["mousemove",131,93,true,"board"],["mousemove",129,99,true,"board"],["mousemove",124,105,true,"board"],["mousemove",119,109,true,"board"],["mousemove",112,112,true,"board"],["mousemove",105,113,true,"board"],["mousemove",98,112,true,"board"],["mousemove",92,109,true,"board"],["mousemove",86,105,true,"board"],["mousemove",82,99,true,"board"],["mousemove",79,93,true,"board"],["mousemove",78,86,true,"board"],["mousemove",79,79,true,"board"],["mousemove",82,72,true,"board"],["mousemove",86,67,true,"board"],["mousemove",92,63,true,"board"],["mousemove",98,60,true,"board"],["mousemove",105,59,true,"board"],["mousemove",112,60,true,"board"],["mousemove",119,63,true,"board"],["mousemove",124,67,true,"board"],["mousemove",129,72,true,"board"],["mousemove",131,79,true,"board"],["mousemove",132,86,true,"board"],["mouseup",132,86,true,"board"],["click",132,86,true,"board"],["mousedown",80,185,true,"button"],["mouseup",80,185,true,"button"],["click",80,185,true,"button"]],"after":[["circle",105.2599868774414,85.90636444091797,8,8],["path",105.64583206176758,85.99999809265137,52.708335876464844,51.41666030883789]]},"title":"以标记点为圆心画圆","source":"public","metric":"MiniWoB++ 原始奖励","score":"1.0000 / 1","detail":"采样 65 个点，核对闭合、半径和绕行顺序。虚框表示路径的包围框。"},{"seed":88321,"task":"circle-center","proof":{"operation":"center","gesture":{"press":"acknowledged","moves":0,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":2.828},"submit_verified":true},"trace":{"before":[["circle",44,108,70,70]],"events":[["mousedown",44,108,true,"board"],["mouseup",44,108,true,"board"],["click",44,108,true,"board"],["mousedown",78,193,true,"button"],["mouseup",78,193,true,"button"],["click",78,193,true,"button"]],"after":[["circle",44,108,70,70],["circle",46,110,7,7]]},"title":"点击圆心","source":"public","metric":"MiniWoB++ 原始奖励","score":"0.9394 / 1","detail":"鼠标点中了圆心。页面绘制的标记与鼠标落点存在偏移，获得部分分数。"},{"seed":88321,"task":"find-midpoint","proof":{"operation":"midpoint","gesture":{"press":"acknowledged","moves":0,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":3.536},"submit_verified":true},"trace":{"before":[["circle",100,67,7,7],["circle",45,92,7,7]],"events":[["mousedown",73,80,true,"board"],["mouseup",73,80,true,"board"],["click",73,80,true,"board"],["mousedown",78,193,true,"button"],["mouseup",78,193,true,"button"],["click",78,193,true,"button"]],"after":[["circle",100,67,7,7],["circle",45,92,7,7],["circle",75,82,7,7],["line",87,74,25,15],["line",59.5,86.5,30,10]]},"title":"点击两点的中点","source":"public","metric":"MiniWoB++ 原始奖励","score":"0.8821 / 1","detail":"鼠标点中两点之间的中点附近。深色线条连接提交时的标记与初始点。"},{"seed":88321,"task":"right-angle","proof":{"operation":"perpendicular","gesture":{"press":"acknowledged","moves":0,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":2.828},"submit_verified":true},"trace":{"before":[["circle",100,67,7,7],["circle",45,92,7,7],["line",72.5,79.5,55,25]],"events":[["mousedown",80,169,true,"board"],["mouseup",80,169,true,"board"],["click",80,169,true,"board"],["mousedown",78,193,true,"button"],["mouseup",78,193,true,"button"],["click",78,193,true,"button"]],"after":[["circle",100,67,7,7],["circle",45,92,7,7],["line",72.5,79.5,55,25],["circle",82,171,6,6],["line",63.25,131.25,37.5,79.5]]},"title":"补出直角","source":"public","metric":"MiniWoB++ 原始奖励","score":"0.9910 / 1","detail":"从原线段和指定顶点计算垂线，在画布内选择可达的整数坐标。"},{"seed":88321,"task":"bisect-angle","proof":{"operation":"bisector","gesture":{"press":"acknowledged","moves":0,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":2.828},"submit_verified":true},"trace":{"before":[["circle",100,67,7,7],["circle",45,91,7,7],["circle",118,131,7,7],["line",72,78.5,55,24],["line",108.5,98.5,18,64]],"events":[["mousedown",55,162,true,"board"],["mouseup",55,162,true,"board"],["click",55,162,true,"board"],["mousedown",78,193,true,"button"],["mouseup",78,193,true,"button"],["click",78,193,true,"button"]],"after":[["circle",100,67,7,7],["circle",45,91,7,7],["circle",118,131,7,7],["line",72,78.5,55,24],["line",108.5,98.5,18,64],["circle",57,164,7,7],["line",78,115,43,97]]},"title":"作角平分线","source":"public","metric":"MiniWoB++ 原始奖励","score":"0.9647 / 1","detail":"核对两条边的共同顶点，再沿单位方向向量之和选择落点。"},{"seed":88330,"task":"draw-line","proof":{"operation":"horizontal","gesture":{"press":"acknowledged","moves":32,"corrected":false,"release":"normal","acknowledged":true,"events":true,"geometry":true,"pixels":true,"error_px":0.433},"submit_verified":false},"trace":{"before":[["circle",61.642438888549805,91.4332275390625,8.000003814697266,8]],"events":[["mousedown",15,91,true,"board"],["mousemove",19,91,true,"board"],["mousemove",23,91,true,"board"],["mousemove",27,91,true,"board"],["mousemove",31,91,true,"board"],["mousemove",35,91,true,"board"],["mousemove",39,91,true,"board"],["mousemove",42,91,true,"board"],["mousemove",46,91,true,"board"],["mousemove",50,91,true,"board"],["mousemove",54,91,true,"board"],["mousemove",58,91,true,"board"],["mousemove",62,91,true,"board"],["mousemove",66,91,true,"board"],["mousemove",70,91,true,"board"],["mousemove",74,91,true,"board"],["mousemove",78,91,true,"board"],["mousemove",82,91,true,"board"],["mousemove",86,91,true,"board"],["mousemove",90,91,true,"board"],["mousemove",94,91,true,"board"],["mousemove",98,91,true,"board"],["mousemove",102,91,true,"board"],["mousemove",105,91,true,"board"],["mousemove",109,91,true,"board"],["mousemove",113,91,true,"board"],["mousemove",117,91,true,"board"],["mousemove",121,91,true,"board"],["mousemove",125,91,true,"board"],["mousemove",129,91,true,"board"],["mousemove",133,91,true,"board"],["mousemove",137,91,true,"board"],["mousemove",141,91,true,"board"],["mouseup",141,91,true,"board"],["click",141,91,true,"board"],["mousedown",80,185,true,"button"],["mouseup",-8,-8,true,"other"],["click",-8,-8,true,"other"]],"after":null},"title":"提交中断 · 画线","source":"public","metric":"MiniWoB++ 原始奖励","score":"0 / 1","detail":"画线已经通过几何与像素核验。按下提交按钮后未完成复核，执行器在画板外释放鼠标，没有重复点击。页面未完成。"}]</script>
+<script>
+const $=id=>document.getElementById(id);
+const entries=JSON.parse($('data').textContent);
+const put=(id,value)=>$(id).textContent=value;
+let row,events,index,timer,unit;
+const canvas=$('surface');
+const point=(p)=>p.slice(1,3).join(',');
+const set=(name,attrs)=>{
+  const n=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  canvas.append(n);
+  return n;
+};
+const line=(a,b,color,w)=>set('line',{x1:a[1],y1:a[2],x2:b[1],y2:b[2],stroke:color,'stroke-width':w*unit});
+function draw(shape,final=false){
+  const [kind,x,y,w,h]=shape;
+  const style={fill:final?'#d1ed91':'#20705f','fill-opacity':final ? .8 : .22,stroke:final?'#3a7142':'#18594c','stroke-width':unit};
+  if(kind==='circle')set('circle',{cx:x,cy:y,r:w/2,...style});
+  if(['rect','polygon','path'].includes(kind)){
+    set('rect',{x:x-w/2,y:y-h/2,width:w,height:h,...style,...(kind==='rect'?{}:{fill:'none','stroke-dasharray':3*unit})});
+  }
+}
+function frame(i){
+  index=Math.max(0,Math.min(events.length,i));
+  $('seek').value=index;
+  put('frame',index+' / '+events.length);
+  const ev=events.slice(0,index),last=ev.at(-1);
+  const board=ev.filter(e=>e[4]==='board'&&['mousedown','mousemove','mouseup'].includes(e[0])&&e[1]>=0);
+  const sent=ev.some(e=>e[4]==='button'&&e[0]==='click');
+  const {before,after}=row.trace;
+  canvas.replaceChildren();
+  if(row.task==='right-angle'||row.task==='bisect-angle')line(before[0],before[1],'#155846',1);
+  if(row.task==='bisect-angle')line(before[0],before[2],'#155846',1);
+  before.forEach(n=>draw(n));
+  if(sent&&after){
+    const items=after.slice(row.proof.gesture.moves&&after.length===before.length?0:before.length);
+    if(row.task==='right-angle')line(before[1],items[0],'#527f32',1);
+    if(row.task==='bisect-angle')line(before[0],items[0],'#527f32',1);
+    if(row.task==='find-midpoint')for(const p of before)line(p,items[0],'#527f32',1);
+    items.filter(n=>n[0]!=='line'&&!(row.case==='wide'&&n[0]==='rect')).forEach(n=>draw(n,true));
+  }
+  if(board.length){
+    set('polyline',{id:'trail',points:board.map(point).join(' '),'stroke-width':1.4*unit});
+    for(const p of board)set('circle',{cx:p[1],cy:p[2],r:1.25*unit,fill:'#db6327'});
+  }
+  const latch=ev.find(e=>e[4]==='button'&&e[1]>0);
+  if(latch)set('circle',{cx:latch[1],cy:latch[2],r:5*unit,fill:sent?'#d1ed91':'white',stroke:'#407445','stroke-width':unit});
+  if(last&&last[1]>=0)set('circle',{cx:last[1],cy:last[2],r:3*unit,fill:'#d65921',stroke:'#fff','stroke-width':unit});
+  const names={mousedown:'按下',mouseup:'松开',mousemove:'移动',click:'点击'};
+  put('pos',last?'x '+last[1]+'  ·  y '+last[2]+'  px':'等待按下');
+  put('phase',last?(last[1]<0?'清理释放':(last[4]==='button'?'按钮':'画板')+' · '+names[last[0]]):'初始状态');
+}
+function stop(){
+  clearInterval(timer);timer=null;
+  put('play',index===events.length?'回放':'播放');
+}
+function show(n){
+  row=entries[n];
+  events=row.trace.events;
+  $('seek').max=events.length;
+  const gesture=row.proof.gesture;
+  put('action',row.title);
+  put('tag',row.seed?'种子 '+row.seed:'本地演示');
+  put('scoreLabel',row.metric);
+  put('score',row.score);
+  put('moves',gesture.moves);
+  put('err',gesture.error_px==null?'未确认':gesture.error_px.toFixed(3)+' px');
+  put('bias',gesture.corrected?'已修正':'未触发');
+  put('submit',row.proof.submit_verified?'已证实一次':'未确认');
+  put('detail',row.detail);
+  $('source').href='../bench/evidence/browser-spatial-2026-12-14/'+row.source+'.jsonl';
+  const box=row.case==='wide'?[90,210,860,425]:row.case==='biased'?[35,42,244,268]:[-6,40,174,178];
+  unit=box[3]/180;
+  canvas.setAttribute('viewBox',box.join(' '));
+  frame(events.length);stop();
+}
+entries.forEach((r,i)=>$('pick').add(new Option(String(i+1).padStart(2,'0')+'　'+r.title,i)));
+$('pick').onchange=e=>show(+e.target.value);
+$('seek').oninput=e=>{frame(+e.target.value);stop()};
+$('prev').onclick=()=>{frame(index-1);stop()};
+$('next').onclick=()=>{frame(index+1);stop()};
+$('play').onclick=()=>{
+  if(timer)return stop();
+  if(index===events.length)frame(0);
+  put('play','暂停');
+  timer=setInterval(()=>{frame(index+1);if(index===events.length)stop()},Math.min(390,Math.max(90,3900/events.length)));
+};
+show(0);
+</script>
+</html>

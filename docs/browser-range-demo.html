@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>三段均衡器 · 数值控制实验</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#93e8c1;--ink:#edf4ef;--muted:#a9b7b2;--edge:#364443}
+body{background:#101617;color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;margin:0}
+main{max-width:660px;width:93%;margin:clamp(15px,5vh,46px) auto 0}
+header,footer,section,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font-size:13px;color:var(--muted)}
+header span:first-child, .tag{color:var(--mint);font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.5px}
+h1{font-size:clamp(25px,4vw,34px);margin:14px 0 6px;letter-spacing:.05em}
+#request{font-weight:500;margin:0 0 16px;font-size:clamp(14px,2.7vw,17px);color:var(--mint)}
+article{background:#192223;border:1px solid var(--edge);padding:clamp(14px,4vw,28px);border-radius:16px}
+.row{display:grid;grid-template-columns:60px 1fr 60px;gap:18px;padding:16px 0;border-bottom:1px solid var(--edge)}
+.row:first-child{padding-top:0}
+label{font-size:16px;font-weight:600}
+small{display:block;color:var(--muted);font:12px/1.6 ui-monospace,Consolas,monospace}
+output{text-align:right;font:600 19px/1.3 ui-monospace,Consolas,monospace;color:var(--ink)}
+output.hit{color:var(--mint)}
+.rail{position:relative;height:43px;display:flex;align-items:center}
+.rail:before{content:"";position:absolute;left:7px;right:7px;bottom:1px;height:5px;background:repeating-linear-gradient(to right,#6b7c76 0px,#6b7c76 1px,transparent 1px,transparent 8.333%);pointer-events:none}
+input{margin:0;display:block;width:100%;height:32px;accent-color:var(--mint);cursor:pointer;outline-offset:4px}
+button{background:var(--mint);color:#11241e;font-family:inherit;font-size:16px;font-weight:650;width:108px;height:44px;border-radius:10px;border:0;cursor:pointer}
+button:hover{background:#c0f9df}
+button:focus-visible,input:focus-visible{outline:2px solid #ffcb85}
+section{padding-top:17px}
+#status{font-size:14px;margin:0;color:var(--muted);max-width:64%}
+#mode{color:#ffcb85}
+aside{padding:15px 4px 8px;min-height:91px}
+.bar{margin-bottom:9px;font-size:13px;color:var(--muted)}
+#path{display:flex;gap:6px;overflow:hidden;flex-wrap:wrap;max-height:59px}
+#path span{background:#25322f;padding:3px 8px;border-radius:5px;color:var(--mint);font-size:12px}
+#path span.error{background:#442a22;color:#ffcb85}
+footer{border-top:1px solid var(--edge);padding-top:11px;align-items:start}
+footer p{margin:0}
+@media(max-width:460px){.row{grid-template-columns:45px 1fr 52px;gap:12px}header,footer{font-size:12px}aside{min-height:88px}#status{font-size:13px}button{width:86px}main{width:91%}}
+</style>
+</head>
+<body>
+<main>
+<header><span>DSH / 03</span><span id="mode">本地实验 · 无音频输出</span></header>
+<h1>三段均衡器</h1>
+<p id="request">将滑块依次调到[6,-2,4]，点击「应用」。</p>
+<article>
+<div class="row"><label for="low">低频<small>80 Hz</small></label><div class="rail"><input id="low" type="range" min="-12" max="12" value="0"></div><output for="low"></output></div>
+<div class="row"><label for="mid">中频<small>1 kHz</small></label><div class="rail"><input id="mid" type="range" min="-12" max="12" value="0"></div><output for="mid"></output></div>
+<div class="row"><label for="high">高频<small>8 kHz</small></label><div class="rail"><input id="high" type="range" min="-12" max="12" value="4"></div><output for="high"></output></div>
+<section><p id="status" aria-live="polite"></p><button type="button">应用</button></section>
+</article>
+<aside>
+<div class="bar"><span>最近的数值变化</span><span id="count"></span></div>
+<div id="path"></div>
+</aside>
+<footer><p>可用方向键逐格调整，也可以让插件执行上方指令。<br>刷新复位，在网址末尾加 <code>#fault</code> 测试联动异常。</p></footer>
+</main>
+<script>
+const sliders=[...document.querySelectorAll('input')],out=[...document.querySelectorAll('output')];
+const target=[6,-2,4],labels=['低','中','高'],historyItems=[];
+const read=()=>sliders.map(el=>Number(el.value));
+const text=(id,value)=>document.getElementById(id).textContent=value;
+const fault=location.hash==='#fault';
+let fired=false;
+window.saved=[];
+if(fault)text('mode','联动异常 · 首次调整低频会改变中频');
+function draw(){
+  const values=read();
+  values.forEach((v,i)=>{
+    out[i].textContent=(v>0?'+':'')+v;
+    const hint=document.createElement('small');
+    hint.textContent='目标 '+target[i];
+    out[i].append(hint);
+    out[i].classList.toggle('hit',v===target[i]);
+  });
+  text('status',fired?'中频意外改变，请核对。':values.every((v,i)=>v===target[i])?'全部达标，等待应用。':'已达标 '+values.filter((v,i)=>v===target[i]).length+' / 3');
+  text('count',historyItems.length+' 次');
+  const path=document.getElementById('path');
+  path.replaceChildren();
+  for(const item of historyItems.slice(-8)){
+    const step=document.createElement('span');
+    step.textContent=item.value;
+    if(item.error)step.className='error';
+    path.append(step);
+  }
+}
+sliders.forEach((el,i)=>el.oninput=()=>{
+  historyItems.push({value:labels[i]+' '+el.value});
+  if(i===0 && fault && !fired){
+    fired=true;
+    sliders[1].value=-1;
+    historyItems.push({value:'中 −1 · 联动',error:true});
+  }
+  draw();
+});
+document.querySelector('button').onclick=()=>{
+  const v=read();
+  saved.push(v);
+  text('status',v.every((n,i)=>n===target[i])?'已应用，三个数值正确。':'已应用，数值与指令不符。');
+};
+window.onhashchange=()=>location.reload();
+draw();
+</script>
+</body>
+</html>

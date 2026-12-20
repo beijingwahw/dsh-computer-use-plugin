@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>湖畔书库 · 馆藏检索</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f1ea;color:#143e36;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+main{width:min(1040px,92%);margin:0 auto}
+header,footer,.meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding:24px 0;border-bottom:1px solid #becbc1;letter-spacing:.14em}
+header b{display:flex;align-items:center;gap:12px}
+small,footer{font-size:13px;letter-spacing:.06em}
+article{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;margin:clamp(30px,9vh,110px) 0}
+.kicker{color:#905022;font:600 12px/2 monospace;letter-spacing:.16em}
+h1{font:600 clamp(32px,4vw,52px)/1.3 "Songti SC",SimSun,serif;letter-spacing:.08em;margin:10px 0 14px}
+p{margin:0 0 18px}
+.tip,footer{color:#49625b}
+code{display:block;margin:6px 0 18px;font:inherit;font-size:15px;line-height:1.8;user-select:all;cursor:text}
+aside{background:#fffcf5;border:1px solid #d6dacf;padding:clamp(22px,3vw,42px);border-radius:16px;box-shadow:0 12px 18px #3053240a}
+.meta{font-size:14px;padding-bottom:18px;border-bottom:1px solid #d6dacf}
+.meta span{color:#844519;background:#f8ebd7;padding:3px 12px;border-radius:20px}
+form{display:grid;gap:16px;margin:24px 0 14px}
+.row{display:flex;align-items:center;gap:12px}
+label{font-weight:600;letter-spacing:.12em;flex:none}
+input,button{border-radius:7px;padding:11px 14px;font:inherit}
+input{flex:1;min-width:0;width:100%;border:1px solid #93a99f;background:white;color:#143e36}
+button{background:#165345;color:white;cursor:pointer;border:0;font-weight:bold;margin-top:6px;letter-spacing:.25em}
+button:hover{background:#093c30}
+:focus-visible{outline:3px solid #b57537;outline-offset:2px}
+#result{min-height:26px;text-align:center;color:#905022;margin:0}
+footer{border-top:1px solid #becbc1;padding:18px 0;flex-wrap:wrap}
+@media(min-width:900px) and (max-width:1099px),(max-width:699px){.row{flex-direction:column;gap:4px;align-items:stretch}input{flex:auto}}
+@media(max-width:769px){article{display:flex;flex-direction:column-reverse;align-items:stretch;gap:24px;margin:20px 0}header{padding:12px 0}form{gap:12px;margin-top:16px}}
+</style>
+<main>
+<header><b><svg aria-hidden="true" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6Q9 4 16 9Q23 4 30 6V23Q23 21 16 26Q9 21 2 23ZM16 9V26M6 12L12 14M20 14L26 12M6 17L12 19M20 19L26 17"/></svg>湖畔书库</b><small>本地演示 · 离线</small></header>
+<article>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; ARCHIVES</div>
+<h1>馆藏检索</h1>
+<p class="tip">调整窗口宽度，观察标签方向和字段顺序的变化。任选一条指令，单击文字即可选中。</p>
+<b>只填草稿</b>
+<code id="draft">按行填写，在「地区」中输入「西湖」，在「类别」中输入「游记」，在「年份」中输入「1954」，然后核对</code>
+<b>查询并核对结果</b>
+<code id="saveGoal">按行填写，在「地区」中输入「西湖」，在「类别」中输入「游记」，在「年份」中输入「1954」，然后点击「查询」按钮，然后确认状态「已找到」</code>
+</section>
+<aside>
+<div class="meta"><b>检索条件</b><span id="direction"></span></div>
+<form autocomplete="off">
+<div class="row"><label for="area">地区</label><input type="text" id="area"></div>
+<div class="row"><label for="kind">类别</label><input type="text" id="kind"></div>
+<div class="row"><label for="year">年份</label><input type="text" id="year"></div>
+<button type="button">查询</button>
+</form>
+<p id="result" role="status">等待查询</p>
+</aside>
+</article>
+<footer><span>仅在本页匹配一条示例记录，不发送网络请求。</span><span>四种排列 · 同一条指令</span></footer>
+</main>
+<script>
+const form=document.querySelector('form'), rows=[...form.querySelectorAll('.row')];
+const labels=rows.map(row=>row.querySelector('label'));
+const fields=rows.map(row=>row.querySelector('input'));
+const button=form.querySelector('button'), result=document.getElementById('result');
+let previous;
+function arrange(){
+  const mode=innerWidth>=1100?0:innerWidth>=900?1:innerWidth>=700?2:3;
+  if(mode===previous)return;
+  previous=mode;
+  document.getElementById('direction').textContent=['标签在左','标签在上','标签在右','标签在下'][mode];
+  for(const i of [[2,0,1],[1,2,0],[0,2,1],[2,1,0]][mode]){
+    rows[i].append(mode<2?fields[i]:labels[i]);
+    form.insertBefore(rows[i],button);
+  }
+}
+arrange();
+addEventListener('resize',arrange);
+form.addEventListener('submit',e=>e.preventDefault());
+form.addEventListener('input',()=>{result.textContent='等待查询'});
+button.addEventListener('click',()=>{
+  result.textContent=fields.every((n,i)=>n.value===['西湖','游记','1954'][i])?'已找到':'没有匹配记录';
+});
+const variant=new URLSearchParams(location.search).get('mode');
+if(variant==='conflict')labels[2].textContent='类别';
+if(variant==='drift')fields[0].addEventListener('input',()=>{labels[2].textContent='出版地'},{once:true});
+</script>
+</html>

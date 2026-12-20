@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>活动登记 · 表单核验演示</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f3;color:#163630;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main{margin:clamp(16px,6vh,68px) auto;padding:0 22px;max-width:826px}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-weight:700;color:#106752;font-size:13px}
+header span{font-weight:400;color:#52695e}
+b{margin-right:10px;letter-spacing:1px}
+h1{font-size:28px;margin:16px 0 4px}
+p{margin:0}
+#goal{color:#3b564b;font-size:14px;user-select:all}
+section{background:white;border:1px solid #d7e1db;border-radius:16px;padding:23px;margin:22px 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 18px}
+label{display:block;font-weight:600}
+small{display:block;font-weight:400;color:#55645f;margin-top:5px}
+input{display:block;width:100%;border:1px solid #a6b8b1;border-radius:7px;margin-top:5px;padding:9px 12px;color:inherit;font:inherit;background:#fafbf9}
+input:focus,button:focus-visible{outline:3px solid #9cdbc1;outline-offset:2px}
+.actions{padding-top:18px;border-top:1px solid #e3ebe7;margin-top:17px}
+button{border:0;border-radius:8px;cursor:pointer;font:inherit}
+#save{color:white;background:#106752;padding:9px 36px;font-weight:600}
+#status{color:#50685f;background:#eef2ef;border-radius:6px;padding:5px 13px}
+#status.ok{color:#0b6845;background:#d9f4e4}
+footer{font-size:13px;color:#52695e}
+#reset{color:#106752;background:none;text-decoration:underline;white-space:nowrap;padding:5px}
+@media(max-width:550px){.fields{grid-template-columns:1fr}main{padding:0 14px}section{padding:16px}}
+</style>
+<main>
+  <header><div><b>DSH</b> / 表单核验</div><span>离线演示 · 数据仅留在本页</span></header>
+  <h1>活动登记</h1>
+  <p id="goal">在「城市」中输入「杭州」，在「团队」中输入「蓝队」，然后点击「保存」按钮，然后确认状态「已保存」</p>
+  <section>
+    <div class="fields">
+      <label>城市<input id="city" autocomplete="off" required></label>
+      <label>团队<input id="team" autocomplete="off" required></label>
+      <div style="grid-column:1/-1">
+        <label>备注<input id="note" value="保留原座位" autocomplete="off"></label>
+        <small>请保留原备注。也可以先填写一个正确值，观察插件是否跳过该字段。</small>
+      </div>
+    </div>
+    <div class="actions">
+      <p role="status" id="status">待填写</p>
+      <button type="button" id="save">保存</button>
+    </div>
+  </section>
+  <footer><p id="events">本次输入 0 次，点击保存 0 次</p><button type="button" id="reset">重新开始</button></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const banner=byId('status');
+let writes=0,clicks=0;
+function update(message,ok=false){
+  banner.textContent=message;
+  banner.classList.toggle('ok',ok);
+  byId('events').textContent='本次输入 '+writes+' 次，点击保存 '+clicks+' 次';
+}
+document.addEventListener('input',()=>{writes++;update('待保存')});
+byId('save').addEventListener('click',()=>{
+  clicks++;
+  const valid=byId('city').value==='杭州' && byId('team').value==='蓝队' && byId('note').value==='保留原座位';
+  update(valid?'已保存':'请核对三个字段',valid);
+});
+byId('reset').addEventListener('click',()=>{
+  for(const el of document.querySelectorAll('input'))el.value=el.defaultValue;
+  writes=clicks=0;
+  update('待填写');
+});
+</script>
+</html>

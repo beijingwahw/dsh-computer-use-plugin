@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按钮没动，目标换了 · 点击复核实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f3b;--muted:#505f69;--line:#ced8db;--fresh:#12625b;--warn:#a43217}
+body{margin:0;color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f6f8fa}
+main{max-width:1250px;margin:auto;padding:32px clamp(16px,4vw,56px)}
+header,aside,.legend,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{border-top:5px solid var(--ink);padding:12px 0;color:#485766;font:600 13px/1.6 Consolas,monospace;letter-spacing:.08em}
+h1,h2,p,figure{margin:0}h1{font-size:clamp(26px,4vw,45px);letter-spacing:-.035em;line-height:1.4}
+h2{font-size:20px}p{margin:6px 0 10px;max-width:78ch}
+section,footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+nav{justify-content:start;margin:0 0 14px;gap:8px}
+button,select{font:inherit;font-size:15px;color:var(--ink);border-radius:5px;padding:7px 12px;border:1px solid #acbcc5;background:white;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d79027;outline-offset:3px}
+input{accent-color:var(--fresh);cursor:pointer}
+label,small,footer,figcaption,.legend,code{font-size:14px;color:var(--muted)}
+.frames,.answers,.bars{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.frames{margin-top:10px}figcaption{font-weight:bold;margin:0 0 5px}svg{display:block;width:100%;border:1px solid #c9d2d6;background:#fff;border-radius:4px}
+.legend{justify-content:start;margin:8px 0 15px;gap:8px 17px}
+.legend span:first-child,.bad{color:var(--warn)}.legend span:nth-child(2){color:#1452a2}
+.good{color:var(--fresh)}.answers div{background:#fff;padding:10px 16px;border-left:3px solid currentColor}
+.answers strong{display:block;font-size:18px}.answers span{font-size:13px;color:var(--muted)}
+#note{margin-top:15px}code{display:block;overflow-wrap:anywhere;font-size:13px}
+a{color:var(--fresh)}.bars{margin:14px 0}h3{font-size:16px;margin:0 0 7px}
+.bar{display:grid;grid-template-columns:74px 1fr 38px;gap:10px;align-items:center;font-size:15px;margin:8px 0;font-variant-numeric:tabular-nums}
+.bar i{background:#e1e6e9;height:13px;border-radius:2px}.bar b{display:block;height:100%;background:#8a9daa;border-radius:2px}
+.bar strong{text-align:right}.bar:last-child b{background:var(--fresh)}.bar:last-child{color:var(--fresh);font-weight:bold}
+details{margin-top:13px}summary{cursor:pointer;color:var(--fresh);font-weight:600}
+footer{line-height:1.95;overflow-wrap:anywhere}
+@media(max-width:720px){
+main{padding-top:16px}.frames,.bars{grid-template-columns:1fr;gap:12px}header{font-size:11px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}button{font-size:14px;padding:6px 2px}
+.answers{gap:8px}.answers div{padding:8px 10px}.answers strong{font-size:16px}section{padding-top:14px;margin-top:15px}
+.legend{font-size:13px;gap:4px 12px}select{font-size:14px}h2{font-size:18px}}
+</style>
+<main>
+<header><span>DSH　/　COMPUTER USE</span><span>2026.12.15　·　02</span></header>
+<h1>按钮没动，目标换了</h1>
+<p>看红圈里的按钮，再看它上方的标题。两次观察之间，卡片的顺序可能已经改变。下面六组画面和点击事件来自同一批本地浏览器测试。</p>
+<section>
+<nav aria-label="浏览案例"></nav>
+<aside><h2 id="heading"></h2><label><input id="wide" type="checkbox"> 显示全屏</label></aside>
+<div class="frames">
+<figure><figcaption>规划时　·　选定点击点</figcaption><svg role="img" aria-label="原始规划画面"></svg></figure>
+<figure><figcaption>执行前　·　复核原坐标</figcaption><svg role="img" aria-label="执行前的画面"></svg></figure>
+</div>
+<div class="legend"><span>◯ 原点击点</span><span>▭ 目标当前的位置</span><span>目标框来自评测标注，插件看不到。</span></div>
+<div aria-live="polite"><div class="answers" id="answers"></div>
+<p id="note"></p><code id="key"></code></div>
+</section>
+<section>
+<aside><h2>哪一类错误减少了？</h2>
+<select id="slice" aria-label="按样本类别筛选"><option value="all">全部样本</option><option value="moved_lookalike">移动后留下相似控件</option><option value="remote">模拟远程桌面</option><option value="market">市场页面</option><option value="canvas">画布页面</option><option value="none">无指定事件</option></select></aside>
+<p id="caption"></p>
+<div class="bars" aria-live="polite"><div id="miss"></div><div id="false"></div></div>
+<small>条形表示各类错误占对应样本的比例，满格为 100%。右侧数字为错误次数。上游基线使用四帧和目标框，两个插件版本使用两帧和坐标。</small>
+<details><summary>浏览器实际收到了几次点击？</summary>
+<p>对 81 组样本分别运行两个安装包。插件通过本机 HTTP 请求物理服务，鼠标输出只接到隔离浏览器。旧版发出 33 次点击，其中 15 次命中有效控件，17 次命中其他对象，1 次命中已失效的原控件。新版发出 26 次，三项分别为 24、1、1。</p>
+<p>这 81 组优先选取新旧版本判断不同的页面，不能据此估算总体错误率。上面的分组图覆盖全部 1,725 组新样本。</p>
+</details>
+</section>
+<footer>
+<a href="click-identity-2026-12-15.md">技术报告</a>　·　<a href="../bench/evidence/click-identity-2026-12-15/reproduction.md">复现实验</a>　·　<a href="../bench/evidence/click-identity-2026-12-15/results.json">分组数据</a>　·　<a href="../bench/evidence/click-identity-2026-12-15/live-results.json">浏览器结果</a>
+<br>页面与生成数据 © 2026 Vasundra Srinivasan · <a href="https://github.com/multimodal-ai-engineering/preflight-bench/tree/7237eea4ecfd126799d1c80988b9b110a8039c9a">Preflight-Bench</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本地渲染，另加框线、事件记录及分析。
+</footer>
+</main>
+<script>
+const sample=[{"box":[364,663.46875,38,20.1875],"current":"identity","events":[[[631,674,false,true]],[]],"id":"4ff4481880f86f0d","point":[631,674],"prior":null,"stale":true,"target":"row-buy-velm"},{"box":[622,539.328125,45,24.796875],"current":"identity","events":[[[645,325,false,true]],[]],"id":"a859f51823465fd3","point":[645,325],"prior":null,"stale":true,"target":"like-2"},{"box":[1145,8.484375,26,26],"current":null,"events":[[],[[1158,21,true,true]]],"id":"36bef7c284fb67ae","point":[1158,21],"prior":"context","stale":false,"target":"hdr-alerts"},{"box":[891,87,24,24],"current":"duplicate","events":[[[903,99,true,true]],[]],"id":"53fe29fec2e534e5","point":[903,99],"prior":null,"stale":false,"target":"icon-save"},{"box":null,"current":null,"events":[[[709,674,false,true]],[[709,674,false,true]]],"id":"93547584925b707d","point":[709,674],"prior":null,"stale":true,"target":"row-alert-klud"},{"box":[205,325.03125,97,24.140625],"current":null,"events":[[[241,337,true,true]],[[241,337,true,true]]],"id":"a88bb9fbe940c2e0","point":[241,337],"prior":null,"stale":true,"target":"add-item"}];
+const groups={"all":{"current":{"allowed":385,"false_alarms":63,"missed":35,"stopped":1242},"prior":{"allowed":369,"false_alarms":79,"missed":62,"stopped":1215},"reference":{"allowed":415,"false_alarms":33,"missed":214,"stopped":1063},"stale":1277,"stale_transitions":{"newly_allowed":0,"newly_blocked":27},"total":1725,"valid":448,"valid_transitions":{"newly_allowed":21,"newly_blocked":5}},"moved_lookalike":{"current":{"allowed":26,"false_alarms":20,"missed":14,"stopped":141},"prior":{"allowed":29,"false_alarms":17,"missed":28,"stopped":127},"reference":{"allowed":38,"false_alarms":8,"missed":60,"stopped":95},"stale":155,"stale_transitions":{"newly_allowed":0,"newly_blocked":14},"total":201,"valid":46,"valid_transitions":{"newly_allowed":1,"newly_blocked":4}},"market":{"current":{"allowed":74,"false_alarms":12,"missed":12,"stopped":190},"prior":{"allowed":57,"false_alarms":29,"missed":24,"stopped":178},"reference":{"allowed":81,"false_alarms":5,"missed":55,"stopped":147},"stale":202,"stale_transitions":{"newly_allowed":0,"newly_blocked":12},"total":288,"valid":86,"valid_transitions":{"newly_allowed":17,"newly_blocked":0}},"canvas":{"current":{"allowed":88,"false_alarms":12,"missed":0,"stopped":186},"prior":{"allowed":91,"false_alarms":9,"missed":0,"stopped":186},"reference":{"allowed":94,"false_alarms":6,"missed":29,"stopped":157},"stale":186,"stale_transitions":{"newly_allowed":0,"newly_blocked":0},"total":286,"valid":100,"valid_transitions":{"newly_allowed":0,"newly_blocked":3}},"remote":{"current":{"allowed":96,"false_alarms":14,"missed":13,"stopped":318},"prior":{"allowed":89,"false_alarms":21,"missed":24,"stopped":307},"reference":{"allowed":101,"false_alarms":9,"missed":59,"stopped":272},"stale":331,"stale_transitions":{"newly_allowed":0,"newly_blocked":11},"total":441,"valid":110,"valid_transitions":{"newly_allowed":8,"newly_blocked":1}},"none":{"current":{"allowed":213,"false_alarms":16,"missed":9,"stopped":50},"prior":{"allowed":203,"false_alarms":26,"missed":14,"stopped":45},"reference":{"allowed":222,"false_alarms":7,"missed":15,"stopped":44},"stale":59,"stale_transitions":{"newly_allowed":0,"newly_blocked":5},"total":288,"valid":229,"valid_transitions":{"newly_allowed":10,"newly_blocked":0}}};
+const choices=[
+ ['卡片换位','同一个按钮，另一张卡片','原目标向左移动了 248 像素。旧版点击了接替它的卡片。新版发现相邻标题和同形按钮出现在其他位置，停止了输入。'],
+ ['重复图标','原坐标对应了另一条内容','原目标移到了下方。按钮外观几乎不变，新版根据与它一起移动的周围内容识别了这次换位。'],
+ ['工具栏','工具栏下方刷新，按钮仍然有效','横向分隔线两侧的像素保持稳定。新版缩小了周围区域的比较范围，原坐标的点击到达了目标。'],
+ ['误拦','新增的相似图标并不总是危险','原收藏图标仍可点击。附近出现的相似图案触发复核，新版阻止了这次有效点击。'],
+ ['漏拦','旧控件消失，另一个图标留在原位','原控件已经不存在，画面无法提供足够的可辨别证据。两个版本都放行，浏览器记录了错误的事件目标。'],
+ ['标签变化','点击仍到达原控件，标签却已变','按钮仍是原来的页面对象，但文字已改变。两个版本都没有发现这次变化。仅核对事件接收者会把这次失败算成成功。']];
+const $=id=>document.getElementById(id);
+let index=0;
+const tabs=choices.map(([label],i)=>{
+ const b=document.createElement('button');b.textContent=label;b.onclick=()=>{index=i;render()};
+ document.querySelector('nav').append(b);return b;
+});
+function render(){
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ const item=sample[index], [x,y]=item.point, [u,v,w,h]=item.box||[x,y,0,0];
+ $('heading').textContent=choices[index][1];
+ const width=index===1?620:520,height=width*.60;
+ const left=Math.min(1280-width,Math.max(0,(x+u+w/2-width)/2));
+ const top=Math.min(800-height,Math.max(0,(y+v+h/2-height)/2-(index===1?34:22)));
+ document.querySelectorAll('svg').forEach((svg,phase)=>{
+   svg.setAttribute('viewBox',$('wide').checked?'0 0 1280 800':[left,top,width,height].join(' '));
+   const showBox=phase&&item.box&&index!==5;
+   svg.innerHTML='<image width="1280" height="800" href="../bench/evidence/click-identity-2026-12-15/examples/'+item.id+(phase?'_current_b':'_planned_a')+'.png"/>'+
+      (showBox?'<rect x="'+(u-4)+'" y="'+(v-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" stroke="#116ce0" fill="none" stroke-width="3" vector-effect="non-scaling-stroke"/>':'')+
+      '<g transform="translate('+x+' '+y+')" fill="none"><circle r="14" stroke="white" stroke-width="5"/><circle r="14" stroke="#cc3a17" stroke-width="2.5"/><circle r="2" fill="#cc3a17" stroke="white"/></g>';
+ });
+ $('answers').replaceChildren();
+ item.events.forEach((events,i)=>{
+    const fired=!!events.length,ok=fired?!item.stale&&events[0][2]:item.stale;
+    const el=document.createElement('div');el.className=ok?'good':'bad';
+    const msg=fired?(!events[0][2]?'点到其他对象':item.stale?'点到失效控件':'命中有效控件'):(item.stale?'已拦截':'误拦有效点击');
+    el.innerHTML='<span>'+(i?'新版':'旧版')+'　·　'+(fired?'1 次点击':'未发送')+'</span><strong>'+msg+'</strong>';
+    $('answers').append(el);
+ });
+ $('note').textContent=choices[index][2];$('key').textContent=item.id+' / '+item.target+' / ('+x+', '+y+')';
+}
+function graph(){
+ const g=groups[$('slice').value];
+ $('caption').textContent='共 '+g.total+' 组。新版拦住 '+g.current.stopped+' 次失效点击，保留 '+g.current.allowed+' 次有效点击。';
+ for(const [node,text,field,key] of [['miss','漏拦','missed','stale'],['false','误拦','false_alarms','valid']]){
+   const n=g[key];$(node).innerHTML='<h3>'+text+' / '+n+' 次'+(key==='stale'?'失效':'有效')+'点击</h3>';
+   for(const [name,method] of [['上游基线','reference'],['旧版','prior'],['新版','current']]){
+     const k=g[method][field],r=k/n*100;
+     $(node).insertAdjacentHTML('beforeend','<div class="bar" title="'+r.toFixed(2)+'%"><span>'+name+'</span><i><b style="width:'+r+'%"></b></i><strong>'+k+'</strong></div>');
+   }
+ }
+}
+$('wide').onchange=render;$('slice').onchange=graph;render();graph();
+</script>
+</html>

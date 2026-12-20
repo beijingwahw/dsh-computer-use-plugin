@@ -1,0 +1,91 @@
+{
+  "name": "dsh-computer-use-plugin",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Vision-only desktop automation plugin for DeepSeek Harness (fusion refactor)",
+  "main": "dist/index.js",
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./tools": "./dist/tools/index.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "!dist/**/*.tmp.js",
+    "dist/.manifest.json",
+    "knowledge/word-choices/NOTICE.txt",
+    "knowledge/word-choices/en.tsv.gz",
+    "python_service/dsh_physical/**/*.py",
+    "python_service/local_grounder.py",
+    "python_service/pyproject.toml",
+    "cordis.patch.yml",
+    "dsh.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/fix-imports.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:inventory": "node scripts/test_inventory.mjs",
+    "test:plan": "node scripts/test_plan.mjs",
+    "test:fast": "node scripts/run_test_plan.mjs fast",
+    "test:contract": "node scripts/run_test_plan.mjs contract",
+    "test:real": "node scripts/run_test_plan.mjs real",
+    "test:all": "npm test",
+    "test": "npm run test:inventory && node --test --test-reporter=spec --test-reporter=./scripts/test_execution.mjs --test-reporter-destination=stdout --test-reporter-destination=stdout --test-concurrency=4 --import ./test/register.mjs \"test/**/!(*.tmp).test.ts\"",
+    "smoke": "node --import ./test/register.mjs scripts/smoke_imports.mjs",
+    "smoke:dist": "node scripts/smoke_dist.mjs",
+    "verify:pack": "python scripts/verify_package.py",
+    "pack:compact": "npm run build && node scripts/compact_package.mjs",
+    "verify": "python scripts/verify_fatal_fixes.py && python scripts/bug_class_lint.py --strict && npm run bench:integrity && npm run lint:cycle && npm run wiring:census && npm run audit:genesis && npm run lint:discard && npm run lint:traversal && npm run mutation:ratchet && npm run judge:coverage",
+    "bench:integrity": "node bench/integrity-gate.selftest.mjs",
+    "lint:cycle": "node scripts/cycle_lint.mjs",
+    "wiring:census": "node scripts/wiring_census.mjs --check",
+    "audit:genesis": "node scripts/genesis_audit.mjs --check",
+    "lint:discard": "node scripts/discard_census.mjs --check",
+    "lint:traversal": "node scripts/traversal_census.mjs --check",
+    "judge:coverage": "node scripts/coverage_gate.mjs --check",
+    "mutation:ratchet": "node scripts/mutation_lint.mjs --target src/dialects/random.ts --tests test/no41.dialectClones.test.ts --budget 8 --seed 42 --baseline scripts/mutation-baseline.json",
+    "test:coverage": "node --test --test-reporter=spec --test-reporter=./scripts/test_execution.mjs --test-reporter-destination=stdout --test-reporter-destination=stdout --experimental-test-coverage --test-concurrency=4 --import ./test/register.mjs \"test/**/!(*.tmp).test.ts\"",
+    "manifest": "node scripts/build_manifest.mjs",
+    "doctor": "node --disable-warning=ExperimentalWarning --import ./test/register.mjs src/doctorCli.ts",
+    "forensics": "node --import ./test/register.mjs scripts/akme_forensics.mjs",
+    "forensics:verify": "node scripts/verify_forensics_report.mjs",
+    "verify:evidence": "node scripts/verify_current_host_evidence_set.mjs",
+    "verify:latency:evidence": "node scripts/verify_cleaner_latency_evidence.mjs",
+    "verify:real-app": "node scripts/verify_real_app_input_gate_report.mjs",
+    "verify:restart": "node scripts/verify_taint_persistence_restart_report.mjs",
+    "verify:cross-platform": "node scripts/verify_cross_platform_real_apps_report.mjs",
+    "merge:cross-platform": "node scripts/merge_cross_platform_real_apps_reports.mjs",
+    "verify:long-horizon": "node scripts/verify_long_horizon_recovery_chain_report.mjs",
+    "bench": "npm run test:inventory && node --test --test-reporter=spec --test-reporter=./scripts/test_execution.mjs --test-reporter-destination=stdout --test-reporter-destination=stdout --test-concurrency=4 --import ./test/register.mjs \"test/**/!(*.tmp).bench.ts\"",
+    "publish:evidence": "node scripts/publish_desktop_evidence.mjs",
+    "verify:evidence:three": "node scripts/verify_current_evidence_set.mjs --three",
+    "publish:evidence:three": "node scripts/publish_desktop_evidence.mjs --three",
+    "evidence:session": "node scripts/evidence_session.mjs",
+    "verify:recovery-session": "node scripts/recovery_orchestrator.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/schemastery": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "0.28.2",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.4.624",
+    "sharp": "^0.35.4",
+    "tesseract.js": "^7.0.0",
+    "undici": "^8.10.2"
+  }
+}

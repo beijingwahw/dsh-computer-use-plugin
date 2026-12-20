@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>什么时候值得复核文字？ · 定位实验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ee;color:#122c31;font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(990px,93%);margin:42px auto 60px}
+h1{font-size:clamp(28px,4.3vw,45px);letter-spacing:-.04em;margin:.3em 0 .15em;line-height:1.3}
+h2{font-size:21px;margin:0 0 12px}p{margin:8px 0}
+header p,small,footer{color:#456267}.stamp{font-size:12px;letter-spacing:.12em;font-weight:700;color:#07685e}
+button{font:inherit;cursor:pointer;border:1px solid #abbdb9;color:inherit;background:none;padding:7px 15px;border-radius:8px}
+button:hover{border-color:#186a5e}button[aria-pressed=true]{background:#104f4b;color:white}
+nav{margin-top:22px;display:flex;gap:6px}
+.box{background:white;border:1px solid #d7dfd9;padding:clamp(15px,3vw,26px);border-radius:14px;margin-top:18px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+label{font-weight:600}input{accent-color:#006b5e;width:100%;margin:15px 0 2px}
+output{float:right;color:#08695f;font-weight:700}
+.note{background:#eaf5ef;padding:14px 17px;border-left:3px solid #008577;margin:18px 0}
+.line{display:grid;grid-template-columns:110px 1fr 80px;align-items:center;gap:12px;margin-bottom:12px}
+.line b,td{font-variant-numeric:tabular-nums;text-align:right}
+.track{height:24px;position:relative;background:#f6f6ef;border-radius:3px}
+.track i{position:absolute;top:2px;height:20px;background:#078374;border-radius:2px}
+.track .bad{background:#be5932}.track span{position:absolute;height:26px;width:1px;background:#395c60}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{padding:10px;border-bottom:1px solid #dde7e4}
+th{text-align:right;color:#416368;font-size:13px}th:first-child,td:first-child{text-align:left}
+tr:last-child td{font-weight:600}
+footer{margin-top:16px;font-size:14px}a{color:#00675a}
+@media(max-width:580px){main{margin-top:26px}.columns{grid-template-columns:1fr;gap:12px}.line{grid-template-columns:78px 1fr 54px;gap:6px;font-size:14px}button{font-size:14px;padding:7px 10px}td,th{padding:8px;font-size:14px}}
+</style>
+<main>
+<header><div class="stamp">COMPUTER USE　 /　 文字核验　·　2026.12.15</div>
+<h1>什么时候值得复核文字？</h1>
+<p>如果目标一直存在，核验可能会错过正确控件。如果目标常常消失，少给出一个错误坐标可能更重要。</p></header>
+<nav id="tabs" aria-label="任务范围"></nav>
+<section class="box">
+<h2>实测结果</h2>
+<div class="scroll"><table><thead><tr><th>策略</th><th>任务完成</th><th>存在却不给点</th><th>缺失却给点</th><th>净分</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="caption"></p>
+<small>原始数据来自第二批 MiniWoB++ 离线重置回合。正例和缺失对照各占一半。每完成一次得 1 分，错误落点扣 1 分，不给坐标记 0 分。缺失对照不点击。</small>
+</section>
+<section class="box">
+<h2>改变使用场景</h2>
+<div class="columns"><div><label for="rate">目标缺失比例</label><output for="rate" id="pct"></output>
+<input id="rate" type="range" min="0" max="100" step="1" value="50"></div>
+<div><label for="cost">每个错误落点的代价</label><output id="amt" for="cost"></output>
+<input id="cost" type="range" min="0" max="6" step=".1" value="1"></div></div>
+<p id="decision" aria-live="polite" class="note"></p>
+<h2>每百次请求的估计净分</h2>
+<div id="plot"></div>
+<small>竖线为零分。柱长随范围自动缩放。按实测的正例和缺失误报率重新加权，未给额外 OCR 时间定价。调整滑块不会改变上方原始记录。</small>
+</section>
+<section class="box"><h2>暗色按钮上的文字</h2>
+<p id="dark"></p>
+<small>这是单独的中英文渲染测试。模型坐标固定在按钮中间，测量文字是否被接受，不能用来估计视觉定位或网页完成率。</small></section>
+<footer>本批只有两种模板。样本中没有观察到误报的策略，在真实应用里仍有可能给错坐标。<p><a href="label-check-2026-12-15.md">实验说明</a>　<a href="../bench/evidence/label-check-2026-12-15/results.json">原始计数</a>　<a href="view-quorum-results.html">对比定位策略</a></p></footer>
+</main>
+<script>
+const data={"fresh":{"all":{"checked":{"abstain":12,"false":0,"hit":68,"miss":0,"net":68,"withhold":80},"narrow":{"abstain":23,"false":0,"hit":57,"miss":0,"net":57,"withhold":80},"offset":{"abstain":0,"false":28,"hit":80,"miss":0,"net":52,"withhold":52}},"bootstrap95_per_100":[3.75,15.625],"by_task":{"click-button":{"checked":{"abstain":5,"false":0,"hit":35,"miss":0,"net":35,"withhold":40},"narrow":{"abstain":12,"false":0,"hit":28,"miss":0,"net":28,"withhold":40},"offset":{"abstain":0,"false":22,"hit":40,"miss":0,"net":18,"withhold":18}},"click-link":{"checked":{"abstain":7,"false":0,"hit":33,"miss":0,"net":33,"withhold":40},"narrow":{"abstain":11,"false":0,"hit":29,"miss":0,"net":29,"withhold":40},"offset":{"abstain":0,"false":6,"hit":40,"miss":0,"net":34,"withhold":34}}},"clusters":40,"delta_net_per_100":10,"edge":"159.0.4402.55","frames":80,"model_requests_captured":352,"ocr_attempts":108,"ocr_retries":51,"replay_extra_ms_median_for_ocr":67.5,"vetoes":{"false":28,"hit":12},"vision_calls_per_mode":327},"initial":{"all":{"checked":{"abstain":32,"false":0,"hit":48,"miss":0,"net":48,"withhold":80},"offset":{"abstain":0,"false":33,"hit":80,"miss":0,"net":47,"withhold":47}},"bootstrap95_per_100":[-7.5,8.75],"by_task":{"click-button":{"checked":{"abstain":14,"false":0,"hit":26,"miss":0,"net":26,"withhold":40},"offset":{"abstain":0,"false":23,"hit":40,"miss":0,"net":17,"withhold":17}},"click-link":{"checked":{"abstain":18,"false":0,"hit":22,"miss":0,"net":22,"withhold":40},"offset":{"abstain":0,"false":10,"hit":40,"miss":0,"net":30,"withhold":30}}},"clusters":40,"delta_net_per_100":0.625,"edge":"159.0.4402.55","frames":80,"model_requests_captured":345,"ocr_attempts":113,"ocr_retries":0,"replay_extra_ms_median_for_ocr":16,"vetoes":{"false":33,"hit":32},"vision_calls_per_mode":324},"new_labels":{"fresh-adaptive":{"dark":{"false":0,"hit":10},"light":{"false":0,"hit":10}},"fresh-original":{"dark":{"false":0,"hit":1},"light":{"false":0,"hit":10}}},"theme":{"adaptive":{"dark":{"false":0,"hit":9},"light":{"false":0,"hit":9}},"bilingual":{"dark":{"false":0,"hit":2},"light":{"false":0,"hit":9}},"contrast":{"dark":{"false":0,"hit":9},"light":{"false":0,"hit":9}}}};
+const tabs=[['全部任务',data.fresh.all],['按钮',data.fresh.by_task['click-button']],['链接',data.fresh.by_task['click-link']]];
+const names=[['offset','偏移双选'],['narrow','单次核验'],['checked','两种范围']];
+const $=id=>document.getElementById(id);
+let active=0;
+function draw(){
+ const g=tabs[active][1],rate=Number($('rate').value)/100,cost=Number($('cost').value);
+ $('pct').textContent=Math.round(rate*100)+'%';$('amt').textContent=cost.toFixed(1)+' 分';
+ const n=g.offset.hit+g.offset.miss+g.offset.abstain, absent=g.offset.false+g.offset.withhold;
+ const values=names.map(([k,name])=>{const a=g[k];return [name,a,100*((1-rate)*(a.hit-cost*a.miss)/n-rate*cost*a.false/absent)]});
+ $('rows').innerHTML=values.map(([name,r])=>'<tr>'+[name,r.hit+' / '+n,r.abstain,r.false+' / '+absent,r.net].map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('');
+ $('caption').textContent='扩大范围后，比单次核验多完成 '+(g.checked.hit-g.narrow.hit)+' 次。与不核验文字相比，少给出 '+(g.offset.false-g.checked.false)+' 个缺失目标坐标，也少完成 '+(g.offset.hit-g.checked.hit)+' 次。';
+ const low=Math.min(0,...values.map(v=>v[2])),span=Math.max(0,...values.map(v=>v[2]))-low||1;
+ $('plot').innerHTML=values.map(([name,r,v])=>'<div class="line">'+name+'<div class="track"><span style="left:'+(-100*low/span)+'%"></span><i class="'+(v<0?'bad':'')+'" style="left:'+(100*(Math.min(0,v)-low)/span)+'%;width:'+100*Math.abs(v)/span+'%"></i></div><b>'+v.toFixed(1)+'</b></div>').join('');
+ const diff=values[2][2]-values[0][2];
+ $('decision').textContent='按当前假设，每 100 次请求，两种范围核验相比偏移双选'+(Math.abs(diff)<.05?'净分相同。':(diff>0?'多得 ':'少得 ')+Math.abs(diff).toFixed(1)+' 分。');
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+}
+tabs.forEach(([title],i)=>{let b=document.createElement('button');b.textContent=title;b.onclick=()=>{active=i;draw()};$('tabs').append(b)});
+$('rate').oninput=draw;$('cost').oninput=draw;
+const before=data.new_labels['fresh-original'],after=data.new_labels['fresh-adaptive'];
+$('dark').textContent='第二组 12 个新标签中，深色界面通过数从 '+before.dark.hit+' 提高到 '+after.dark.hit+'。浅色界面通过数为 '+after.light.hit+'。处理只改变 OCR 局部图像的明暗。';
+draw();
+</script></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订单核对 · 连续点击演示</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193a35;--muted:#516962;--line:#d5e2d9;--green:#146957}
+body{margin:0;background:#f4f6f0;color:var(--ink);font:15px/1.55 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:900px;padding:clamp(18px,5vh,54px) 24px;margin:auto}
+header,.bar,.subtitle,.stage,footer{display:flex;align-items:center;gap:12px}
+header{font-weight:650;letter-spacing:.04em}
+svg{border-radius:10px;flex:none}
+.badge{margin-left:auto;color:var(--green);border:1px solid #b8cfc2;padding:4px 10px;border-radius:20px;font-size:12px}
+h1{font-size:clamp(26px,4vw,36px);margin:24px 0 4px;letter-spacing:-.03em}
+p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.23fr 1fr;gap:16px;margin:22px 0 16px}
+article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0;box-shadow:0 3px 6px #15352c05}
+h2{font-size:16px;margin:0}
+.bar{justify-content:space-between;margin-bottom:16px}
+.small,th{font-size:13px;color:var(--muted);font-weight:400}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{padding:9px 0;border-bottom:1px solid #edf0eb}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.stage{margin-top:16px;min-height:46px;justify-content:space-between}
+button{font:inherit;font-weight:600;border:0;line-height:24px;background:var(--green);color:#fff;padding:10px 20px;border-radius:9px;cursor:pointer}
+button:hover{background:#0b5244}
+button:focus-visible{outline:3px solid #cd8534;outline-offset:3px}
+#status{font-size:14px;color:var(--green);font-weight:600;white-space:nowrap}
+#reset{margin-left:auto;background:transparent;color:var(--green);font-size:14px;padding:6px 0 6px 12px}
+#reset:hover{text-decoration:underline}
+ol{padding:0;list-style:none;margin:0;counter-reset:stage}
+li{display:flex;gap:12px;align-items:center;min-height:62px;position:relative;color:var(--muted)}
+li::before{counter-increment:stage;content:counter(stage);display:grid;place-items:center;background:#f1f4ef;border:1px solid var(--line);width:28px;height:28px;font-size:13px;border-radius:50%;font-weight:600}
+li:not(:last-child)::after{content:"";position:absolute;background:var(--line);left:14px;top:46px;height:32px;width:1px}
+li.active{font-weight:600;color:var(--ink)}
+li.active::before{background:#ffedbe;border-color:#f7ce7e}
+li.done::before{content:"✓";background:#d4eee2;border-color:#d4eee2;color:var(--green)}
+time{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--muted)}
+aside{background:#e7eee6;padding:15px 20px;border-radius:12px;font-size:14px}
+aside strong{display:block;margin-bottom:5px;color:var(--green)}
+footer{margin-top:10px}
+@media(max-width:680px){
+main{padding:16px}h1{margin-top:16px}.grid{grid-template-columns:1fr;gap:10px;margin:14px 0}
+article{padding:16px}.stage{margin-top:12px}.bar{margin-bottom:8px}
+li{min-height:40px}li:not(:last-child)::after{top:35px;height:10px}aside{padding:13px}td,th{padding:6px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#146957"/><path d="M9 10h16M9 17h8M9 24h4" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="m18 21 3 3 5-7" fill="none" stroke="#ffd782" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+DSH · 连续点击<span class="badge">离线演示</span>
+</header>
+<h1>核对样例订单</h1>
+<p>每完成一步，页面会短暂等待，再显示下一个按钮。</p>
+<section class="grid">
+<article>
+<div class="bar"><h2>订单明细</h2><span class="small">样例 014</span></div>
+<table><thead><tr><th>品名</th><th>数量</th></tr></thead>
+<tbody><tr><td>横线笔记本</td><td>12</td></tr><tr><td>黑色中性笔</td><td>24</td></tr>
+<tr><td>牛皮纸文件夹</td><td>8</td></tr></tbody></table>
+<div class="stage"><span id="status" role="status">待预览</span><div id="actions"></div></div>
+</article>
+<article>
+<div class="bar"><h2>页面收到的点击</h2><span class="small">距上次点击</span></div>
+<ol>
+<li>生成预览<time>—</time></li>
+<li>核对结果<time>—</time></li>
+<li>完成<time>—</time></li>
+</ol>
+</article>
+</section>
+<aside><strong>可用于预览和执行的指令</strong>点击「生成预览」按钮，等到「核对结果」按钮出现后点击它，等到「完成」按钮出现后点击它，然后确认状态「已完成」</aside>
+<footer><p class="small">仅在本页模拟核对，不会提交订单或保存数据。</p><button id="reset" type="button">重置演示</button></footer>
+</main>
+<script>
+const names = ['生成预览', '核对结果', '完成'];
+const steps = [...document.querySelectorAll('li')];
+const statusText = document.getElementById('status');
+const actions = document.getElementById('actions');
+let timer, previous;
+function show(i) {
+  statusText.textContent = ['待预览','合计 44 件','数量一致'][i];
+  steps[i].className = 'active';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = names[i];
+  button.addEventListener('click', () => {
+    const now = performance.now();
+    steps[i].className = 'done';
+    steps[i].querySelector('time').textContent = i ? Math.round(now - previous) + ' 毫秒' : '起点';
+    previous = now;
+    button.remove();
+    statusText.textContent = ['正在汇总…','正在核对…','已完成'][i];
+    if (i < 2) timer = setTimeout(() => show(i+1), i ? 520 : 350);
+  }, {once:true});
+  actions.replaceChildren(button);
+}
+document.getElementById('reset').onclick = () => {
+  clearTimeout(timer);
+  for (const step of steps) {
+    step.className = '';
+    step.querySelector('time').textContent = '—';
+  }
+  show(0);
+};
+show(0);
+</script>
+</body>
+</html>

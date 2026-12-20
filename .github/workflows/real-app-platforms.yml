@@ -1,0 +1,374 @@
+name: real-app-platforms
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-app-platforms-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DSH_EVIDENCE_RUN: ${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+
+jobs:
+  build-dist:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run smoke:dist
+      - name: Upload one canonical build for every host
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-app-dist-${{ env.DSH_EVIDENCE_RUN }}
+          path: dist
+          include-hidden-files: true
+          if-no-files-found: error
+
+  real-app:
+    needs: build-dist
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: win32
+            runner: windows-latest
+          - platform: linux
+            runner: ubuntu-24.04
+          - platform: darwin
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download canonical build
+        uses: actions/download-artifact@v4
+        with:
+          name: real-app-dist-${{ env.DSH_EVIDENCE_RUN }}
+          path: dist
+      - run: npm run smoke:dist
+      - name: Reserve an empty directory for this build and attempt
+        id: evidence
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/real-app-$DSH_EVIDENCE_RUN"
+          node --input-type=module -e "import { mkdirSync, appendFileSync } from 'node:fs'; import { join } from 'node:path'; const root = join(process.env.RUNNER_TEMP, 'real-app-' + process.env.DSH_EVIDENCE_RUN); mkdirSync(root); appendFileSync(process.env.GITHUB_ENV, 'EVIDENCE_DIR=' + root + '\\n');"
+      - name: Bind runner manifest to this canonical build
+        if: ${{ steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        shell: bash
+        run: |
+          node scripts/runner_manifest.mjs "$EVIDENCE_DIR/runner-manifest.json"
+          node scripts/runner_manifest.mjs --verify "$EVIDENCE_DIR/runner-manifest.json" "${{ matrix.platform }}"
+          node scripts/evidence_session.mjs create --dir "$EVIDENCE_DIR/session" --run-id "$DSH_EVIDENCE_RUN" --platforms "${{ matrix.platform }}" --runner-manifest "$EVIDENCE_DIR/runner-manifest.json"
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth openbox xdotool gedit gnome-text-editor dbus-x11
+          command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser
+      - if: runner.os == 'Windows'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: runner.os == 'Windows'
+        run: python -m venv python_service/.venv
+      - if: runner.os == 'Windows'
+        run: ./python_service/.venv/Scripts/python.exe -m pip install -e python_service
+      - name: Check macOS GUI and TextEdit preconditions
+        id: mac_preflight
+        if: runner.os == 'macOS' && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != ''
+        timeout-minutes: 2
+        shell: bash
+        continue-on-error: true
+        run: node bench/probe-macos-preflight.mjs "$EVIDENCE_DIR/mac-preflight.json"
+      - name: Verify macOS preflight receipt
+        id: mac_preflight_verify
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        continue-on-error: true
+        shell: bash
+        run: node scripts/verify_macos_preflight_report.mjs "$EVIDENCE_DIR/mac-preflight.json"
+      - name: Run macOS TextEdit native input gate
+        id: mac_textedit
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.mac_preflight.outcome == 'success' && steps.mac_preflight_verify.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        timeout-minutes: 3
+        continue-on-error: true
+        shell: bash
+        run: node bench/probe-macos-textedit.mjs "$EVIDENCE_DIR/macos-textedit.json" "$EVIDENCE_DIR/mac-preflight.json"
+      - name: Verify macOS TextEdit receipt
+        id: mac_textedit_verify
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        continue-on-error: true
+        shell: bash
+        run: node scripts/verify_macos_textedit_report.mjs "$EVIDENCE_DIR/macos-textedit.json"
+      - name: Run Windows input gate
+        id: windows_input
+        if: runner.os == 'Windows' && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != ''
+        timeout-minutes: 5
+        # This step uses Bash on every runner. Keep the path expansion in the
+        # same shell as the reservation step. `$env:...` is PowerShell syntax
+        # and would resolve to a malformed relative path under Bash.
+        shell: bash
+        run: node bench/probe-real-app-input-gate-e2e.mjs "$EVIDENCE_DIR/windows-input-gate/probe.json"
+      # Keep collecting diagnostics after a probe failure. Failures still
+      # fail the job and prevent the downstream merge.
+      - name: Verify native input against this build
+        id: native_gate
+        timeout-minutes: 6
+        if: >-
+          ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' &&
+          (runner.os != 'Windows' || steps.windows_input.outcome == 'success') &&
+          (runner.os != 'macOS' || (steps.mac_preflight.outcome == 'success' && steps.mac_preflight_verify.outcome == 'success' && steps.mac_textedit.outcome == 'success' && steps.mac_textedit_verify.outcome == 'success')) }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          report="$EVIDENCE_DIR/cross-platform-real-apps/report.json"
+          if [[ "${{ runner.os }}" == "macOS" ]]; then
+            node bench/probe-cross-platform-real-apps.mjs "$report" "$EVIDENCE_DIR/windows-input-gate/probe.json" "$EVIDENCE_DIR/mac-preflight.json" "$EVIDENCE_DIR/macos-textedit.json"
+          else
+            node bench/probe-cross-platform-real-apps.mjs "$report" "$EVIDENCE_DIR/windows-input-gate/probe.json"
+          fi
+          node scripts/verify_cross_platform_real_apps_report.mjs "$report" --require-native
+          if [[ "${{ runner.os }}" == "macOS" ]]; then
+            repeats="$EVIDENCE_DIR/cross-platform-real-apps/native-app-repeats.jsonl"
+            node bench/probe-real-app-repetitions.mjs "$repeats" native-app darwin 2 "$report" "$EVIDENCE_DIR/mac-preflight.json"
+            node scripts/verify_real_app_repetitions.mjs "$repeats" native-app darwin 2 "$report"
+          fi
+      - name: Run unified recovery session
+        id: recovery_gate
+        timeout-minutes: 15
+        if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          node scripts/recovery_orchestrator.mjs "$EVIDENCE_DIR" --platform=${{ matrix.platform }} --run-id="$DSH_EVIDENCE_RUN"
+      - name: Verify Linux native editor matrix and repetitions
+        id: linux_matrix_gate
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.evidence.outcome == 'success' && runner.os == 'Linux' && env.EVIDENCE_DIR != '' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          matrix="$EVIDENCE_DIR/cross-platform-real-apps/linux/editor-matrix.json"
+          node bench/probe-linux-native-editor-matrix.mjs "$matrix"
+          node scripts/verify_linux_native_editor_matrix_report.mjs "$matrix"
+          repeats="$EVIDENCE_DIR/cross-platform-real-apps/linux/editor-current-repeats.jsonl"
+          node bench/probe-real-app-repetitions.mjs "$repeats" linux-editor-matrix linux 5 "$matrix"
+          node scripts/verify_real_app_repetitions.mjs "$repeats" linux-editor-matrix linux 5 "$matrix"
+      - name: Reconcile this host evidence before upload
+        if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        shell: bash
+        run: node scripts/verify_current_host_evidence_set.mjs --job "$EVIDENCE_DIR"
+      - name: Persist hash-chained gate session
+        if: ${{ always() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        shell: bash
+        run: |
+          record_gate() {
+            local gate="$1" outcome="$2" status=FAIL
+            [[ "$outcome" == "success" ]] && status=PASS
+            node scripts/evidence_session.mjs record --dir "$EVIDENCE_DIR/session" --platform "${{ matrix.platform }}" --gate "$gate" --status "$status" --detail "github:${outcome}"
+          }
+          record_gate native-input "${{ steps.native_gate.outcome }}"
+          record_gate recovery-session "${{ steps.recovery_gate.outcome }}"
+          node scripts/evidence_session.mjs status --dir "$EVIDENCE_DIR/session"
+      - if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-app-platform-${{ matrix.platform }}-${{ env.DSH_EVIDENCE_RUN }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}/cross-platform-real-apps/report.json
+            ${{ env.EVIDENCE_DIR }}/taint-persistence-restart/report.json
+            ${{ env.EVIDENCE_DIR }}/long-horizon-recovery-chain/report.json
+            ${{ env.EVIDENCE_DIR }}/long-horizon-recovery-chain/long-horizon-repeats.jsonl
+            ${{ env.EVIDENCE_DIR }}/recovery-session.json
+            ${{ env.EVIDENCE_DIR }}/session/session.json
+            ${{ env.EVIDENCE_DIR }}/session/events.jsonl
+            ${{ env.EVIDENCE_DIR }}/runner-manifest.json
+          if-no-files-found: error
+      - if: ${{ !cancelled() && steps.evidence.outcome == 'success' && runner.os == 'Linux' && env.EVIDENCE_DIR != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: real-app-linux-native-${{ env.DSH_EVIDENCE_RUN }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}/cross-platform-real-apps/linux/editor-matrix.json
+            ${{ env.EVIDENCE_DIR }}/cross-platform-real-apps/linux/editor-current-repeats.jsonl
+          if-no-files-found: error
+      - if: ${{ always() && steps.evidence.outcome == 'success' && runner.os == 'macOS' && env.EVIDENCE_DIR != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-preflight-${{ env.DSH_EVIDENCE_RUN }}
+          path: |
+            ${{ env.EVIDENCE_DIR }}/mac-preflight.json
+            ${{ env.EVIDENCE_DIR }}/macos-textedit.json
+            ${{ env.EVIDENCE_DIR }}/cross-platform-real-apps/native-app-repeats.jsonl
+          if-no-files-found: error
+      - if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' && runner.os == 'Windows' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-input-gate-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ env.EVIDENCE_DIR }}/windows-input-gate/probe.json
+          if-no-files-found: error
+      - name: Require all platform gates to pass
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          failed=0
+          if [[ "${{ runner.os }}" == "macOS" && "${{ steps.mac_preflight.outcome }}" != "success" ]]; then
+            echo "macOS preflight outcome: ${{ steps.mac_preflight.outcome }}"
+            failed=1
+          fi
+          if [[ "${{ runner.os }}" == "macOS" && "${{ steps.mac_preflight_verify.outcome }}" != "success" ]]; then
+            echo "macOS preflight verification outcome: ${{ steps.mac_preflight_verify.outcome }}"
+            failed=1
+          fi
+          if [[ "${{ runner.os }}" == "macOS" && "${{ steps.mac_textedit.outcome }}" != "success" ]]; then
+            echo "macOS TextEdit outcome: ${{ steps.mac_textedit.outcome }}"
+            failed=1
+          fi
+          if [[ "${{ runner.os }}" == "macOS" && "${{ steps.mac_textedit_verify.outcome }}" != "success" ]]; then
+            echo "macOS TextEdit verification outcome: ${{ steps.mac_textedit_verify.outcome }}"
+            failed=1
+          fi
+          for outcome in "${{ steps.native_gate.outcome }}" "${{ steps.recovery_gate.outcome }}"; do
+            if test "$outcome" != success; then
+              echo "gate outcome: $outcome"
+              failed=1
+            fi
+          done
+          if [[ "${{ runner.os }}" == "Linux" && "${{ steps.linux_matrix_gate.outcome }}" != "success" ]]; then
+            echo "Linux editor matrix outcome: ${{ steps.linux_matrix_gate.outcome }}"
+            failed=1
+          fi
+          test "$failed" -eq 0
+
+  merge-platform-evidence:
+    needs: real-app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Download canonical build for independent verification
+        uses: actions/download-artifact@v4
+        with:
+          name: real-app-dist-${{ env.DSH_EVIDENCE_RUN }}
+          path: dist
+      - run: npm run smoke:dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-input-gate-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/windows-input-gate-${{ env.DSH_EVIDENCE_RUN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-app-platform-win32-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/real-app-platform-win32-${{ env.DSH_EVIDENCE_RUN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-app-platform-linux-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/real-app-platform-linux-${{ env.DSH_EVIDENCE_RUN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-app-platform-darwin-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/real-app-platform-darwin-${{ env.DSH_EVIDENCE_RUN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-preflight-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/macos-preflight-${{ env.DSH_EVIDENCE_RUN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: real-app-linux-native-${{ env.DSH_EVIDENCE_RUN }}
+          path: ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/real-app-linux-native-${{ env.DSH_EVIDENCE_RUN }}
+      - name: Verify native receipts, repetitions and recovery chains before merging
+        shell: bash
+        run: |
+          root="$RUNNER_TEMP/real-app-$DSH_EVIDENCE_RUN"
+          files=()
+          for os in win32 linux darwin; do
+            host="$root/real-app-platform-$os-$DSH_EVIDENCE_RUN"
+            node scripts/runner_manifest.mjs --verify "$host/runner-manifest.json" "$os"
+            node scripts/evidence_session.mjs status --dir "$host/session"
+            node scripts/evidence_session.mjs finalize --dir "$host/session"
+            for probe in cross-platform-real-apps taint-persistence-restart long-horizon-recovery-chain; do
+              files+=("$host/$probe/report.json")
+            done
+            long="$host/long-horizon-recovery-chain"
+            node scripts/verify_real_app_repetitions.mjs "$long/long-horizon-repeats.jsonl" long-horizon "$os" 2 "$long/report.json"
+          done
+
+          # Verify the original Windows input receipt against its delegated
+          # report, then anchor the shared run to the downloaded build.
+          node --input-type=module - "${files[0]}" "$root/windows-input-gate-$DSH_EVIDENCE_RUN/probe.json" <<'NODE'
+          import { createHash } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          import { evidenceCodeSha256 } from './bench/evidenceCodeFingerprint.mjs';
+          import { validateWindowsInputBinding } from './scripts/verify_cross_platform_real_apps_report.mjs';
+          const [report, native] = process.argv.slice(2).map(path => JSON.parse(readFileSync(path, 'utf8')));
+          const errors = validateWindowsInputBinding(report, native);
+          const manifest = createHash('sha256').update(readFileSync('dist/.manifest.json')).digest('hex');
+          if (report.distManifestSha256 !== manifest) errors.push('canonical build mismatch');
+          if (report.evidenceCodeSha256 !== evidenceCodeSha256()) errors.push('checked-out evidence source mismatch');
+          if (errors.length) throw new Error(errors.join('\n'));
+          NODE
+
+          mac="$root/macos-preflight-$DSH_EVIDENCE_RUN"
+          node scripts/verify_macos_preflight_report.mjs "$mac/mac-preflight.json"
+          textedit="$mac/macos-textedit.json"
+          node scripts/verify_macos_textedit_report.mjs "$textedit"
+          node scripts/verify_real_app_repetitions.mjs "$mac/cross-platform-real-apps/native-app-repeats.jsonl" native-app darwin 2 "${files[6]}"
+
+          # upload-artifact strips the common parent of the two Linux paths.
+          matrix="$root/real-app-linux-native-$DSH_EVIDENCE_RUN/editor-matrix.json"
+          repeats="$root/real-app-linux-native-$DSH_EVIDENCE_RUN/editor-current-repeats.jsonl"
+          node scripts/verify_linux_native_editor_matrix_report.mjs "$matrix"
+          node scripts/verify_real_app_repetitions.mjs "$repeats" linux-editor-matrix linux 5 "$matrix"
+          win_job="$root/real-app-platform-win32-$DSH_EVIDENCE_RUN"
+          linux_job="$root/real-app-platform-linux-$DSH_EVIDENCE_RUN"
+          darwin_job="$root/real-app-platform-darwin-$DSH_EVIDENCE_RUN"
+          mkdir -p "$win_job/windows-input-gate" "$linux_job/cross-platform-real-apps/linux"
+          cp "$root/real-app-platform-win32-$DSH_EVIDENCE_RUN/runner-manifest.json" "$win_job/runner-manifest.json"
+          cp "$root/real-app-platform-linux-$DSH_EVIDENCE_RUN/runner-manifest.json" "$linux_job/runner-manifest.json"
+          cp "$root/real-app-platform-darwin-$DSH_EVIDENCE_RUN/runner-manifest.json" "$darwin_job/runner-manifest.json"
+          cp "$root/windows-input-gate-$DSH_EVIDENCE_RUN/probe.json" "$win_job/windows-input-gate/probe.json"
+          cp "$matrix" "$linux_job/cross-platform-real-apps/linux/editor-matrix.json"
+          cp "$repeats" "$linux_job/cross-platform-real-apps/linux/editor-current-repeats.jsonl"
+          cp "$mac/mac-preflight.json" "$darwin_job/mac-preflight.json"
+          cp "$textedit" "$darwin_job/macos-textedit.json"
+          cp "$mac/cross-platform-real-apps/native-app-repeats.jsonl" "$darwin_job/cross-platform-real-apps/native-app-repeats.jsonl"
+          node scripts/verify_current_host_evidence_set.mjs --triple "$win_job" "$linux_job" "$darwin_job"
+          node scripts/merge_cross_platform_real_apps_reports.mjs "${files[@]}" "$mac/mac-preflight.json" "$matrix" "$textedit" "$root/merged-report.json"
+          node scripts/verify_cross_platform_real_apps_report.mjs "$root/merged-report.json"
+          node scripts/publish_desktop_evidence.mjs --three "$win_job" "$linux_job" "$darwin_job" "$root/archive"
+          node scripts/verify_current_evidence_set.mjs --three "$root/archive"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: real-app-platforms-merged-${{ env.DSH_EVIDENCE_RUN }}
+          path: |
+            ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/merged-report.json
+            ${{ runner.temp }}/real-app-${{ env.DSH_EVIDENCE_RUN }}/archive
+          if-no-files-found: error
+
+
+
+

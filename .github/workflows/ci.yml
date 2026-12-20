@@ -1,0 +1,269 @@
+# O 纪元（#2）：Linux CI —— POSIX shm 分支（/dev/shm）的真机执法位。
+# Windows 开发机只能测 mmap-file/base64；本 workflow 在 ubuntu 上跑全量套件，
+# shm 跨进程往返（physicalExecution.shmReader）在此平台真实执行。
+#
+# D-A7（DEBTS 闭账）：UDS 原生微服务的 Linux CI 缺席 —— 此前
+# physicalExecution.adapter.http.test.ts 的真服务路径（预起 8421 服务才实跑，
+# 未预起则整册 skip）在 CI 上从未执行过。本 workflow 预起 dsh_physical 后
+# 焦点跑该文件 + epochSigma.display.test.ts 的真端到端段，随后归还 8421 端口
+# （d7HostPort 套件在 npm test 里经 ServiceManager 缺省 8421 自起服务 —— 其
+# spawn 不再强制 DSH_PHYSICAL_PID_ATTESTATION=false，Linux 上按服务端缺省走
+# /proc/<pid>/exe 存在性证明，auth.py 头注的 Layer-2 在 CI 真机同步覆盖）。
+#
+# ΝΩ-37（CI 大接电）：OS 矩阵化 —— ubuntu 臂保留全量执法位（Linux 专属 E2E
+# + 本纪元新增五闸：python 单测 / bench 自检 / bench 回归门 / 创世审计 /
+# dist 冒烟），windows 臂跑核心子集（typecheck / verify / python 单测 /
+# npm test —— Linux 专属段按各测试文件既有 skip 逻辑自然让位）。CI 卫生：
+# 同 ref 取消旧跑 + 30 分钟硬超时 + npm/pip 双缓存 + 失败工件（TAP 与服务
+# 日志）+ 生产依赖 npm audit（high 及以上判红；2026-10 本地核账：0 高危）。
+#
+# ΠΑΝ-100/103（C2-8 §3.3/§3.5 · 会红的闸接进执行链）：「立法在抽屉」收口 ——
+#   · verify 链扩为五闸串联（fatal-fixes + bug-class + cycle-lint +
+#     wiring-census + genesis-audit，见 package.json "verify"），双臂同执法；
+#     此前 genesis 审计仅在 ubuntu 臂单独一步，现经 verify 升级为双 OS；
+#   · doctor（质量医生）以 --strict 入 CI 双臂 —— genesisVerdict=violated ⇒
+#     exit 1（qualityDoctor.ts:599 的铁律语义），不再只是手动件；
+#   · cycle_lint / wiring:census 经 verify 双臂执法（cycle_lint 当前树上有
+#     5 个 value 环在案 = DEBTS D-F5，接闸即红属如实执法，不是闸坏）；
+#   · Node 版本口径统一 engines ">=20 <24"（ΠΑΝ-102）：24 上界排除 = DEBTS
+#     D-E3（node v24/Windows libuv 退出竞态确定性红）；test 作业钉 22（区间
+#     内），floor 作业在 node 20 执法下界 —— dist 产物（纯 JS）在 engines
+#     下界逐模块导入 + 纯 node 闸（cycle/wiring）在 20 上可跑的实证。node 20
+#     无原生 TS type-stripping（22.18+ 才有）⇒ node --test *.ts 管线类步骤
+#     （npm test / smoke / genesis / doctor / bench）只在 22 臂跑，floor 臂
+#     不虚称测过测试面（诚实边界）。
+name: ci
+on:
+  push:
+  pull_request:
+
+# CI 卫生：同一 ref 的新推送取消进行中的旧跑（省额度；PR 迭代高频场景）。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    # 矩阵：ubuntu = 全量执法臂；windows = 核心子集臂（见各步 if 条件）。
+    # fail-fast 关闭：一臂红不连坐取消另一臂（OS 间归因独立）。
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          # ΠΑΝ-102：钉 22 —— engines ">=20 <24" 区间内的推荐线；24 被上界
+          # 排除（D-E3：v24 Windows libuv 退出竞态确定性红）。下界 20 由下方
+          # floor 作业执法。
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          # pip 缓存键锚定服务依赖清单（本仓无 requirements.txt）
+          cache-dependency-path: python_service/pyproject.toml
+      - name: Install JS deps
+        run: npm ci
+      # 生产依赖安全闸：--omit=dev 只审运行时面；high 及以上 ⇒ 红。
+      # 现状核账（2026-10，本地等价查询 registry bulk 端点）：0 advisories。
+      - name: npm audit (prod deps, high+)
+        if: runner.os == 'Linux'
+        run: npm audit --omit=dev --audit-level=high
+      - name: Install Python deps (service + test fixtures)
+        run: python -m pip install "fastapi>=0.110" "pydantic>=2.6" "uvicorn>=0.27" "numpy>=1.24" "pillow>=10" "httpx>=0.27" "pyserial>=3.5"
+      - name: Install Windows service test dependencies
+        if: runner.os == 'Windows'
+        run: python -m pip install "opencv-python-headless>=4.8" "comtypes>=1.4" "pygetwindow>=0.0.9" "uiautomation>=2.0.20" "pyautogui>=0.9.54"
+      # D-A7：dsh_physical 以可编辑模式安装 —— 依赖（pydantic/pyautogui/
+      # python-xlib/rapidocr/opencv/pyserial/httpx…）全部按 pyproject.toml 声明
+      # 闭环安装；此后 `python -m dsh_physical` 从任意 cwd 可起（不再依赖
+      # cwd=python_service 的 sys.path 侥幸）。Linux 臂专属，E2E 预起服务需要。
+      - name: Install dsh_physical (editable, full declared deps)
+        if: runner.os == 'Linux'
+        run: pip install -e python_service
+      - name: Typecheck
+        run: npm run typecheck
+      # ΠΑΝ-100：verify = 五闸串联（package.json "verify"）—— fatal-fixes（python）
+      # + bug-class lint --strict（python）+ cycle-lint + wiring-census --check +
+      # genesis-audit --check（ΝΩ-37 (d) 原独立步骤自此并入：双臂同执法，避免
+      # Linux 臂重复跑第二遍；审计抽样分钟级）。当前树上两闸在案红（如实执法）：
+      # bug_class_lint 2 处 BC-5 函数体克隆、cycle_lint 5 个 value 环（D-F5）。
+      - name: Verify gates (fatal-fixes + bug-class + cycle + wiring + genesis)
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run verify 2>&1 | tee verify.log
+      # ΠΑΝ-100：质量医生入 CI（C2-8 §3.3 点名「doctor 不在 CI」）—— --strict
+      # 下 genesisVerdict=violated ⇒ exit 1（src/qualityDoctor.ts runDoctorCli）。
+      # 双臂同跑（纯 node + src 直载，Windows 本机实测 exit 0）。副作用报告
+      # 文件（doctor-report/memory.json）写进 CI 临时工作区，不入库。
+      - name: Quality doctor (strict, W7-1)
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run doctor -- --strict 2>&1 | tee doctor.log
+      - name: Python service compile gate
+        if: runner.os == 'Linux'
+        run: python -m compileall python_service/dsh_physical
+      # Match the source inventory, discovered tests and per-case start/stop IDs.
+      - name: Python service test inventory and execution
+        shell: bash
+        run: |
+          set -o pipefail
+          python -X utf8 scripts/python_test_inventory.py 2>&1 | tee python-unittest.log
+      # D-A7：按 test/physicalExecution.adapter.http.test.ts 头部注释的自有配方
+      # 预起服务（该文件的 skip 逻辑是「服务未预起则跳」—— 预起后应实跑）：
+      #   tcp:8421 + TEST_SCREEN=1（无显示环境合成图）+ PID_ATTESTATION=false +
+      #   KEY_PATH=/tmp/dsh-test.key（与 Node 端共享 HMAC 密钥）。
+      # 两处 Linux 专属补笔（均锚定 python_service/dsh_physical/config.py 缺省）：
+      #   · DSH_PHYSICAL_TRANSPORT=tcp 显式覆盖 —— Linux 缺省 'uds'（服务会去绑
+      #     /var/run/dsh-physical.sock，HTTP 探测够不着 socket；Node 客户端半边
+      #     也尚不可达 —— 见 peercred.py 头注的诚实边界）；
+      #   · DSH_PHYSICAL_SHOT_TRANSPORT=mmap-file —— Linux 缺省 'shm'，而该测试
+      #     在 health 与 CapabilityCache 两处断言 screenshot_transport === 'mmap-file'。
+      - name: Pre-start dsh_physical on tcp:8421 (D-A7 real-service recipe)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          head -c 32 /dev/urandom > /tmp/dsh-test.key
+          DSH_PHYSICAL_TRANSPORT=tcp \
+            DSH_PHYSICAL_TCP_HOST=127.0.0.1 \
+            DSH_PHYSICAL_TCP_PORT=8421 \
+            DSH_PHYSICAL_TEST_SCREEN=1 \
+            DSH_PHYSICAL_PID_ATTESTATION=false \
+            DSH_PHYSICAL_SHOT_TRANSPORT=mmap-file \
+            DSH_PHYSICAL_KEY_PATH=/tmp/dsh-test.key \
+            nohup python -m dsh_physical > /tmp/dsh-physical-ci.log 2>&1 &
+          echo $! > /tmp/dsh-physical-ci.pid
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8421/v1/health > /tmp/dsh-health.json 2>/dev/null; then
+              echo "dsh_physical healthy after ${i} probe(s):"
+              cat /tmp/dsh-health.json
+              exit 0
+            fi
+            sleep 0.5
+          done
+          echo "::error::dsh_physical did not become healthy on tcp:8421 within 30s"
+          cat /tmp/dsh-physical-ci.log || true
+          exit 1
+      # D-A7 焦点执法：两文件的真服务段在 CI 真机实跑 ——
+      #   · physicalExecution.adapter.http.test.ts：探活闸（ensureServiceUp）见
+      #     预起服务 ⇒ skip=false，health/截屏 RAII/stream/transfer/CapabilityCache
+      #     全部走真 HTTP + 真 mmap-file 通道；
+      #   · epochSigma.display.test.ts：自起随机端口服务（tcp + base64 截图），
+      #     依赖就位 ⇒ E2E 段实跑（/displays、display 语义、region 基准）。
+      - name: Physical-service E2E (D-A7 - adapter.http + sigma.display real-service arms)
+        if: runner.os == 'Linux'
+        run: node --test --import ./test/register.mjs test/physicalExecution.adapter.http.test.ts test/epochSigma.display.test.ts
+      # 归还 tcp:8421：d7HostPort（下方 npm test 内）经 ServiceManager 缺省端口
+      # 自起服务 —— 预起服务若留活会被 probeHealth 判 port_squatted（拒收陌生
+      # 进程）⇒ 该套件 skip。焦点步后务必停掉，恢复 d7 的自起臂。
+      - name: Stop pre-started service (return tcp:8421 to d7HostPort self-spawn arm)
+        if: always() && runner.os == 'Linux'
+        shell: bash
+        run: |
+          if [ -f /tmp/dsh-physical-ci.pid ]; then
+            kill "$(cat /tmp/dsh-physical-ci.pid)" 2>/dev/null || true
+          fi
+          pkill -f 'python -m dsh_physical' 2>/dev/null || true
+      # 全量 JS 套件双臂同跑：windows 臂上 Linux 专属段（shm/uds/真服务 E2E）
+      # 按各测试文件既有 skip 逻辑自然让位。tee 留档 TAP 供失败工件。
+      - name: Full test suite (POSIX shm arm live on /dev/shm)
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test 2>&1 | tee npm-test.log
+      # ΝΩ-37 (b)：W2-3 离线自检（E2 契约核查器 + E3 SPRT 回归门，122 断言）。
+      - name: Bench harness selftest (W2-3 offline, 122 assertions)
+        if: runner.os == 'Linux'
+        run: node bench/verify.selftest.mjs
+      # ΝΩ-37 (c)：W7-6 性能回归门 —— 重跑 w5*.bench.ts 与最近基线比对
+      # （硬门=pass/fail 回归/测试失踪/新失败 ⇒ 红；指标/时长偏离仅告警）。
+      # NODE_OPTIONS 钉死 tap 报告器：node 22 管道缺省即 TAP，node 23+ 缺省改
+      # spec —— 显式钉住使两代运行器下解析口径一致（2026-10 本地 node 24 实跑
+      # 绿：硬门 0 红 / 告警 1 条不判红）。
+      - name: Bench regression gate (W7-6 vs baseline)
+        if: runner.os == 'Linux'
+        shell: bash
+        # ΑΝΒ-10: NODE_OPTIONS=--test-reporter=tap 对普通脚本启动是非法参数
+        # （ERR_INVALID_ARG_VALUE，node22/24 双实证）——bench_gate 内部自行
+        # 构造子进程报告器口径，CI 侧不再外设 env。
+        run: |
+          set -o pipefail
+          node scripts/bench_gate.mjs --check 2>&1 | tee bench-gate.log
+      # ΝΩ-37 (d)：W7-2 创世审计 —— 已并入上方 verify 步骤（ΠΑΝ-100，双 OS）。
+      - name: Build (compile artifacts only)
+        if: runner.os == 'Linux'
+        run: npm run build
+      - name: Smoke import (all src modules)
+        if: runner.os == 'Linux'
+        run: npm run smoke
+      # ΝΩ-37 (e)：dist 冒烟 —— 构建后 286 模块逐一导入洁净；dist/.manifest.json
+      # 在场时另做逐文件 sha256 对账（清单未入库 ⇒ CI 上走 MANIFEST-ABSENT
+      # 宽容臂，导入冒烟为主执法面；本地重建漂移会被 sha256 臂拦下）。
+      - name: Smoke dist (manifest sha256 attestation)
+        if: runner.os == 'Linux'
+        run: npm run smoke:dist
+      # 诊断残留：焦点/全量任一失败时回显预起服务日志（启动即退/依赖缺失归因）
+      # 并把日志落进工作区供下方工件回收（windows 臂无此服务，自然缺席）。
+      - name: Dump dsh_physical CI log (failure forensics)
+        if: failure() && runner.os == 'Linux'
+        shell: bash
+        run: |
+          cat /tmp/dsh-physical-ci.log || true
+          cp /tmp/dsh-physical-ci.log ./dsh-physical-ci.log 2>/dev/null || true
+      # ΝΩ-37：失败工件 —— 全量套件与 python 单测的 TAP 留档 + bench 门 /
+      # verify/doctor 日志（ΠΑΝ-100 起 genesis-audit.log 并入 verify.log）+
+      # 预起服务日志（缺席文件静默忽略，不因无服务日志而工件步红）。
+      - name: Upload failure artifacts (TAP + service logs)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-failure-${{ matrix.os }}
+          path: |
+            npm-test.log
+            python-unittest.log
+            bench-gate.log
+            verify.log
+            doctor.log
+            dsh-physical-ci.log
+          if-no-files-found: ignore
+
+  # ── ΠΑΝ-102/103：engines 下界执法臂 ─────────────────────────────────────────
+  # package.json engines ">=20 <24" 的 20 端必须有人真跑过，否则区间声明是
+  # 账面话术（C2-8 §3.5 的镜像病：CI 钉 22 + engines 放行 24——上端已由
+  # engines <24 封口，下端由本作业实证）。执法面 = 在 node 20 上真实可跑的
+  # 子集：纯 node 闸（cycle_lint / wiring_census —— 已核两脚本零 22+ 专属
+  # API）+ 工具链（typecheck / build=tsc+fix-imports+manifest）+ 发布产物
+  # 可载性（smoke:dist —— dist 为纯 JS ES2022，287 模块在 engines 下界逐一
+  # 导入 + manifest sha256 对账）。不跑：node --test *.ts 管线类（TS 原生
+  # type-stripping 需 22.18+，node 20 无此能力——不是闸红，是平台不可达）。
+  floor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install JS deps
+        run: npm ci
+      - name: Dependency-cycle lint on engines floor (node 20)
+        run: npm run lint:cycle
+      - name: Wiring census on engines floor (node 20)
+        run: npm run wiring:census
+      - name: Typecheck on engines floor (node 20)
+        run: npm run typecheck
+      - name: Build on engines floor (tsc + fix-imports + manifest, node 20)
+        run: npm run build
+      # 发布产物在 engines 下界的可载性执法：dist/*.js（纯 JS）逐模块导入 +
+      # manifest sha256 对账 —— 若 src 混入 node 22+ 专属 API 且编译面不可见，
+      # 此步在 node 20 上第一手炸出。
+      - name: Smoke dist on engines floor (node 20 artifact loadability)
+        run: npm run smoke:dist

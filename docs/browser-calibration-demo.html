@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>落点实验 · 圆心校准</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;color:#123b36;background:#f7f7f2}
+main{max-width:1040px;margin:auto;padding:24px 32px}
+header,.row,.pair,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #c8d6cf;padding-bottom:16px}
+header strong{display:flex;align-items:center;gap:10px}
+header i{display:grid;place-items:center;height:28px;width:28px;background:#174b3e;border-radius:9px}
+header i:before{content:'';height:12px;width:12px;border:1px solid #e0f998;border-radius:50%;background:radial-gradient(circle,#e0f998 25%,transparent 28%)}
+small{font-size:13px;color:#506e65}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:.02em;margin:21px 0 6px;line-height:1.25}
+h2{font-size:17px;margin:0}
+p{margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 294px;gap:16px;margin:20px 0}
+article,aside{padding:21px;border-radius:17px;border:1px solid #d2ded7;background:white}
+.panel{background:radial-gradient(circle at 1px 1px,#c2d3ca .8px,transparent 1.2px) 0 0/16px 16px,#eef5ef;margin:16px 0 12px;border-radius:11px}
+svg{width:100%;height:auto;display:block;cursor:crosshair;user-select:none;touch-action:manipulation}
+aside{display:flex;flex-direction:column;background:#133e35;color:white;min-width:0}
+aside small{color:#c2d7cd}
+.key{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:13px;color:#4b685f}
+.key span:before{display:inline-block;content:'';width:10px;height:10px;border-radius:50%;margin-right:6px;background:#20705f}
+.key span:nth-child(2):before{background:#ff965a}
+.key span:last-child:before{background:#cfeb8c;border:1px solid #326654}
+#stage{display:flex;gap:4px}
+#stage i{height:5px;width:23px;background:#40675b;border-radius:4px}
+#stage .active{background:#d5f391}
+.pair{padding:11px 0;border-bottom:1px solid #386156}
+.pair b{font-weight:540;font-size:16px;white-space:nowrap}
+#read{background:#235045;border-radius:12px;padding:13px 16px;margin:12px 0 2px;display:flex;align-items:center;gap:12px}
+#lens{display:block;width:82px;height:82px;flex:none;border-radius:8px}
+#value{font-weight:600;font-size:21px;color:#e2f9a7;display:block;font-variant-numeric:tabular-nums;white-space:nowrap}
+#status{font-size:14px;margin:10px 0;min-height:44px;color:#e0f4e8}
+button{margin-top:auto;padding:12px;border-radius:9px;border:0;background:#d6f099;font:bold 16px system-ui;color:#113a33;cursor:pointer}
+button:hover{background:#e6f8ba}
+button:focus-visible{outline:3px solid #fa9156;outline-offset:3px}
+footer{align-items:flex-start;font-size:13px;color:#48655b}
+@media(max-width:760px){main{padding:15px}header{padding-bottom:10px}header small{font-size:12px}h1{margin-top:16px}
+.grid{grid-template-columns:minmax(0,1fr);margin:13px 0;gap:10px}article,aside{padding:14px}.panel{margin:9px 0}
+#read{margin:8px 0;padding:9px 12px}#lens{width:64px;height:64px}.pair{padding:6px 0}#status{min-height:24px;margin:8px 0}
+.key{gap:10px;font-size:12px}footer{flex-direction:column;gap:4px}}
+</style>
+<main>
+<header><strong><i></i>落点实验</strong><small>本地演示　/　标记偏移</small></header>
+<h1>圆心校准</h1>
+<p>点击圆心，点击「核对」。</p>
+<div class="grid">
+<article>
+<div class="row"><h2>绘图区</h2><small>每轮一次落点</small></div>
+<div class="panel">
+<svg width="560" height="270" viewBox="0 0 560 270">
+  <circle cx="112" cy="112" r="50" fill="#20705f" stroke="#144c42" stroke-width="2"/>
+</svg>
+</div>
+<div class="key"><span>目标圆</span><span>实际标记</span><span>放大镜中心</span></div>
+</article>
+<aside>
+<div class="row"><h2 id="round"></h2><div id="stage"><i></i><i></i><i></i></div></div>
+<div id="read"><canvas id="lens" width="196" height="196" aria-label="标记相对圆心的位置放大图"></canvas>
+<div><small>标记误差</small><b id="value">—</b></div></div>
+<div class="pair"><small>指针误差</small><b id="input">—</b></div>
+<div class="pair"><small>上一轮标记误差</small><b id="last">—</b></div>
+<p id="status" aria-live="polite">等待点击圆心</p>
+<button type="button">核对</button>
+</aside>
+</div>
+<footer><span>画板将标记向右、向下各偏移 2 像素。每轮核对后再执行一次相同指令，观察第三轮的变化。</span>
+<span>仅在本页保留读数。</span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+const svg=document.querySelector('svg');
+const disc=svg.firstElementChild;
+const ctx=get('lens').getContext('2d');
+const locations=[[112,112],[428,162],[270,100],[144,177],[396,94],[250,153]];
+let round=0,last=null,placed=null,accepted=false;
+function center(n){
+  const b=n.getBoundingClientRect();
+  return [b.x+b.width/2,b.y+b.height/2];
+}
+const fmt=n=>n===null?'—':n.toFixed(2)+' px';
+function lens(x,y){
+  ctx.fillStyle='#163f37';ctx.fillRect(0,0,196,196);
+  ctx.strokeStyle='#45695e';ctx.lineWidth=1;
+  for(let i=2;i<=194;i+=16){
+    ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(196,i);ctx.moveTo(i,0);ctx.lineTo(i,196);ctx.stroke();
+  }
+  ctx.strokeStyle='#d4ef94';ctx.lineWidth=4;
+  ctx.beginPath();ctx.arc(98,98,16,0,Math.PI*2);ctx.stroke();
+  if(Number.isFinite(x)){
+    ctx.fillStyle='#ff965a';ctx.beginPath();
+    ctx.arc(98+16*Math.max(-5,Math.min(5,x)),98+16*Math.max(-5,Math.min(5,y)),10,0,Math.PI*2);
+    ctx.fill();
+  }
+}
+function reset(){
+  if(placed)placed.remove();
+  placed=null;accepted=false;
+  const [x,y]=locations[round%locations.length];
+  disc.setAttribute('cx',x);disc.setAttribute('cy',y);
+  get('round').textContent='第 '+(round+1)+' 轮';
+  Array.from(get('stage').children).forEach((el,k)=>el.classList.toggle('active',k<=round%3));
+  get('value').textContent=get('input').textContent='—';
+  get('last').textContent=fmt(last);
+  get('status').textContent='等待点击圆心';
+  lens();
+}
+svg.addEventListener('click',e=>{
+  if(placed)return;
+  const p=new DOMPoint(e.clientX+2,e.clientY+2).matrixTransform(svg.getScreenCTM().inverse());
+  placed=document.createElementNS(svg.namespaceURI,'circle');
+  placed.setAttribute('cx',p.x);placed.setAttribute('cy',p.y);
+  placed.setAttribute('r',Math.min(10,4/svg.getScreenCTM().a));
+  placed.setAttribute('fill','#ff965a');
+  svg.append(placed);
+  const [x,y]=center(disc),[mx,my]=center(placed);
+  get('input').textContent=fmt(Math.hypot(x-e.clientX,y-e.clientY));
+  get('value').textContent=fmt(Math.hypot(mx-x,my-y));
+  lens(mx-x,my-y);
+  get('status').textContent='已落点，等待核对';
+});
+document.querySelector('button').addEventListener('click',()=>{
+  if(accepted)return;
+  if(!placed){get('status').textContent='请先点击圆心';return;}
+  const [x,y]=center(disc),[mx,my]=center(placed);
+  last=Math.hypot(mx-x,my-y);
+  accepted=true;
+  get('status').textContent=last<=1?'精确命中，即将进入下一轮':'已记录误差，即将进入下一轮';
+  round++;
+  setTimeout(reset,1400);
+});
+reset();
+</script>
+</html>

@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "runId": "desktop-v18-win-20261221",
+  "createdAt": "2026-12-20T19:03:05.094Z",
+  "platforms": [
+    "win32"
+  ],
+  "gates": [
+    "native-input",
+    "restart-security",
+    "long-horizon-recovery"
+  ],
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "evidenceCodeSha256": "3b2a2e1241a2695a80c5f1b309362753a28780c6f07363eda901f189da18428f",
+  "runnerManifests": {
+    "win32": "ec27aa4c3294a172046360e69fbeecf2c5e72533411354658f4bc72fde4e8d60"
+  },
+  "status": "FINAL",
+  "gateStatus": {
+    "win32": {
+      "native-input": "PASS",
+      "restart-security": "PASS",
+      "long-horizon-recovery": "PASS"
+    }
+  },
+  "eventCount": 3,
+  "lastEventHash": "441dbf2866aaea478f0e857b1ca9bcdd7dbf79ff76d567323287efcf706f9120",
+  "finalizedAt": "2026-12-20T19:03:05.416Z",
+  "finalDigest": "d91917be7eeb5e6819f10a1a3b9a07ae20856e29db4ab73215485452e7103b96"
+}

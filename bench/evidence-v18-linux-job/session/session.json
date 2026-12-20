@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "runId": "desktop-v18-win-20261221",
+  "createdAt": "2026-12-20T19:07:42.690Z",
+  "platforms": [
+    "linux"
+  ],
+  "gates": [
+    "native-input",
+    "restart-security",
+    "long-horizon-recovery"
+  ],
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "evidenceCodeSha256": "3b2a2e1241a2695a80c5f1b309362753a28780c6f07363eda901f189da18428f",
+  "runnerManifests": {
+    "linux": "5cb64ec44075293fcc461b1d316f8fec770a8e61505cc50aaffdefd20f13113c"
+  },
+  "status": "FINAL",
+  "gateStatus": {
+    "linux": {
+      "native-input": "PASS",
+      "restart-security": "PASS",
+      "long-horizon-recovery": "PASS"
+    }
+  },
+  "eventCount": 3,
+  "lastEventHash": "8221ba1840df7c8ed344a4a7fba9c500b62821b218c778ebb2dbbb969d4c8cee",
+  "finalizedAt": "2026-12-20T19:07:42.974Z",
+  "finalDigest": "0953403846b0d899ae7458c7ad7b4dae628cacd232a710a717aaf312a7268831"
+}

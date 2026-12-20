@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>一次校正能消除多少落点误差</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#163542;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:974px;margin:auto;padding:clamp(14px,4vw,38px)}
+header,.tools,.legend,.foot{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{font-size:.82rem;padding-bottom:13px;letter-spacing:.06em;border-bottom:1px solid #bdc8c7}
+a{color:#006866}h1{margin:22px 0 9px;font-size:clamp(1.45rem,3.8vw,2.25rem);line-height:1.3}
+p{margin:0 0 15px}section{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(260px,1fr);gap:18px;align-items:center;border:1px solid #d3ddd9;border-radius:14px;padding:clamp(12px,2vw,26px);background:#fff}
+h2{margin:0 0 5px;font-size:1.04rem}svg{width:100%;display:block;background:#f4f7f7;border-radius:10px}
+button{font:inherit;cursor:pointer;border:1px solid #a8bcbc;color:inherit;background:white;border-radius:7px;padding:6px 12px}
+button:hover{background:#e4f2ee}button:focus-visible{outline:3px solid #ce691c}
+button[aria-pressed=true]{background:#005e5b;color:white;border-color:#005e5b}
+.tools{margin-bottom:14px}.steps{display:flex;gap:5px}.axes{font-size:12px;fill:#60757c}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:253px;margin:14px auto 13px}
+#grid button,#grid span{aspect-ratio:1;display:grid;place-items:center;padding:0;line-height:1;font-size:.87rem}
+#grid span{font-size:1.12rem;font-weight:bold}.legend{gap:6px;font-size:.88rem;margin-top:9px}.legend i{font-style:normal;font-size:1.1rem}
+small,.foot{font-size:.82rem;color:#4a6269}#numbers{display:grid;grid-template-columns:1fr 1fr;background:#eef6f4;padding:10px 15px;border-radius:9px}
+b{font-variant-numeric:tabular-nums}#numbers b{display:block;font-size:1.2rem}#desc{min-height:58px;margin:12px 0 6px}
+footer{margin-top:16px}.foot{margin-top:10px}.dark{color:#053f7a}.warm{color:#bd4605}.green{color:#00746c}
+@media(max-width:650px){section{grid-template-columns:1fr;gap:10px}.tools{gap:6px}button{font-size:.9rem;padding:6px 10px}#desc{min-height:0}svg{max-height:320px}.legend{justify-content:space-evenly}}
+</style>
+<main><header><b>COMPUTER USE　/　实验回放</b><a href="../bench/evidence/precision-2026-12-16/controls.jsonl">查看原始记录 ↗</a></header>
+<h1>一次校正能消除多少落点误差？</h1>
+<p>28 局的初始画面完全相同。第一次都点击圆心，画板却把标记画在不同位置。选择偏移量，观察插件如何决定第二次点击。</p>
+<div class="tools"><div class="steps"><button id="first">首次点击</button><button id="last">校正后</button></div>
+<button id="another">下一条记录 →</button></div>
+<section>
+<div>
+<svg viewBox="0 0 372 372" role="img" aria-label="以圆心为原点的局部放大图，横轴向右，纵轴向下，每格一像素">
+<g id="lines"></g>
+<path id="trail" stroke="#ba4e1a" fill="none" stroke-dasharray="5 4" stroke-width="2"/>
+<circle id="old" r="9" stroke="#c1531b" stroke-width="2" fill="none" stroke-dasharray="3 2"/>
+<circle cx="186" cy="186" r="18" fill="none" stroke="#00746c" stroke-width="2.5"/>
+<path id="pointer" d="M-13 0H13 M0 -13V13" stroke="#053f7a" stroke-width="3.2"/>
+<circle id="mark" r="8" stroke="#fff" stroke-width="2" fill="#c1531b"/>
+</svg>
+<div class="legend"><span class="green"><i>◎</i> 目标圆心</span><span class="dark"><i>✚</i> 鼠标输入</span><span class="warm"><i>●</i> 实际标记</span></div>
+</div>
+<div><h2>选择首次观察到的偏移</h2><small>每格 1 CSS 像素，向右为正 x，向下为正 y</small>
+<div id="grid"></div>
+<div aria-live="polite"><div id="numbers"><div><small>首次偏移 (x, y)</small><b id="offset"></b></div>
+<div><small>当前误差</small><b id="error"></b></div></div>
+<div id="desc"></div><small id="index"></small></div>
+</div>
+</section>
+<footer><p>在这组固定平移实验中，28 次额外点击均使标记回到圆心。实际页面可能有取整误差、动态偏移或不同的交互规则。校正无法保证任意页面都达到零误差。</p>
+<div class="foot"><span>依照浏览器输入与渲染记录重绘。虚线代表首次落点，回放不发送输入。</span><a href="browser-point-refinement-2026-12-16.md">技术说明</a></div></footer>
+</main>
+<script>
+const data=[{"offset":[-3,0],"p":[170,115],"q":[173,115],"a":[167,115],"b":[170,115],"center":[170,115],"id":0},{"offset":[-2,-2],"p":[170,115],"q":[172,117],"a":[168,113],"b":[170,115],"center":[170,115],"id":1},{"offset":[-2,-1],"p":[170,115],"q":[172,116],"a":[168,114],"b":[170,115],"center":[170,115],"id":2},{"offset":[-2,0],"p":[170,115],"q":[172,115],"a":[168,115],"b":[170,115],"center":[170,115],"id":3},{"offset":[-2,1],"p":[170,115],"q":[172,114],"a":[168,116],"b":[170,115],"center":[170,115],"id":4},{"offset":[-2,2],"p":[170,115],"q":[172,113],"a":[168,117],"b":[170,115],"center":[170,115],"id":5},{"offset":[-1,-2],"p":[170,115],"q":[171,117],"a":[169,113],"b":[170,115],"center":[170,115],"id":6},{"offset":[-1,-1],"p":[170,115],"q":[171,116],"a":[169,114],"b":[170,115],"center":[170,115],"id":7},{"offset":[-1,0],"p":[170,115],"q":[171,115],"a":[169,115],"b":[170,115],"center":[170,115],"id":8},{"offset":[-1,1],"p":[170,115],"q":[171,114],"a":[169,116],"b":[170,115],"center":[170,115],"id":9},{"offset":[-1,2],"p":[170,115],"q":[171,113],"a":[169,117],"b":[170,115],"center":[170,115],"id":10},{"offset":[0,-3],"p":[170,115],"q":[170,118],"a":[170,112],"b":[170,115],"center":[170,115],"id":11},{"offset":[0,-2],"p":[170,115],"q":[170,117],"a":[170,113],"b":[170,115],"center":[170,115],"id":12},{"offset":[0,-1],"p":[170,115],"q":[170,116],"a":[170,114],"b":[170,115],"center":[170,115],"id":13},{"offset":[0,1],"p":[170,115],"q":[170,114],"a":[170,116],"b":[170,115],"center":[170,115],"id":14},{"offset":[0,2],"p":[170,115],"q":[170,113],"a":[170,117],"b":[170,115],"center":[170,115],"id":15},{"offset":[0,3],"p":[170,115],"q":[170,112],"a":[170,118],"b":[170,115],"center":[170,115],"id":16},{"offset":[1,-2],"p":[170,115],"q":[169,117],"a":[171,113],"b":[170,115],"center":[170,115],"id":17},{"offset":[1,-1],"p":[170,115],"q":[169,116],"a":[171,114],"b":[170,115],"center":[170,115],"id":18},{"offset":[1,0],"p":[170,115],"q":[169,115],"a":[171,115],"b":[170,115],"center":[170,115],"id":19},{"offset":[1,1],"p":[170,115],"q":[169,114],"a":[171,116],"b":[170,115],"center":[170,115],"id":20},{"offset":[1,2],"p":[170,115],"q":[169,113],"a":[171,117],"b":[170,115],"center":[170,115],"id":21},{"offset":[2,-2],"p":[170,115],"q":[168,117],"a":[172,113],"b":[170,115],"center":[170,115],"id":22},{"offset":[2,-1],"p":[170,115],"q":[168,116],"a":[172,114],"b":[170,115],"center":[170,115],"id":23},{"offset":[2,0],"p":[170,115],"q":[168,115],"a":[172,115],"b":[170,115],"center":[170,115],"id":24},{"offset":[2,1],"p":[170,115],"q":[168,114],"a":[172,116],"b":[170,115],"center":[170,115],"id":25},{"offset":[2,2],"p":[170,115],"q":[168,113],"a":[172,117],"b":[170,115],"center":[170,115],"id":26},{"offset":[3,0],"p":[170,115],"q":[167,115],"a":[173,115],"b":[170,115],"center":[170,115],"id":27}],el=id=>document.getElementById(id),buttons=[];
+let pos=data.findIndex(r=>r.offset.join()==='2,2'),last=true;
+for(let j=-3;j<=3;j++){
+ const at=186+j*44;
+ el('lines').innerHTML+='<path d="M'+at+' 28 V344 M28 '+at+' H344" stroke="'+(j?'#d9e1e1':'#8ca5a6')+'"/><text class="axes" text-anchor="middle" x="'+at+'" y="19">'+j+'</text><text class="axes" text-anchor="middle" x="14" y="'+(at+4)+'">'+j+'</text>';
+ for(let i=-3;i<=3;i++){
+  const k=data.findIndex(r=>r.offset.join()===[i,j].join());
+  if(k<0){const empty=document.createElement('span');empty.textContent=i||j?'':'◎';el('grid').append(empty);continue}
+  const b=document.createElement('button');buttons[k]=b;b.textContent='●';b.title='偏移 ('+i+', '+j+')';b.setAttribute('aria-label',b.title);
+  b.onclick=()=>{pos=k;draw()};el('grid').append(b);
+ }
+}
+const pair=p=>'('+p.join(', ')+')';
+function draw(){
+ const r=data[pos],m=last?r.b:r.a,p=last?r.q:r.p;
+ const xy=arr=>arr.map((v,i)=>186+44*(v-r.center[i]));
+ const put=(id,arr)=>el(id).setAttribute('transform','translate('+xy(arr).join(' ')+')');
+ put('mark',m);put('pointer',p);put('old',r.a);
+ el('trail').setAttribute('d',last?'M'+xy(r.a).join(' ')+' L'+xy(r.b).join(' '):'');
+ el('old').style.display=last?'':'none';
+ el('first').setAttribute('aria-pressed',String(!last));el('last').setAttribute('aria-pressed',String(last));
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===pos)));
+ el('offset').textContent=pair(r.offset);
+ el('error').textContent=Math.hypot(...m.map((v,i)=>v-r.center[i])).toFixed(3)+' px';
+ el('desc').textContent=(last?'单独授权后点击 ':'先点击圆心 ')+pair(p)+'，页面把标记画在 '+pair(m)+'。'+(last?'复核通过后才点击核对。':'下一次点击需要抵消这次偏移。');
+ el('index').textContent='记录 '+(r.id+1)+' / 28　·　'+(last?'画板输入 2 次':'画板输入 1 次');
+}
+el('first').onclick=()=>{last=false;draw()};el('last').onclick=()=>{last=true;draw()};
+el('another').onclick=()=>{pos=(pos+1)%data.length;draw()};draw();
+</script></html>

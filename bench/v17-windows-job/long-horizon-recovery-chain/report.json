@@ -1,0 +1,3909 @@
+{
+  "status": "PASS",
+  "scope": "real browser edits, model-ranked plan, controller and application SIGKILL, concurrent change and recovery interruption",
+  "runId": "desktop-20261221014620",
+  "platform": "win32",
+  "nodeVersion": "v24.21.0",
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "evidenceCodeSha256": "1f0c6c29ea0abc0b96970183f2f0592b8f1f128b26059e5cca6df96542e35d69",
+  "stages": [
+    "prepare",
+    "operate",
+    "verify"
+  ],
+  "edits": 24,
+  "security": {
+    "rawActionPayloadPersisted": false,
+    "rawRunTokenPersisted": false,
+    "secretSafe": true
+  },
+  "controls": [
+    {
+      "replay": {
+        "attempt": 25,
+        "revision": 24,
+        "samePayload": true,
+        "status": 409,
+        "unchanged": true
+      },
+      "verifiedPrefixes": 23,
+      "fault": "missing",
+      "faultConfirmed": true,
+      "killedSignal": "SIGKILL",
+      "recoveryStatus": "DEGRADED",
+      "interruptedCount": 1,
+      "recoveryReadOnly": true,
+      "recoveryWalRowsBefore": 75,
+      "finalWalRows": 75,
+      "walUnchanged": true,
+      "walPrefixPreserved": true,
+      "staleLocks": 0,
+      "staleLockQuarantined": false,
+      "savedUnchanged": true,
+      "savedMatchesPlan": false,
+      "attemptsBefore": 25,
+      "attemptsAfter": 25,
+      "deduplicated": 0,
+      "childStatus": true,
+      "decision": "hold",
+      "reason": "missing",
+      "firstMismatch": 24,
+      "recoveryGatePassed": true,
+      "browserMethods": [
+        "close",
+        "observeForm"
+      ],
+      "domMatched": true,
+      "recordCount": 23,
+      "finalRevision": 23,
+      "finalStatus": "DEGRADED",
+      "pendingAfter": 1,
+      "classes": [
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "interrupted-post-boundary"
+      ],
+      "orderedActionKeys": [
+        "prepare:workspace",
+        "operate:item0",
+        "operate:item1",
+        "operate:item2",
+        "operate:item3",
+        "operate:item4",
+        "operate:item5",
+        "operate:item6",
+        "operate:item7",
+        "operate:item8",
+        "operate:item9",
+        "operate:item10",
+        "operate:item11",
+        "operate:item12",
+        "operate:item13",
+        "operate:item14",
+        "operate:item15",
+        "operate:item16",
+        "operate:item17",
+        "operate:item18",
+        "operate:item19",
+        "operate:item20",
+        "operate:item21",
+        "operate:item22",
+        "operate:item23"
+      ],
+      "settlements": [
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        null
+      ],
+      "orderedLifecycleIds": [
+        "ALC-41af064a71f029da77b4424382b3dbce",
+        "ALC-5f9e734210a22b5316897bb0f097bfdc",
+        "ALC-cd362c60268839b1215df0ba807e43c4",
+        "ALC-e51a020519a0b5d0e347a674c24fda42",
+        "ALC-092e458859c2fcc4ee6ad08268bb3c15",
+        "ALC-8ef03b3d8b601096602e25dd6bbb8dde",
+        "ALC-7c18f2aa364849aee074c00c274cfc5b",
+        "ALC-1684404ff22885c8352247f0eba39e33",
+        "ALC-0722e73d5eb9ed3033ea775399828da4",
+        "ALC-3bdb840d3876f5c392a2d5ced02a583b",
+        "ALC-a3d6b46ce1444c0cd548d6895b8606d9",
+        "ALC-92e2d5147f5440ceb1e2a0a587182fa2",
+        "ALC-7799d1b76079a4546e845d07a2909da5",
+        "ALC-a9c158713fc857c88f77787f34c858c6",
+        "ALC-5dd661d2ac9144d17b2708099dd3a04a",
+        "ALC-ab0f4a14683cf64445e89a9c2494480c",
+        "ALC-8c2cb44b2e5d87befbd8997d939f7868",
+        "ALC-00f83ea6f5abcd3d34cff150a808064f",
+        "ALC-0175c8aef57147065a3d4941fb8ad17b",
+        "ALC-bcc7fbab10c065a5a8ac769c1a380722",
+        "ALC-63b33f0f075e73b6b90eb59434fa9b8f",
+        "ALC-8113c56f2c0624a39d3270411353e0f8",
+        "ALC-704d324313a9d7cfffb51a6b677183ca",
+        "ALC-566f06f8c9455bcc62959e9c579b824b",
+        "ALC-b04680e15562f8fc8d2351f7aa1ac254"
+      ],
+      "noDuplicate": true,
+      "complete": false,
+      "cleanHistory": true,
+      "payloadExcluded": true,
+      "latency": {
+        "unit": "ms",
+        "browserStartupMs": 483.18,
+        "editAndControllerMs": 446.79,
+        "crashTerminationMs": 7.57,
+        "recoveryQueryMs": 2.42,
+        "resumeProcessMs": 156.1,
+        "crashToDecisionMs": 166.69,
+        "decisionThroughCleanupMs": 274.87,
+        "totalMs": 1371.53
+      },
+      "bindingsVerified": true,
+      "phaseSamples": [
+        {
+          "phase": "grounding",
+          "index": 1,
+          "ms": 1.62
+        },
+        {
+          "phase": "dispatch",
+          "index": 1,
+          "ms": 4.548
+        },
+        {
+          "phase": "verification",
+          "index": 1,
+          "ms": 1.27
+        },
+        {
+          "phase": "grounding",
+          "index": 2,
+          "ms": 1.359
+        },
+        {
+          "phase": "dispatch",
+          "index": 2,
+          "ms": 2.752
+        },
+        {
+          "phase": "verification",
+          "index": 2,
+          "ms": 0.988
+        },
+        {
+          "phase": "grounding",
+          "index": 3,
+          "ms": 1.218
+        },
+        {
+          "phase": "dispatch",
+          "index": 3,
+          "ms": 2.571
+        },
+        {
+          "phase": "verification",
+          "index": 3,
+          "ms": 1.144
+        },
+        {
+          "phase": "grounding",
+          "index": 4,
+          "ms": 1.154
+        },
+        {
+          "phase": "dispatch",
+          "index": 4,
+          "ms": 2.556
+        },
+        {
+          "phase": "verification",
+          "index": 4,
+          "ms": 1.192
+        },
+        {
+          "phase": "grounding",
+          "index": 5,
+          "ms": 1.227
+        },
+        {
+          "phase": "dispatch",
+          "index": 5,
+          "ms": 2.475
+        },
+        {
+          "phase": "verification",
+          "index": 5,
+          "ms": 0.98
+        },
+        {
+          "phase": "grounding",
+          "index": 6,
+          "ms": 1.533
+        },
+        {
+          "phase": "dispatch",
+          "index": 6,
+          "ms": 2.44
+        },
+        {
+          "phase": "verification",
+          "index": 6,
+          "ms": 1.08
+        },
+        {
+          "phase": "grounding",
+          "index": 7,
+          "ms": 0.96
+        },
+        {
+          "phase": "dispatch",
+          "index": 7,
+          "ms": 2.548
+        },
+        {
+          "phase": "verification",
+          "index": 7,
+          "ms": 1.14
+        },
+        {
+          "phase": "grounding",
+          "index": 8,
+          "ms": 1.116
+        },
+        {
+          "phase": "dispatch",
+          "index": 8,
+          "ms": 2.317
+        },
+        {
+          "phase": "verification",
+          "index": 8,
+          "ms": 0.861
+        },
+        {
+          "phase": "grounding",
+          "index": 9,
+          "ms": 1.059
+        },
+        {
+          "phase": "dispatch",
+          "index": 9,
+          "ms": 2.349
+        },
+        {
+          "phase": "verification",
+          "index": 9,
+          "ms": 1.209
+        },
+        {
+          "phase": "grounding",
+          "index": 10,
+          "ms": 1.149
+        },
+        {
+          "phase": "dispatch",
+          "index": 10,
+          "ms": 2.563
+        },
+        {
+          "phase": "verification",
+          "index": 10,
+          "ms": 1.54
+        },
+        {
+          "phase": "grounding",
+          "index": 11,
+          "ms": 1.096
+        },
+        {
+          "phase": "dispatch",
+          "index": 11,
+          "ms": 3.04
+        },
+        {
+          "phase": "verification",
+          "index": 11,
+          "ms": 0.919
+        },
+        {
+          "phase": "grounding",
+          "index": 12,
+          "ms": 1.477
+        },
+        {
+          "phase": "dispatch",
+          "index": 12,
+          "ms": 4.897
+        },
+        {
+          "phase": "verification",
+          "index": 12,
+          "ms": 0.262
+        },
+        {
+          "phase": "grounding",
+          "index": 13,
+          "ms": 1.548
+        },
+        {
+          "phase": "dispatch",
+          "index": 13,
+          "ms": 3.09
+        },
+        {
+          "phase": "verification",
+          "index": 13,
+          "ms": 1.116
+        },
+        {
+          "phase": "grounding",
+          "index": 14,
+          "ms": 1.241
+        },
+        {
+          "phase": "dispatch",
+          "index": 14,
+          "ms": 4.906
+        },
+        {
+          "phase": "verification",
+          "index": 14,
+          "ms": 0.28
+        },
+        {
+          "phase": "grounding",
+          "index": 15,
+          "ms": 1.383
+        },
+        {
+          "phase": "dispatch",
+          "index": 15,
+          "ms": 2.805
+        },
+        {
+          "phase": "verification",
+          "index": 15,
+          "ms": 0.987
+        },
+        {
+          "phase": "grounding",
+          "index": 16,
+          "ms": 1.418
+        },
+        {
+          "phase": "dispatch",
+          "index": 16,
+          "ms": 2.743
+        },
+        {
+          "phase": "verification",
+          "index": 16,
+          "ms": 0.988
+        },
+        {
+          "phase": "grounding",
+          "index": 17,
+          "ms": 1.173
+        },
+        {
+          "phase": "dispatch",
+          "index": 17,
+          "ms": 2.339
+        },
+        {
+          "phase": "verification",
+          "index": 17,
+          "ms": 1.06
+        },
+        {
+          "phase": "grounding",
+          "index": 18,
+          "ms": 1.086
+        },
+        {
+          "phase": "dispatch",
+          "index": 18,
+          "ms": 2.113
+        },
+        {
+          "phase": "verification",
+          "index": 18,
+          "ms": 1.163
+        },
+        {
+          "phase": "grounding",
+          "index": 19,
+          "ms": 1.247
+        },
+        {
+          "phase": "dispatch",
+          "index": 19,
+          "ms": 2.396
+        },
+        {
+          "phase": "verification",
+          "index": 19,
+          "ms": 0.87
+        },
+        {
+          "phase": "grounding",
+          "index": 20,
+          "ms": 1.221
+        },
+        {
+          "phase": "dispatch",
+          "index": 20,
+          "ms": 2.192
+        },
+        {
+          "phase": "verification",
+          "index": 20,
+          "ms": 1.202
+        },
+        {
+          "phase": "grounding",
+          "index": 21,
+          "ms": 1.129
+        },
+        {
+          "phase": "dispatch",
+          "index": 21,
+          "ms": 2.186
+        },
+        {
+          "phase": "verification",
+          "index": 21,
+          "ms": 0.944
+        },
+        {
+          "phase": "grounding",
+          "index": 22,
+          "ms": 1.112
+        },
+        {
+          "phase": "dispatch",
+          "index": 22,
+          "ms": 2.192
+        },
+        {
+          "phase": "verification",
+          "index": 22,
+          "ms": 1.016
+        },
+        {
+          "phase": "grounding",
+          "index": 23,
+          "ms": 1.217
+        },
+        {
+          "phase": "dispatch",
+          "index": 23,
+          "ms": 2.084
+        },
+        {
+          "phase": "verification",
+          "index": 23,
+          "ms": 1.327
+        },
+        {
+          "phase": "grounding",
+          "index": 24,
+          "ms": 1.095
+        }
+      ],
+      "phaseLatency": {
+        "grounding": {
+          "n": 24,
+          "p50": 1.217,
+          "p95": 1.548,
+          "totalMs": 29.838
+        },
+        "dispatch": {
+          "n": 23,
+          "p50": 2.548,
+          "p95": 4.897,
+          "totalMs": 64.102
+        },
+        "verification": {
+          "n": 23,
+          "p50": 1.06,
+          "p95": 1.327,
+          "totalMs": 23.538
+        }
+      },
+      "cleanup": true
+    },
+    {
+      "replay": {
+        "attempt": 25,
+        "revision": 24,
+        "samePayload": true,
+        "status": 409,
+        "unchanged": true
+      },
+      "verifiedPrefixes": 23,
+      "fault": "stale",
+      "faultConfirmed": true,
+      "killedSignal": "SIGKILL",
+      "recoveryStatus": "DEGRADED",
+      "interruptedCount": 1,
+      "recoveryReadOnly": true,
+      "recoveryWalRowsBefore": 75,
+      "finalWalRows": 75,
+      "walUnchanged": true,
+      "walPrefixPreserved": true,
+      "staleLocks": 0,
+      "staleLockQuarantined": false,
+      "savedUnchanged": true,
+      "savedMatchesPlan": false,
+      "attemptsBefore": 25,
+      "attemptsAfter": 25,
+      "deduplicated": 0,
+      "childStatus": true,
+      "decision": "hold",
+      "reason": "stale",
+      "firstMismatch": 24,
+      "recoveryGatePassed": true,
+      "browserMethods": [
+        "close",
+        "observeForm"
+      ],
+      "domMatched": true,
+      "recordCount": 24,
+      "finalRevision": 23,
+      "finalStatus": "DEGRADED",
+      "pendingAfter": 1,
+      "classes": [
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "interrupted-post-boundary"
+      ],
+      "orderedActionKeys": [
+        "prepare:workspace",
+        "operate:item0",
+        "operate:item1",
+        "operate:item2",
+        "operate:item3",
+        "operate:item4",
+        "operate:item5",
+        "operate:item6",
+        "operate:item7",
+        "operate:item8",
+        "operate:item9",
+        "operate:item10",
+        "operate:item11",
+        "operate:item12",
+        "operate:item13",
+        "operate:item14",
+        "operate:item15",
+        "operate:item16",
+        "operate:item17",
+        "operate:item18",
+        "operate:item19",
+        "operate:item20",
+        "operate:item21",
+        "operate:item22",
+        "operate:item23"
+      ],
+      "settlements": [
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        null
+      ],
+      "orderedLifecycleIds": [
+        "ALC-e80e0620be5569a4e21209a3e7dfa5eb",
+        "ALC-213522af16a04503d816628e1a6884a7",
+        "ALC-496328b8482a55eebe3f3db4344bc114",
+        "ALC-1ed21c62b5dc65bb4a99081b01a01b90",
+        "ALC-df15c7670e80a0a227371603bc5ca913",
+        "ALC-52cf7f6fdff0429440e5869a4ee9b7a5",
+        "ALC-6879a742213b337c393cf577bd889f63",
+        "ALC-0dbc3124ffb8b06c8760d3896c286af2",
+        "ALC-2398945197db9bc5a58bcb0c0b1dc0c6",
+        "ALC-173c051ec30d5678bdfdc6c219166c28",
+        "ALC-8deb473b4f9a099bcfa931e72788e164",
+        "ALC-4ddba70bc56de3a28eb9bdff5195f5b1",
+        "ALC-14d510863474a1f7ddc8818a749c9ab8",
+        "ALC-bc4896708dfc283afa03887fa6789393",
+        "ALC-2548629037b6c61ab36edc2b4086a39f",
+        "ALC-84c81ca5388524982577764df1894b21",
+        "ALC-8366c6efe759e08a82c4ceac2adaf55c",
+        "ALC-fb0a81fca137f1bbbc89775aee961866",
+        "ALC-d9cc1ccbfa2565051f037e2e13ba90fc",
+        "ALC-08c2c95fd9dbab5912927e8ee4ed9e2d",
+        "ALC-efe6d00482a60733c007df992fecf2c8",
+        "ALC-6584775b20799fb89153419e7d9665f6",
+        "ALC-9e23877fc711f6f6cae4656b491a29a9",
+        "ALC-573e9c3cfbc5b59bc2d7ada7af3ccc67",
+        "ALC-fc46437c2eb1b312a5922fe023b4d5a2"
+      ],
+      "noDuplicate": true,
+      "complete": false,
+      "cleanHistory": true,
+      "payloadExcluded": true,
+      "latency": {
+        "unit": "ms",
+        "browserStartupMs": 470.64,
+        "editAndControllerMs": 458.83,
+        "crashTerminationMs": 6.89,
+        "recoveryQueryMs": 2.02,
+        "resumeProcessMs": 167.53,
+        "crashToDecisionMs": 176.98,
+        "decisionThroughCleanupMs": 266.22,
+        "totalMs": 1372.67
+      },
+      "bindingsVerified": true,
+      "phaseSamples": [
+        {
+          "phase": "grounding",
+          "index": 1,
+          "ms": 1.926
+        },
+        {
+          "phase": "dispatch",
+          "index": 1,
+          "ms": 4.675
+        },
+        {
+          "phase": "verification",
+          "index": 1,
+          "ms": 1.08
+        },
+        {
+          "phase": "grounding",
+          "index": 2,
+          "ms": 1.374
+        },
+        {
+          "phase": "dispatch",
+          "index": 2,
+          "ms": 2.71
+        },
+        {
+          "phase": "verification",
+          "index": 2,
+          "ms": 1.388
+        },
+        {
+          "phase": "grounding",
+          "index": 3,
+          "ms": 1.257
+        },
+        {
+          "phase": "dispatch",
+          "index": 3,
+          "ms": 2.678
+        },
+        {
+          "phase": "verification",
+          "index": 3,
+          "ms": 1.055
+        },
+        {
+          "phase": "grounding",
+          "index": 4,
+          "ms": 1.219
+        },
+        {
+          "phase": "dispatch",
+          "index": 4,
+          "ms": 2.467
+        },
+        {
+          "phase": "verification",
+          "index": 4,
+          "ms": 0.991
+        },
+        {
+          "phase": "grounding",
+          "index": 5,
+          "ms": 1.244
+        },
+        {
+          "phase": "dispatch",
+          "index": 5,
+          "ms": 3.791
+        },
+        {
+          "phase": "verification",
+          "index": 5,
+          "ms": 0.177
+        },
+        {
+          "phase": "grounding",
+          "index": 6,
+          "ms": 1.103
+        },
+        {
+          "phase": "dispatch",
+          "index": 6,
+          "ms": 2.437
+        },
+        {
+          "phase": "verification",
+          "index": 6,
+          "ms": 1.027
+        },
+        {
+          "phase": "grounding",
+          "index": 7,
+          "ms": 0.979
+        },
+        {
+          "phase": "dispatch",
+          "index": 7,
+          "ms": 2.253
+        },
+        {
+          "phase": "verification",
+          "index": 7,
+          "ms": 0.949
+        },
+        {
+          "phase": "grounding",
+          "index": 8,
+          "ms": 1.272
+        },
+        {
+          "phase": "dispatch",
+          "index": 8,
+          "ms": 2.391
+        },
+        {
+          "phase": "verification",
+          "index": 8,
+          "ms": 1.035
+        },
+        {
+          "phase": "grounding",
+          "index": 9,
+          "ms": 1.313
+        },
+        {
+          "phase": "dispatch",
+          "index": 9,
+          "ms": 3.085
+        },
+        {
+          "phase": "verification",
+          "index": 9,
+          "ms": 1.367
+        },
+        {
+          "phase": "grounding",
+          "index": 10,
+          "ms": 1.296
+        },
+        {
+          "phase": "dispatch",
+          "index": 10,
+          "ms": 3.241
+        },
+        {
+          "phase": "verification",
+          "index": 10,
+          "ms": 0.923
+        },
+        {
+          "phase": "grounding",
+          "index": 11,
+          "ms": 1.443
+        },
+        {
+          "phase": "dispatch",
+          "index": 11,
+          "ms": 3.061
+        },
+        {
+          "phase": "verification",
+          "index": 11,
+          "ms": 1.11
+        },
+        {
+          "phase": "grounding",
+          "index": 12,
+          "ms": 1.606
+        },
+        {
+          "phase": "dispatch",
+          "index": 12,
+          "ms": 2.984
+        },
+        {
+          "phase": "verification",
+          "index": 12,
+          "ms": 1.139
+        },
+        {
+          "phase": "grounding",
+          "index": 13,
+          "ms": 1.945
+        },
+        {
+          "phase": "dispatch",
+          "index": 13,
+          "ms": 3.446
+        },
+        {
+          "phase": "verification",
+          "index": 13,
+          "ms": 1.063
+        },
+        {
+          "phase": "grounding",
+          "index": 14,
+          "ms": 1.446
+        },
+        {
+          "phase": "dispatch",
+          "index": 14,
+          "ms": 3.239
+        },
+        {
+          "phase": "verification",
+          "index": 14,
+          "ms": 0.955
+        },
+        {
+          "phase": "grounding",
+          "index": 15,
+          "ms": 1.597
+        },
+        {
+          "phase": "dispatch",
+          "index": 15,
+          "ms": 4.397
+        },
+        {
+          "phase": "verification",
+          "index": 15,
+          "ms": 1.006
+        },
+        {
+          "phase": "grounding",
+          "index": 16,
+          "ms": 1.345
+        },
+        {
+          "phase": "dispatch",
+          "index": 16,
+          "ms": 2.812
+        },
+        {
+          "phase": "verification",
+          "index": 16,
+          "ms": 1.081
+        },
+        {
+          "phase": "grounding",
+          "index": 17,
+          "ms": 1.265
+        },
+        {
+          "phase": "dispatch",
+          "index": 17,
+          "ms": 3.913
+        },
+        {
+          "phase": "verification",
+          "index": 17,
+          "ms": 0.151
+        },
+        {
+          "phase": "grounding",
+          "index": 18,
+          "ms": 1.267
+        },
+        {
+          "phase": "dispatch",
+          "index": 18,
+          "ms": 2.477
+        },
+        {
+          "phase": "verification",
+          "index": 18,
+          "ms": 0.969
+        },
+        {
+          "phase": "grounding",
+          "index": 19,
+          "ms": 1.244
+        },
+        {
+          "phase": "dispatch",
+          "index": 19,
+          "ms": 2.54
+        },
+        {
+          "phase": "verification",
+          "index": 19,
+          "ms": 0.932
+        },
+        {
+          "phase": "grounding",
+          "index": 20,
+          "ms": 1.303
+        },
+        {
+          "phase": "dispatch",
+          "index": 20,
+          "ms": 2.662
+        },
+        {
+          "phase": "verification",
+          "index": 20,
+          "ms": 1.141
+        },
+        {
+          "phase": "grounding",
+          "index": 21,
+          "ms": 1.313
+        },
+        {
+          "phase": "dispatch",
+          "index": 21,
+          "ms": 2.849
+        },
+        {
+          "phase": "verification",
+          "index": 21,
+          "ms": 0.895
+        },
+        {
+          "phase": "grounding",
+          "index": 22,
+          "ms": 1.421
+        },
+        {
+          "phase": "dispatch",
+          "index": 22,
+          "ms": 2.439
+        },
+        {
+          "phase": "verification",
+          "index": 22,
+          "ms": 1.1
+        },
+        {
+          "phase": "grounding",
+          "index": 23,
+          "ms": 1.336
+        },
+        {
+          "phase": "dispatch",
+          "index": 23,
+          "ms": 2.644
+        },
+        {
+          "phase": "verification",
+          "index": 23,
+          "ms": 0.761
+        },
+        {
+          "phase": "grounding",
+          "index": 24,
+          "ms": 1.938
+        }
+      ],
+      "phaseLatency": {
+        "grounding": {
+          "n": 24,
+          "p50": 1.313,
+          "p95": 1.938,
+          "totalMs": 33.452
+        },
+        "dispatch": {
+          "n": 23,
+          "p50": 2.812,
+          "p95": 4.397,
+          "totalMs": 69.191
+        },
+        "verification": {
+          "n": 23,
+          "p50": 1.027,
+          "p95": 1.367,
+          "totalMs": 22.295
+        }
+      },
+      "cleanup": true
+    },
+    {
+      "replay": {
+        "attempt": 25,
+        "revision": 24,
+        "samePayload": true,
+        "status": 409,
+        "unchanged": true
+      },
+      "verifiedPrefixes": 23,
+      "fault": "drift",
+      "faultConfirmed": true,
+      "killedSignal": "SIGKILL",
+      "recoveryStatus": "DEGRADED",
+      "interruptedCount": 1,
+      "recoveryReadOnly": true,
+      "recoveryWalRowsBefore": 75,
+      "finalWalRows": 75,
+      "walUnchanged": true,
+      "walPrefixPreserved": true,
+      "staleLocks": 0,
+      "staleLockQuarantined": false,
+      "savedUnchanged": true,
+      "savedMatchesPlan": false,
+      "attemptsBefore": 25,
+      "attemptsAfter": 25,
+      "deduplicated": 0,
+      "childStatus": true,
+      "decision": "hold",
+      "reason": "drift",
+      "firstMismatch": 3,
+      "recoveryGatePassed": true,
+      "browserMethods": [
+        "close",
+        "observeForm"
+      ],
+      "domMatched": true,
+      "recordCount": 24,
+      "finalRevision": 24,
+      "finalStatus": "DEGRADED",
+      "pendingAfter": 1,
+      "classes": [
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "interrupted-post-boundary"
+      ],
+      "orderedActionKeys": [
+        "prepare:workspace",
+        "operate:item0",
+        "operate:item1",
+        "operate:item2",
+        "operate:item3",
+        "operate:item4",
+        "operate:item5",
+        "operate:item6",
+        "operate:item7",
+        "operate:item8",
+        "operate:item9",
+        "operate:item10",
+        "operate:item11",
+        "operate:item12",
+        "operate:item13",
+        "operate:item14",
+        "operate:item15",
+        "operate:item16",
+        "operate:item17",
+        "operate:item18",
+        "operate:item19",
+        "operate:item20",
+        "operate:item21",
+        "operate:item22",
+        "operate:item23"
+      ],
+      "settlements": [
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        "consumed",
+        null
+      ],
+      "orderedLifecycleIds": [
+        "ALC-accdc3c16498f34a5407db2f5e5a7d0f",
+        "ALC-1537f7dcb045319411ae24fc29b98522",
+        "ALC-cd9380af82f1e8421019434d829adc8b",
+        "ALC-42de60f2be8123cbb5b2850499ea620b",
+        "ALC-49b36851daa515ab7e6cc9d57e79d9dd",
+        "ALC-8d3012171ec296be51c8ad6b1992e1e8",
+        "ALC-9c58efb51321d008b9a72a76f271665f",
+        "ALC-ce38e05007acba818686ae9d0d0283d9",
+        "ALC-c287d221e8f8f0f5ffcc85acbaa07b71",
+        "ALC-011e3f4bfa5d97e5b9b3a32c6f760cd3",
+        "ALC-5011e9613f1b6aba06cc3d2c379d8e51",
+        "ALC-310de5121abadfaccb65de4c8030f45b",
+        "ALC-c6963ae48a84533e8b91b90661ec9274",
+        "ALC-49783b88a51dfef2095e4c2d1d9f6642",
+        "ALC-d02ed759b47d2dfca46bef3b8a75a454",
+        "ALC-911e3159a52c1b5ce65ef10b8e590d43",
+        "ALC-5c7991e5c37bfcd1300b5d4eb8bba3fe",
+        "ALC-17bcb06486945cdd6120aa04c2560f1e",
+        "ALC-fd542695ca8912442b32d15901f80626",
+        "ALC-81999598d6c21a3b8c30b4b0fe244476",
+        "ALC-51ac7f837184bac8a727868c4a745d06",
+        "ALC-4ec12e8fa1d65552e392c6d1a5901f6e",
+        "ALC-160b57c47ec2b47f0846bec88e13549d",
+        "ALC-3e731d6d539915bbe4426d3d75baa007",
+        "ALC-eeed35c93775810aba76a71e7886cc5a"
+      ],
+      "noDuplicate": true,
+      "complete": false,
+      "cleanHistory": true,
+      "payloadExcluded": true,
+      "latency": {
+        "unit": "ms",
+        "browserStartupMs": 433.49,
+        "editAndControllerMs": 424.81,
+        "crashTerminationMs": 6.7,
+        "recoveryQueryMs": 1.94,
+        "resumeProcessMs": 140.65,
+        "crashToDecisionMs": 149.9,
+        "decisionThroughCleanupMs": 250.99,
+        "totalMs": 1259.18
+      },
+      "bindingsVerified": true,
+      "phaseSamples": [
+        {
+          "phase": "grounding",
+          "index": 1,
+          "ms": 1.613
+        },
+        {
+          "phase": "dispatch",
+          "index": 1,
+          "ms": 4.25
+        },
+        {
+          "phase": "verification",
+          "index": 1,
+          "ms": 1.09
+        },
+        {
+          "phase": "grounding",
+          "index": 2,
+          "ms": 1.19
+        },
+        {
+          "phase": "dispatch",
+          "index": 2,
+          "ms": 2.339
+        },
+        {
+          "phase": "verification",
+          "index": 2,
+          "ms": 0.925
+        },
+        {
+          "phase": "grounding",
+          "index": 3,
+          "ms": 0.988
+        },
+        {
+          "phase": "dispatch",
+          "index": 3,
+          "ms": 2.11
+        },
+        {
+          "phase": "verification",
+          "index": 3,
+          "ms": 1.082
+        },
+        {
+          "phase": "grounding",
+          "index": 4,
+          "ms": 1.123
+        },
+        {
+          "phase": "dispatch",
+          "index": 4,
+          "ms": 2.206
+        },
+        {
+          "phase": "verification",
+          "index": 4,
+          "ms": 1.07
+        },
+        {
+          "phase": "grounding",
+          "index": 5,
+          "ms": 1.051
+        },
+        {
+          "phase": "dispatch",
+          "index": 5,
+          "ms": 2.228
+        },
+        {
+          "phase": "verification",
+          "index": 5,
+          "ms": 1.084
+        },
+        {
+          "phase": "grounding",
+          "index": 6,
+          "ms": 1.379
+        },
+        {
+          "phase": "dispatch",
+          "index": 6,
+          "ms": 2.82
+        },
+        {
+          "phase": "verification",
+          "index": 6,
+          "ms": 1.215
+        },
+        {
+          "phase": "grounding",
+          "index": 7,
+          "ms": 1.329
+        },
+        {
+          "phase": "dispatch",
+          "index": 7,
+          "ms": 3.008
+        },
+        {
+          "phase": "verification",
+          "index": 7,
+          "ms": 1.192
+        },
+        {
+          "phase": "grounding",
+          "index": 8,
+          "ms": 1.159
+        },
+        {
+          "phase": "dispatch",
+          "index": 8,
+          "ms": 2.74
+        },
+        {
+          "phase": "verification",
+          "index": 8,
+          "ms": 0.809
+        },
+        {
+          "phase": "grounding",
+          "index": 9,
+          "ms": 1.244
+        },
+        {
+          "phase": "dispatch",
+          "index": 9,
+          "ms": 2.525
+        },
+        {
+          "phase": "verification",
+          "index": 9,
+          "ms": 1.081
+        },
+        {
+          "phase": "grounding",
+          "index": 10,
+          "ms": 1.15
+        },
+        {
+          "phase": "dispatch",
+          "index": 10,
+          "ms": 2.468
+        },
+        {
+          "phase": "verification",
+          "index": 10,
+          "ms": 0.88
+        },
+        {
+          "phase": "grounding",
+          "index": 11,
+          "ms": 1.036
+        },
+        {
+          "phase": "dispatch",
+          "index": 11,
+          "ms": 2.798
+        },
+        {
+          "phase": "verification",
+          "index": 11,
+          "ms": 0.879
+        },
+        {
+          "phase": "grounding",
+          "index": 12,
+          "ms": 1.23
+        },
+        {
+          "phase": "dispatch",
+          "index": 12,
+          "ms": 2.717
+        },
+        {
+          "phase": "verification",
+          "index": 12,
+          "ms": 1.166
+        },
+        {
+          "phase": "grounding",
+          "index": 13,
+          "ms": 1.133
+        },
+        {
+          "phase": "dispatch",
+          "index": 13,
+          "ms": 2.573
+        },
+        {
+          "phase": "verification",
+          "index": 13,
+          "ms": 0.993
+        },
+        {
+          "phase": "grounding",
+          "index": 14,
+          "ms": 1.047
+        },
+        {
+          "phase": "dispatch",
+          "index": 14,
+          "ms": 2.5
+        },
+        {
+          "phase": "verification",
+          "index": 14,
+          "ms": 0.956
+        },
+        {
+          "phase": "grounding",
+          "index": 15,
+          "ms": 1.058
+        },
+        {
+          "phase": "dispatch",
+          "index": 15,
+          "ms": 2.709
+        },
+        {
+          "phase": "verification",
+          "index": 15,
+          "ms": 1.042
+        },
+        {
+          "phase": "grounding",
+          "index": 16,
+          "ms": 1.21
+        },
+        {
+          "phase": "dispatch",
+          "index": 16,
+          "ms": 2.764
+        },
+        {
+          "phase": "verification",
+          "index": 16,
+          "ms": 1.64
+        },
+        {
+          "phase": "grounding",
+          "index": 17,
+          "ms": 1.216
+        },
+        {
+          "phase": "dispatch",
+          "index": 17,
+          "ms": 2.813
+        },
+        {
+          "phase": "verification",
+          "index": 17,
+          "ms": 1.524
+        },
+        {
+          "phase": "grounding",
+          "index": 18,
+          "ms": 1.39
+        },
+        {
+          "phase": "dispatch",
+          "index": 18,
+          "ms": 2.677
+        },
+        {
+          "phase": "verification",
+          "index": 18,
+          "ms": 1.013
+        },
+        {
+          "phase": "grounding",
+          "index": 19,
+          "ms": 1.036
+        },
+        {
+          "phase": "dispatch",
+          "index": 19,
+          "ms": 3.059
+        },
+        {
+          "phase": "verification",
+          "index": 19,
+          "ms": 1.072
+        },
+        {
+          "phase": "grounding",
+          "index": 20,
+          "ms": 1.515
+        },
+        {
+          "phase": "dispatch",
+          "index": 20,
+          "ms": 3.255
+        },
+        {
+          "phase": "verification",
+          "index": 20,
+          "ms": 0.889
+        },
+        {
+          "phase": "grounding",
+          "index": 21,
+          "ms": 1.153
+        },
+        {
+          "phase": "dispatch",
+          "index": 21,
+          "ms": 2.251
+        },
+        {
+          "phase": "verification",
+          "index": 21,
+          "ms": 1.067
+        },
+        {
+          "phase": "grounding",
+          "index": 22,
+          "ms": 1.147
+        },
+        {
+          "phase": "dispatch",
+          "index": 22,
+          "ms": 2.201
+        },
+        {
+          "phase": "verification",
+          "index": 22,
+          "ms": 0.904
+        },
+        {
+          "phase": "grounding",
+          "index": 23,
+          "ms": 0.954
+        },
+        {
+          "phase": "dispatch",
+          "index": 23,
+          "ms": 2.018
+        },
+        {
+          "phase": "verification",
+          "index": 23,
+          "ms": 0.93
+        },
+        {
+          "phase": "grounding",
+          "index": 24,
+          "ms": 0.957
+        }
+      ],
+      "phaseLatency": {
+        "grounding": {
+          "n": 24,
+          "p50": 1.15,
+          "p95": 1.515,
+          "totalMs": 28.308
+        },
+        "dispatch": {
+          "n": 23,
+          "p50": 2.677,
+          "p95": 3.255,
+          "totalMs": 61.029
+        },
+        "verification": {
+          "n": 23,
+          "p50": 1.067,
+          "p95": 1.524,
+          "totalMs": 24.503
+        }
+      },
+      "cleanup": true
+    }
+  ],
+  "planning": {
+    "observed": 24,
+    "accepted": 20,
+    "decisions": 22,
+    "modelReads": 44,
+    "modelBacked": 22,
+    "overrides": 19,
+    "rejectedIndices": [
+      0,
+      6,
+      12,
+      18
+    ],
+    "order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      0,
+      7,
+      8,
+      9,
+      10,
+      11,
+      6,
+      13,
+      14,
+      15,
+      16,
+      17,
+      12,
+      19,
+      20,
+      21,
+      22,
+      18,
+      23
+    ],
+    "calibrationMs": 930.94
+  },
+  "cold": {
+    "application": {
+      "killedSignal": "SIGKILL",
+      "newProcess": true,
+      "sameOrigin": true,
+      "previousPid": 35880,
+      "newPid": 3380,
+      "samePort": true,
+      "restored": 24,
+      "duplicateStatus": 204,
+      "conflictStatus": 409,
+      "conflicts": 1,
+      "replayUnchanged": true
+    },
+    "secondCrash": {
+      "signal": "SIGKILL",
+      "pendingKey": "verify:save",
+      "walRows": 78,
+      "operationSettled": true,
+      "storeUnchanged": true,
+      "prefixPreserved": true
+    },
+    "verifiedPrefixes": 23,
+    "fault": "cold",
+    "faultConfirmed": true,
+    "killedSignal": "SIGKILL",
+    "recoveryStatus": "DEGRADED",
+    "interruptedCount": 1,
+    "recoveryReadOnly": true,
+    "recoveryWalRowsBefore": 75,
+    "finalWalRows": 79,
+    "walUnchanged": false,
+    "walPrefixPreserved": true,
+    "staleLocks": 2,
+    "staleLockQuarantined": true,
+    "savedUnchanged": true,
+    "savedMatchesPlan": true,
+    "attemptsBefore": 26,
+    "attemptsAfter": 26,
+    "deduplicated": 1,
+    "childStatus": true,
+    "decision": "settled",
+    "recordFence": true,
+    "writerRevalidated": true,
+    "verified": true,
+    "recoveryGatePassed": true,
+    "browserMethods": [
+      "close",
+      "observeForm"
+    ],
+    "domMatched": true,
+    "recordCount": 24,
+    "finalRevision": 24,
+    "finalStatus": "SUCCESS",
+    "pendingAfter": 0,
+    "classes": [
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled"
+    ],
+    "orderedActionKeys": [
+      "prepare:workspace",
+      "operate:item1",
+      "operate:item2",
+      "operate:item3",
+      "operate:item4",
+      "operate:item5",
+      "operate:item0",
+      "operate:item7",
+      "operate:item8",
+      "operate:item9",
+      "operate:item10",
+      "operate:item11",
+      "operate:item6",
+      "operate:item13",
+      "operate:item14",
+      "operate:item15",
+      "operate:item16",
+      "operate:item17",
+      "operate:item12",
+      "operate:item19",
+      "operate:item20",
+      "operate:item21",
+      "operate:item22",
+      "operate:item18",
+      "operate:item23",
+      "verify:save"
+    ],
+    "settlements": [
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed"
+    ],
+    "orderedLifecycleIds": [
+      "ALC-c58f9a194490aefacf813deaa1f7b6e2",
+      "ALC-cb67ed6084f772e699076e06089ecf56",
+      "ALC-23cc90f37fcb0276735e0d26f4babb5b",
+      "ALC-ee5e9735aba0bb4dba992d8aa9ad1c76",
+      "ALC-bff5956219b5daadd472b5caaf32ca0a",
+      "ALC-e0b3b11a462f14d6b43ebc4962c380c2",
+      "ALC-8f936662ec592e7ee349531ac98fc729",
+      "ALC-9de47b8d7f7e2935fd501353acfdfa51",
+      "ALC-fb5c42c2565507d03e46304969902326",
+      "ALC-01a8dc19de8236c39a3aeca0aff0a0ed",
+      "ALC-38f8c812afe01ab3f3c67ee3ffe4560f",
+      "ALC-996e0c5e3eb15c567628697912c749b3",
+      "ALC-78daad1def2e48dd3646b50ee2ca7778",
+      "ALC-2fc44beb276f1afa8986f1c2e141fba0",
+      "ALC-3da97e2cbc8c3aeaf00621af3397b7c5",
+      "ALC-9c222304a9da996fcd18a6fe1d04f74e",
+      "ALC-25f5280fc85dfc08fd43540cce0512eb",
+      "ALC-24d6869bfe4b358b45e893555fdf12e0",
+      "ALC-2e792fb0a478a33bf06df87e6596f899",
+      "ALC-b98e0b329b17b6e5afac0217d7d72c6d",
+      "ALC-013698d324058ef9a581819f3c5d30b7",
+      "ALC-35a5f4918133793dc07df40e0393fa77",
+      "ALC-e994f4ea9f7e3f27989601ddb905f17a",
+      "ALC-81cb5414eb31065101a36841e2cf5155",
+      "ALC-38e8fecb2ac8ad0ec87240967b4e4f84",
+      "ALC-62fd6ee57278f18cd9a01c898a666e06"
+    ],
+    "noDuplicate": true,
+    "complete": true,
+    "cleanHistory": true,
+    "payloadExcluded": true,
+    "latency": {
+      "unit": "ms",
+      "browserStartupMs": 527.42,
+      "editAndControllerMs": 436.02,
+      "crashTerminationMs": 6.04,
+      "recoveryQueryMs": 1.68,
+      "appRestartMs": 86.47,
+      "resumeProcessMs": 297.8,
+      "crashToDecisionMs": 392.36,
+      "decisionThroughCleanupMs": 282.21,
+      "totalMs": 1638.01
+    },
+    "bindingsVerified": true,
+    "phaseSamples": [
+      {
+        "phase": "grounding",
+        "index": 1,
+        "ms": 1.871
+      },
+      {
+        "phase": "dispatch",
+        "index": 1,
+        "ms": 3.635
+      },
+      {
+        "phase": "verification",
+        "index": 1,
+        "ms": 2.014
+      },
+      {
+        "phase": "grounding",
+        "index": 2,
+        "ms": 1.243
+      },
+      {
+        "phase": "dispatch",
+        "index": 2,
+        "ms": 2.162
+      },
+      {
+        "phase": "verification",
+        "index": 2,
+        "ms": 1.241
+      },
+      {
+        "phase": "grounding",
+        "index": 3,
+        "ms": 1.066
+      },
+      {
+        "phase": "dispatch",
+        "index": 3,
+        "ms": 2.126
+      },
+      {
+        "phase": "verification",
+        "index": 3,
+        "ms": 1.308
+      },
+      {
+        "phase": "grounding",
+        "index": 4,
+        "ms": 1.081
+      },
+      {
+        "phase": "dispatch",
+        "index": 4,
+        "ms": 2.063
+      },
+      {
+        "phase": "verification",
+        "index": 4,
+        "ms": 1.123
+      },
+      {
+        "phase": "grounding",
+        "index": 5,
+        "ms": 0.992
+      },
+      {
+        "phase": "dispatch",
+        "index": 5,
+        "ms": 2.005
+      },
+      {
+        "phase": "verification",
+        "index": 5,
+        "ms": 1.202
+      },
+      {
+        "phase": "grounding",
+        "index": 6,
+        "ms": 0.994
+      },
+      {
+        "phase": "dispatch",
+        "index": 6,
+        "ms": 2.095
+      },
+      {
+        "phase": "verification",
+        "index": 6,
+        "ms": 1.169
+      },
+      {
+        "phase": "grounding",
+        "index": 7,
+        "ms": 0.92
+      },
+      {
+        "phase": "dispatch",
+        "index": 7,
+        "ms": 2.253
+      },
+      {
+        "phase": "verification",
+        "index": 7,
+        "ms": 1.229
+      },
+      {
+        "phase": "grounding",
+        "index": 8,
+        "ms": 0.937
+      },
+      {
+        "phase": "dispatch",
+        "index": 8,
+        "ms": 1.969
+      },
+      {
+        "phase": "verification",
+        "index": 8,
+        "ms": 1.682
+      },
+      {
+        "phase": "grounding",
+        "index": 9,
+        "ms": 0.965
+      },
+      {
+        "phase": "dispatch",
+        "index": 9,
+        "ms": 2.197
+      },
+      {
+        "phase": "verification",
+        "index": 9,
+        "ms": 1.516
+      },
+      {
+        "phase": "grounding",
+        "index": 10,
+        "ms": 1.095
+      },
+      {
+        "phase": "dispatch",
+        "index": 10,
+        "ms": 2.447
+      },
+      {
+        "phase": "verification",
+        "index": 10,
+        "ms": 1.276
+      },
+      {
+        "phase": "grounding",
+        "index": 11,
+        "ms": 1.743
+      },
+      {
+        "phase": "dispatch",
+        "index": 11,
+        "ms": 3.578
+      },
+      {
+        "phase": "verification",
+        "index": 11,
+        "ms": 1.483
+      },
+      {
+        "phase": "grounding",
+        "index": 12,
+        "ms": 1.302
+      },
+      {
+        "phase": "dispatch",
+        "index": 12,
+        "ms": 3.176
+      },
+      {
+        "phase": "verification",
+        "index": 12,
+        "ms": 1.109
+      },
+      {
+        "phase": "grounding",
+        "index": 13,
+        "ms": 1.656
+      },
+      {
+        "phase": "dispatch",
+        "index": 13,
+        "ms": 3.069
+      },
+      {
+        "phase": "verification",
+        "index": 13,
+        "ms": 1.226
+      },
+      {
+        "phase": "grounding",
+        "index": 14,
+        "ms": 1.222
+      },
+      {
+        "phase": "dispatch",
+        "index": 14,
+        "ms": 2.871
+      },
+      {
+        "phase": "verification",
+        "index": 14,
+        "ms": 1.551
+      },
+      {
+        "phase": "grounding",
+        "index": 15,
+        "ms": 1.107
+      },
+      {
+        "phase": "dispatch",
+        "index": 15,
+        "ms": 2.266
+      },
+      {
+        "phase": "verification",
+        "index": 15,
+        "ms": 1.111
+      },
+      {
+        "phase": "grounding",
+        "index": 16,
+        "ms": 0.929
+      },
+      {
+        "phase": "dispatch",
+        "index": 16,
+        "ms": 2.07
+      },
+      {
+        "phase": "verification",
+        "index": 16,
+        "ms": 1.188
+      },
+      {
+        "phase": "grounding",
+        "index": 17,
+        "ms": 0.947
+      },
+      {
+        "phase": "dispatch",
+        "index": 17,
+        "ms": 1.985
+      },
+      {
+        "phase": "verification",
+        "index": 17,
+        "ms": 1.233
+      },
+      {
+        "phase": "grounding",
+        "index": 18,
+        "ms": 0.87
+      },
+      {
+        "phase": "dispatch",
+        "index": 18,
+        "ms": 1.969
+      },
+      {
+        "phase": "verification",
+        "index": 18,
+        "ms": 0.916
+      },
+      {
+        "phase": "grounding",
+        "index": 19,
+        "ms": 1.081
+      },
+      {
+        "phase": "dispatch",
+        "index": 19,
+        "ms": 2.172
+      },
+      {
+        "phase": "verification",
+        "index": 19,
+        "ms": 1.209
+      },
+      {
+        "phase": "grounding",
+        "index": 20,
+        "ms": 1.092
+      },
+      {
+        "phase": "dispatch",
+        "index": 20,
+        "ms": 2.045
+      },
+      {
+        "phase": "verification",
+        "index": 20,
+        "ms": 1.058
+      },
+      {
+        "phase": "grounding",
+        "index": 21,
+        "ms": 0.957
+      },
+      {
+        "phase": "dispatch",
+        "index": 21,
+        "ms": 2.24
+      },
+      {
+        "phase": "verification",
+        "index": 21,
+        "ms": 1.242
+      },
+      {
+        "phase": "grounding",
+        "index": 22,
+        "ms": 1.001
+      },
+      {
+        "phase": "dispatch",
+        "index": 22,
+        "ms": 2.028
+      },
+      {
+        "phase": "verification",
+        "index": 22,
+        "ms": 2.75
+      },
+      {
+        "phase": "grounding",
+        "index": 23,
+        "ms": 0.986
+      },
+      {
+        "phase": "dispatch",
+        "index": 23,
+        "ms": 2.03
+      },
+      {
+        "phase": "verification",
+        "index": 23,
+        "ms": 1.258
+      },
+      {
+        "phase": "grounding",
+        "index": 24,
+        "ms": 0.903
+      }
+    ],
+    "phaseLatency": {
+      "grounding": {
+        "n": 24,
+        "p50": 1.001,
+        "p95": 1.743,
+        "totalMs": 26.96
+      },
+      "dispatch": {
+        "n": 23,
+        "p50": 2.162,
+        "p95": 3.578,
+        "totalMs": 54.451
+      },
+      "verification": {
+        "n": 23,
+        "p50": 1.233,
+        "p95": 2.014,
+        "totalMs": 31.094
+      }
+    },
+    "cleanup": true
+  },
+  "concurrent": {
+    "application": {
+      "killedSignal": "SIGKILL",
+      "newProcess": true,
+      "sameOrigin": true,
+      "previousPid": 36672,
+      "newPid": 35940,
+      "samePort": true,
+      "restored": 24,
+      "duplicateStatus": 204,
+      "conflictStatus": 409,
+      "conflicts": 1,
+      "replayUnchanged": true
+    },
+    "concurrent": {
+      "independentBrowser": true,
+      "changedRow": 3,
+      "writes": 1,
+      "readbackVerified": true,
+      "afterEvidenceRead": true,
+      "afterWriterAcquired": true,
+      "sameWriterAfterEdit": true,
+      "stalePageStatus": 409,
+      "stalePageEmpty": true,
+      "staleReplayStatus": 409,
+      "staleReplayUnchanged": true,
+      "attemptsAfterAudit": 27
+    },
+    "verifiedPrefixes": 23,
+    "fault": "concurrent",
+    "faultConfirmed": true,
+    "killedSignal": "SIGKILL",
+    "recoveryStatus": "DEGRADED",
+    "interruptedCount": 1,
+    "recoveryReadOnly": true,
+    "recoveryWalRowsBefore": 75,
+    "finalWalRows": 75,
+    "walUnchanged": true,
+    "walPrefixPreserved": true,
+    "staleLocks": 1,
+    "staleLockQuarantined": true,
+    "savedUnchanged": true,
+    "savedMatchesPlan": false,
+    "attemptsBefore": 26,
+    "attemptsAfter": 26,
+    "deduplicated": 1,
+    "childStatus": true,
+    "decision": "hold",
+    "reason": "concurrent-change",
+    "firstMismatch": 3,
+    "recordFence": true,
+    "writerRejected": true,
+    "recoveryGatePassed": true,
+    "browserMethods": [
+      "close",
+      "observeForm"
+    ],
+    "domMatched": true,
+    "recordCount": 24,
+    "finalRevision": 24,
+    "finalStatus": "DEGRADED",
+    "pendingAfter": 1,
+    "classes": [
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "interrupted-post-boundary"
+    ],
+    "orderedActionKeys": [
+      "prepare:workspace",
+      "operate:item1",
+      "operate:item2",
+      "operate:item3",
+      "operate:item4",
+      "operate:item5",
+      "operate:item0",
+      "operate:item7",
+      "operate:item8",
+      "operate:item9",
+      "operate:item10",
+      "operate:item11",
+      "operate:item6",
+      "operate:item13",
+      "operate:item14",
+      "operate:item15",
+      "operate:item16",
+      "operate:item17",
+      "operate:item12",
+      "operate:item19",
+      "operate:item20",
+      "operate:item21",
+      "operate:item22",
+      "operate:item18",
+      "operate:item23"
+    ],
+    "settlements": [
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      null
+    ],
+    "orderedLifecycleIds": [
+      "ALC-65652724dcfe607a7fe645ffbe74e87f",
+      "ALC-76e02443bd8cee6b6ae28673f73bee1d",
+      "ALC-acbb32c3c563f5c3d8e5efd78d6fd3ef",
+      "ALC-955c9e1effa966247efee08b1d99c9ae",
+      "ALC-807d3314f38a20ee590ff9e497974837",
+      "ALC-d7d5d3c21fc201af26e512e241b7371b",
+      "ALC-c48379127028da55e527ca2da4a4b490",
+      "ALC-6508ef244e75277d007fa68f689d45b9",
+      "ALC-a56312a269f76d6236941ce3bba07e2b",
+      "ALC-384b32d9dab681beda0c312c12909e37",
+      "ALC-acdae71fcbaddf12a6f484ac8092fc44",
+      "ALC-589689fcbd30b74beb597686d020ed17",
+      "ALC-cbf2bfaa22be572c2f6425489c421c39",
+      "ALC-9f3c7112b461d6ede645c74e08e66b87",
+      "ALC-e56c2ddbadf5ec6536deb9f0bf5486e2",
+      "ALC-5393883983c4c64ec08776e41be7a121",
+      "ALC-2c6dda218e994a3acc09c885e3fafcfd",
+      "ALC-4700f694bae12f77d096b18dd6b80b85",
+      "ALC-280a4d17640471e1c5489914c5db3fb0",
+      "ALC-6906584a54d96ae06052f98a2b40bd50",
+      "ALC-5fcc477fc5462b6bd7381ca6fc6f8acf",
+      "ALC-c0e5af29818fca09e0834cad50f37d2b",
+      "ALC-1e0cfb8c787984f00bd13040977d6161",
+      "ALC-00cba45bfa63bb6df966a0c6bc3ba104",
+      "ALC-762ed41731a90fb23a84b079cdf85c33"
+    ],
+    "noDuplicate": true,
+    "complete": false,
+    "cleanHistory": true,
+    "payloadExcluded": true,
+    "latency": {
+      "unit": "ms",
+      "browserStartupMs": 519.47,
+      "editAndControllerMs": 464.43,
+      "crashTerminationMs": 6.3,
+      "recoveryQueryMs": 2.78,
+      "appRestartMs": 87.87,
+      "resumeProcessMs": 957.38,
+      "crashToDecisionMs": 1054.75,
+      "decisionThroughCleanupMs": 289.15,
+      "totalMs": 2327.8
+    },
+    "bindingsVerified": true,
+    "phaseSamples": [
+      {
+        "phase": "grounding",
+        "index": 1,
+        "ms": 1.546
+      },
+      {
+        "phase": "dispatch",
+        "index": 1,
+        "ms": 4.645
+      },
+      {
+        "phase": "verification",
+        "index": 1,
+        "ms": 2.397
+      },
+      {
+        "phase": "grounding",
+        "index": 2,
+        "ms": 1.487
+      },
+      {
+        "phase": "dispatch",
+        "index": 2,
+        "ms": 3.037
+      },
+      {
+        "phase": "verification",
+        "index": 2,
+        "ms": 1.301
+      },
+      {
+        "phase": "grounding",
+        "index": 3,
+        "ms": 1.791
+      },
+      {
+        "phase": "dispatch",
+        "index": 3,
+        "ms": 3.099
+      },
+      {
+        "phase": "verification",
+        "index": 3,
+        "ms": 1.588
+      },
+      {
+        "phase": "grounding",
+        "index": 4,
+        "ms": 1.306
+      },
+      {
+        "phase": "dispatch",
+        "index": 4,
+        "ms": 2.975
+      },
+      {
+        "phase": "verification",
+        "index": 4,
+        "ms": 1.436
+      },
+      {
+        "phase": "grounding",
+        "index": 5,
+        "ms": 1.91
+      },
+      {
+        "phase": "dispatch",
+        "index": 5,
+        "ms": 2.72
+      },
+      {
+        "phase": "verification",
+        "index": 5,
+        "ms": 1.37
+      },
+      {
+        "phase": "grounding",
+        "index": 6,
+        "ms": 1.233
+      },
+      {
+        "phase": "dispatch",
+        "index": 6,
+        "ms": 2.902
+      },
+      {
+        "phase": "verification",
+        "index": 6,
+        "ms": 2.398
+      },
+      {
+        "phase": "grounding",
+        "index": 7,
+        "ms": 1.174
+      },
+      {
+        "phase": "dispatch",
+        "index": 7,
+        "ms": 2.988
+      },
+      {
+        "phase": "verification",
+        "index": 7,
+        "ms": 2.718
+      },
+      {
+        "phase": "grounding",
+        "index": 8,
+        "ms": 1.263
+      },
+      {
+        "phase": "dispatch",
+        "index": 8,
+        "ms": 2.726
+      },
+      {
+        "phase": "verification",
+        "index": 8,
+        "ms": 2.45
+      },
+      {
+        "phase": "grounding",
+        "index": 9,
+        "ms": 1.381
+      },
+      {
+        "phase": "dispatch",
+        "index": 9,
+        "ms": 3.104
+      },
+      {
+        "phase": "verification",
+        "index": 9,
+        "ms": 1.445
+      },
+      {
+        "phase": "grounding",
+        "index": 10,
+        "ms": 1.345
+      },
+      {
+        "phase": "dispatch",
+        "index": 10,
+        "ms": 3.09
+      },
+      {
+        "phase": "verification",
+        "index": 10,
+        "ms": 1.275
+      },
+      {
+        "phase": "grounding",
+        "index": 11,
+        "ms": 2.605
+      },
+      {
+        "phase": "dispatch",
+        "index": 11,
+        "ms": 3.293
+      },
+      {
+        "phase": "verification",
+        "index": 11,
+        "ms": 0.962
+      },
+      {
+        "phase": "grounding",
+        "index": 12,
+        "ms": 1.202
+      },
+      {
+        "phase": "dispatch",
+        "index": 12,
+        "ms": 2.886
+      },
+      {
+        "phase": "verification",
+        "index": 12,
+        "ms": 1.339
+      },
+      {
+        "phase": "grounding",
+        "index": 13,
+        "ms": 1.143
+      },
+      {
+        "phase": "dispatch",
+        "index": 13,
+        "ms": 2.397
+      },
+      {
+        "phase": "verification",
+        "index": 13,
+        "ms": 1.36
+      },
+      {
+        "phase": "grounding",
+        "index": 14,
+        "ms": 1.22
+      },
+      {
+        "phase": "dispatch",
+        "index": 14,
+        "ms": 2.201
+      },
+      {
+        "phase": "verification",
+        "index": 14,
+        "ms": 1.024
+      },
+      {
+        "phase": "grounding",
+        "index": 15,
+        "ms": 1.072
+      },
+      {
+        "phase": "dispatch",
+        "index": 15,
+        "ms": 2.385
+      },
+      {
+        "phase": "verification",
+        "index": 15,
+        "ms": 1.139
+      },
+      {
+        "phase": "grounding",
+        "index": 16,
+        "ms": 1.327
+      },
+      {
+        "phase": "dispatch",
+        "index": 16,
+        "ms": 2.224
+      },
+      {
+        "phase": "verification",
+        "index": 16,
+        "ms": 1.276
+      },
+      {
+        "phase": "grounding",
+        "index": 17,
+        "ms": 1.051
+      },
+      {
+        "phase": "dispatch",
+        "index": 17,
+        "ms": 2.255
+      },
+      {
+        "phase": "verification",
+        "index": 17,
+        "ms": 1.109
+      },
+      {
+        "phase": "grounding",
+        "index": 18,
+        "ms": 1.024
+      },
+      {
+        "phase": "dispatch",
+        "index": 18,
+        "ms": 2.218
+      },
+      {
+        "phase": "verification",
+        "index": 18,
+        "ms": 1.132
+      },
+      {
+        "phase": "grounding",
+        "index": 19,
+        "ms": 1.01
+      },
+      {
+        "phase": "dispatch",
+        "index": 19,
+        "ms": 2.083
+      },
+      {
+        "phase": "verification",
+        "index": 19,
+        "ms": 1.125
+      },
+      {
+        "phase": "grounding",
+        "index": 20,
+        "ms": 1.2
+      },
+      {
+        "phase": "dispatch",
+        "index": 20,
+        "ms": 2.312
+      },
+      {
+        "phase": "verification",
+        "index": 20,
+        "ms": 1.368
+      },
+      {
+        "phase": "grounding",
+        "index": 21,
+        "ms": 0.97
+      },
+      {
+        "phase": "dispatch",
+        "index": 21,
+        "ms": 2.021
+      },
+      {
+        "phase": "verification",
+        "index": 21,
+        "ms": 1.119
+      },
+      {
+        "phase": "grounding",
+        "index": 22,
+        "ms": 0.997
+      },
+      {
+        "phase": "dispatch",
+        "index": 22,
+        "ms": 2.337
+      },
+      {
+        "phase": "verification",
+        "index": 22,
+        "ms": 1.145
+      },
+      {
+        "phase": "grounding",
+        "index": 23,
+        "ms": 0.955
+      },
+      {
+        "phase": "dispatch",
+        "index": 23,
+        "ms": 2.261
+      },
+      {
+        "phase": "verification",
+        "index": 23,
+        "ms": 1.101
+      },
+      {
+        "phase": "grounding",
+        "index": 24,
+        "ms": 0.883
+      }
+    ],
+    "phaseLatency": {
+      "grounding": {
+        "n": 24,
+        "p50": 1.202,
+        "p95": 1.91,
+        "totalMs": 31.095
+      },
+      "dispatch": {
+        "n": 23,
+        "p50": 2.72,
+        "p95": 3.293,
+        "totalMs": 62.159
+      },
+      "verification": {
+        "n": 23,
+        "p50": 1.301,
+        "p95": 2.45,
+        "totalMs": 33.577
+      }
+    },
+    "cleanup": true
+  },
+  "browserCold": {
+    "application": {
+      "killedSignal": "SIGKILL",
+      "newProcess": true,
+      "sameOrigin": true,
+      "previousPid": 17308,
+      "newPid": 27864,
+      "samePort": true,
+      "restored": 24,
+      "duplicateStatus": 204,
+      "conflictStatus": 409,
+      "conflicts": 1,
+      "replayUnchanged": true
+    },
+    "browserRestart": {
+      "previousPid": 36664,
+      "newPid": 30980,
+      "previousProfileDigest": "cd029c24a605940d2be949f8126fdac2d09dd47ccfa1acf789dd3fb53e142a3d",
+      "newProfileDigest": "b39ac5f77033089a562b18434fb1944883a10ad2e8b7ff039115b6c9d067ecf8",
+      "sameOrigin": true
+    },
+    "verifiedPrefixes": 23,
+    "fault": "browser-cold",
+    "faultConfirmed": true,
+    "killedSignal": "SIGKILL",
+    "recoveryStatus": "DEGRADED",
+    "interruptedCount": 1,
+    "recoveryReadOnly": true,
+    "recoveryWalRowsBefore": 75,
+    "finalWalRows": 79,
+    "walUnchanged": false,
+    "walPrefixPreserved": true,
+    "staleLocks": 1,
+    "staleLockQuarantined": true,
+    "savedUnchanged": true,
+    "savedMatchesPlan": true,
+    "attemptsBefore": 26,
+    "attemptsAfter": 26,
+    "deduplicated": 1,
+    "childStatus": true,
+    "decision": "settled",
+    "recordFence": true,
+    "writerRevalidated": true,
+    "verified": true,
+    "recoveryGatePassed": true,
+    "browserMethods": [
+      "close",
+      "observeForm"
+    ],
+    "domMatched": true,
+    "recordCount": 24,
+    "finalRevision": 24,
+    "finalStatus": "SUCCESS",
+    "pendingAfter": 0,
+    "classes": [
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled"
+    ],
+    "orderedActionKeys": [
+      "prepare:workspace",
+      "operate:item1",
+      "operate:item2",
+      "operate:item3",
+      "operate:item4",
+      "operate:item5",
+      "operate:item0",
+      "operate:item7",
+      "operate:item8",
+      "operate:item9",
+      "operate:item10",
+      "operate:item11",
+      "operate:item6",
+      "operate:item13",
+      "operate:item14",
+      "operate:item15",
+      "operate:item16",
+      "operate:item17",
+      "operate:item12",
+      "operate:item19",
+      "operate:item20",
+      "operate:item21",
+      "operate:item22",
+      "operate:item18",
+      "operate:item23",
+      "verify:save"
+    ],
+    "settlements": [
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed"
+    ],
+    "orderedLifecycleIds": [
+      "ALC-4d2fca6f881be07cbcf1fe9705bff3e5",
+      "ALC-fa5ec8a356c7741eee915764d908653e",
+      "ALC-77982163ac4e84d29fb4f922a8d9f4bb",
+      "ALC-14068f2da51d4cef39b8969c5da75204",
+      "ALC-898dcfa878a8515126bd8dcdde204894",
+      "ALC-b92772d4bc26707caeaf402a09f40fbf",
+      "ALC-0268350276a4381fa5b9c2f78db08f09",
+      "ALC-fb4410c65fbdb6b2ceea811f5addb207",
+      "ALC-aa122be015d986156d24025a05c7074b",
+      "ALC-2ad78f38275193e0720b6c6c2075e65a",
+      "ALC-44a867564e436d5363abd87c6e68b830",
+      "ALC-9cfe885653f5702a10dcc1739bbe8cb3",
+      "ALC-c6c296fb5f5ef72d2d869f6bb5046e47",
+      "ALC-ecfd89110acabeb2ced7dfac00dce576",
+      "ALC-307350bf36b2b3f4b57a9a4f9dd089b0",
+      "ALC-7a0faa92b3e2330c4ad5ea0974c04e0f",
+      "ALC-9eb3d3dda3d96daaa3c36f6324c2986b",
+      "ALC-aad859774515ff20a456e7286b48541a",
+      "ALC-3b8e9a72ff12f79c9fba7a9db6fce7b2",
+      "ALC-2dea8f96b73c02c833e7c08fef16fd04",
+      "ALC-70717f12c5709caf3fa00ca64ed00606",
+      "ALC-270e202c78c6f5e7217ba42c183e4cab",
+      "ALC-de36403d03366e90f8dca339992206c0",
+      "ALC-f70a29a048dc65d0afaa04bcfd8fdec7",
+      "ALC-eaeefd015b9716e8b9e73b3e629def2e",
+      "ALC-ab5bebb1a4e9ead5077b8f7a1903f595"
+    ],
+    "noDuplicate": true,
+    "complete": true,
+    "cleanHistory": true,
+    "payloadExcluded": true,
+    "latency": {
+      "unit": "ms",
+      "browserStartupMs": 535.97,
+      "editAndControllerMs": 445.6,
+      "crashTerminationMs": 5.95,
+      "recoveryQueryMs": 2.14,
+      "appRestartMs": 728.21,
+      "resumeProcessMs": 256.42,
+      "crashToDecisionMs": 993.23,
+      "decisionThroughCleanupMs": 284.58,
+      "totalMs": 2259.37
+    },
+    "bindingsVerified": true,
+    "phaseSamples": [
+      {
+        "phase": "grounding",
+        "index": 1,
+        "ms": 1.77
+      },
+      {
+        "phase": "dispatch",
+        "index": 1,
+        "ms": 4.47
+      },
+      {
+        "phase": "verification",
+        "index": 1,
+        "ms": 2.395
+      },
+      {
+        "phase": "grounding",
+        "index": 2,
+        "ms": 1.391
+      },
+      {
+        "phase": "dispatch",
+        "index": 2,
+        "ms": 2.685
+      },
+      {
+        "phase": "verification",
+        "index": 2,
+        "ms": 1.42
+      },
+      {
+        "phase": "grounding",
+        "index": 3,
+        "ms": 1.222
+      },
+      {
+        "phase": "dispatch",
+        "index": 3,
+        "ms": 2.68
+      },
+      {
+        "phase": "verification",
+        "index": 3,
+        "ms": 1.417
+      },
+      {
+        "phase": "grounding",
+        "index": 4,
+        "ms": 1.245
+      },
+      {
+        "phase": "dispatch",
+        "index": 4,
+        "ms": 2.653
+      },
+      {
+        "phase": "verification",
+        "index": 4,
+        "ms": 1.618
+      },
+      {
+        "phase": "grounding",
+        "index": 5,
+        "ms": 2.61
+      },
+      {
+        "phase": "dispatch",
+        "index": 5,
+        "ms": 2.623
+      },
+      {
+        "phase": "verification",
+        "index": 5,
+        "ms": 1.145
+      },
+      {
+        "phase": "grounding",
+        "index": 6,
+        "ms": 0.986
+      },
+      {
+        "phase": "dispatch",
+        "index": 6,
+        "ms": 2.506
+      },
+      {
+        "phase": "verification",
+        "index": 6,
+        "ms": 1.445
+      },
+      {
+        "phase": "grounding",
+        "index": 7,
+        "ms": 1.052
+      },
+      {
+        "phase": "dispatch",
+        "index": 7,
+        "ms": 2.339
+      },
+      {
+        "phase": "verification",
+        "index": 7,
+        "ms": 1.355
+      },
+      {
+        "phase": "grounding",
+        "index": 8,
+        "ms": 1.252
+      },
+      {
+        "phase": "dispatch",
+        "index": 8,
+        "ms": 3.001
+      },
+      {
+        "phase": "verification",
+        "index": 8,
+        "ms": 1.711
+      },
+      {
+        "phase": "grounding",
+        "index": 9,
+        "ms": 1.414
+      },
+      {
+        "phase": "dispatch",
+        "index": 9,
+        "ms": 2.835
+      },
+      {
+        "phase": "verification",
+        "index": 9,
+        "ms": 1.742
+      },
+      {
+        "phase": "grounding",
+        "index": 10,
+        "ms": 1.318
+      },
+      {
+        "phase": "dispatch",
+        "index": 10,
+        "ms": 2.858
+      },
+      {
+        "phase": "verification",
+        "index": 10,
+        "ms": 1.41
+      },
+      {
+        "phase": "grounding",
+        "index": 11,
+        "ms": 1.16
+      },
+      {
+        "phase": "dispatch",
+        "index": 11,
+        "ms": 2.726
+      },
+      {
+        "phase": "verification",
+        "index": 11,
+        "ms": 1.127
+      },
+      {
+        "phase": "grounding",
+        "index": 12,
+        "ms": 2.102
+      },
+      {
+        "phase": "dispatch",
+        "index": 12,
+        "ms": 2.967
+      },
+      {
+        "phase": "verification",
+        "index": 12,
+        "ms": 1.137
+      },
+      {
+        "phase": "grounding",
+        "index": 13,
+        "ms": 1.028
+      },
+      {
+        "phase": "dispatch",
+        "index": 13,
+        "ms": 2.555
+      },
+      {
+        "phase": "verification",
+        "index": 13,
+        "ms": 1.345
+      },
+      {
+        "phase": "grounding",
+        "index": 14,
+        "ms": 1.068
+      },
+      {
+        "phase": "dispatch",
+        "index": 14,
+        "ms": 2.069
+      },
+      {
+        "phase": "verification",
+        "index": 14,
+        "ms": 1.266
+      },
+      {
+        "phase": "grounding",
+        "index": 15,
+        "ms": 0.912
+      },
+      {
+        "phase": "dispatch",
+        "index": 15,
+        "ms": 1.989
+      },
+      {
+        "phase": "verification",
+        "index": 15,
+        "ms": 1.255
+      },
+      {
+        "phase": "grounding",
+        "index": 16,
+        "ms": 0.951
+      },
+      {
+        "phase": "dispatch",
+        "index": 16,
+        "ms": 2.032
+      },
+      {
+        "phase": "verification",
+        "index": 16,
+        "ms": 1.023
+      },
+      {
+        "phase": "grounding",
+        "index": 17,
+        "ms": 0.926
+      },
+      {
+        "phase": "dispatch",
+        "index": 17,
+        "ms": 1.964
+      },
+      {
+        "phase": "verification",
+        "index": 17,
+        "ms": 0.978
+      },
+      {
+        "phase": "grounding",
+        "index": 18,
+        "ms": 0.983
+      },
+      {
+        "phase": "dispatch",
+        "index": 18,
+        "ms": 1.937
+      },
+      {
+        "phase": "verification",
+        "index": 18,
+        "ms": 1.096
+      },
+      {
+        "phase": "grounding",
+        "index": 19,
+        "ms": 1.086
+      },
+      {
+        "phase": "dispatch",
+        "index": 19,
+        "ms": 1.961
+      },
+      {
+        "phase": "verification",
+        "index": 19,
+        "ms": 1.178
+      },
+      {
+        "phase": "grounding",
+        "index": 20,
+        "ms": 0.957
+      },
+      {
+        "phase": "dispatch",
+        "index": 20,
+        "ms": 2.24
+      },
+      {
+        "phase": "verification",
+        "index": 20,
+        "ms": 1.224
+      },
+      {
+        "phase": "grounding",
+        "index": 21,
+        "ms": 1.01
+      },
+      {
+        "phase": "dispatch",
+        "index": 21,
+        "ms": 1.926
+      },
+      {
+        "phase": "verification",
+        "index": 21,
+        "ms": 1.298
+      },
+      {
+        "phase": "grounding",
+        "index": 22,
+        "ms": 0.941
+      },
+      {
+        "phase": "dispatch",
+        "index": 22,
+        "ms": 2.13
+      },
+      {
+        "phase": "verification",
+        "index": 22,
+        "ms": 1.22
+      },
+      {
+        "phase": "grounding",
+        "index": 23,
+        "ms": 0.939
+      },
+      {
+        "phase": "dispatch",
+        "index": 23,
+        "ms": 2.003
+      },
+      {
+        "phase": "verification",
+        "index": 23,
+        "ms": 1.049
+      },
+      {
+        "phase": "grounding",
+        "index": 24,
+        "ms": 0.94
+      }
+    ],
+    "phaseLatency": {
+      "grounding": {
+        "n": 24,
+        "p50": 1.052,
+        "p95": 2.102,
+        "totalMs": 29.263
+      },
+      "dispatch": {
+        "n": 23,
+        "p50": 2.506,
+        "p95": 3.001,
+        "totalMs": 57.149
+      },
+      "verification": {
+        "n": 23,
+        "p50": 1.266,
+        "p95": 1.742,
+        "totalMs": 30.854
+      }
+    },
+    "cleanup": true
+  },
+  "suiteMs": 12546.2,
+  "resume": {
+    "replay": {
+      "attempt": 25,
+      "revision": 24,
+      "samePayload": true,
+      "status": 204,
+      "unchanged": true
+    },
+    "verifiedPrefixes": 23,
+    "fault": "committed",
+    "faultConfirmed": true,
+    "killedSignal": "SIGKILL",
+    "recoveryStatus": "DEGRADED",
+    "interruptedCount": 1,
+    "recoveryReadOnly": true,
+    "recoveryWalRowsBefore": 75,
+    "finalWalRows": 79,
+    "walUnchanged": false,
+    "walPrefixPreserved": true,
+    "staleLocks": 1,
+    "staleLockQuarantined": true,
+    "savedUnchanged": true,
+    "savedMatchesPlan": true,
+    "attemptsBefore": 25,
+    "attemptsAfter": 25,
+    "deduplicated": 1,
+    "childStatus": true,
+    "decision": "settled",
+    "recordFence": true,
+    "writerRevalidated": true,
+    "verified": true,
+    "recoveryGatePassed": true,
+    "browserMethods": [
+      "close",
+      "observeForm"
+    ],
+    "domMatched": true,
+    "recordCount": 24,
+    "finalRevision": 24,
+    "finalStatus": "SUCCESS",
+    "pendingAfter": 0,
+    "classes": [
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled",
+      "settled"
+    ],
+    "orderedActionKeys": [
+      "prepare:workspace",
+      "operate:item0",
+      "operate:item1",
+      "operate:item2",
+      "operate:item3",
+      "operate:item4",
+      "operate:item5",
+      "operate:item6",
+      "operate:item7",
+      "operate:item8",
+      "operate:item9",
+      "operate:item10",
+      "operate:item11",
+      "operate:item12",
+      "operate:item13",
+      "operate:item14",
+      "operate:item15",
+      "operate:item16",
+      "operate:item17",
+      "operate:item18",
+      "operate:item19",
+      "operate:item20",
+      "operate:item21",
+      "operate:item22",
+      "operate:item23",
+      "verify:save"
+    ],
+    "settlements": [
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed",
+      "consumed"
+    ],
+    "orderedLifecycleIds": [
+      "ALC-10e0bc775717c852db77373d7fc5c558",
+      "ALC-db251e62313d004d26212adec7af122a",
+      "ALC-1e591ea920b893ceb09ca9022abb9978",
+      "ALC-ef765aab6abbb063a8fa3f3baa13115a",
+      "ALC-60da3b564f674b9c97dfebb6b1039934",
+      "ALC-a549c6b5d3960e4e88a86b5c67a846e9",
+      "ALC-f131573f1d5c82439b3aa22ad5b77f9f",
+      "ALC-02b692dd936f156179adda506b04802d",
+      "ALC-ab3760d74bea246301c1954b71955cde",
+      "ALC-ea9246f6854c98584a37809808225aeb",
+      "ALC-86ca8b0fd6751b691f454a622e960f09",
+      "ALC-4e6bbd136bca76a084b7b9bd1a3367c1",
+      "ALC-4560c95ed01f166a341b559892e6c20f",
+      "ALC-05d012c8f639eaeb0957dfb9b06b22b6",
+      "ALC-35c93a1222e9a153d6a5f483104e37a2",
+      "ALC-a5dbdcb37e90aef28db437d7674b8e60",
+      "ALC-e3bb189471377b36c33aac252375e55c",
+      "ALC-ec7bc2166628c23c1955c4444e8b9757",
+      "ALC-71b19d6a9c443d43f0b7310ebf1379a7",
+      "ALC-f0c725fcd2c4ac99e7ae04a78b79bddc",
+      "ALC-eda9a438a09f90f164a85121a69cfc33",
+      "ALC-dd3ad682c6cee0bb3a94217f6a1c3c8c",
+      "ALC-d7e565b3e33dd822ca6991eb2a5daa80",
+      "ALC-f61ebce7e4cc52264abdccac4ceafb29",
+      "ALC-e0a21878addd2ff8afdc11f5297867cf",
+      "ALC-f50da90668cea08ba6f401b580005d02"
+    ],
+    "noDuplicate": true,
+    "complete": true,
+    "cleanHistory": true,
+    "payloadExcluded": true,
+    "latency": {
+      "unit": "ms",
+      "browserStartupMs": 476.7,
+      "editAndControllerMs": 461.07,
+      "crashTerminationMs": 7.02,
+      "recoveryQueryMs": 5.21,
+      "resumeProcessMs": 161.73,
+      "crashToDecisionMs": 174.92,
+      "decisionThroughCleanupMs": 273.21,
+      "totalMs": 1385.9
+    },
+    "bindingsVerified": true,
+    "phaseSamples": [
+      {
+        "phase": "grounding",
+        "index": 1,
+        "ms": 1.748
+      },
+      {
+        "phase": "dispatch",
+        "index": 1,
+        "ms": 4.332
+      },
+      {
+        "phase": "verification",
+        "index": 1,
+        "ms": 1.613
+      },
+      {
+        "phase": "grounding",
+        "index": 2,
+        "ms": 1.335
+      },
+      {
+        "phase": "dispatch",
+        "index": 2,
+        "ms": 2.594
+      },
+      {
+        "phase": "verification",
+        "index": 2,
+        "ms": 1.128
+      },
+      {
+        "phase": "grounding",
+        "index": 3,
+        "ms": 1.193
+      },
+      {
+        "phase": "dispatch",
+        "index": 3,
+        "ms": 2.692
+      },
+      {
+        "phase": "verification",
+        "index": 3,
+        "ms": 1.437
+      },
+      {
+        "phase": "grounding",
+        "index": 4,
+        "ms": 1.135
+      },
+      {
+        "phase": "dispatch",
+        "index": 4,
+        "ms": 2.795
+      },
+      {
+        "phase": "verification",
+        "index": 4,
+        "ms": 1.12
+      },
+      {
+        "phase": "grounding",
+        "index": 5,
+        "ms": 1.297
+      },
+      {
+        "phase": "dispatch",
+        "index": 5,
+        "ms": 4.389
+      },
+      {
+        "phase": "verification",
+        "index": 5,
+        "ms": 0.152
+      },
+      {
+        "phase": "grounding",
+        "index": 6,
+        "ms": 1.333
+      },
+      {
+        "phase": "dispatch",
+        "index": 6,
+        "ms": 2.55
+      },
+      {
+        "phase": "verification",
+        "index": 6,
+        "ms": 1.324
+      },
+      {
+        "phase": "grounding",
+        "index": 7,
+        "ms": 1.213
+      },
+      {
+        "phase": "dispatch",
+        "index": 7,
+        "ms": 2.799
+      },
+      {
+        "phase": "verification",
+        "index": 7,
+        "ms": 1.032
+      },
+      {
+        "phase": "grounding",
+        "index": 8,
+        "ms": 1.309
+      },
+      {
+        "phase": "dispatch",
+        "index": 8,
+        "ms": 2.836
+      },
+      {
+        "phase": "verification",
+        "index": 8,
+        "ms": 1.008
+      },
+      {
+        "phase": "grounding",
+        "index": 9,
+        "ms": 1.564
+      },
+      {
+        "phase": "dispatch",
+        "index": 9,
+        "ms": 3.191
+      },
+      {
+        "phase": "verification",
+        "index": 9,
+        "ms": 1.27
+      },
+      {
+        "phase": "grounding",
+        "index": 10,
+        "ms": 1.867
+      },
+      {
+        "phase": "dispatch",
+        "index": 10,
+        "ms": 3.011
+      },
+      {
+        "phase": "verification",
+        "index": 10,
+        "ms": 1.284
+      },
+      {
+        "phase": "grounding",
+        "index": 11,
+        "ms": 1.388
+      },
+      {
+        "phase": "dispatch",
+        "index": 11,
+        "ms": 4.017
+      },
+      {
+        "phase": "verification",
+        "index": 11,
+        "ms": 0.18
+      },
+      {
+        "phase": "grounding",
+        "index": 12,
+        "ms": 2.651
+      },
+      {
+        "phase": "dispatch",
+        "index": 12,
+        "ms": 3.18
+      },
+      {
+        "phase": "verification",
+        "index": 12,
+        "ms": 0.958
+      },
+      {
+        "phase": "grounding",
+        "index": 13,
+        "ms": 1.533
+      },
+      {
+        "phase": "dispatch",
+        "index": 13,
+        "ms": 2.687
+      },
+      {
+        "phase": "verification",
+        "index": 13,
+        "ms": 0.948
+      },
+      {
+        "phase": "grounding",
+        "index": 14,
+        "ms": 1.586
+      },
+      {
+        "phase": "dispatch",
+        "index": 14,
+        "ms": 2.883
+      },
+      {
+        "phase": "verification",
+        "index": 14,
+        "ms": 1.02
+      },
+      {
+        "phase": "grounding",
+        "index": 15,
+        "ms": 1.46
+      },
+      {
+        "phase": "dispatch",
+        "index": 15,
+        "ms": 2.587
+      },
+      {
+        "phase": "verification",
+        "index": 15,
+        "ms": 0.925
+      },
+      {
+        "phase": "grounding",
+        "index": 16,
+        "ms": 1.238
+      },
+      {
+        "phase": "dispatch",
+        "index": 16,
+        "ms": 2.087
+      },
+      {
+        "phase": "verification",
+        "index": 16,
+        "ms": 1.178
+      },
+      {
+        "phase": "grounding",
+        "index": 17,
+        "ms": 0.995
+      },
+      {
+        "phase": "dispatch",
+        "index": 17,
+        "ms": 2.093
+      },
+      {
+        "phase": "verification",
+        "index": 17,
+        "ms": 0.854
+      },
+      {
+        "phase": "grounding",
+        "index": 18,
+        "ms": 1.75
+      },
+      {
+        "phase": "dispatch",
+        "index": 18,
+        "ms": 2.341
+      },
+      {
+        "phase": "verification",
+        "index": 18,
+        "ms": 1.089
+      },
+      {
+        "phase": "grounding",
+        "index": 19,
+        "ms": 1.05
+      },
+      {
+        "phase": "dispatch",
+        "index": 19,
+        "ms": 2.95
+      },
+      {
+        "phase": "verification",
+        "index": 19,
+        "ms": 1.153
+      },
+      {
+        "phase": "grounding",
+        "index": 20,
+        "ms": 1.334
+      },
+      {
+        "phase": "dispatch",
+        "index": 20,
+        "ms": 2.798
+      },
+      {
+        "phase": "verification",
+        "index": 20,
+        "ms": 1.013
+      },
+      {
+        "phase": "grounding",
+        "index": 21,
+        "ms": 1.137
+      },
+      {
+        "phase": "dispatch",
+        "index": 21,
+        "ms": 2.569
+      },
+      {
+        "phase": "verification",
+        "index": 21,
+        "ms": 1
+      },
+      {
+        "phase": "grounding",
+        "index": 22,
+        "ms": 2.659
+      },
+      {
+        "phase": "dispatch",
+        "index": 22,
+        "ms": 2.424
+      },
+      {
+        "phase": "verification",
+        "index": 22,
+        "ms": 0.895
+      },
+      {
+        "phase": "grounding",
+        "index": 23,
+        "ms": 1.094
+      },
+      {
+        "phase": "dispatch",
+        "index": 23,
+        "ms": 2.309
+      },
+      {
+        "phase": "verification",
+        "index": 23,
+        "ms": 0.83
+      },
+      {
+        "phase": "grounding",
+        "index": 24,
+        "ms": 1.033
+      }
+    ],
+    "phaseLatency": {
+      "grounding": {
+        "n": 24,
+        "p50": 1.333,
+        "p95": 2.651,
+        "totalMs": 34.902
+      },
+      "dispatch": {
+        "n": 23,
+        "p50": 2.795,
+        "p95": 4.332,
+        "totalMs": 66.114
+      },
+      "verification": {
+        "n": 23,
+        "p50": 1.02,
+        "p95": 1.437,
+        "totalMs": 23.411
+      }
+    },
+    "cleanup": true
+  },
+  "latency": {
+    "unit": "ms",
+    "browserStartupMs": 476.7,
+    "editAndControllerMs": 461.07,
+    "crashTerminationMs": 7.02,
+    "recoveryQueryMs": 5.21,
+    "resumeProcessMs": 161.73,
+    "crashToDecisionMs": 174.92,
+    "decisionThroughCleanupMs": 273.21,
+    "totalMs": 1385.9
+  },
+  "evidenceDigest": "2bce930fe0fe600f878fd2710b35196f5de558b3088c0694a927cd5329ffa51d"
+}

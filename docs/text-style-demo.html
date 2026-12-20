@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同名异色 · 选区实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c273f;--muted:#5a6275;--paper:#f5f4ee;--line:#cacdcf;--blue:#283b95;--red:#b32932}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+::selection{background:#b6dbfc;color:#172052}
+.wrap{width:min(1100px,90%);margin:auto}
+header,nav,.row,footer,.badge{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:23px 0}
+.badge{gap:12px;font-weight:650;letter-spacing:.05em}
+code,.index,.eyebrow,.plate,.small{font:600 12px/1.6 Consolas,monospace;letter-spacing:.08em}
+.eyebrow{color:var(--blue);margin-bottom:8px}
+.index{color:var(--muted)}
+main{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(330px,1fr);gap:6%;padding:40px 0 36px}
+h1{margin:0;font:600 clamp(32px,4.3vw,52px)/1.25 "Songti SC","SimSun",serif;letter-spacing:.08em}
+.map{margin:18px 0;display:block;width:100%;background:#202f62;border-radius:5px}
+p{margin:0;font-size:clamp(17px,1.85vw,21px);line-height:1.9;letter-spacing:.02em}
+line{stroke:#f4f3dd;stroke-opacity:.17}
+.entry{border-bottom:1px solid var(--line);padding:14px 0 16px}
+.plate{color:var(--muted)}
+article,aside{min-width:0}
+aside{align-self:start;background:white;border:1px solid #e2e2dc;box-shadow:0 4px 18px #24284207;border-radius:8px;padding:25px 26px}
+.instruction{font-size:clamp(16px,1.52vw,19px);font-weight:650;letter-spacing:.01em;margin:8px 0}
+.help,footer{color:var(--muted);font-size:14px}
+nav{flex-wrap:wrap;gap:7px;margin:14px 0}
+a{color:var(--blue);text-underline-offset:4px}
+nav a{font-size:14px;text-decoration:none;display:block;border:1px solid #d7dbe3;border-radius:5px;padding:5px 11px;color:#374256}
+nav a:hover{border-color:var(--blue)}
+nav a[aria-current]{background:#ebeeff;border-color:var(--blue);color:var(--blue);font-weight:650}
+.info{border-radius:6px;background:#f4f5f8;padding:16px;margin:17px 0}
+#readout{display:block;font-size:20px;font-weight:600;min-height:36px;overflow-wrap:anywhere}
+#readout[data-match=true]{color:#006343}
+.details{margin-top:6px;font-size:14px}
+button{width:100%;padding:11px;line-height:1.5;font-family:inherit;font-weight:650;font-size:16px;letter-spacing:.16em;color:#fff;background:var(--blue);border:0;border-radius:5px;cursor:pointer}
+button:hover{background:#1b2b72}
+#result{margin-top:12px;min-height:45px;font-size:14px}
+footer{padding:19px 0 30px;border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid #0e7180;outline-offset:3px}
+.red{color:var(--red)}.underline{text-decoration:underline;text-underline-offset:4px}.bold{font-weight:700}.fill{background:#ffe67c}
+@media(max-width:840px){main{grid-template-columns:1fr;gap:24px;padding:24px 0}header{padding:17px 0}.badge{font-size:14px}.index{font-size:11px}aside{padding:18px}footer{align-items:start;flex-direction:column}.entry{padding:9px 0}.map{margin:14px 0;width:100%}nav a{padding:7px 10px}#result{min-height:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="badge"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path fill="#25378c" d="M2 2h28v28H2z"/><path fill="none" stroke="white" stroke-width="2" d="M14 8H8v16h6m4-16h6v16h-6"/><circle cx="16" cy="16" r="3" fill="#ff9c82"/></svg> DSH　选区实验室</div>
+<div class="index">02　/　文字样式</div>
+</header>
+<main>
+<article>
+<div class="eyebrow">FIELD NOTES　/　山野观测手册</div>
+<h1>两次抵达雾岭</h1>
+<svg class="map" viewBox="0 0 600 192" role="img" aria-label="山脊等高线图，一条珊瑚色路线连接两个观测点">
+<defs>
+<path id="ridge" d="M-40 150Q21 170 66 129T154 89C236 101 231 9 292 30S338 124 442 61Q523 6 636 72"/>
+<pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><line x2="48"/><line y2="48"/></pattern>
+</defs>
+<rect width="600" height="192" fill="url(#grid)"/>
+<g fill="none" stroke="#859fd7" stroke-width="1.1" opacity=".75">
+<use href="#ridge" y="-72"/><use href="#ridge" y="-60"/><use href="#ridge" y="-48"/><use href="#ridge" y="-36"/>
+<use href="#ridge" y="-24"/><use href="#ridge" y="-12"/><use href="#ridge" stroke-width="2"/><use href="#ridge" y="12"/>
+<use href="#ridge" y="24"/><use href="#ridge" y="36"/><use href="#ridge" y="48"/><use href="#ridge" y="60" stroke-width="2"/>
+<use href="#ridge" y="72"/><use href="#ridge" y="84"/><use href="#ridge" y="96"/><use href="#ridge" y="108"/>
+<use href="#ridge" y="120"/><use href="#ridge" y="132"/><use href="#ridge" y="144"/>
+</g>
+<path d="M117 131C157 85 210 158 259 95S341 46 378 93S409 71 480 50" fill="none" stroke="#16274c" stroke-width="7"/>
+<path d="M117 131C157 85 210 158 259 95S341 46 378 93S409 71 480 50" fill="none" stroke="#ff997c" stroke-width="3"/>
+<g fill="#ff997c" stroke="#fff4df" stroke-width="3"><circle cx="117" cy="131" r="6"/><circle cx="480" cy="50" r="6"/></g>
+<g fill="#fff6df" font-size="15" font-family="Consolas,monospace"><text x="86" y="135">01</text><text x="496" y="54">02</text><text x="25" y="33">N</text></g>
+<path fill="#fff6df" d="m29 42 6 22-6-4-6 4zM480 165h92v2h-92zm0-4h2v6h-2zm90 0h2v6h-2z"/>
+</svg>
+<div class="entry"><div class="plate">01　/　晨间　06:20</div><p>沿着石阶向上，穿过<span>松林</span>就能看到山脊。</p></div>
+<div class="entry"><div class="plate">02　/　傍晚　17:10</div><p>沿着石阶向上，穿过<span>松林</span>就能看到山脊。</p></div>
+</article>
+<aside>
+<div class="eyebrow">试一试　/　仅在本页核对</div>
+<div class="instruction" id="goal"></div>
+<div class="help">拖选目标词后提交，也可以交换样式再试。</div>
+<nav id="styles" aria-label="目标样式"></nav>
+<nav id="where" aria-label="样式出现位置"></nav>
+<div class="info" aria-live="polite">
+<div id="readout">等待选择</div>
+<div class="row details"><span id="line">段落　—</span><span id="offsets">范围　—</span></div>
+</div>
+<button type="button">提交</button>
+<div id="result">只核对选区和位置，不会发送数据。</div>
+</aside>
+</main>
+<footer><div>起点从 0 开始，终点不包含在范围内。页面不会自动操作鼠标。</div><a href="?">重置练习</a></footer>
+</div>
+<script>
+const byId=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const styles={red:'红色',bold:'粗体',underline:'下划线',fill:'黄色高亮'};
+const cases={upper:'第一段',lower:'第二段',both:'两处',none:'无匹配'};
+const choose=(k,choices,fallback)=>Object.hasOwn(choices,params.get(k))?params.get(k):fallback;
+const style=choose('style',styles,'red'),mode=choose('where',cases,'lower');
+const targets=Array.from(document.querySelectorAll('p span'));
+const expected=mode==='upper'?0:mode==='lower'?1:-1;
+targets.forEach((el,i)=>{if(i===expected||mode==='both')el.className=style});
+for(const [key,id,choices,current] of [['style','styles',styles,style],['where','where',cases,mode]]){
+  for(const [k,title] of Object.entries(choices)){
+    const a=document.createElement('a');
+    a.href='?'+new URLSearchParams({style,where:mode,[key]:k});
+    a.textContent=title;
+    if(k===current)a.setAttribute('aria-current','page');
+    byId(id).appendChild(a);
+  }
+}
+const show=(k,value)=>{const el=byId(k);if(el.textContent!==value)el.textContent=value};
+show('goal','选中'+styles[style]+'「松林」，点击「提交」。');
+if(expected<0)show('result',mode==='both'?'两处都符合，须指定段落。插件应停止。':'未找到指定样式。插件应停止。');
+function inspect(){
+  const s=getSelection(),r=s.rangeCount===1&&!s.isCollapsed?s.getRangeAt(0):null;
+  const i=r?targets.findIndex(t=>t.parentNode.contains(r.startContainer)&&t.parentNode.contains(r.endContainer)):-1;
+  const text=i<0?'':s.toString();
+  const offset=(node,pos)=>{
+    const range=document.createRange();
+    range.selectNodeContents(targets[i].parentNode);
+    range.setEnd(node,pos);
+    return range.toString().length;
+  };
+  const left=i<0?-1:offset(r.startContainer,r.startOffset),right=i<0?-1:offset(r.endContainer,r.endOffset);
+  const ok=i>=0&&i===expected&&text==='松林'&&left===targets[i].parentNode.textContent.indexOf(text)&&right===left+2;
+  show('line','段落　'+(i<0?'—':i+1));
+  show('offsets','范围　'+(i<0?'—':'['+left+', '+right+')'));
+  show('readout',text?'「'+text.slice(0,12)+(text.length>12?'…':'')+'」':'等待选择');
+  byId('readout').dataset.match=String(ok);
+  return ok;
+}
+document.addEventListener('selectionchange',inspect);
+document.querySelector('button').addEventListener('click',e=>{
+  if(expected>=0)show('result',e.isTrusted&&inspect()?'提交正确。样式、段落和两个端点均吻合。':'未匹配。请检查目标样式和选区边界。');
+});
+</script>
+</body>
+</html>

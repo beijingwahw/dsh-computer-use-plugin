@@ -1,0 +1,28 @@
+export type MacTextEditReport = {
+  schema: 1;
+  runId?: string;
+  platform: 'darwin';
+  status: 'PASS' | 'FAIL' | 'SKIP';
+  reason?: string;
+  scope?: string;
+  distManifestSha256: string;
+  evidenceCodeSha256: string;
+  macPreflightCodeSha256: string;
+  sourcePreflightDigest?: string;
+  mode?: string;
+  inputGateExecuted: boolean;
+  latencyMs?: number;
+  appDigest?: string;
+  phaseLatency?: { groundingMs: number; dispatchMs: number; verificationMs: number; cleanupMs: number; totalMs: number; scope: string; definition: string; hostOverheadMs: number };
+  documentCountBefore?: number;
+  documentCountDuring?: number;
+  documentCountAfter?: number;
+  observedTextDigest?: string;
+  expectedTextDigest?: string;
+  unsavedDocumentClosed?: boolean;
+  checks?: Record<string, boolean>;
+  boundary?: { realTextEdit: boolean; userProfileTouched: boolean; unsavedDocumentOnly: boolean; windowSetRestored: boolean };
+  evidenceDigest: string;
+};
+export function readMacTextEditReport(path?: string): MacTextEditReport;
+export function validateMacTextEditReport(report: unknown, options?: { root?: string; expectedRunId?: string; preflight?: unknown }): string[];

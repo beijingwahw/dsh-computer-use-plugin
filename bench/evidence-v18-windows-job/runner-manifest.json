@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "runId": "desktop-v18-win-20261221",
+  "platform": "win32",
+  "architecture": "x64",
+  "nodeVersion": "v24.21.0",
+  "runnerClass": "local-or-container",
+  "capabilities": {
+    "textEditor": true,
+    "browser": false,
+    "guiSession": true,
+    "privateDisplay": false,
+    "automationReady": true
+  },
+  "boundary": {
+    "network": {
+      "schema": 1,
+      "loopbackOnly": false,
+      "defaultRouteAbsent": false,
+      "networkDisabled": false,
+      "externalNetworkProbed": false,
+      "evidence": "non-loopback-interface-or-route"
+    },
+    "userProfileUntouched": true,
+    "phasePlan": [
+      "native-input-gate",
+      "restart-security",
+      "long-horizon-recovery",
+      "independent-repetitions"
+    ]
+  },
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "evidenceCodeSha256": "3b2a2e1241a2695a80c5f1b309362753a28780c6f07363eda901f189da18428f",
+  "evidenceDigest": "ec27aa4c3294a172046360e69fbeecf2c5e72533411354658f4bc72fde4e8d60"
+}

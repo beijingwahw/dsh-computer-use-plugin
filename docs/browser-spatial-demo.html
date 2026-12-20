@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>落点实验 · 圆形归位</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f3;color:#193832;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1000px;margin:auto;padding:30px 32px}
+header,.line,.work,section,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding-bottom:15px;border-bottom:1px solid #ccd7d0;font-size:14px}
+header strong{letter-spacing:.05em;display:flex;align-items:center;gap:10px}
+.badge{height:26px;width:26px;background:#1c5246;border-radius:8px;display:grid;place-items:center}
+.badge i{height:13px;width:13px;background:#eafaaf;border-radius:50%}
+small{color:#4d6c63;font-size:13px}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:.02em;line-height:1.2;margin:24px 0 9px}
+p{margin:0}
+.work{align-items:stretch;gap:18px;margin:24px 0 18px}
+article,aside{border:1px solid #d6dfd9;border-radius:16px;padding:21px;background:white}
+article{flex:1;min-width:0}
+aside{width:29%;min-width:232px;background:#133c34;color:#f9fff2;display:flex;flex-direction:column}
+h2{font-size:17px;margin:0}
+.surface{background:radial-gradient(circle at 1px 1px,#c3d2c9 .9px,transparent 1.1px) 0 0/18px 18px,#f0f5ef;border-radius:10px;overflow:hidden;margin:14px 0}
+svg{display:block;width:100%;height:auto;touch-action:none;user-select:none}
+circle{cursor:grab}
+circle:active{cursor:grabbing}
+.key{display:inline-block;width:10px;height:10px;margin-right:6px}
+.one{background:#ed753f;border-radius:50%}
+.two{background:#addd86;border:1px solid #406d46}
+aside small{color:#c4d8ce}
+section{gap:5px;white-space:nowrap;padding:17px 0 12px;border-bottom:1px solid #3c5e54}
+section strong{font-size:clamp(18px,2vw,22px);font-weight:550;font-variant-numeric:tabular-nums}
+output{display:block;font-size:14px;color:#ddf5aa;min-height:50px;margin:17px 0}
+button{display:block;width:100%;padding:12px;font:bold 16px system-ui;border:0;border-radius:9px;cursor:pointer;background:#d5ef97;color:#16352e;margin-top:auto}
+button:hover{background:#e0f7b1}
+footer{font-size:13px;color:#526960}
+@media(max-width:670px){main{padding:18px 16px}.work{flex-direction:column;gap:12px;margin:16px 0}aside{width:100%}article,aside{padding:15px}section{padding:6px 0}section strong{font-size:19px}output{margin:10px 0;min-height:24px}h1{margin-top:16px}footer{flex-wrap:wrap;gap:4px}small{font-size:12px}}
+</style>
+<main>
+<header><strong><span class="badge"><i></i></span>落点实验</strong><small>本地演示　/　连续鼠标操作</small></header>
+<h1>圆形归位</h1>
+<p>将圆形拖到矩形框中心，点击「核对」。</p>
+<div class="work">
+<article>
+<div class="line"><h2>绘图区</h2><small>按住圆形拖动</small></div>
+<div class="surface">
+<svg viewBox="0 0 560 280" width="560" height="280">
+  <rect x="376" y="54" width="116" height="108" fill="#cee8b2" stroke="#4e8349" stroke-width="2"/>
+  <circle cx="104" cy="184" r="28" fill="#ed753f" stroke="#9b441b" stroke-width="2"/>
+</svg>
+</div>
+<div class="line"><small><span class="key one"></span>移动圆形</small><small><span class="key two"></span>目标区域</small></div>
+</article>
+<aside>
+<h2>实时读数</h2>
+<section><small>圆心偏差</small><strong id="delta"></strong></section>
+<section><small>移动次数</small><strong id="count">0</strong></section>
+<output aria-live="polite" id="status">等待拖动</output>
+<button id="check" type="button">核对</button>
+</aside>
+</div>
+<footer><span>核对要求圆心偏差不超过 2 像素，且圆形完整落在框内。</span><span>刷新页面可复位。</span></footer>
+</main>
+<script>
+const disc=document.querySelector('circle');
+const board=document.querySelector('svg');
+const area=document.querySelector('rect');
+const info=document.getElementById('status');
+let accepted=false,start=null,moves=0;
+function center(n){
+  const r=n.getBoundingClientRect();
+  return [r.x+r.width/2,r.y+r.height/2];
+}
+function measure(){
+  const a=center(area),b=center(disc);
+  const d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  document.getElementById('delta').textContent=d.toFixed(1)+' px';
+  document.getElementById('count').textContent=moves;
+  return d;
+}
+function local(e){
+  return new DOMPoint(e.clientX,e.clientY).matrixTransform(board.getScreenCTM().inverse());
+}
+disc.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  disc.setPointerCapture(e.pointerId);
+  const p=local(e);
+  start={id:e.pointerId,x:p.x-disc.cx.baseVal.value,y:p.y-disc.cy.baseVal.value};
+  accepted=false;
+  moves=0;
+  info.textContent='正在拖动';
+});
+disc.addEventListener('pointermove',e=>{
+  if(!start||e.pointerId!==start.id||!(e.buttons&1))return;
+  const p=local(e);
+  disc.setAttribute('cx',Math.max(29,Math.min(531,p.x-start.x)));
+  disc.setAttribute('cy',Math.max(29,Math.min(251,p.y-start.y)));
+  moves++;
+  measure();
+});
+disc.addEventListener('lostpointercapture',()=>{
+  start=null;
+  info.textContent=measure()<=2?'已对齐，等待核对':'请继续对齐圆心';
+});
+document.getElementById('check').addEventListener('click',()=>{
+  const b=disc.getBoundingClientRect(),r=area.getBoundingClientRect();
+  accepted=measure()<=2&&b.x>=r.x&&b.y>=r.y&&b.right<=r.right&&b.bottom<=r.bottom;
+  info.textContent=accepted?'核对通过，圆形已归位。':'尚未对准，请调整位置。';
+});
+window.addEventListener('resize',measure);
+measure();
+</script>
+</html>

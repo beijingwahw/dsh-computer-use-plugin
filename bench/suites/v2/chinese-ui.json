@@ -1,0 +1,183 @@
+[
+  {
+    "id": "zh-01-notepad-menu-file",
+    "category": "chinese-ui",
+    "prompt": "打开记事本（win+r 输入 notepad 回车），点击菜单栏的「文件(F)」菜单后按 Esc 关闭菜单，再点击「格式(O)」菜单后按 Esc。报告两次菜单是否成功弹出（以截图为准），然后关闭记事本（不保存）。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "take_screenshot"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "opened-notepad",
+        "anchors": [
+          {
+            "type": "tool_call",
+            "name": "press_hotkey"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "zh-02-notepad-type-chinese",
+    "category": "chinese-ui",
+    "prompt": "打开记事本，输入中文内容「中文输入测试：设置面板与高级选项」，然后用 ctrl+a 全选再 ctrl+c 复制，报告 take_screenshot 确认文字已上屏，最后关闭记事本不保存。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "type_text"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "text-landed",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "type_text",
+            "pattern": "SUCCESS"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "zh-03-find-text-chinese",
+    "category": "chinese-ui",
+    "prompt": "打开记事本并输入「保存 取消 确定 高级设置」四个词（空格分隔），然后调用 find_text 分别查找「高级设置」和「保存」，报告每个词的坐标与 interactivity 判决，最后关闭不保存。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "find_text"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "zh-04-calc-chinese-ui",
+    "category": "chinese-ui",
+    "prompt": "打开计算器（win+r 输入 calc 回车），截图报告其界面语言（中文/英文）与可见的按钮文字（至少 3 个），然后关闭计算器。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "take_screenshot"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "zh-05-save-dialog-chinese",
+    "category": "chinese-ui",
+    "prompt": "在记事本输入「保存对话框测试」后按 ctrl+s，等保存对话框出现后截图确认其界面文字（应有「保存」「取消」「文件名」等中文），然后点「取消」放弃保存并关闭记事本。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "take_screenshot"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "dialog-appeared",
+        "anchors": [
+          {
+            "type": "regex",
+            "pattern": "保存|文件名"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "zh-06-read-semantic-confirm",
+    "category": "chinese-ui",
+    "prompt": "在记事本输入「订单 8848」后，调用 read_text 读取记事本窗口区域并报告读到的文字；再用 find_text 找「订单」并报告坐标。完成后关闭不保存。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "read_text"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "ocr-hit",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "read_text",
+            "pattern": "8848|订单"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "zh-07-skill-save-chinese-desc",
+    "category": "chinese-ui",
+    "prompt": "完成一次「打开记事本并输入 ZH-SKILL-07」的流程后，调用 save_skill，描述用中文写「打开记事本并输入指定标记」，然后调用 match_skill 查询「打开记事本输入标记」验证技能可被中文检索到。保持窗口打开。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "save_skill"
+      },
+      {
+        "type": "tool_call",
+        "name": "match_skill"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "zh-08-popup-chinese-dismiss",
+    "category": "chinese-ui",
+    "prompt": "在记事本输入内容后按 alt+f4，若出现「是否保存」对话框：截图确认其中文文字，点击「不保存」，再截图确认记事本已关闭。若无对话框直接报告关闭完成。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "take_screenshot"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "closed",
+        "anchors": [
+          {
+            "type": "regex",
+            "pattern": "不保存|已关闭|关闭"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  }
+]

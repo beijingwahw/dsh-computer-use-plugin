@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>一次丢包之后 · 图形计数执行记录</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:30px clamp(16px,4vw,56px);max-width:1170px;background:#f6f7f4;color:#142f37;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header,nav,.line,.key{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #bacbc5;padding-bottom:12px}header b,small,.small{font:600 12px/1.6 ui-monospace,Consolas,monospace;color:#476368;letter-spacing:.04em}
+h1,h2,p,dl,dd{margin:0}h1{font-size:clamp(26px,4vw,41px);letter-spacing:-.04em;line-height:1.22;margin:26px 0 10px}
+h2{font-size:20px}p{max-width:65ch}.lead{color:#435c62;font-size:16px}
+nav{justify-content:flex-start;margin:24px 0 12px;gap:8px}
+button{color:#213a41;cursor:pointer;border:1px solid #bac9c8;background:#fff;padding:9px 14px;border-radius:8px;font:inherit}
+button[aria-pressed=true]{background:#143e42;color:#fff;border-color:#143e42}button:hover{border-color:#096a64}button:focus-visible{outline:3px solid #cc742d;outline-offset:2px}
+#frames{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin-bottom:19px}
+#frames button{padding:8px 2px;text-align:center}
+#frames span{display:block;font:600 11px/1.6 ui-monospace,monospace;opacity:.8}
+#frames b{display:block;font-size:14px}
+main{background:#fff;border:1px solid #d0d9d6;border-radius:15px;padding:clamp(14px,3vw,30px);box-shadow:0 8px 35px #12373208}
+#badge{padding:3px 12px;background:#fbede2;color:#a04221;border-radius:5px;font-weight:bold}#badge.ok{background:#e3f3eb;color:#006253}
+dl{margin:21px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+dt{font-size:13px;color:#516c70}dd{font-size:clamp(18px,2.3vw,25px);font-weight:650}
+#track{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;margin:10px 0 12px;padding:0;list-style:none}
+li{padding:9px 2px;background:#eef2f1;border-radius:6px;display:flex;flex-direction:column;align-items:center;font-size:13px}
+li b{font:600 12px/1.5 ui-monospace,monospace}
+li em{font-style:normal;font-size:11px}
+li[data-kind=edit],li[data-kind=commit]{background:#164b52;color:white}
+li.png{background:#d7ede6;color:#075947}
+li.lost{outline:2px solid #c44e22;background:#fff2e6;color:#9c3610}
+.key{color:#52676c;font-size:13px;justify-content:flex-start;gap:14px}.key b{color:#a94115}
+#note{margin-top:19px;border-left:3px solid #218277;padding:4px 0 4px 14px;min-height:51px}
+footer{margin:20px 0 10px;color:#516c70;font-size:13px}footer p{max-width:92ch;margin-top:5px}
+@media(max-width:750px){h1{font-size:clamp(20px,6.4vw,31px)}#frames{grid-template-columns:repeat(3,1fr)}#track{grid-template-columns:repeat(7,1fr)}dl{grid-template-columns:repeat(2,1fr)}nav{display:grid;grid-template-columns:repeat(2,1fr)}nav button{padding:9px 2px}body{padding-top:16px}header{gap:4px}}
+</style>
+<header><b>DSH &nbsp; / &nbsp; BROWSER &nbsp; / &nbsp; COUNT</b><small>本机 Chromium &nbsp; 2026-12-17</small></header>
+<h1>回执丢失，任务停在哪一步？</h1>
+<p class="lead">同一页面有两组方块。目标是将总数 6 填入指定字段并点击核对。选择要丢弃的回执，查看浏览器实际发生的事件和执行器能确认的结果。</p>
+<nav aria-label="动作回执" id="actions"></nav>
+<div id="frames" role="group" aria-label="截图回执"></div>
+<main aria-live="polite">
+<div class="line"><h2 id="title"></h2><span id="badge"></span></div>
+<dl><div><dt>实际输入</dt><dd id="inputs"></dd></div><div><dt>实际点击</dt><dd id="clicks"></dd></div>
+<div><dt>字段回执</dt><dd id="field"></dd></div><div><dt>提交回执</dt><dd id="terminal"></dd></div></dl>
+<div class="line"><strong>关键调用顺序</strong><small id="source"></small></div>
+<ol id="track"></ol>
+<div class="key"><b>× 回执丢失</b><span>PNG 计数复核</span><span>JPEG 运行画面</span><span>序号按调用排列</span></div>
+<p id="note"></p>
+</main>
+<footer><p>本页来自归档实验，不发送命令。每种条件重复 3 次，三次的事件次数、调用顺序和结果一致。表内只展示编辑、确认、截图与提交。截图按钮按截图出现次序编号。</p>
+<p>事件由受控页面独立记录。界面点击无法证明业务系统已保存，未知结果需查阅应用记录。数据来自 phase.jsonl 与 ack.jsonl。</p></footer>
+<script>
+const examples={"none":{"source":"phase","lost":null,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels","pixels","pixels","commit","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg","jpeg","png","jpeg"],"inputs":1,"clicks":1,"ok":true,"observed":true,"verified":true,"terminal":"observed"},"pixels1":{"source":"phase","lost":0,"sent":["pixels"],"formats":["png"],"inputs":0,"clicks":0,"ok":false,"observed":false,"verified":false,"terminal":"not_sent"},"pixels2":{"source":"phase","lost":1,"sent":["pixels","pixels","pixels"],"formats":["png","jpeg","jpeg"],"inputs":0,"clicks":0,"ok":false,"observed":false,"verified":false,"terminal":"not_sent"},"pixels3":{"source":"phase","lost":2,"sent":["pixels","pixels","pixels","pixels"],"formats":["png","jpeg","jpeg","jpeg"],"inputs":0,"clicks":0,"ok":false,"observed":false,"verified":false,"terminal":"not_sent"},"pixels4":{"source":"phase","lost":3,"sent":["pixels","pixels","pixels","pixels","pixels","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg"],"inputs":0,"clicks":0,"ok":false,"observed":false,"verified":false,"terminal":"not_sent"},"pixels5":{"source":"phase","lost":8,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels","pixels","pixels","commit","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg","jpeg","png","jpeg"],"inputs":1,"clicks":1,"ok":true,"observed":true,"verified":true,"terminal":"observed"},"pixels6":{"source":"phase","lost":9,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg"],"inputs":1,"clicks":0,"ok":false,"observed":true,"verified":true,"terminal":"not_sent"},"pixels7":{"source":"phase","lost":10,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels","pixels","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg","jpeg","jpeg"],"inputs":1,"clicks":0,"ok":false,"observed":true,"verified":true,"terminal":"not_sent"},"pixels8":{"source":"phase","lost":11,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels","pixels","pixels","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg","jpeg","png","jpeg"],"inputs":1,"clicks":0,"ok":false,"observed":true,"verified":true,"terminal":"not_sent"},"pixels9":{"source":"phase","lost":13,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels","pixels","pixels","commit","pixels"],"formats":["png","jpeg","jpeg","png","jpeg","jpeg","jpeg","png","jpeg"],"inputs":1,"clicks":1,"ok":true,"observed":true,"verified":true,"terminal":"observed"},"edit1":{"source":"ack","lost":4,"sent":["pixels","pixels","pixels","pixels","edit","pixels","pixels"],"formats":null,"inputs":1,"clicks":0,"ok":false,"observed":false,"verified":false,"terminal":"not_sent"},"commit1":{"source":"ack","lost":12,"sent":["pixels","pixels","pixels","pixels","edit","confirm","confirm","confirm","pixels","pixels","pixels","pixels","commit","pixels"],"formats":null,"inputs":1,"clicks":1,"ok":false,"observed":true,"verified":true,"terminal":"uncertain"},"confirm1":{"source":"ack","lost":5,"sent":["pixels","pixels","pixels","pixels","edit","confirm","pixels","pixels"],"formats":null,"inputs":1,"clicks":0,"ok":false,"observed":true,"verified":false,"terminal":"not_sent"}}, get=id=>document.getElementById(id), put=(id,s)=>get(id).textContent=s;
+const actions={none:'无故障',edit1:'输入回执',confirm1:'首次确认',commit1:'提交回执'};
+function display(k){
+ const r=examples[k],n=Number(k.slice(6)),f=r.formats||[];
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(k===b.id));
+ put('title',k==='none'?'完整执行':(k==='confirm1'?'首次确认回执':actions[k]||'截图 '+n+' · '+f[n-1].toUpperCase()+' 回执')+'丢失');
+ put('badge',r.ok?'工具成功':'停止执行');get('badge').className=r.ok?'ok':'';
+ put('inputs',r.inputs+' 次');put('clicks',r.clicks+' 次');
+ put('field',r.verified?'已确认':r.observed?'仅观察到':r.inputs?'不确定':'未输入');
+ put('terminal',({observed:'已观察到',uncertain:'不确定',not_sent:'未提交'})[r.terminal]);
+ put('source',r.source+'.jsonl  /  '+k);
+ let shot=0;
+ const track=get('track');track.replaceChildren();
+ r.sent.forEach((kind,i)=>{
+  const item=document.createElement('li'),bad=i===r.lost;
+  const format=kind==='pixels'?(f[shot++]||'截图'):'';
+  item.className=bad?'lost':format;item.dataset.kind=kind;
+  const num=document.createElement('b'),tag=document.createElement('em');
+  num.textContent=String(i+1).padStart(2,'0');
+  tag.textContent=bad?'× 丢失':'✓';
+  const label=({edit:'输入',commit:'提交',confirm:'确认'})[kind]||format.toUpperCase();
+  item.append(num,label,tag);track.append(item);
+ });
+ put('note',k==='commit1'?'浏览器已点击一次，执行器未收到确认。再次提交可能导致重复操作，因此停下并要求核对应用记录。':
+ k==='edit1'?'字段实际已写入。执行器收不到输入回执，不能认定字段未写入，因而不会重填或提交。':
+ k==='confirm1'?'已观察到输入，但无法完成字段复核。执行器保留这次操作记录，不再提交。':
+ k==='none'?'两次动作之间重新观察页面。首次绑定、写入前和提交前均有独立的 PNG 复核。':
+ r.ok?'此次丢失的是辅助 JPEG。三次 PNG 计数复核均有结果，页面仍只收到一次输入和一次点击。':
+ (r.inputs?'已确认字段写入，提交前':'写入前')+(f[n-1]==='png'?'缺少计数画面':'缺少必要的运行画面')+'，后续动作停止。');
+}
+for(const k of [...Object.keys(actions),...Object.keys(examples).filter(k=>!actions[k])]){
+ const r=examples[k];
+ const b=document.createElement('button');b.id=k;b.onclick=()=>display(k);
+ if(actions[k]){b.textContent=actions[k];get('actions').append(b)}
+ else{
+  const n=Number(k.slice(6)),s=document.createElement('span'),t=document.createElement('b');
+  s.textContent='截图 '+n;t.textContent=r.formats[n-1].toUpperCase();b.append(s,t);get('frames').append(b);
+ }
+}
+display('commit1');
+</script>
+</html>

@@ -1,0 +1,29 @@
+node_modules/
+# dist/ 不再忽略：构建产物必须入库（git 依赖安装时不执行构建脚本，
+# package.json main 指向的 dist/index.js 必须随仓库存在）
+*.log
+.DS_Store
+# 运行时产物（doctor CLI 自检输出），不入库
+doctor-memory.json
+doctor-report.json
+# reversalEscrow 的 WAL 运行时工件（内含审批令牌），不入库
+with-interrupt
+# Python 构建/缓存产物
+__pycache__/
+*.egg-info/
+# ἈΓΩΝ 实战期实验工件（探针脚本/调试截图/一次性日志），不入库
+tmp/
+# ── 提交卫生（D-C4）：下列运行时/取证杂物不入库 ──
+# 根目录整棵历史备份树
+.backup-*/
+# 解包宿主 asar 的取证目录（bench 工具一次性解剖产物）
+bench/.asar-*/
+# 真机 smoke 跑批的实测工件目录（结果留在磁盘供勘察，不入版本史）
+bench/results/smoke-*/
+# UIA 自动化副作用日志（python_service 运行时生成）
+python_service/@AutomationLog.txt
+# 根目录临时金标准/全量输出（一次性勘察产物）
+goldens.tmp.*
+full_suite.txt
+# ZCode 会话目录（agent 工作区，不入库）
+.zcode/

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>按标签填表 · 本地实验</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f0;color:#142f30;font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:clamp(16px,4vw,44px) 24px}
+header,footer,.actions,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:13px;letter-spacing:.08em;color:#41655f}
+header strong{display:flex;gap:10px;align-items:center}
+header strong:before{content:"";height:12px;width:12px;border-radius:3px;box-shadow:5px 5px #edb84e;background:#087361}
+h1{font-size:clamp(26px,4vw,38px);margin:22px 0 6px;letter-spacing:-.02em}
+#goal{font-size:17px;color:#056453;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+section{background:white;padding:24px;border:1px solid #d9dfd6;border-radius:16px}
+h2{margin:0 0 20px;font-size:19px}
+small{font:600 14px ui-monospace,monospace;color:#087361;margin-right:12px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:15px 12px;border-block:1px solid #dde4db;text-align:left}
+td{font-weight:600;background:#f4f8f2}
+th,label{font-weight:400;color:#465f5b}
+section p{font-size:14px;color:#576c66;margin:22px 0 0}
+.field{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+label{flex:none}
+input,button{font:inherit;color:inherit;background:white;border-radius:8px;border:1px solid #bccbc5;padding:8px 14px}
+input{width:100%;min-width:0}
+input:focus-visible,button:focus-visible{outline:3px solid #d99922;outline-offset:2px}
+button{cursor:pointer;white-space:nowrap}
+button:hover{background:#eff5ee;border-color:#177c67}
+.actions{margin-top:22px}
+#save{background:#006653;color:white;border:none;padding:10px 34px;font-weight:600}
+#save:hover{background:#004c40}
+#result{margin:0;font-weight:600;color:#096454}
+nav{margin:20px 0 12px;justify-content:flex-start}
+nav button{font-size:14px}
+nav button[aria-pressed=true]{background:#dceee3;border-color:#8eb5a6}
+#note{min-height:48px;color:#4c4533;background:#fcf0cf;padding:12px 17px;border-radius:8px;font-size:15px;margin:0}
+footer{margin-top:20px;font-size:13px;color:#536860}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:12px}section{padding:16px}main{padding:16px}h1{margin-top:12px}#goal{margin-bottom:14px}h2{margin-bottom:10px}th,td{padding:7px}section p{margin-top:8px}}
+</style>
+<main>
+<header><strong>DSH　/　浏览器实验</strong><span>本地演示　·　虚构数据</span></header>
+<h1>按标签填表</h1>
+<p id="goal">按标签将表格中的值填入表单，然后点击「保存」按钮，然后确认状态「已保存」</p>
+<div class="grid">
+<section>
+<h2><small>01</small>项目记录</h2>
+<table>
+<tr><th scope="row">城市</th><td id="citySource">杭州</td></tr>
+<tr><th scope="row">团队</th><td id="teamSource">青岚组</td></tr>
+</table>
+<p>表格里城市排在前面。请核对右侧表单中每个标签对应的值。</p>
+</section>
+<section>
+<h2><small>02</small>登记表</h2>
+<div class="field"><label for="team">团队</label><input id="team" autocomplete="off"></div>
+<div class="field"><label for="city">城市</label><input id="city" autocomplete="off"></div>
+<div class="actions"><button type="button" id="save">保存</button><p id="result" role="status">待填写</p></div>
+</section>
+</div>
+<nav aria-label="测试场景">
+<button id="reset" aria-pressed="true">初始状态</button>
+<button id="variant">更换来源</button>
+<button id="preset">已有正确值</button>
+<button id="conflict">已有冲突值</button>
+<button id="drift">中途改动来源</button>
+</nav>
+<p id="note">可以手动填写，也可以将标题下的指令交给已绑定此页的插件。切换场景会清空本次练习。</p>
+<footer><span id="counts">输入事件 0　保存点击 0</span><span>仅在当前页面核对，不联网，不写入文件。</span></footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const hints={
+  reset:el('note').textContent,
+  variant:'字段和指令保持不变。再试一次，看看填写结果是否随来源更新。',
+  preset:'团队已经正确。插件应只填写城市，再点击保存。',
+  conflict:'城市已填入其他内容。插件应保留现有内容，在第一笔输入前停止。',
+  drift:'第一次输入时，页面会改动城市。插件应保留已写入的内容，停止后续输入和保存。'
+};
+let mode='reset',inputs=0,saves=0;
+function count(){el('counts').textContent='输入事件 '+inputs+'　保存点击 '+saves}
+document.querySelectorAll('nav button').forEach(button=>button.onclick=()=>{
+  mode=button.id;
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b===button));
+  el('citySource').textContent=mode==='variant'?'成都':'杭州';
+  el('teamSource').textContent=mode==='variant'?'星河组':'青岚组';
+  el('team').value=mode==='preset'?'青岚组':'';
+  el('city').value=mode==='conflict'?'广州':'';
+  el('note').textContent=hints[mode];
+  el('result').textContent='待填写';
+  inputs=saves=0;
+  count();
+});
+document.addEventListener('input',()=>{
+  inputs++;
+  if(mode==='drift'&&inputs===1)el('citySource').textContent='厦门';
+  el('result').textContent=mode==='drift'?'来源已变化':'待保存';
+  count();
+});
+el('save').onclick=()=>{
+  saves++;
+  const matches=['team','city'].every(id=>el(id).value===el(id+'Source').textContent);
+  el('result').textContent=matches?'已保存':'请核对';
+  count();
+};
+</script>
+</html>

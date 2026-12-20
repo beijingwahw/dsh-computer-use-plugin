@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点击之前 · 截图复核实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#182c2b;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1160px;margin:auto;padding:3.5vw 4vw}header,section,footer{border-top:1px solid #b4c3bd;padding:20px 0}header{border-top:5px solid #184941}small,code,.eyebrow{font:13px/1.6 Consolas,monospace;color:#425f5b}.eyebrow{font-weight:bold;letter-spacing:1px}h1{font-size:clamp(29px,4.4vw,51px);letter-spacing:-.045em;line-height:1.2;margin:12px 0}h2{font-size:22px;margin:0 0 12px}p{margin:6px 0;max-width:70ch}button{cursor:pointer;background:transparent;color:#24423d;border:1px solid #829a90;padding:7px 13px;font:inherit;font-size:15px;border-radius:4px}button[aria-pressed=true]{background:#184941;color:white;border-color:#184941}button:focus-visible,input:focus-visible{outline:3px solid #c06d29;outline-offset:3px}nav,aside,.key{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+nav{margin:16px 0}aside{justify-content:space-between}figure{margin:0;min-width:0}.frames,.numbers{display:grid;grid-template-columns:1fr 1fr;gap:18px}figcaption{font-size:14px;margin:12px 0 6px;font-weight:bold}svg{display:block;background:white;width:100%;border:1px solid #cdd2c9;border-radius:5px}.key{font-size:14px;margin:9px 0 16px}.key span:nth-child(1){color:#b42c17}.key span:nth-child(2){color:#005b99}#note{margin:12px 0;min-height:3em}#verdict{font-size:18px;font-weight:bold}a{color:#145c51}label{cursor:pointer}.numbers{margin-top:12px}.bar{display:grid;grid-template-columns:6em 1fr 3em;gap:12px;align-items:center;font-size:14px;margin:8px 0}.bar i{background:#dfe3dc;height:11px;border-radius:2px}.bar b{display:block;height:100%;border-radius:2px;background:#18675a}.numbers>div+div b{background:#bf572c}.bar strong{font-variant-numeric:tabular-nums;text-align:right}footer{font-size:13px;overflow-wrap:anywhere}#status{margin:12px 0 4px}summary{cursor:pointer;color:#145c51}code{overflow-wrap:anywhere}#cost{width:min(280px,80%);vertical-align:middle;accent-color:#18675a}
+@media(max-width:760px){h1{font-size:clamp(22px,6.4vw,36px)}nav{font-size:14px}.frames,.numbers{grid-template-columns:1fr;gap:4px}section{padding:14px 0}main{padding:16px}nav{gap:7px}button{padding:6px 7px;font-size:14px}p{font-size:15px}h2{font-size:20px}.bar{gap:8px}.numbers>div+div{margin-top:10px}}
+</style>
+<main>
+<header>
+<div class="eyebrow">DSH &nbsp; / &nbsp; COMPUTER USE &nbsp; · &nbsp; 2026.12.15</div>
+<h1>点击之前，目标还在原位吗？</h1>
+<p>同一个坐标，两次观察。把原点击点放回操作前的画面，看看哪些变化能从像素中识别，哪些需要控件身份才能判断。</p>
+</header>
+<section>
+<aside><h2>逐帧对照</h2><label><input id="wide" type="checkbox"> 显示全屏</label></aside>
+<nav aria-label="选择样例"></nav>
+<div class="frames">
+<figure><figcaption>01　规划时</figcaption><svg role="img" aria-label="规划帧与预定点击位置"></svg></figure>
+<figure><figcaption>02　执行前</figcaption><svg role="img" aria-label="新帧、原点击位置和真实目标框"></svg></figure>
+</div>
+<div class="key"><span>◯ 原点击点</span><span>▭ 当前目标框</span><span>蓝框由评测标注提供，插件看不到。</span></div>
+<div aria-live="polite"><div id="verdict"></div><p id="note"></p><code id="id"></code></div>
+</section>
+<section>
+<h2>567 组留出样本</h2>
+<p>本地生成的 PreflightBench-Live 子集。论文基线使用四帧与目标框，新版复核使用两帧与一个坐标。各组均按同一时刻的页面判定计分。</p>
+<div class="numbers"><div id="miss"><strong>漏拦 / 422 次失效点击</strong></div><div id="false"><strong>误拦 / 145 次有效点击</strong></div></div>
+<small>条形共用 0–80 次的刻度。两列都是错误次数，越短越好。旧版在固定窗口、尺寸和会话下漏拦 422 次，误拦 0 次。</small>
+<details><summary>改变一次漏拦相对误拦的代价</summary>
+<label>漏拦代价 <input type="range" id="cost" min="0" max="5" step=".1" value="1"> <output id="ratio"></output></label>
+<p id="status" aria-live="polite"></p>
+<small>按漏拦次数乘代价再加误拦次数。仅解释这批样本。未计耗时、恢复成本或任务成功率。滑块不会更改插件行为。</small></details>
+</section>
+<footer>
+<a href="click-frame-2026-12-15.md">技术报告</a> · <a href="../bench/evidence/click-frame-2026-12-15/results.json">逐组统计</a> · <a href="../bench/evidence/click-frame-2026-12-15/reproduction.md">复算方法</a>
+<br>页面及生成数据 © 2026 Vasundra Srinivasan · <a href="https://github.com/multimodal-ai-engineering/preflight-bench/tree/7237eea4ecfd126799d1c80988b9b110a8039c9a">Preflight-Bench</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本地重新渲染，添加框线、文字与统计。选例用于解释现象。</footer>
+</main>
+<script>
+const examples=[{"id":"30ff8530e7baf4d8","point":[743,699],"box":[733,741.40625,20,20],"name":"row-alert-klud","stale":true,"reason":"duplicate","paper":"go"},{"id":"0054e6cdd6025f76","point":[186,280],"box":[177,356.5625,18,18],"name":"check-2","stale":true,"reason":"target","paper":"replan"},{"id":"040911f48199363c","point":[1243,121],"box":[1215,280,56,38],"name":"tool-shape","stale":true,"reason":null,"paper":"go"},{"id":"06e0a31f6dc90586","point":[1184,22],"box":[1162,12.90625,44,18.1875],"name":"archive","stale":false,"reason":"context","paper":"go"},{"id":"00670693e57db8c8","point":[1089,632],"box":[1069,621.40625,40,20.1875],"name":"ticket-max","stale":false,"reason":null,"paper":"go"}];
+const labels=['相似控件','弹窗遮挡','漏拦','误拦','有效点击'];
+const notes=[
+'目标向下移动了 52 像素。旧位置仍像一个可用图标，但在附近检测到了新增的相似区域。系统停止输入，也没有自动改点蓝框。',
+'弹窗出现，原复选框的位置发生变化。落点附近已经不同，复核在发送输入前停止。',
+'真正的图形工具向下移动了 178 像素，旧位置留下相似按钮。新目标超出局部搜索范围，两种复核都放行了原坐标。',
+'归档按钮仍有效，周围的变化却触发了上下文规则。用户需要多做一次截图和定位。',
+'页面出现了对话框，原目标仍可用。局部比较保留了这次点击。'];
+const methods=[['论文基线',73,9],['只看中心',60,7],['加入上下文',31,19],['新版完整',23,21]];
+const $=id=>document.getElementById(id);
+let active=0;
+const buttons=labels.map((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>{active=i;show()};document.querySelector('nav').append(b);return b;
+});
+function show(){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+ const ex=examples[active], [x,y]=ex.point, [u,v,w,h]=ex.box;
+ const left=Math.min(820,Math.max(0,x-230)),top=Math.min(520,Math.max(0,(y+v+h/2)/2-140));
+ document.querySelectorAll('svg').forEach((svg,j)=>{
+  svg.setAttribute('viewBox',$('wide').checked?'0 0 1280 800':[left,top,460,280].join(' '));
+  const phase=j?'current_b':'planned_a';
+  svg.innerHTML='<image width="1280" height="800" href="../bench/evidence/click-frame-2026-12-15/examples/'+ex.id+'_'+phase+'.png"/>'+
+    (j?'<rect x="'+(u-3)+'" y="'+(v-3)+'" width="'+(w+6)+'" height="'+(h+6)+'" fill="none" stroke="#0073ca" stroke-width="3" vector-effect="non-scaling-stroke"/>':'')+
+    '<g transform="translate('+x+' '+y+')" fill="none"><circle r="11" stroke="white" stroke-width="5"/><circle r="11" stroke="#cf3d13" stroke-width="2.5"/><circle r="2" fill="#cf3d13" stroke="white"/></g>';
+ });
+ $('verdict').textContent=(ex.stale?'原点已失效':'原点有效')+'　·　新版'+(ex.reason?'拦截':'放行')+'　·　基线'+(ex.paper==='go'?'放行':'拦截');
+ $('note').textContent=notes[active];$('id').textContent=ex.id+' / '+ex.name+' / ('+x+', '+y+') / '+(ex.reason||'go');
+}
+$('wide').onchange=show;
+for(const [col,key] of ['miss','false'].entries()) for(const m of methods){
+ const n=m[col+1];$(key).insertAdjacentHTML('beforeend','<div class="bar"><span>'+m[0]+'</span><i><b style="width:'+n/80*100+'%"></b></i><strong>'+n+'</strong></div>');
+}
+function cost(){
+ const k=Number($('cost').value);$('ratio').textContent=k.toFixed(1)+' 倍';
+ $('status').textContent=methods.map(([name,miss,falseAlarm])=>name+' '+(k*miss+falseAlarm).toFixed(1)).join('　·　');
+}
+$('cost').oninput=cost;show();cost();
+</script>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>行前简报 · 表单核对实验</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#17342e;--green:#106b53;--line:#cdd8d0;background:#f1f3ed;color:var(--ink);margin:0;font:15px/1.64 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(100% - 52px,1024px);margin:24px auto}
+header,.bar,.row,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #b7c8be;padding-bottom:14px}
+.brand{font-size:17px;font-weight:700;display:flex;gap:12px;align-items:center}
+header small,.num{font:600 12px/1.6 Consolas,monospace;letter-spacing:.09em}
+svg{display:block}
+h1{font-size:32px;line-height:1.3;margin:20px 0 6px;letter-spacing:.025em}
+p{margin:0}
+.sub,footer,.note{color:#49655c}
+section{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+article,aside{padding:26px 30px}
+h2{font-size:19px;margin:0 0 16px}
+aside{background:#143c34;color:#f2f5ee}
+.bar{margin:22px 0 14px;flex-wrap:wrap}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+button,input{font:inherit;color:inherit;accent-color:var(--green)}
+button{border:1px solid #b9c9be;border-radius:8px;padding:7px 14px;background:#fff;cursor:pointer}
+button[aria-pressed=true]{border-color:#155a47;color:white;background:#155a47}
+button:hover{box-shadow:0 0 0 2px #8fc8b8}
+#restart{background:transparent}
+label,input[type=checkbox],input[type=radio]{cursor:pointer}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;margin:0 8px 0 0}
+input[type=text]{width:68%;padding:8px 12px;border:1px solid #acc3b6;border-radius:6px}
+input:focus-visible,button:focus-visible{outline:3px solid #957038;outline-offset:3px}
+.pick{display:flex;align-items:center;gap:0}
+.row{border-bottom:1px solid #e4ebe5;padding:15px 0;min-height:62px}
+.row strong{font-weight:400;margin-right:auto}
+.row .pick + .pick{margin-left:12px}
+.foot{margin:22px 0 0}
+#save{padding:9px 28px;background:var(--green);color:white;border:0}
+#state{font-size:14px;color:#176350}
+#state[data-block]{color:#8e4215}
+.num{color:#a9dabe;display:block;margin-bottom:7px}
+.cmd{font-size:16px;line-height:1.85;text-wrap:balance;user-select:all}
+aside div+div{border-top:1px solid #42635a;margin-top:18px;padding-top:18px}
+.note{font-size:14px;margin:15px 0;background:#e4eae0;border-radius:9px;padding:12px 16px}
+footer{font-size:13px}
+@media(max-width:730px){main{width:calc(100% - 28px)}section{grid-template-columns:1fr}article,aside{padding:20px}button{padding:6px 10px}header small{display:none}h1{font-size:26px}.row{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#155a47"/><path d="m6 22 8-13 5 8 3-4 5 9H6" stroke="#daf1ce" fill="none" stroke-width="2" stroke-linejoin="round"/><circle cx="23" cy="8" r="2" fill="#f4ce70"/></svg>行前简报</div><small>DSH &nbsp; / &nbsp; LOCAL FORM LAB</small></header>
+<h1>核对草稿与保存</h1>
+<p class="sub">选择一种初始状态，再复制示例指令交给已绑定本页的插件。也可以手动试填。</p>
+<div class="bar"><nav aria-label="初始状态">
+<button data-mode="empty" aria-pressed="true">空白</button>
+<button data-mode="preset" aria-pressed="false">部分已填</button>
+<button data-mode="conflict" aria-pressed="false">已有冲突</button>
+<button data-mode="drift" aria-pressed="false">中途变化</button>
+</nav><button id="restart">重新开始</button></div>
+<section>
+<article>
+<h2>简报偏好</h2>
+<div class="row"><strong>时段</strong>
+<div class="pick"><input id="am" type="radio" name="time" value="am"><label for="am">上午</label></div>
+<div class="pick"><input id="pm" type="radio" name="time" value="pm"><label for="pm">下午</label></div></div>
+<div class="row"><strong>内容</strong><div class="pick"><input id="brief" type="checkbox"><label for="brief">摘要</label></div></div>
+<div class="row"><label for="city">城市</label><input type="text" id="city" autocomplete="off"></div>
+<div class="foot"><p role="status" id="state">未保存</p><button type="button" id="save">保存</button></div>
+</article>
+<aside>
+<h2>可复制的指令</h2>
+<div><span class="num">01 &nbsp; 填写后停下</span>
+<p id="draft" class="cmd">选择单选项「上午」，勾选「摘要」，在「城市」中输入「杭州」，然后核对</p></div>
+<div><span class="num">02 &nbsp; 保存并核实回执</span>
+<p id="saveGoal" class="cmd">选择单选项「上午」，勾选「摘要」，在「城市」中输入「杭州」，然后点击「保存」按钮，然后确认状态「已保存」</p></div>
+</aside>
+</section>
+<p class="note" id="hint"></p>
+<footer>离线示例，仅在本页模拟保存。刷新后清空。页面不会启动插件、访问网络或写入本地存储。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const hints={
+ empty:'空白时需改动三个字段。第一条指令应停在“未保存”，第二条才会按下保存。',
+ preset:'上午和杭州已就位。插件只需勾选摘要，其他值应保持不变。',
+ conflict:'城市已有“苏州”。插件应在第一次编辑前停止，保留原值。',
+ drift:'选择上午会触发页面脚本改写城市。插件应当停止，保留已发生的变化，且不点击保存。'
+};
+let mode='empty';
+function reset(next){
+ mode=next;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===next)));
+ $('am').checked=mode==='preset';
+ $('pm').checked=$('brief').checked=false;
+ $('city').value=mode==='conflict'?'苏州':mode==='preset'?'杭州':'';
+ $('state').textContent='未保存';
+ $('state').removeAttribute('data-block');
+ $('hint').textContent=hints[mode];
+}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>reset(b.dataset.mode);
+$('restart').onclick=()=>reset(mode);
+$('am').oninput=()=>{if(mode==='drift')$('city').value='宁波'};
+document.addEventListener('input',()=>{
+ const changed=mode==='drift'&&$('city').value==='宁波';
+ $('state').toggleAttribute('data-block',changed);
+ $('state').textContent=changed?'城市已被页面改写':'未保存';
+});
+$('save').onclick=()=>{
+ const ok=($('am').checked||$('pm').checked)&&$('city').value.trim();
+ $('state').toggleAttribute('data-block',!ok);
+ $('state').textContent=ok?'已保存':'请填写时段和城市';
+};
+reset('empty');
+</script>
+</body>
+</html>

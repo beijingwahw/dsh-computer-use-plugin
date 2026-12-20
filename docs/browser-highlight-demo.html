@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>选区实验室 · 潮间带</title>
+<style>
+*{box-sizing:border-box}
+::selection{background:#ffd365;color:#162f35}
+body{margin:0;background:#f6f5ee;color:#183f40;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+.shell{width:min(1080px,92%);margin:auto}
+header,footer,.row,.stat,.marks{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:25px 0 21px;border-bottom:1px solid #c6d1c9}
+.brand,.mono,.tag,small{font:600 12px/1.6 Consolas,monospace;letter-spacing:.1em}
+.brand{display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:19px;height:19px;border:2px solid;border-radius:50%;background:linear-gradient(160deg,transparent 52%,#13746a 53%)}
+.tag{color:#557674}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:34px;margin:40px 0 28px;align-items:start}
+article{padding:10px 0}
+h1{font:600 clamp(32px,4vw,50px)/1.3 Georgia,"Songti SC",serif;margin:12px 0 16px;letter-spacing:.04em}
+p{font:400 19px/1.9 Georgia,"Songti SC","Microsoft YaHei",serif;margin:20px 0;letter-spacing:.03em}
+.wave{display:block;width:100%;height:92px;border-radius:3px;background:#cfe4da}
+aside{padding:28px 26px;background:#103e42;color:#f4f7eb;border-radius:12px}
+aside .tag{color:#a9d3c6}
+.goal{font-size:20px;font-weight:600;line-height:1.6;margin:17px 0;color:#ffe098}
+.border{border-block:1px solid #396060;margin:21px 0;padding:17px 0}
+.marks{margin:9px 0 12px;font-size:26px;font-family:Consolas,monospace}
+.marks div{flex:1}
+.marks small{display:block;color:#a8ccc0;font-size:12px}
+#readout{min-height:32px;color:#d6e6d9;overflow-wrap:anywhere;font-size:15px}
+#readout[data-match=true]{color:#ffdc78}
+button{width:100%;line-height:1.4;font-family:inherit;font-size:16px;font-weight:650;letter-spacing:.22em;min-height:46px;border:1px solid #ffd778;background:#ffdb85;color:#183f40;border-radius:5px;cursor:pointer}
+button:hover{background:#ffe6a6}
+button:focus-visible{outline:3px solid #a1dace;outline-offset:4px}
+#result{min-height:31px;font-size:14px;margin-top:13px;color:#b8d9cb}
+footer{border-top:1px solid #c6d1c9;color:#587471;font-size:13px;padding:17px 0}
+@media(max-width:770px){main{grid-template-columns:1fr;gap:7px;margin:22px 0}p{font-size:17px;margin:14px 0}aside{padding:22px}.wave{height:67px}header{padding:14px 0}footer{align-items:start}.tag,.mono{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="brand"><i></i> DSH &nbsp; / &nbsp; 选区实验室</div>
+  <div class="tag">01 &nbsp; 文字边界</div>
+</header>
+<main>
+<article>
+<div class="tag">海岸观察笔记 &nbsp; / &nbsp; 潮间带</div>
+<h1>退潮之后</h1>
+<svg class="wave" viewBox="0 0 600 105" preserveAspectRatio="none" aria-hidden="true">
+<circle fill="#ffe09d" r="28" cx="462" cy="38"/>
+<path fill="#7db4aa" d="M0 65 Q80 30 160 55 T330 55 T500 52 L600 62 V105 H0Z"/>
+<path fill="#398a82" d="M0 78 Q80 94 160 63 T355 75 T500 75 L600 57 V105 H0Z"/>
+<path fill="#13565a" d="M0 93 Q120 53 240 89 T471 90 L600 69 V105 H0Z"/>
+<path fill="none" stroke="#f6f5ee" stroke-width="2" d="M15 71 Q80 85 150 60 M330 68 Q399 105 480 76 M452 83 Q510 61 580 61"/>
+</svg>
+<p>礁石露出水面，清晨的风吹过岩缝。远处是蓝色的海，近处留下许多小水洼。</p>
+<p>孩子蹲在岸边看了很久。他指着一枚贝壳说，里面也藏着<strong>蓝色</strong>的海。</p>
+<p>涨潮前，我们沿着石阶回去，把贝壳留在原处。</p>
+</article>
+<aside>
+<div class="tag">本地练习 &nbsp; / &nbsp; 目标指令</div>
+<div class="goal">选中第2段中的「蓝色的海」，点击「提交」。</div>
+<div>两段里都有这几个字。拖动鼠标，选中第二处，留意句尾的标点。</div>
+<div class="border">
+<div class="marks">
+<div><small>段落</small><span id="block">—</span></div>
+<div><small>起点</small><span id="start">—</span></div>
+<div><small>终点</small><span id="end">—</span></div>
+</div>
+<div id="readout">等待选择</div>
+</div>
+<button type="button">提交</button>
+<div id="result" aria-live="polite">只在本页核对，不发送数据。</div>
+</aside>
+</main>
+<footer><div>偏移量从 0 开始，以 UTF-16 计。终点不包含在选区内。</div><div class="mono">LOCAL · 01</div></footer>
+</div>
+<script>
+const paragraphs=[...document.querySelectorAll('p')],target='蓝色的海';
+const element=id=>document.getElementById(id);
+const set=(id,value)=>{if(element(id).textContent!==value)element(id).textContent=value};
+function inspect(){
+  const s=getSelection();
+  const r=s.rangeCount===1&&!s.isCollapsed?s.getRangeAt(0):null;
+  const i=r?paragraphs.findIndex(e=>e.contains(r.startContainer)&&e.contains(r.endContainer)):-1;
+  const offset=(node,k)=>{
+    const part=document.createRange();
+    part.selectNodeContents(paragraphs[i]);
+    part.setEnd(node,k);
+    return String(part.toString().length);
+  };
+  const a=i<0?'—':offset(r.startContainer,r.startOffset),b=i<0?'—':offset(r.endContainer,r.endOffset);
+  const text=i<0?'':s.toString();
+  const correct=i===1&&text===target&&Number(a)===paragraphs[i].textContent.indexOf(target);
+  set('block',i<0?'—':String(i+1));set('start',a);set('end',b);
+  set('readout',i<0?'等待选择':text.length<=15?'「'+text+'」':'已选 '+text.length+' 个码元');
+  element('readout').dataset.match=String(correct);
+  return correct;
+}
+document.addEventListener('selectionchange',inspect);
+document.querySelector('button').addEventListener('click',e=>{
+  set('result',e.isTrusted&&inspect()?'本次提交正确，段落和两端均匹配。':'本次未匹配，请检查段落、起点和终点。');
+});
+</script>
+</body>
+</html>

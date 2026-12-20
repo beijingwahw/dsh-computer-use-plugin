@@ -1,0 +1,211 @@
+{
+  "schema": "akme-forensics/3",
+  "scope": "read-only-screen-half",
+  "samples": {
+    "screenshot_png": {
+      "n": 20,
+      "latency_ms": {
+        "n": 20,
+        "min": 50.8,
+        "median": 51.89,
+        "p95": 246.2,
+        "max": 246.2
+      },
+      "png_bytes": {
+        "n": 20,
+        "min": 573594,
+        "median": 573594,
+        "p95": 573594,
+        "max": 573594
+      },
+      "dhash": {
+        "distinct": 1,
+        "samples": 20,
+        "consecutive_hamming": {
+          "n": 19,
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0
+        }
+      }
+    },
+    "change_gate": {
+      "httpStatus": 200,
+      "unchanged": true
+    },
+    "meta_only": {
+      "n": 10,
+      "latency_ms": {
+        "n": 10,
+        "min": 12.07,
+        "median": 12.61,
+        "p95": 14.61,
+        "max": 14.61
+      },
+      "dhash_stable": true
+    },
+    "jpeg_q60": {
+      "n": 3,
+      "latency_ms": {
+        "n": 3,
+        "min": 17.62,
+        "median": 17.73,
+        "p95": 17.87,
+        "max": 17.87
+      },
+      "bytes": {
+        "n": 3,
+        "min": 245697,
+        "median": 245697,
+        "p95": 245697,
+        "max": 245697
+      }
+    },
+    "wait_stable": {
+      "wall_latency_ms": 171.98,
+      "server_elapsed_ms": 163.9,
+      "polls": 1,
+      "stable": true,
+      "stable_distance": 0,
+      "dhash": "0d8c8d8e1fdddd3e"
+    },
+    "hit_test_center": {
+      "latency_ms": 65.65,
+      "httpStatus": 200,
+      "classification": "unknown",
+      "available": true
+    },
+    "cursor_read": {
+      "latency_ms": 2.15,
+      "httpStatus": 200
+    }
+  },
+  "production_adapter": {
+    "enabled": true,
+    "scope": "createPhysicalExecution→HTTP→dsh_physical→Windows desktop",
+    "input_motion_enabled": true,
+    "samples": {
+      "health_fresh": {
+        "n": 1,
+        "latency_ms": {
+          "n": 1,
+          "min": 2.16,
+          "median": 2.16,
+          "p95": 2.16,
+          "max": 2.16
+        }
+      },
+      "screenshot_png": {
+        "n": 10,
+        "latency_ms": {
+          "n": 10,
+          "min": 49.86,
+          "median": 51.61,
+          "p95": 52.76,
+          "max": 52.76
+        }
+      },
+      "screenshot_meta": {
+        "n": 10,
+        "latency_ms": {
+          "n": 10,
+          "min": 12.03,
+          "median": 12.55,
+          "p95": 14.39,
+          "max": 14.39
+        }
+      },
+      "hit_test": {
+        "n": 10,
+        "latency_ms": {
+          "n": 10,
+          "min": 5.33,
+          "median": 5.78,
+          "p95": 6.23,
+          "max": 6.23
+        }
+      },
+      "hit_test_serial4": {
+        "n": 10,
+        "latency_ms": {
+          "n": 10,
+          "min": 18.8,
+          "median": 20.13,
+          "p95": 25.46,
+          "max": 25.46
+        }
+      },
+      "hit_test_batch": {
+        "n": 10,
+        "latency_ms": {
+          "n": 10,
+          "min": 12.3,
+          "median": 12.68,
+          "p95": 13.88,
+          "max": 13.88
+        }
+      },
+      "cursor": {
+        "n": 10,
+        "latency_ms": {
+          "n": 10,
+          "min": 1.26,
+          "median": 1.43,
+          "p95": 4.02,
+          "max": 4.02
+        }
+      },
+      "physical_input_motion": {
+        "n": 1,
+        "latency_ms": {
+          "n": 1,
+          "min": 3.25,
+          "median": 3.25,
+          "p95": 3.25,
+          "max": 3.25
+        }
+      }
+    }
+  },
+  "env": {
+    "ts": "2026-12-19T09:46:19.691Z",
+    "python": "Python 3.14.8",
+    "platform": "win32",
+    "node": "v24.21.0",
+    "production_adapter": "createPhysicalExecution",
+    "note": "默认只读取证；本次显式启用一次 move_mouse 到屏幕中心，不点击、不键入；零像素/零窗口标题落盘",
+    "shot_backend_requested": "dxgi",
+    "shot_backend_observed": [
+      "dxgi"
+    ]
+  },
+  "endpoints": {
+    "health": {
+      "httpStatus": 200,
+      "screen": {
+        "width": 2560,
+        "height": 1600
+      },
+      "capabilities": [
+        "click",
+        "type",
+        "scroll",
+        "hotkey",
+        "drag",
+        "screenshot",
+        "ui_tree",
+        "switch_window",
+        "shm_delete",
+        "action",
+        "input_hold",
+        "admin",
+        "observe"
+      ]
+    },
+    "displays": {
+      "httpStatus": 200,
+      "count": 1
+    }
+  }
+}

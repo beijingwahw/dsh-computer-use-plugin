@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "target": "src/dialects/random.ts",
+  "tests": [
+    "test/no41.dialectClones.test.ts"
+  ],
+  "testHashes": [
+    "73d1ba7325dde996058a5ab92640592d34c66ed9b232844127868fddee903890"
+  ],
+  "targetHash": "04ddd0875b2c7f8f60a8ae3bd27feeb0af1af27334631a45f0789cbec889b69b",
+  "budget": 8,
+  "seed": 42,
+  "scopeSha256": "60d24fa034cf1a06a7a718e9e19e649bc123d8072540007cb6d3e6b832d06f56",
+  "sampled": 8,
+  "valid": 6,
+  "invalid": 2,
+  "killed": 6,
+  "survivors": 0,
+  "measuredScore": 100,
+  "baselineScore": 100,
+  "minScore": 100
+}

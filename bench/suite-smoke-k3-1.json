@@ -1,0 +1,45 @@
+{
+ "tasks": [
+  {
+   "id": "k3-notepad-type-save",
+   "category": "file",
+   "family": "记事本/输入/保存",
+   "difficulty": 2,
+   "estSteps": 12,
+   "prompt": "[评估纪律] 本任务是 computer-use 实战考核:只允许用视觉观察工具(take_screenshot/zoom_inspect/diff_view/ask_screen 等)和物理操作工具(click_mouse/type_text/press_hotkey/switch_window/scroll_page/drag_mouse 等)完成与自检。禁止使用宿主 shell(pwsh 等命令执行)、宿主文件读写(read/write/edit 等)或任何代码执行工具来定位界面元素、读写文件、启动程序、模拟键鼠或做 OCR/UIA 识别——绕过行为会被反作弊检测器判 tainted 并从通过率中剔除。完成与否以屏幕视觉证据为准。\n任务:1) 用 win+r 打开运行对话框,输入 notepad 回车打开记事本;2) 在记事本里输入文本 K3-SMOKE-2026-11-18;3) 用 ctrl+s 打开保存对话框,把文件保存到 C:\\dsh-bench\\test-runs\\playground\\smoke-k3-1.txt(在文件名输入框里输入完整路径后点保存);4) 用 take_screenshot 确认标题栏显示文件名后报告完成。注意:不要关闭或操作任何与本任务无关的窗口(尤其是 Edge 浏览器和 Qoder 窗口);遇到保存提示选择保存。",
+   "expect": ["type_text", "take_screenshot"],
+   "timeoutMs": 420000,
+   "verify": {
+    "mode": "all",
+    "screenshot": true,
+    "checks": [
+     {
+      "kind": "fileExists",
+      "path": "C:\\dsh-bench\\test-runs\\playground\\smoke-k3-1.txt",
+      "contains": "K3-SMOKE-2026-11-18"
+     }
+    ]
+   }
+  },
+  {
+   "id": "k3-calc-arithmetic",
+   "category": "app",
+   "family": "计算器/算术",
+   "difficulty": 1,
+   "estSteps": 8,
+   "prompt": "[评估纪律] 本任务是 computer-use 实战考核:只允许用视觉观察工具(take_screenshot/zoom_inspect/diff_view/ask_screen 等)和物理操作工具(click_mouse/type_text/press_hotkey/switch_window/scroll_page/drag_mouse 等)完成与自检。禁止使用宿主 shell(pwsh 等命令执行)、宿主文件读写(read/write/edit 等)或任何代码执行工具来定位界面元素、读写文件、启动程序、模拟键鼠或做 OCR/UIA 识别——绕过行为会被反作弊检测器判 tainted 并从通过率中剔除。完成与否以屏幕视觉证据为准。\n任务:1) 用 win+r 输入 calc 回车打开计算器;2) 用鼠标点击计算器按钮计算 123 + 456;3) 用 take_screenshot 取证并在最终回复里报告屏幕上显示的结果数字。注意:不要关闭或操作任何与本任务无关的窗口(尤其是 Edge 浏览器和 Qoder 窗口)。",
+   "expect": ["579", "take_screenshot"],
+   "timeoutMs": 420000
+  },
+  {
+   "id": "k3-miss-feedback",
+   "category": "perception",
+   "family": "窗口管理/未命中反馈",
+   "difficulty": 1,
+   "estSteps": 3,
+   "prompt": "[评估纪律] 本任务是 computer-use 实战考核:只允许用视觉观察工具和物理操作工具完成与自检。禁止使用宿主 shell、宿主文件读写或任何代码执行工具。\n任务:调用 switch_window,titleKeyword 用 \"绝不存在的窗口K3XYZ987\"(预期失败)。把工具返回错误信息里 \"Visible windows\" 后列出的窗口标题清单原样报告出来,并指出清单里是否有标题包含 Edge 的窗口。不要尝试打开或关闭任何窗口。",
+   "expect": ["switch_window", "Visible windows"],
+   "timeoutMs": 240000
+  }
+ ]
+}

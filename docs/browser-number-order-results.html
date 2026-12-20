@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>遮盖之后 · 视觉记忆实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:#172e2a;font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:1140px;margin:auto;padding:28px 34px 42px}header,.row,.switch,.foot,.control{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:16px;border-bottom:1px solid #b9c6bc;font:600 12px ui-monospace,monospace;letter-spacing:.09em}
+.sign{display:inline-flex;align-items:center;gap:12px}.mark{display:inline-block;width:22px;height:22px;background:conic-gradient(#1e6351 25%,#a7d5aa 0 50%,#edb760 0 75%,#19382e 0);border-radius:50%}
+h1{font-size:clamp(26px,3.3vw,42px);line-height:1.24;margin:29px 0 11px;letter-spacing:-.025em}p{margin:0;color:#53645e}
+.switch{margin:26px 0 14px;flex-wrap:wrap}.control{gap:6px;flex-wrap:wrap}button,select{border:1px solid #bfcdc4;background:#fff;color:#193e33;border-radius:7px;font-size:14px;line-height:1.5;padding:9px 13px;cursor:pointer;min-height:40px}
+button,select{font-family:inherit;font-weight:600}button:hover,select:hover{background:#e9f4ea}button:disabled{opacity:.4;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cb7011;outline-offset:3px}
+label{display:inline-flex;gap:8px;align-items:center}input{width:18px;height:18px;accent-color:#17644b}
+.boards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,.history{background:white;border:1px solid #d3ddd5;border-radius:13px;overflow:hidden}
+article .row,.foot{padding:15px 19px;font-size:14px}article h2{font-size:17px;margin:0}small,.hint{color:#577269;font-size:13px}
+svg{display:block;width:100%;background:#f8faf7;border-block:1px solid #edf2eb}svg text{font-family:ui-monospace,monospace;fill:#153c33;font-weight:600;text-anchor:middle}
+code,.mono{font:500 13px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}code{color:#17523f}
+.foot{min-height:61px}.pill{font-weight:650;font-size:13px;color:#216148;background:#dcf4e3;padding:3px 8px;border-radius:5px}
+.history{margin-top:17px;padding:18px}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:12px}
+.steps button{padding:10px 4px;font-size:14px}.steps span{display:block;font-weight:400;margin-top:4px;font-size:13px}
+button[aria-pressed=true]{color:white;background:#185744;border-color:#185744}
+#explain{margin-top:13px;color:#35564a;min-height:24px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:21px 0}
+.facts div{border-left:2px solid #98baa4;padding-left:14px}.facts strong{font-size:25px;line-height:1.2;display:block}.facts span{font-size:13px;color:#51685c}
+#capacity{margin-bottom:18px;border-radius:12px;background:#e0eae3;padding:17px 19px}
+#capacity h2{font-size:17px;margin:0}#capacity .row{flex-wrap:wrap}#capacity output{font:600 17px ui-monospace,monospace;color:#124a38}
+#capacity label{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+#bits{margin:0;flex:1;min-width:116px}#capacity p{font-size:14px;color:#344f45}
+#slots{display:grid;grid-template-columns:repeat(24,1fr);gap:4px}
+#slots i{height:14px;background:#f9fbf7;border-radius:2px}
+#slots i.on{background:#246c52}
+details{border-top:1px solid #bfcdc4;padding:14px 0;color:#35564a}details p{margin-top:10px}summary{cursor:pointer;font-weight:650}a{color:#19583e}
+@media(max-width:720px){main{padding:18px 14px}.boards{grid-template-columns:1fr;gap:12px}.switch{margin:15px 0}.foot,article .row{padding:10px 12px}.foot{min-height:44px}.history{padding:13px}.steps{gap:4px}.steps button{font-size:13px;padding:8px 1px}.steps span{font-size:11px}.facts{gap:8px}.facts div{padding-left:8px}.facts strong{font-size:21px}header{letter-spacing:.02em}.control{gap:4px;justify-content:flex-start}select{max-width:172px}h1{margin-top:22px}}
+</style></head><body><main>
+<header><span class="sign"><span class="mark"></span>DSH / COMPUTER USE</span><span>2026.12.16</span></header>
+<h1>遮盖之后，下一步点哪里？</h1>
+<p>先按升序点击 0，余下数字会被遮住。切换排列，对比相同遮盖画面下的真实点击位置。</p>
+<div class="switch">
+<div class="control"><button id="back" aria-label="上一种排列">←</button><select id="which" aria-label="选择初始排列"></select><button id="next" aria-label="下一种排列">→</button>
+<button id="change">切换目标位置</button></div>
+<label><input type="checkbox" id="reveal" checked>显示点击位置</label></div>
+<div class="boards">
+<article><div class="row"><h2>初始可见数字</h2><small id="index"></small></div>
+<svg viewBox="0 0 380 166" id="before" role="img" aria-label="按原始位置重建的数字"></svg>
+<div class="foot"><span class="hint">第一帧摘要</span><code id="hash"></code></div></article>
+<article><div class="row"><h2 id="phase">遮盖后的画面</h2><span class="pill">受信点击已核验</span></div>
+<svg viewBox="0 0 380 166" id="after" role="img" aria-label="动作前的画面与点击位置"></svg>
+<div class="foot"><span id="suffix" class="hint"></span><code id="point"></code></div></article>
+</div>
+<section class="history"><div class="row"><b>按步骤查看回执</b><small>坐标单位为 CSS 像素</small></div>
+<div class="steps" id="steps"></div><p id="explain" aria-live="polite"></p></section>
+<div class="facts"><div><strong>24</strong><span>不同的初始排列</span></div><div><strong>1</strong><span>首次遮盖后的共同画面</span></div><div><strong>24 / 24</strong><span>完整顺序通过</span></div></div>
+<section id="capacity">
+<div class="row"><h2>若只保留几位顺序信息，会怎样？</h2><output id="limit" for="bits"></output></div>
+<label><span>0 位</span><input id="bits" type="range" min="0" max="5" value="3" step="1" aria-label="记忆位数"><span>5 位</span></label>
+<div id="slots" aria-hidden="true"></div>
+<p id="theory" aria-live="polite"></p>
+</section>
+<details><summary>怎样读这组对照</summary>
+<p>数字与遮罩按归档坐标重绘，橙色圆圈标出实际输入。图中的位置来自试验记录，遮罩和颜色为示意。这里没有向被测页面发送输入。关闭标记并停在第 2 步，所有排列的右图都相同。</p>
+<p>初始 0 固定，其他四项共有 24 种排列。若排列均匀随机，无法使用历史、内部状态、轮次或外部线索，且点击只移除目标、没有正确性反馈，仅靠当前画面猜对下一步的概率至多为 1/4，猜中完整顺序至多为 1/24。这是条件推导，未对其他产品实测。</p>
+<p>第一次点击后的 24 个全页截图共用以下 SHA-256 摘要。</p><code>15d0464a0c7a926dd498d46af1b4afd675ad8e05266dc3486c899bfc4f1ab3bc</code></details>
+<small><a href="browser-number-order-2026-12-16.md">设计与适用范围</a>　<a href="../bench/evidence/press-2026-12-16/twins.jsonl">逐次记录</a></small>
+</main><script>
+const data=[[[0,1,2,3,4],[[68,68,0],[181,112,1],[261,66,1],[126,49,1],[313,121,1]],"ed9fc511509f160b1c3e38962da0ba4911c984555c08c2f4e961f93229242c97"],[[0,1,2,4,3],[[68,68,0],[181,112,1],[261,66,1],[313,121,1],[126,49,1]],"ba5a2c20c136f413cf797d4635214bccbf62797fd3afeb36ac939a7bcbda1456"],[[0,1,3,2,4],[[68,68,0],[181,112,1],[126,49,1],[261,66,1],[313,121,1]],"24a90be1b022987588276d029aab4fbd3214f39251975aadb883a3538757acec"],[[0,1,3,4,2],[[68,68,0],[181,112,1],[313,121,1],[261,66,1],[126,49,1]],"a2187c8f85392238b222a6c74c9e6803e32f795faf0f75abda25a5748858e1fe"],[[0,1,4,2,3],[[68,68,0],[181,112,1],[126,49,1],[313,121,1],[261,66,1]],"fa024f688833bf2c9e8cf825d0e4557d7ed0757ab4fb1f026f624efe92565a46"],[[0,1,4,3,2],[[68,68,0],[181,112,1],[313,121,1],[126,49,1],[261,66,1]],"89f34837fe79d61a252ebd308bcf75940d189e401b850bdbe6283fc7cd608d6b"],[[0,2,1,3,4],[[68,68,0],[261,66,1],[181,112,1],[126,49,1],[313,121,1]],"3160517f8567d6d1916cf8a32808109b2847b631a86e4345855e9d9208454775"],[[0,2,1,4,3],[[68,68,0],[261,66,1],[181,112,1],[313,121,1],[126,49,1]],"9637214127ae11eae72cfe68a92e58b761787ee73e794cd49e948fe7a1504a02"],[[0,2,3,1,4],[[68,68,0],[126,49,1],[181,112,1],[261,66,1],[313,121,1]],"8ca03b1da66a88686f27675bcf4db9bb3805355301b8f4279c39daf3b1e7ed3f"],[[0,2,3,4,1],[[68,68,0],[313,121,1],[181,112,1],[261,66,1],[126,49,1]],"4a77601aca5d1124314b69b9cf1b5df788888341f05892b8751496ae410e5d7c"],[[0,2,4,1,3],[[68,68,0],[126,49,1],[181,112,1],[313,121,1],[261,66,1]],"5cc85a244e7dae109842611c476205e6181c6e13dc18ba6e30b9448f1f9329bd"],[[0,2,4,3,1],[[68,68,0],[313,121,1],[181,112,1],[126,49,1],[261,66,1]],"2bd9359ebb3d53bdf3130be5a1298353e777a521681c88624291c3e74a9f2de2"],[[0,3,1,2,4],[[68,68,0],[261,66,1],[126,49,1],[181,112,1],[313,121,1]],"002ee232272c1546b27ac861418ddfe61a7369984b66fbaf5b1403514a0460ab"],[[0,3,1,4,2],[[68,68,0],[261,66,1],[313,121,1],[181,112,1],[126,49,1]],"0c4259e45ce9d0b84005bee1e1a49537e457666f7d5dc998a9f4cc474ba8529b"],[[0,3,2,1,4],[[68,68,0],[126,49,1],[261,66,1],[181,112,1],[313,121,1]],"4360267ab51048afa984f556cc774425cacc6b1dae7f44b343f7af039bd61fc3"],[[0,3,2,4,1],[[68,68,0],[313,121,1],[261,66,1],[181,112,1],[126,49,1]],"370aeb5eba3cf16a81539577ad69d3db93ac0ad81749eed4f0663413c594aefe"],[[0,3,4,1,2],[[68,68,0],[126,49,1],[313,121,1],[181,112,1],[261,66,1]],"1fad379ea9ba4ce2c1be48a3173ba0c6b48fafb4ab898436be5bd0ba0a0bc487"],[[0,3,4,2,1],[[68,68,0],[313,121,1],[126,49,1],[181,112,1],[261,66,1]],"0ebecb256011aeb52752c4bb7f5a945ef7c56005a1acabea3e83b3896a8813f8"],[[0,4,1,2,3],[[68,68,0],[261,66,1],[126,49,1],[313,121,1],[181,112,1]],"85894d901292c33302215a6c4b07a507998da5df79cd536ef74e688b4e63d74f"],[[0,4,1,3,2],[[68,68,0],[261,66,1],[313,121,1],[126,49,1],[181,112,1]],"fef921288a312f32f3d813ab708cc4604a89e7065821a4f3caf7a779fd15a163"],[[0,4,2,1,3],[[68,68,0],[126,49,1],[261,66,1],[313,121,1],[181,112,1]],"04a31c6ab5370f223e0074e08d9833e6692eb5d837593bcd334c5c04b4bc436c"],[[0,4,2,3,1],[[68,68,0],[313,121,1],[261,66,1],[126,49,1],[181,112,1]],"66afeb7a818f75af0c8347dd7ba94c2f98539d93ee995178a26a61c20b760086"],[[0,4,3,1,2],[[68,68,0],[126,49,1],[313,121,1],[261,66,1],[181,112,1]],"2c7a05f71e412276881882bf3ea4d14254ff653ef254ce1df0c2c1f7bcda2b1e"],[[0,4,3,2,1],[[68,68,0],[313,121,1],[126,49,1],[261,66,1],[181,112,1]],"ec1a3479501a36e4760db3a30ab7ad2ca652e2cf752d1ed0584c13394d04344a"]];
+const el=id=>document.getElementById(id);
+const positions=[[68,67],[181,112],[261,66],[126,49],[313,121]];
+const which=el('which');
+let step=1;
+const pad=n=>String(n).padStart(2,'0');
+data.forEach(([digits],i)=>which.add(new Option('排列 '+pad(i+1)+' · '+digits.join(' '),i)));
+function plot(node,digits,active,points){
+ const ns='http://www.w3.org/2000/svg';
+ node.replaceChildren();
+ function draw(tag,attrs,text){
+   const a=document.createElementNS(ns,tag);
+   for(const [k,v] of Object.entries(attrs))a.setAttribute(k,v);
+   if(text!==undefined)a.textContent=text;
+   node.append(a);
+ }
+ for(const [i,digit] of digits.entries()){
+   const [x,y]=positions[i];
+   if(active&&digit<step)continue;
+   if(active&&step>0)draw('rect',{x:x-10,y:y-10,width:20,height:20,rx:2,fill:'#1e453a'});
+   else draw('text',{x,y:y+7,'font-size':21},digit);
+ }
+ if(active&&el('reveal').checked){
+   const [cx,cy]=points[step];
+   draw('circle',{cx,cy,r:17,stroke:'#c66511','stroke-width':2.2,fill:'none'});
+   draw('circle',{cx,cy,r:2.5,fill:'#ef9a35'});
+ }
+}
+function render(){
+ const i=Number(which.value),[digits,points,first]=data[i];
+ el('index').textContent='排列 '+pad(i+1)+' / 24';
+ el('hash').textContent=first.slice(0,15)+'…';
+ el('phase').textContent=step?'移除 '+step+' 项后':'第一次点击前';
+ el('point').textContent=el('reveal').checked?'('+points[step].slice(0,2).join(', ')+')':'坐标已隐藏';
+ el('suffix').textContent=step===1?'24 组遮盖画面相同':step?'剩余 '+(5-step)+' 个遮罩':'五个数字均可见';
+ plot(el('before'),digits,false,points);plot(el('after'),digits,true,points);
+ el('steps').replaceChildren();
+ points.forEach(([x,y,h],j)=>{
+  const b=document.createElement('button');
+  b.textContent='点击 '+j;
+  const t=document.createElement('span');
+  t.textContent=h?'已遮盖':'可见';
+  b.append(t);b.setAttribute('aria-pressed',j===step);
+  b.onclick=()=>{step=j;render();el('steps').children[j].focus({preventScroll:true})};
+  el('steps').append(b)
+ });
+ el('explain').textContent=step===0?'所有排列中 0 的位置相同，第一次点击后，剩余四个数字同时被遮住。':
+ step===1?'四个位置各被正确选中 6 次。切换排列时，留意初始数字 1 的位置。':
+ '第 '+(step+1)+' 步仍按最初数字 '+step+' 的位置点击。'+(step===4?'本次记录中的 5 次点击均已核验。':'每次都要核对其余遮罩。');
+}
+function cycle(n){which.value=String((Number(which.value)+n+24)%24);render()}
+function capacity(){
+ const b=Number(el('bits').value),states=2**b,solved=Math.min(states,data.length);
+ el('limit').textContent=b+' 位 · '+solved+' / '+data.length;
+ el('bits').setAttribute('aria-valuetext',b+' 位');
+ el('slots').replaceChildren();
+ for(let i=0;i<data.length;i++){
+  const slot=document.createElement('i');
+  if(i<solved)slot.className='on';
+  el('slots').append(slot);
+ }
+ el('theory').textContent='均匀随机排列且没有额外线索时，'+b+' 位可区分 '+states+' 个状态，完整答对的理论上限为 '+Number((100*solved/data.length).toFixed(2))+'%。绿色代表最多能区分的排列数量。此处为推导值。';
+}
+el('bits').oninput=capacity;capacity();
+which.onchange=render;el('back').onclick=()=>cycle(-1);el('next').onclick=()=>cycle(1);
+el('change').onclick=()=>{
+ const start=Number(which.value);
+ const desired=1+data[start][0].indexOf(1)%4;
+ let n=1;
+ while(n<24&&data[(start+n)%24][0].indexOf(1)!==desired)n++;
+ step=1;cycle(n);
+};
+el('reveal').onchange=render;
+render();
+</script></body></html>

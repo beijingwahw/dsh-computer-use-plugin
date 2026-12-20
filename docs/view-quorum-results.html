@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定位实验 · 多一次观察，选哪个点？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#122c31;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}main{width:min(960px,94%);margin:auto;padding:46px 0 56px}h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:.35em 0 .25em}h2{font-size:20px;font-weight:650;margin:28px 0 12px}p{margin:8px 0}header p,small,footer{color:#476269}header{padding-bottom:22px;border-bottom:1px solid #aabcb5}.top{font-weight:700;letter-spacing:.12em;font-size:12px;color:#076c63}nav{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 12px}button{font:inherit;color:inherit;border-radius:9px;padding:9px 14px;border:1px solid #b8c8c3;cursor:pointer;background:transparent}button[aria-pressed=true]{background:#0a514e;color:white;border-color:#0a514e}button:hover{border-color:#054645}input{accent-color:#00736b;width:min(320px,100%)}label{font-weight:600;display:flex;align-items:center;gap:16px;flex-wrap:wrap}output{background:#d7eee6;padding:2px 10px;border-radius:6px;color:#07524c;min-width:64px;text-align:center}.panel{background:#fff;border:1px solid #d7dfd9;padding:clamp(13px,3vw,26px);border-radius:14px;margin:17px 0}.cell{padding:10px 0;border-bottom:1px solid #eff1ec;display:grid;grid-template-columns:110px 1fr 82px;align-items:center;gap:10px;font-variant-numeric:tabular-nums}.line{height:21px;position:relative;background:#fafbf8;border-radius:2px}.bar{position:absolute;top:2px;height:17px;background:#048678;border-radius:3px}.zero{height:25px;top:-2px;position:absolute;border-left:1px solid #76938d}.neg{background:#c15432}.num{text-align:right;font-weight:650}.lead{font-size:18px;margin:16px 0 6px}.scroll{overflow:auto}table{width:100%;min-width:522px;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:10px 7px;text-align:right;border-bottom:1px solid #e7ebe7;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{font-size:13px;color:#476269}tr:nth-child(5) td{font-weight:650}footer{font-size:14px;padding-top:18px}a{color:#035e56}strong{color:#105953}@media(max-width:580px){.cell{grid-template-columns:84px 1fr 63px;font-size:14px}nav button{font-size:14px;padding:8px}main{padding-top:25px}}
+</style>
+<main>
+<header><div class="top">COMPUTER USE　 /　 视觉定位研究　·　2026.12.15</div>
+<h1>多一次观察，选哪个点？</h1>
+<p>比较四种预设策略和两种事后探索（*）。拖动滑块，观察错点代价上升后，更多正确落点能否抵消错误。</p></header>
+<nav id="tabs" aria-label="实验分组"></nav>
+<p id="scope"></p>
+<section class="panel">
+<label for="cost">错点代价 <input type="range" min="0" max="6" value="1" step=".1" id="cost"><output id="price" for="cost"></output></label>
+<p><small>每个命中得 1 分，未给坐标得 0 分。错点包括目标缺失时仍给出的坐标。</small></p>
+<h2>平均每 100 条请求的净得分</h2>
+<div id="bars"></div><div id="delta" class="lead" aria-live="polite"></div>
+<small>分数越高越好。正负均以竖线为零点，柱长按当前分组自动缩放。</small>
+</section>
+<section class="panel"><h2 id="title" style="margin-top:0">逐项计数</h2>
+<div class="scroll"><table><thead><tr><th>策略</th><th>命中</th><th>框外或未完成</th><th>缺失误报</th><th>未给点</th><th>模型请求</th></tr></thead><tbody id="counts"></tbody></table></div>
+<p id="interval"></p>
+</section>
+<p>严格双视图只保留原图与裁图一致的点。偏移全屏与局部放大只确认原候选。双候选按间距选视图，允许改选附近的裁图候选。</p>
+<p><strong>* 事后探索</strong>　偏移双选优先保留偏移全屏已确认的点，可在同一次请求中确认第二个候选。追加放大在偏移全屏仍有近距离分歧时再问一次，最多四次，仅供模拟。两种探索都用过本批结果。</p>
+<footer>数据仅来自本次记录。静态命中与网页终局奖励分开计算。滑块用于探索代价，不能预测真实业务风险。<a href="view-quorum-2026-12-15.md">实验说明</a>　<a href="../bench/evidence/view-quorum-2026-12-15/results.json">数据</a></footer>
+</main>
+<script>
+const data={"osg":{"all":{"context":{"abstained":128,"calls":1332,"correct":285,"evidence":{"context-agreement":72,"disagreement":137,"refused":7,"two-views":348},"false_point":38,"hit":269,"miss":113,"n":564,"utility":118,"withheld":16},"focus":{"abstained":163,"calls":1332,"correct":273,"evidence":{"disagreement":175,"focus-agreement":34,"refused":7,"two-views":348},"false_point":35,"hit":254,"miss":93,"n":564,"utility":126,"withheld":19},"quorum":{"abstained":116,"calls":1332,"correct":299,"evidence":{"context-agreement":12,"crop-focus-agreement":47,"disagreement":124,"focus-agreement":26,"refused":7,"two-views":348},"false_point":39,"hit":284,"miss":110,"n":564,"utility":135,"withheld":15},"strict":{"abstained":193,"calls":1123,"correct":260,"evidence":{"disagreement":209,"refused":7,"two-views":348},"false_point":31,"hit":237,"miss":80,"n":564,"utility":126,"withheld":23},"extended":{"abstained":91,"calls":1420,"correct":306,"evidence":{"context-agreement":72,"crop-focus-agreement":32,"disagreement":97,"focus-agreement":8,"refused":7,"two-views":348},"false_point":41,"hit":293,"miss":126,"n":564,"utility":126,"withheld":13},"offset":{"abstained":106,"calls":1332,"correct":298,"evidence":{"context-agreement":72,"crop-context-agreement":23,"disagreement":114,"refused":7,"two-views":348},"false_point":39,"hit":283,"miss":121,"n":564,"utility":123,"withheld":15}},"versus_context":{"bootstrap95_per_100":[-0.533,6.679],"clusters":251,"transitions":{"abstained to hit":24,"abstained to miss":13,"false_point to withheld":2,"hit to abstained":15,"hit to miss":1,"miss to abstained":10,"miss to hit":7,"withheld to false_point":3},"unit_cost_net_per_100":3.014},"interval":[-0.862,2.658]},"spot":{"all":{"context":{"abstained":162,"calls":1017,"correct":163,"evidence":{"context-agreement":177,"disagreement":162},"false_point":0,"hit":163,"miss":14,"n":339,"utility":149,"withheld":0},"focus":{"abstained":215,"calls":1017,"correct":113,"evidence":{"disagreement":215,"focus-agreement":124},"false_point":0,"hit":113,"miss":11,"n":339,"utility":102,"withheld":0},"quorum":{"abstained":158,"calls":1017,"correct":158,"evidence":{"context-agreement":43,"crop-focus-agreement":62,"disagreement":158,"focus-agreement":76},"false_point":0,"hit":158,"miss":23,"n":339,"utility":135,"withheld":0},"strict":{"abstained":339,"calls":678,"correct":0,"evidence":{"disagreement":339},"false_point":0,"hit":0,"miss":0,"n":339,"utility":0,"withheld":0},"extended":{"abstained":103,"calls":1129,"correct":214,"evidence":{"context-agreement":177,"crop-focus-agreement":32,"disagreement":103,"focus-agreement":27},"false_point":0,"hit":214,"miss":22,"n":339,"utility":192,"withheld":0},"offset":{"abstained":135,"calls":1017,"correct":186,"evidence":{"context-agreement":177,"crop-context-agreement":27,"disagreement":135},"false_point":0,"hit":186,"miss":18,"n":339,"utility":168,"withheld":0}},"versus_context":{"bootstrap95_per_100":[-10.979,2.695],"clusters":274,"transitions":{"abstained to hit":51,"abstained to miss":8,"hit to abstained":53,"hit to miss":4,"miss to abstained":2,"miss to hit":1},"unit_cost_net_per_100":-4.13},"interval":[2.817,8.669]},"web":{"all":{"context":{"abstained":10,"calls":296,"correct":109,"evidence":{"context-agreement":6,"disagreement":13,"refused":19,"two-views":102},"false_point":18,"hit":87,"miss":3,"n":140,"utility":66,"withheld":22},"focus":{"abstained":10,"calls":296,"correct":113,"evidence":{"disagreement":22,"focus-agreement":2,"refused":14,"two-views":102},"false_point":14,"hit":87,"miss":3,"n":140,"utility":70,"withheld":26},"quorum":{"abstained":9,"calls":296,"correct":111,"evidence":{"context-agreement":3,"crop-focus-agreement":2,"disagreement":15,"focus-agreement":1,"refused":17,"two-views":102},"false_point":17,"hit":88,"miss":3,"n":140,"utility":68,"withheld":23},"strict":{"abstained":12,"calls":272,"correct":111,"evidence":{"disagreement":24,"refused":14,"two-views":102},"false_point":14,"hit":85,"miss":3,"n":140,"utility":68,"withheld":26},"extended":{"abstained":7,"calls":305,"correct":112,"evidence":{"context-agreement":6,"crop-focus-agreement":2,"disagreement":10,"focus-agreement":1,"refused":19,"two-views":102},"false_point":18,"hit":90,"miss":3,"n":140,"utility":69,"withheld":22},"offset":{"abstained":7,"calls":296,"correct":112,"evidence":{"context-agreement":6,"crop-context-agreement":3,"disagreement":10,"refused":19,"two-views":102},"false_point":18,"hit":90,"miss":3,"n":140,"utility":69,"withheld":22}},"versus_context":{"bootstrap95_per_100":[-1.429,4.286],"clusters":20,"transitions":{"abstained to hit":3,"false_point to withheld":1,"hit to abstained":2},"unit_cost_net_per_100":1.429},"interval":[0,4.286]}};
+const labels={strict:'严格双视图',context:'偏移全屏',focus:'局部放大',quorum:'双候选',offset:'偏移双选*',extended:'追加放大*'};
+const tabs=[['OSWorld-G',data.osg,'全量 564 条原始指令，含 54 个应拒答的目标。此组用于选参数。'],['ScreenSpot-v2',data.spot,'仅含历史上两次预测分歧的 339 条，全部有目标。不能当作全量成绩。'],['MiniWoB++',data.web,'100 个原版任务和 40 个额外缺失对照。只在目标存在时向离线页面发出点击。']];
+const $=id=>document.getElementById(id);
+let active=0;
+const signed=n=>(n>0?'+':'')+n.toFixed(1);
+function render(){
+ const [name,group,scope]=tabs[active],c=Number($('cost').value);
+ $('scope').textContent=scope;$('price').textContent=c.toFixed(1)+' 倍';
+ const rows=Object.entries(labels).map(([k,label])=>{
+  const r=group.all[k],errors=(r.miss||0)+(r.false_point||0),v=100*(r.hit-c*errors)/r.n;
+  return {label,r,v,errors};
+ });
+ const low=Math.min(0,...rows.map(o=>o.v)),range=Math.max(0,...rows.map(o=>o.v))-low||1;
+ const zero=-low/range*100;
+ $('bars').innerHTML=rows.map(({label,v})=>'<div class="cell"><span>'+label+'</span><div class="line"><i class="zero" style="left:'+zero+'%"></i><span class="bar '+(v<0?'neg':'')+'" style="left:'+(zero+100*Math.min(v,0)/range)+'%;width:'+Math.abs(100*v/range)+'%"></span></div><span class="num">'+signed(v)+'</span></div>').join('');
+ $('counts').innerHTML=rows.map(({label,r})=>'<tr>'+[label,r.hit,r.miss||0,r.false_point||0,(r.abstained||0)+(r.withheld||0),r.calls].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ const diff=rows[3].v-rows[1].v, more=rows[4].v-rows[1].v;
+ $('delta').textContent='相对偏移全屏，每 100 条净得分变化　双候选 '+signed(diff)+' 分　·　偏移双选* '+signed(more)+' 分。';
+ const a=group.versus_context;
+ $('interval').textContent='错点代价为 1 倍时，按'+(active===2?'种子':'截图')+'分 '+a.clusters+' 组重采样。双候选差值的 95% 区间为 ['+a.bootstrap95_per_100.join(', ')+']，偏移双选* 为 ['+group.interval.join(', ')+']。区间仅描述本批样本。';
+ Array.from($('tabs').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+}
+tabs.forEach(([name],i)=>{const b=document.createElement('button'); b.textContent=name;b.onclick=()=>{active=i;render()};$('tabs').append(b)});
+$('cost').oninput=render;render();
+</script></html>

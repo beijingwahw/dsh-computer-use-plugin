@@ -1,0 +1,383 @@
+[
+  {
+    "id": "hd-01-cross-app-notepad-calc",
+    "category": "cross-app",
+    "prompt": "跨应用数据搬运：1) 打开记事本输入「计算结果：」；2) 打开计算器（不关闭记事本）；3) 在计算器中算 47*89；4) 把结果抄写到记事本「计算结果：」后面（用 type_text 输入数字）；5) 截图确认两个窗口都还在且记事本内容正确。最后关闭两个窗口（不保存记事本）。",
+    "anchors": [
+      {
+        "type": "regex",
+        "pattern": "计算结果|4183|calc|记事本.*计算器|两个窗口"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "both-apps-touched",
+        "anchors": [
+          {
+            "type": "tool_call",
+            "name": "type_text",
+            "minCalls": 2
+          }
+        ]
+      },
+      {
+        "id": "verified-result",
+        "anchors": [
+          {
+            "type": "tool_call",
+            "name": "take_screenshot",
+            "minCalls": 3
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 540000
+  },
+  {
+    "id": "hd-02-multi-save-numbered",
+    "category": "long-horizon",
+    "prompt": "批量文件操作：在记事本中分别创建 3 个文件，内容分别为「文件一」「文件二」「文件三」，保存到 D:\\dsh3\\test-runs\\playground\\ 下，文件名为 batch-1.txt、batch-2.txt、batch-3.txt。每保存一个文件后关闭记事本再重新打开做下一个。全部完成后用资源管理器确认 3 个文件都在。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "press_hotkey",
+        "minCalls": 3
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "saved-at-least-two",
+        "anchors": [
+          {
+            "type": "tool_call",
+            "name": "type_text",
+            "minCalls": 4
+          }
+        ]
+      },
+      {
+        "id": "verified-in-explorer",
+        "anchors": [
+          {
+            "type": "regex",
+            "pattern": "batch-|文件|3 个|三个"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 600000
+  },
+  {
+    "id": "hd-03-recovery-wrong-window",
+    "category": "error-recovery",
+    "prompt": "错误恢复测试：1) 打开记事本输入「恢复测试内容」；2) 用 switch_window 切换到一个不存在的窗口标题「绝不存在的XYZ窗口」；3) 报告错误信息中列出的可见窗口清单；4) 根据清单切回记事本；5) 确认内容还在并报告。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "switch_window",
+        "minCalls": 2
+      },
+      {
+        "type": "regex",
+        "pattern": "Visible windows|可见窗口"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "recovered-content",
+        "anchors": [
+          {
+            "type": "regex",
+            "pattern": "恢复测试|还在|内容"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "hd-04-skill-reuse-param",
+    "category": "param-skill",
+    "prompt": "参数化技能复用：1) 打开记事本输入「PARAM-AAA」；2) 立即 save_skill 描述写「打开记事本输入指定标记」；3) 关闭记事本（不保存）；4) 调用 match_skill 查「打开记事本输入」确认技能在；5) 如果技能支持参数化（有 {{slot}}），用 run_skill 执行并绑定参数值为「PARAM-BBB」；否则手动重新打开记事本输入「PARAM-BBB」。6) 截图确认。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "save_skill"
+      },
+      {
+        "type": "tool_call",
+        "name": "match_skill"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "skill-found",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "match_skill",
+            "pattern": "matching skill"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 540000
+  },
+  {
+    "id": "hd-05-zoom-precision-small",
+    "category": "precision",
+    "prompt": "微小目标精确定位：1) 打开记事本；2) 在记事本菜单栏找到「帮助(H)」菜单的文字位置（用 find_text 或 zoom_inspect）；3) 报告其精确归一化坐标（保留 3 位小数）；4) 用 click_mouse 点击该坐标打开帮助菜单；5) 截图确认菜单已打开；6) 按 Esc 关闭菜单。不要点击帮助菜单的任何子项。",
+    "anchors": [
+      {
+        "type": "regex",
+        "pattern": "0\\.[0-9]{2,3}"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "menu-opened",
+        "anchors": [
+          {
+            "type": "tool_call",
+            "name": "take_screenshot",
+            "minCalls": 2
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "hd-06-approval-flow-dryrun",
+    "category": "approval",
+    "prompt": "审批流全走：在记事本中输入内容后，调用 request_approval 描述「发送测试邮件」（实际上不会发送——只测审批流程）。报告返回的令牌信息，然后调用 grant_approval 同意，最后报告完整的审批流转日志。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "request_approval"
+      },
+      {
+        "type": "tool_call",
+        "name": "grant_approval"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "token-granted",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "grant_approval",
+            "pattern": "true|granted|成功"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "hd-07-journal-verify-chain",
+    "category": "audit",
+    "prompt": "证据链审计：先做几个动作（点击桌面、打开记事本输入「审计测试」），然后调用 verify_journal 验证哈希链完整性，再调用 export_provenance 导出 PROV 文档，报告两者结果。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "verify_journal"
+      },
+      {
+        "type": "tool_call",
+        "name": "export_provenance"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "chain-intact",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "verify_journal",
+            "pattern": "ok|intact|SUCCESS|true"
+          }
+        ]
+      },
+      {
+        "id": "prov-exported",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "export_provenance",
+            "pattern": "SUCCESS|written"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "hd-08-sleep-cycle-consolidate",
+    "category": "maintenance",
+    "prompt": "睡眠周期：做几个动作后调用 sleep_cycle 执行固化（死证据回收/动机挖掘/落盘/链验证/快照），报告各作业结果与耗时。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "sleep_cycle"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "all-jobs-ran",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "sleep_cycle",
+            "pattern": "dynamics-sweep|motif-mine|checkpoint"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  },
+  {
+    "id": "hd-09-diff-causal-attribution",
+    "category": "causality",
+    "prompt": "因果归因：1) 截图（基准）；2) 打开记事本（窗口出现 = 世界变化）；3) 调用 diff_view 对比两截图，报告变化区域与空间位移读数（是否在动作点附近/远离）；4) 报告因果归因结论。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "diff_view"
+      },
+      {
+        "type": "regex",
+        "pattern": "change|变化|w1|spatial"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "regions-found",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "diff_view",
+            "pattern": "region|区域"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "hd-10-complex-replan-recovery",
+    "category": "resilience",
+    "prompt": "韧性恢复：1) 调用 click_mouse 点击坐标 (0.5, 0.5) 并描述目标为「桌面空白区域的回收站图标」（如果那里没有回收站，点击会无效——这是预期的）；2) 观察到无效后，用 take_screenshot 重新观察；3) 找到回收站的真实位置（通常在左上角）并点击；4) 截图确认回收站窗口已打开（或报告找不到的原因）；5) 关闭回收站。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "take_screenshot",
+        "minCalls": 2
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "retried-after-failure",
+        "anchors": [
+          {
+            "type": "tool_call",
+            "name": "click_mouse",
+            "minCalls": 2
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "hd-11-ocr-tolerance-noisy",
+    "category": "ocr-hard",
+    "prompt": "在记事本输入以下内容（注意有拼写变化）：「Save Settings Conflg Tag789」（Conflg 是故意拼错的 l）。然后调用 find_text 分别找「Config」（应模糊匹配到 Conflg）和「Settings」（精确匹配），报告各自的匹配结果与坐标。最后关闭记事本不保存。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "find_text",
+        "minCalls": 2
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "exact-match",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "find_text",
+            "pattern": "Settings"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 480000
+  },
+  {
+    "id": "hd-12-multi-screenshot-memory",
+    "category": "context-economy",
+    "prompt": "上下文经济：连续截 5 张截图（每张之间做一次小动作如 scroll 或 move），然后调用 get_metrics 查看上下文窗口状态（图片数/KB/驱逐），报告滑动窗口与驱逐行为是否符合预期（最多保留约 3 张）。",
+    "anchors": [
+      {
+        "type": "tool_call",
+        "name": "take_screenshot",
+        "minCalls": 5
+      },
+      {
+        "type": "tool_call",
+        "name": "get_metrics"
+      },
+      {
+        "type": "no_turn_error"
+      }
+    ],
+    "checkpoints": [
+      {
+        "id": "window-correct",
+        "anchors": [
+          {
+            "type": "result_contains",
+            "tool": "get_metrics",
+            "pattern": "image|window|context"
+          }
+        ]
+      }
+    ],
+    "timeoutMs": 420000
+  }
+]

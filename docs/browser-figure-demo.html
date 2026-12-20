@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>看图点选 · 相对位置实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(12px,3.5vh,40px) 16px;color:#162943;background:#f0f4f7;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:810px;margin:auto}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{font-weight:600;color:#314461;font-size:13px;letter-spacing:.06em}
+.badge{border:1px solid #bed2cf;background:#e2f2ea;color:#176347;padding:2px 10px;border-radius:16px;letter-spacing:0;font-weight:500}
+h1{margin:18px 0 4px;font-size:clamp(23px,4vw,36px);letter-spacing:-.02em;line-height:1.35}
+p{margin:0;color:#576a81}.card{margin:18px 0 12px;padding:20px 22px;border:1px solid #d5e0e9;border-radius:18px;background:#fff;box-shadow:0 7px 24px #1e39560a}
+.line{color:#5a6c83;font-size:14px}.line strong{color:#273c58;font-variant-numeric:tabular-nums}
+.track{height:4px;border-radius:5px;background:#e4eaf0;overflow:hidden;margin:12px 0 14px}#progress{height:100%;background:#25745e}
+#goal{margin:0;color:#102e4c;font-size:clamp(17px,2.6vw,24px);font-weight:600;user-select:all}
+svg{display:block;width:100%;max-height:275px;min-height:120px;background:#f5f8fb;border-radius:12px;margin:16px auto;isolation:isolate}
+svg>*{cursor:pointer}
+#output{min-height:26px;color:#415981}#output[data-ok=yes]{color:#176347}#output[data-ok=no]{color:#ac322c}
+footer{align-items:flex-start;padding:0 4px;color:#62738a;font-size:13px}
+footer b{white-space:nowrap;color:#334e67}#reading{font-variant-numeric:tabular-nums}
+@media(max-width:540px){.card{padding:16px 12px}footer{flex-direction:column;gap:3px}header{letter-spacing:0}svg{margin:12px 0}h1{margin-top:15px}p{font-size:14px}}
+</style>
+<main>
+  <header><span>COMPUTER USE　/　视觉实验</span><span class="badge">本地运行</span></header>
+  <h1>哪个红圆符合指令？</h1>
+  <p>以蓝色矩形为参照。前两轮画面相同，指令相反。后两轮会交换节点顺序和图形位置。</p>
+  <section class="card">
+    <div class="line"><strong id="round"></strong><span id="score"></span></div>
+    <div class="track"><div id="progress"></div></div>
+    <div id="goal"></div>
+    <svg viewBox="0 0 680 228"></svg>
+    <div id="output" aria-live="polite">点击图形，或把上方的完整指令交给插件预览。</div>
+  </section>
+  <footer><b id="reading">等待第一次点击</b><span>仅记录本页收到的事件。完成四轮后刷新可重置。</span></footer>
+</main>
+<script>
+const get=id=>document.getElementById(id),board=document.querySelector('svg');
+const rounds=[
+  ['点击唯一的蓝色矩形右侧的红色圆形。','R',0],
+  ['点击唯一的蓝色矩形左侧的红色圆形。','L',0],
+  ['Click the red circle to the right of the blue rectangle.','R',1],
+  ['Click the red circle to the left of the blue rectangle.','L',2]
+];
+const cards=[
+  ['L','circle',{cx:120,cy:110,r:51,fill:'red'}],['R','circle',{cx:560,cy:110,r:51,fill:'red'}],
+  ['A','rect',{x:281,y:70,width:118,height:81,fill:'blue'}],
+  ['D','circle',{cx:211,cy:175,r:19,fill:'navy'}],
+  ['E','rect',{x:438,y:31,width:47,height:31,fill:'red'}]
+];
+let index=0,points=0;
+window.trials=[];
+function render(){
+  const [goal,,layout]=rounds[index];
+  get('round').textContent='第 '+(index+1)+' 轮 / 4';
+  get('goal').textContent=goal;
+  get('progress').style.width=25*(index+1)+'%';
+  get('score').textContent='已答对 '+points+' 轮';
+  if(index===1)return;
+  board.replaceChildren();
+  const list=layout?cards.slice().reverse():cards;
+  for(const [name,kind,params] of list){
+    const shape=document.createElementNS(board.namespaceURI,kind);
+    const settings={...params};
+    if(layout===2){
+      if(name==='L'){settings.cx=96;settings.cy=148}
+      if(name==='R'){settings.cx=543;settings.cy=68}
+      if(name==='A'){settings.x=259;settings.width=134}
+    }
+    for(const [key,value] of Object.entries(settings))shape.setAttribute(key,value);
+    shape.addEventListener('click',e=>{
+      if(index>=4)return;
+      const ok=rounds[index][1]===name;
+      trials.push({round:index+1,ok,x:e.clientX,y:e.clientY,trusted:e.isTrusted});
+      if(ok)points++;
+      get('reading').textContent='上次落点 ('+e.clientX+', '+e.clientY+') · CSS 像素';
+      const out=get('output');
+      out.dataset.ok=ok?'yes':'no';
+      out.textContent='第 '+(index+1)+' 轮'+(ok?'选对了。':'选错了。')+'目标在矩形'+(rounds[index][1]==='R'?'右侧':'左侧')+'。';
+      index++;
+      if(index===4){
+        get('goal').textContent='实验完成，共答对 '+points+' / 4 轮';
+        get('score').textContent='刷新可重新开始';
+        for(const n of [...board.children])n.style.pointerEvents='none';
+      }else render();
+    });
+    board.appendChild(shape);
+  }
+}
+render();
+</script>
+</html>

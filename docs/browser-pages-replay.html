@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>跨页操作回放 · 本地验证记录</title>
+<style>
+:root{color-scheme:light;--ink:#193237;--muted:#526967;--green:#036f58;--line:#d5dfd9}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 "Microsoft YaHei",sans-serif;background:#f4f7f3;color:var(--ink)}
+main{width:min(92%,1040px);margin:4vh auto}
+header,footer,.controls,.meta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(23px,3.1vw,34px);margin:0}
+h2{font-size:20px;margin:0}
+small{font:13px Consolas,monospace;color:var(--muted)}
+p{color:var(--muted);margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;margin:24px 0}
+article{background:#fff;padding:clamp(14px,3vw,30px);border:1px solid var(--line);border-radius:16px}
+button{border:1px solid var(--line);border-radius:9px;padding:9px 13px;font:inherit;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{background:#075746;border-color:#075746;color:white}
+aside{display:grid;align-content:start;gap:8px}
+aside button{text-align:left;display:flex;gap:12px;align-items:center}
+aside button span{font:14px Consolas,monospace;opacity:.78}
+#rail{display:flex;gap:6px;margin:24px 0;flex-wrap:wrap}
+#rail button{flex:1;min-width:68px;font-size:14px;padding:12px 5px}
+#rail span{display:block;font:13px Consolas,monospace;margin-bottom:6px}
+#rail .earlier{background:#e0f2eb;border-color:#bfe5d7;color:#025947}
+#rail .stopped{border:2px solid #bd713c}
+.detail{border-left:4px solid var(--green);padding:12px 16px;background:#eff8f3;min-height:110px}
+.detail[data-bad=true]{background:#fff4e8;border-color:#b56328}
+.controls{margin:18px 0}
+.meta{padding-top:16px;border-top:1px solid var(--line);justify-content:start;color:var(--muted);font-size:14px}
+b{font-weight:600;color:var(--ink)}
+a{color:var(--green)}
+footer{font-size:13px;color:var(--muted)}
+@media(max-width:730px){.grid{grid-template-columns:1fr;gap:12px}aside{grid-template-columns:1fr 1fr}aside button{font-size:14px;padding:7px;gap:6px}}
+.catalog{margin:35px auto;padding-top:28px;border-top:1px solid var(--line)}
+.catalog h2{font-size:clamp(20px,3vw,25px);margin:5px 0}
+.scorebar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:23px 0;color:var(--muted);font-size:14px}
+.scorebar div{background:#fff;padding:12px 15px;border-radius:9px;border:1px solid var(--line)}
+.scorebar strong{font:600 24px/1.6 Consolas,monospace;color:var(--ink)}
+.scorebar div:first-child{background:#e0f2eb;color:#025947}
+#filters,.search{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.search{margin:14px 0;color:var(--muted);justify-content:space-between}
+.search input{background:white;border:1px solid #afc3ba;border-radius:7px;color:var(--ink);padding:9px 12px;font-size:15px;max-width:100%}
+.scrollbox{max-height:475px;overflow:auto;background:white;border:1px solid var(--line);border-radius:10px}
+.scrollbox table{border-collapse:separate;border-spacing:0;min-width:690px;width:100%;text-align:center;font-size:14px}
+.scrollbox th,.scrollbox td{border-bottom:1px solid #e6ece8;padding:9px}
+.scrollbox th{text-align:left;padding-left:18px;font:14px Consolas,monospace}
+.scrollbox thead th{background:#e6eeea;position:sticky;top:0;font:600 13px/1.5 "Microsoft YaHei",sans-serif;padding:9px 12px}
+.scrollbox thead th:not(:first-child){text-align:center}
+.scrollbox tr:last-child td,.scrollbox tr:last-child th{border:0}
+.scrollbox tbody tr:hover{background:#f7fbf5}
+.scrollbox td{color:var(--muted)}
+.scrollbox td.full{color:#075746;background:#effaf4}
+.scrollbox td.reward-only,.scrollbox td.receipt-only,.scrollbox td.no-event{color:#874818;background:#fff4e8}
+@media(max-width:730px){.scorebar{grid-template-columns:1fr 1fr;font-size:13px}.scorebar div{padding:8px}.scorebar strong{font-size:19px}#filters button{padding:7px 9px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><small>DSH / 2026.12.14</small><h1>跨页操作回放</h1></div><small>BUILD ddb455b244c6</small></header>
+<p>用方向键逐步查看实测回执。这里仅重放记录，不会执行页面操作。</p>
+<div class="grid">
+<aside id="cases" aria-label="选择场景"></aside>
+<article>
+<h2 id="title"></h2><p id="intro"></p>
+<div id="rail" aria-label="操作序列"></div>
+<section id="detail" class="detail" aria-live="polite"><b id="step"></b><p id="result"></p></section>
+<div class="controls"><button id="prev">← 上一步</button><small id="count"></small><button id="next">下一步 →</button></div>
+<div class="meta"><span>本次任务最终结果</span><b id="overall"></b><span id="timing"></span></div>
+</article>
+</div>
+<footer><span>回执来自打包版实测。停止原因由测试条件和事件记录解释。</span><a id="source">查看原始记录</a><a href="browser-pages-demo.html">试用交互表格</a></footer>
+<section class="catalog" aria-labelledby="catalog-heading">
+<small>MINIWOB++ 1.1.0 / BROWSER_GOAL</small>
+<h2 id="catalog-heading">128 个环境，哪些任务真正完成了？</h2>
+<p>相同种子 91673 下，前版完成 24 项，本版完成 26 项。新增的两项均为跨页任务。本版另两轮分别完成 25 项和 23 项。</p>
+<div class="scorebar" aria-label="384 次任务的结果">
+<div><strong>74 / 384</strong><br>回执成功且页面满分</div>
+<div><strong>303 / 384</strong><br>指令未绑定</div>
+<div><strong>5 / 384</strong><br>回执与奖励不一致</div>
+<div><strong>2 / 384</strong><br>其他无动作</div>
+</div>
+<div id="filters" aria-label="筛选任务"></div>
+<div class="search"><input type="search" placeholder="输入任务名，如 tab" aria-label="按任务名称检索" id="find"><span aria-live="polite" id="matches"></span></div>
+<div class="scrollbox" tabindex="0" aria-label="逐环境测试结果">
+<table>
+<thead><tr><th scope="col">环境名称</th><th scope="col">前版<br>91673</th><th scope="col">本版<br>91673</th><th scope="col">本版<br>91674</th><th scope="col">本版<br>91675</th></tr></thead>
+<tbody id="tasks"></tbody></table>
+</div>
+<p>本地加载发行包中的网页，原始指令直接送入同一浏览器执行入口。每轮每个环境仅运行一次，禁用模型调用。三轮成绩只反映这套配置的覆盖面。</p>
+<footer><a href="../bench/evidence/browser-pages-2026-12-14/catalog.jsonl">512 条原始记录</a><a href="browser-pages-2026-12-14.md">查看研究与方法</a></footer>
+</section>
+</main>
+<script id="dataset" type="application/json">[{"source": "demo", "case": "execute最大", "short": "跨页最大值", "title": "哪一行的观测次数最多？", "intro": "4 页共 12 条记录。第二页出现 96 次，仍要排除后两页的更大值或并列值。", "explain": "云湾为唯一最大值。读完末页后直接返回第二页，复核快照并点击查看。", "ms": 3476, "entries": [{"stage": "forward", "page": 1, "event": "observed", "verified": true}, {"stage": "forward", "page": 2, "event": "observed", "verified": true}, {"stage": "forward", "page": 3, "event": "observed", "verified": true}, {"stage": "back", "page": 4, "event": "observed", "verified": true}, {"stage": "open", "page": 2, "event": "observed", "verified": true}], "verified": false, "hit": true, "success": true}, {"source": "tables", "case": "global-tie", "short": "末页出现并列", "title": "90.00 与 90 是否相同？", "intro": "真实 DataTables 控件，17 行合成数据。第一页出现 90.00，末页出现 90。", "explain": "两个数字精确相等，无法确定唯一行。最后一次翻页已经发生，系统没有打开任一条记录。", "ms": 1730, "entries": [{"stage": "forward", "page": 1, "event": "observed", "verified": true}, {"stage": "forward", "page": 2, "event": "observed", "verified": true}, {"stage": "forward", "page": 3, "event": "observed", "verified": false}], "verified": false, "hit": false, "success": false}, {"source": "controls", "case": "changed", "short": "回程内容变化", "title": "结果名称相同，还能打开吗？", "intro": "在第一页发现指定名称，读完其余页面，返回时原行新增了文字。", "explain": "返回动作已经发生，记录快照不同。即使按钮文字相同也没有点击。", "ms": 1789, "entries": [{"stage": "type", "page": 0, "event": "observed", "verified": true}, {"stage": "search", "page": 0, "event": "observed", "verified": true}, {"stage": "forward", "page": 1, "event": "observed", "verified": true}, {"stage": "forward", "page": 2, "event": "observed", "verified": true}, {"stage": "back", "page": 3, "event": "observed", "verified": false}], "verified": false, "hit": false, "success": false}, {"source": "state", "case": "normal", "short": "双端写入成功", "title": "第五条结果是否真的被选中？", "intro": "前两页分别有两条和一条结果。系统在第三页定位第二行。", "explain": "只发出一次保存请求。数据库和独立导出文件均与计划一致。", "ms": 2162, "entries": [{"stage": "type", "page": 0, "event": "observed", "verified": true}, {"stage": "search", "page": 0, "event": "observed", "verified": true}, {"stage": "forward", "page": 1, "event": "observed", "verified": true}, {"stage": "forward", "page": 2, "event": "observed", "verified": true}, {"stage": "open", "page": 3, "event": "observed", "verified": true}], "verified": true, "hit": true, "success": true}, {"source": "state", "case": "db-only", "short": "单端写入失败", "title": "页面点击成功，业务是否成功？", "intro": "与上一个场景使用相同指令和页面，服务端只更新 SQLite。", "explain": "目标点击已观察到，但导出文件未更新。任务判为失败，没有自动重发。", "ms": 3848, "entries": [{"stage": "type", "page": 0, "event": "observed", "verified": true}, {"stage": "search", "page": 0, "event": "observed", "verified": true}, {"stage": "forward", "page": 1, "event": "observed", "verified": true}, {"stage": "forward", "page": 2, "event": "observed", "verified": true}, {"stage": "open", "page": 3, "event": "observed", "verified": true}], "verified": false, "hit": true, "success": false}, {"source": "controls", "case": "swap", "short": "输入后更换监听器", "title": "搜索按钮看起来没变", "intro": "输入事件更换了搜索按钮的监听器，名称和位置不变。", "explain": "已输入文字，监听器身份变化，搜索按钮未点击。", "ms": 445, "entries": [{"stage": "type", "page": 0, "event": "observed", "verified": false}], "verified": false, "hit": false, "success": false}]</script>
+<script>
+const by=id=>document.getElementById(id);
+const data=JSON.parse(by('dataset').textContent);
+const labels={type:'输入',search:'搜索',forward:'下一页',back:'返回',open:'点击'};
+const el=(kind,text)=>{const e=document.createElement(kind);e.textContent=text;return e};
+let current=0,pos=0;
+const tabs=data.map((d,i)=>{
+  const b=el('button',d.short);b.prepend(el('span',String(i+1).padStart(2,'0')));
+  b.onclick=()=>choose(i);by('cases').append(b);return b;
+});
+function choose(i){
+  current=i;
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  const d=data[i];
+  by('title').textContent=d.title;by('intro').textContent=d.intro;
+  by('source').href='../bench/evidence/browser-pages-2026-12-14/'+d.source+'.jsonl';
+  by('timing').textContent=d.ms+' ms';
+  by('overall').textContent=d.verified?'业务状态已验证':d.hit?d.success?'已观察到目标点击':'已点击，业务验证失败':'未点击目标';
+  draw(d.entries.length-1);
+}
+function draw(k){
+  const d=data[current],steps=d.entries;
+  if(k<0||k>=steps.length)return;
+  pos=k;
+  by('rail').replaceChildren(...steps.map((e,i)=>{
+    const b=el('button',labels[e.stage]);b.prepend(el('span',e.page?'P'+e.page:'—'));
+    if(i<pos)b.classList.add('earlier');
+    if(!e.verified)b.classList.add('stopped');
+    b.setAttribute('aria-pressed',pos===i);b.onclick=()=>draw(i);return b;
+  }));
+  const e=steps[k],end=k===steps.length-1;
+  by('step').textContent=(e.page?'第 '+e.page+' 页 · ':'')+labels[e.stage]+' · '+(e.verified?'事件已核对':'事件已发生，后续条件未通过');
+  by('detail').dataset.bad=end&&!d.success;
+  by('result').textContent=end?d.explain:e.stage==='type'?'已回读搜索词，复核搜索按钮及其监听器。':e.stage==='search'?'已取得第一页的稳定观测。':
+    '已核对第 '+steps[k+1].page+' 页，下一步可执行“'+labels[steps[k+1].stage]+'”。';
+  by('count').textContent=(pos+1)+' / '+steps.length;by('prev').disabled=!pos;by('next').disabled=end;
+}
+by('prev').onclick=()=>draw(pos-1);by('next').onclick=()=>draw(pos+1);
+addEventListener('keydown',e=>{if(e.target.closest('.catalog'))return;if(e.key==='ArrowLeft')draw(pos-1);if(e.key==='ArrowRight')draw(pos+1)});
+choose(0);
+</script>
+<script id="catalog" type="application/json">{"protocol":"Fixed browser_goal integration audit with unmodified utterances","environment_count":128,"verified_distribution_files":361,"registered_sha256":"8f50efbdc4bfcd4c1be0da83633089e2acb94e8fc1a76aaedc7e7af63b82edb9","asset_manifest_digest":"7c990349f47f41093166fffa66e8593f581ad6707a9194bba82ffce156be5cfa","matched_pairs":128,"by_run":{"previous-91673":{"unbound":103,"full":24,"receipt-only":1},"candidate-91673":{"unbound":101,"full":26,"receipt-only":1},"candidate-91674":{"unbound":101,"full":25,"reward-only":1,"receipt-only":1},"candidate-91675":{"unbound":101,"full":23,"no-event":2,"reward-only":1,"receipt-only":1}},"task_outcomes":{"ascending-numbers":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"bisect-angle":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"book-flight":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"book-flight-nodelay":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"buy-ticket":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"choose-date":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"choose-date-easy":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"choose-date-medium":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"choose-date-nodelay":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"choose-list":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"circle-center":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-button":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-button-sequence":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"no-event"},"click-checkboxes":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-checkboxes-large":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-checkboxes-soft":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-checkboxes-transfer":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-collapsible":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-collapsible-2":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-collapsible-2-nodelay":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-collapsible-nodelay":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-color":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-dialog":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-dialog-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-link":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-menu":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-menu-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-option":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-pie":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-pie-nodelay":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-scroll-list":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-shades":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-shape":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-tab":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-tab-2":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-tab-2-easy":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-tab-2-hard":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"click-tab-2-medium":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"reward-only","candidate-91675":"reward-only"},"click-test":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-test-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-test-transfer":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"click-widget":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"copy-paste":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"copy-paste-2":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"count-shape":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"count-sides":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"daily-calendar":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-box":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-circle":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-cube":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-items":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-items-grid":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-shapes":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-shapes-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-single-shape":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"drag-sort-numbers":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"draw-circle":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"draw-line":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-delete":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-forward":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-forward-nl":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-forward-nl-turk":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-important":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-nl-turk":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-noscroll":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-reply":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"email-inbox-star-reply":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"enter-date":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"enter-password":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"enter-text":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"enter-text-2":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"enter-text-dynamic":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"enter-time":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"find-greatest":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"find-midpoint":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"find-word":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"flight.AA":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"flight.Alaska":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"flight.Alaska-auto":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"focus-text":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"focus-text-2":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"form-sequence":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"form-sequence-2":{"previous-91673":"receipt-only","candidate-91673":"receipt-only","candidate-91674":"receipt-only","candidate-91675":"receipt-only"},"form-sequence-3":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"generate-number":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"grid-coordinate":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"guess-number":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"highlight-text":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"highlight-text-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"hot-cold":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"identify-shape":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"login-user":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"login-user-popup":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"multi-layouts":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"multi-orderings":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"navigate-tree":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"number-checkboxes":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"odd-or-even":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"order-food":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"phone-book":{"previous-91673":"unbound","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"read-table":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"read-table-2":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"resize-textarea":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"right-angle":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"scroll-text":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"scroll-text-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"search-engine":{"previous-91673":"unbound","candidate-91673":"full","candidate-91674":"full","candidate-91675":"full"},"sign-agreement":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"simple-algebra":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"simple-arithmetic":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"social-media":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"social-media-all":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"social-media-some":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"stock-market":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"terminal":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"text-editor":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"text-transform":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"tic-tac-toe":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"unicode-test":{"previous-91673":"full","candidate-91673":"full","candidate-91674":"full","candidate-91675":"no-event"},"use-autocomplete":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"use-autocomplete-nodelay":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"use-colorwheel":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"use-colorwheel-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"use-slider":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"use-slider-2":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"use-spinner":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"},"visual-addition":{"previous-91673":"unbound","candidate-91673":"unbound","candidate-91674":"unbound","candidate-91675":"unbound"}},"changed":["phone-book","search-engine"],"candidate_total":{"unbound":303,"full":74,"receipt-only":3,"reward-only":2,"no-event":2},"consistent_3_of_3":23}</script>
+<script>
+const results=JSON.parse(by('catalog').textContent);
+const grades={full:'通过',unbound:'未绑定','receipt-only':'仅插件成功','reward-only':'仅页面满分','no-event':'未发出动作'};
+const tests=Object.entries(results.task_outcomes).map(([name,v])=>({name,old:v['previous-91673'],now:[91673,91674,91675].map(s=>v['candidate-'+s])}));
+const filters=[
+  ['新增通过',r=>r.old!=='full'&&r.now[0]==='full'],
+  ['三轮均通过',r=>r.now.every(k=>k==='full')],
+  ['回执分歧',r=>r.now.some(k=>k.endsWith('-only'))],
+  ['其他无动作',r=>r.now.includes('no-event')],
+  ['三轮未绑定',r=>r.now.every(k=>k==='unbound')],
+  ['全部',()=>true]
+];
+let chosenFilter=0;
+const filterButtons=filters.map(([name,fn],i)=>{
+  const b=el('button',name+' '+tests.filter(fn).length);
+  b.onclick=()=>{chosenFilter=i;by('find').value='';renderTable()};
+  by('filters').append(b);return b;
+});
+function renderTable(){
+  const q=by('find').value.trim().toLowerCase();
+  filterButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===chosenFilter));
+  const selected=tests.filter(filters[chosenFilter][1]).filter(t=>t.name.toLowerCase().includes(q));
+  by('matches').textContent='显示 '+selected.length+' / '+tests.length+' 项';
+  by('tasks').replaceChildren(...selected.map(t=>{
+    const row=el('tr',''),th=el('th',t.name);th.scope='row';row.append(th);
+    for(const k of [t.old,...t.now]){
+      const td=el('td',grades[k]??k);td.className=k;row.append(td);
+    }
+    return row;
+  }));
+  by('tasks').closest('.scrollbox').scrollTop=0;
+}
+by('find').addEventListener('input',()=>{chosenFilter=filters.length-1;renderTable()});
+renderTable();
+</script>
+</body>
+</html>

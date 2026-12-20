@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';form-action 'none'">
+<title>两座城市 · 表单草稿实验</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#182d2a;background:#f5f5ef;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0}
+main{width:min(900px,92%);margin:clamp(20px,5vh,54px) auto}
+header,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid #c6d2c9;padding-bottom:14px;color:#345b52}
+header b{font:600 12px/1.6 ui-monospace,consolas,monospace;letter-spacing:.12em}
+header span{font-size:13px}
+small{font-size:13px;color:#4b665f}
+h1{font-size:clamp(24px,3.5vw,36px);letter-spacing:.015em;margin:22px 0 2px}
+p{margin:0 0 18px;color:#455b56}
+form{padding:24px 26px;background:white;border:1px solid #d6ded6;border-radius:15px;box-shadow:0 6px 24px #27403408}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+fieldset{margin:0 0 15px;padding:15px 20px 19px;min-width:0;border:1px solid #cadad3;border-radius:11px;background:#f6faf7}
+fieldset+fieldset{background:#fcf8ef;border-color:#e5d7bc}
+legend{font-weight:bold;color:#006553;padding:0 6px}
+fieldset+fieldset legend{color:#8d501d}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+input,textarea{font:inherit;display:block;width:100%;padding:7px 10px;border:1px solid #9caea3;border-radius:6px;background:white;color:inherit}
+textarea{resize:vertical;min-height:56px}
+:focus-visible{outline:3px solid #157360;outline-offset:2px}
+.bar{margin-top:15px}
+button{border:1px solid #91a59a;border-radius:7px;background:white;padding:7px 16px;color:#264d43;font:600 14px system-ui;cursor:pointer;white-space:nowrap}
+button:hover{background:#ecf3ef}
+aside{margin-top:18px;background:#143a34;border-radius:12px;color:#f0f8ed;padding:17px 24px}
+aside b{display:block;color:#a4dec6;font-size:13px;margin-bottom:6px}
+code{font:15px/1.7 ui-monospace,consolas,monospace;overflow-wrap:anywhere;user-select:all}
+footer{margin:14px 3px;color:#5a6d62;font-size:13px}
+@media(max-width:620px){
+  section{grid-template-columns:1fr;gap:0}
+  main{margin:16px auto}h1{margin-top:12px}
+  form,aside{padding:14px}
+  fieldset{padding:6px 12px 12px;margin-bottom:10px}
+  p,code{font-size:14px}p{margin-bottom:10px}
+  header b{letter-spacing:.025em}header span{font-size:12px}
+  footer{display:block}
+}
+</style>
+<main>
+<header><b>DSH / FORM LAB &nbsp; 01</b><span>本地示例 · 无网络请求</span></header>
+<h1>同一个字段，两座城市</h1>
+<p>两个分组都有“城市”。把下方指令交给插件，核对每个值是否落在正确的分组。</p>
+<form autocomplete="off">
+<section>
+<fieldset><legend>收货信息</legend><label for="shipping">城市</label><input id="shipping" name="shipping_city"></fieldset>
+<fieldset><legend>开票信息</legend><label for="billing">城市</label><input id="billing" name="billing_city"></fieldset>
+</section>
+<label for="notes">备注</label>
+<textarea id="notes" rows="2"></textarea>
+<div class="bar"><small>草稿只保留在此页。重置会清空三个字段。</small><button type="reset">重置草稿</button></div>
+</form>
+<aside><b>复制到插件的目标栏</b><code id="draft">从记录填写草稿，{"开票信息 &gt; 城市":"宁波","收货信息 &gt; 城市":"杭州","备注":"春季样本"}</code></aside>
+<footer>试试只指定“城市”。如果无法唯一定位，所有字段都应保持原样。</footer>
+</main>
+</html>

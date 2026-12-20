@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>跨面板操作实验 · DSH</title>
+<style>
+  *{box-sizing:border-box}
+  :root{font:16px/1.55 "Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;color:#162842;background:#f2f4f9;--blue:#284fc6;--line:#dce2ef}
+  body{max-width:1040px;margin:auto;padding:clamp(16px,4vw,48px)}
+  h1,h2,p{margin:0}
+  h1{font-size:clamp(23px,3vw,32px)}
+  h2{font-size:18px}
+  header,footer,.row{display:flex;gap:12px;align-items:center;justify-content:space-between}
+  header{margin-bottom:18px}
+  header span{font:600 12px Consolas,monospace;color:var(--blue);letter-spacing:.06em}
+  main{display:grid;gap:18px;grid-template-columns:1.14fr 1fr}
+  section,aside{padding:clamp(18px,2.5vw,28px);border:1px solid var(--line);border-radius:18px;background:white}
+  section{min-height:405px}
+  aside{color:white;background:#182e54;border-color:#182e54}
+  aside .row{padding-bottom:16px;border-bottom:1px solid #405477;margin-bottom:14px}
+  #goal{font-size:15px;color:#e6edff}
+  #count{font:600 14px Consolas,monospace;color:#93e3cd}
+  #empty,ol{font-size:14px;color:#b9caeb;margin:18px 0 0}
+  ol{list-style:none;counter-reset:step;padding:0;color:#ebf2ff}
+  li{padding:7px 0;border-top:1px solid #405477;counter-increment:step}
+  li:before{content:counter(step,decimal-leading-zero);color:#93e3cd;font:14px Consolas,monospace;margin-right:10px}
+  button,select{font:inherit;border-radius:9px;border:1px solid #bac6db;padding:8px 16px;color:#203455;background:white;cursor:pointer}
+  button:hover,select:hover{border-color:var(--blue)}
+  :focus-visible{outline:3px solid #c57c16;outline-offset:3px}
+  [role=tablist]{display:flex;border-bottom:1px solid var(--line);gap:20px;margin-bottom:16px}
+  [role=tab]{border:0;border-radius:0;border-bottom:3px solid transparent;font-weight:600;font-size:17px;padding:4px 8px 12px}
+  [role=tab]:hover{background:#f4f6ff}
+  [role=tab][aria-selected=true]{border-color:var(--blue);color:var(--blue)}
+  .hint,small,legend{font-size:13px;color:#596d89}
+  form .row,fieldset{padding:12px 0;border:0;border-bottom:1px solid var(--line);margin:0}
+  label{display:inline-flex;align-items:center;gap:9px;font-weight:600;cursor:pointer}
+  input{width:18px;height:18px;margin:0;accent-color:var(--blue);cursor:pointer}
+  fieldset{min-width:0;display:flex;gap:26px;padding-top:4px}
+  legend{padding:12px 0 2px}
+  form .row:last-child{border:0;padding:16px 0 0}
+  form button{background:var(--blue);color:white;border-color:var(--blue);font-weight:bold;min-width:114px}
+  form button:hover{background:#1d3eaa}
+  [role=status]{color:#285748;background:#e0f6ed;padding:5px 11px;border-radius:20px;font-size:14px}
+  #outside:empty{display:none}
+  footer{margin:16px 0 10px;flex-wrap:wrap}
+  footer,footer button,select{font-size:14px}
+  @media(max-width:740px){main{grid-template-columns:1fr}header span{display:none}footer label{flex-wrap:wrap}}
+</style>
+<header><h1>跨面板操作实验</h1><span>DSH &nbsp; / &nbsp; LOCAL ONLY</span></header>
+<main>
+  <section aria-label="偏好设置">
+    <div role="tablist" aria-label="设置分类">
+      <button id="general" role="tab" aria-controls="home" aria-selected="true">常规</button>
+      <button id="notifications" role="tab" aria-controls="prefs" aria-selected="false" tabindex="-1">通知</button>
+    </div>
+    <div id="home" role="tabpanel" aria-labelledby="general">
+      <p class="hint">此页也有“保存”。任务指定的表单位于“通知”标签页。</p>
+      <form>
+        <div class="row"><label><input id="other" type="checkbox" checked>摘要</label><small>常规设置</small></div>
+        <div class="row"><button type="button" id="decoy">保存</button><span role="status" id="otherStatus">尚未保存</span></div>
+      </form>
+    </div>
+    <div id="prefs" role="tabpanel" aria-labelledby="notifications" hidden></div>
+  </section>
+  <aside>
+    <div class="row"><h2>页面记录</h2><span id="count">0 次点击</span></div>
+    <p id="goal">在「通知」标签页中勾选「摘要」，取消勾选「广告」，选择单选项「每周」，然后点击「保存」按钮，然后确认状态「已保存」</p>
+    <p id="empty">预览时这里应保持为空。正常执行需要切换一次，改动两项，再保存一次。</p>
+    <ol id="events" aria-live="polite"></ol>
+  </aside>
+</main>
+<footer>
+  <label>测试情形
+    <select id="scenario">
+      <option value="normal">延迟 450 毫秒后加载</option>
+      <option value="drift">改动广告时重置安全提醒</option>
+      <option value="outside">只在面板外显示保存提示</option>
+      <option value="cross">单选组跨越面板</option>
+      <option value="missing">没有保存按钮</option>
+    </select>
+  </label>
+  <span id="outside" role="status"></span>
+  <button id="reset" type="button">重置实验</button>
+</footer>
+<p class="hint">可手动操作或绑定此页面运行插件。切换情形将重置页面。记录仅代表页面事件，保存仅在本页模拟，不会发送数据。</p>
+<template id="settings">
+  <form id="notificationForm">
+    <div class="row"><label><input id="digest" type="checkbox" checked>摘要</label><small>已有选择</small></div>
+    <div class="row"><label><input id="ads" type="checkbox" checked>广告</label><small>接收优惠信息</small></div>
+    <fieldset><legend>发送频率</legend>
+      <label><input id="daily" type="radio" name="period" checked>每天</label>
+      <label><input id="weekly" type="radio" name="period">每周</label>
+    </fieldset>
+    <div class="row"><label><input id="alerts" type="checkbox" checked>安全提醒</label><small>保持原状</small></div>
+    <div class="row"><button type="button" id="save">保存</button><span id="result" role="status">尚未保存</span></div>
+  </form>
+</template>
+<script>
+  const el = id => document.getElementById(id);
+  const tabs = [el('general'), el('notifications')];
+  const mode = () => el('scenario').value;
+  let timer, clicks;
+  function log(message) {
+    const item = document.createElement('li');
+    item.textContent = message;
+    el('events').append(item);
+    el('count').textContent = clicks + ' 次点击';
+    el('empty').hidden = true;
+  }
+  function mount() {
+    el('prefs').replaceChildren(el('settings').content.cloneNode(true));
+    if (mode() === 'missing') el('save').remove();
+    if (mode() === 'cross') {
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.id = 'peer';
+      radio.name = 'period';
+      radio.setAttribute('form', 'notificationForm');
+      radio.hidden = true;
+      el('home').append(radio);
+    }
+    log('通知表单加载完成');
+  }
+  function show(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      el(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (selected === tabs[1] && !el('prefs').hasChildNodes()) {
+      el('prefs').textContent = '正在加载通知设置…';
+      timer = setTimeout(mount, 450);
+    }
+  }
+  for (const [i,tab] of tabs.entries()) {
+    tab.addEventListener('click', () => {
+      clicks++;
+      show(tab);
+      log('切换到' + tab.textContent);
+    });
+    tab.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const other = tabs[event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1-i];
+      other.focus();
+      if (other !== tab) other.click();
+    });
+  }
+  document.querySelector('section').addEventListener('click', event => {
+    const target = event.target;
+    if (!target.matches('input,form button')) return;
+    clicks++;
+    if (target.closest('#home')) {
+      if (target.id === 'decoy') el('otherStatus').textContent = '已保存';
+      log('操作了常规设置');
+    } else if (target.id === 'save') {
+      const outside = mode() === 'outside';
+      el(outside ? 'outside' : 'result').textContent = '已保存';
+      log(outside ? '保存提示出现在面板外' : '点击通知页的保存按钮');
+    } else {
+      el('result').textContent = '尚未保存';
+      el('outside').textContent = '';
+      log(target.labels[0].innerText.trim() + (target.checked ? '已选中' : '已取消'));
+      if (target.id === 'ads' && mode() === 'drift') {
+        el('alerts').checked = false;
+        log('页面额外关闭了安全提醒');
+      }
+    }
+  });
+  function reset() {
+    clearTimeout(timer);
+    clicks = 0;
+    el('prefs').replaceChildren();
+    el('peer')?.remove();
+    el('other').checked = true;
+    el('otherStatus').textContent = '尚未保存';
+    el('outside').textContent = '';
+    el('events').replaceChildren();
+    el('count').textContent = '0 次点击';
+    el('empty').hidden = false;
+    show(tabs[0]);
+  }
+  el('scenario').addEventListener('change', reset);
+  el('reset').addEventListener('click', reset);
+  reset();
+</script>
+</html>

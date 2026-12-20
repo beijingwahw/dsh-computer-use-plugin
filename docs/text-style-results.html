@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一次误选，代价有多大？ · 选区实验室</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f5ef;--ink:#192845;--muted:#515e74;--blue:#293d94;--rule:#cfd2dc;--ok:#146b61;--bad:#b84332;--empty:#d6dbe7}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1060px,90%);margin:auto}
+header,footer,.line,.labels,.legend,.brand,.controls,.switch{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.line,.labels{justify-content:space-between}
+header,footer{padding:20px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.brand{font-weight:700;letter-spacing:.06em}
+.brand i{display:inline-block;width:24px;height:24px;background:var(--blue);border:6px solid var(--blue);box-shadow:inset 0 0 0 2px white}
+footer{border:0;border-top:1px solid var(--rule);margin-top:28px;color:var(--muted);padding-bottom:38px}
+a{color:var(--blue);text-underline-offset:4px}
+h1{font-size:clamp(28px,4.3vw,46px);line-height:1.24;margin:32px 0 9px;letter-spacing:.012em}
+p{margin:6px 0 15px;color:var(--muted)}
+select,button,input{font:inherit;accent-color:var(--blue)}
+select,button{color:var(--ink);border:1px solid #acb6ca;border-radius:6px;background:white;min-height:42px;padding:6px 12px}
+select{max-width:100%}
+button{cursor:pointer}
+button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+button:hover,select:hover{border-color:var(--blue)}
+:focus-visible{outline:3px solid #118582;outline-offset:4px}
+.controls{justify-content:space-between;align-items:end;margin:24px 0 18px}
+.switch{gap:7px}
+label,small,.note,.legend{font-size:14px;color:var(--muted)}
+label{display:block}
+label select{display:block;margin-top:5px;font-weight:600;color:var(--ink);font-size:16px}
+.card{border-radius:10px;border:1px solid #dfe2eb;background:#fff;padding:26px 30px}
+.labels{font-size:16px;font-weight:650;gap:5px}
+.labels b{font-size:22px;font-weight:700}
+.strip{height:27px;overflow:hidden;background:var(--empty);border-radius:4px;display:flex;margin:8px 0 6px}
+.yes{background:var(--ok)}.no{background:repeating-linear-gradient(-45deg,#a73f2c 0,#a73f2c 4px,#bf553e 4px,#bf553e 7px)}
+.legend{gap:21px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:17px;border-bottom:1px solid var(--rule)}
+.metrics strong{display:block;font-size:clamp(22px,3vw,31px);font-weight:650;line-height:1.32;color:var(--blue)}
+.metrics small{display:block}
+.group{margin-top:18px}
+.grid{display:grid;gap:25px;grid-template-columns:1.85fr 1fr;align-items:start}
+aside{padding:22px;background:#202f62;color:white;border-radius:10px}
+aside p,aside small,aside label{color:#e2e6ff}
+aside output{color:#ffc8a6;font-size:29px}
+input{display:block;max-width:100%;width:100%;margin:15px 0 4px;accent-color:#ffb795}
+h2{font-size:18px;margin:0 0 6px}
+#benefit{font-size:31px;line-height:1.4;color:#ffc8a6;font-weight:650}
+#summary{font-size:14px;line-height:1.8}
+#pair{margin:18px 0 0;padding-top:15px;border-top:1px solid var(--rule)}
+.note{margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:14px}.controls{gap:12px}.card{padding:20px}aside{padding:20px}}
+@media(max-width:520px){body{font-size:15px}header{padding:15px 0;gap:6px;font-size:13px}.brand{gap:8px}header a{font-size:13px}.controls,.switch{align-items:stretch}.switch{width:100%}button{font-size:14px;flex:1;padding:4px 5px}label,select{width:100%}.metrics{gap:8px}.metrics strong{font-size:20px}.metrics small{font-size:12px}.card{padding:16px}.legend{gap:10px;font-size:13px}.strip{height:22px}.labels{font-size:14px}.labels b{font-size:19px}.note{font-size:13px}footer{gap:8px}h1{margin-top:22px}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand"><i></i>DSH　选区实验室</span><a href="text-style-demo.html">试选同名词 ↗</a></header>
+<h1>一次误选，代价有多大？</h1>
+<p>把一次命中记为 +1，放弃记为 0。拖动滑块，看看什么时候值得少给一些坐标。</p>
+<div class="controls">
+<div class="switch"><button id="risk" aria-pressed="true">主动放弃实验</button><button id="versions" aria-pressed="false">新旧版本对照</button></div>
+<label id="dataset-label" hidden>文档批次<select id="dataset"></select></label>
+<label id="target-label" hidden>目标类型<select id="target"></select></label>
+<span id="tag">第三批　/　256 张图 · 2,560 条指令</span>
+</div>
+<div class="grid">
+<section class="card" aria-label="端点命中情况">
+<div class="metrics">
+<div><small>命中率变化</small><strong id="rate"></strong><small>个百分点</small></div>
+<div><small>误定位变化</small><strong id="mistakes"></strong><small>条指令</small></div>
+<div><small>放弃变化</small><strong id="skip"></strong><small>条指令</small></div>
+</div>
+<div id="plot"></div>
+<div id="pair" class="note"></div>
+</section>
+<aside>
+<h2>误选代价</h2>
+<label for="cost">一次误选抵消 <output for="cost" id="factor">4</output> 次命中</label>
+<input id="cost" type="range" min="1" max="10" step="1" value="4">
+<div class="line"><small>1 次</small><small>10 次</small></div>
+<hr style="border:0;border-top:1px solid #596895;margin:20px 0">
+<div id="decision" aria-live="polite">
+<small>第二行相对第一行的净收益</small>
+<div id="benefit"></div>
+<div id="summary"></div>
+</div>
+</aside>
+</div>
+<div class="note" id="detail"></div>
+<footer><span>DragOn 公开数据　/　双端定位 · 离线复算</span><a href="text-style-2026-12-15.md">阅读方法与限制 ↗</a></footer>
+</main>
+<script>
+const data=[[[2560,1205,1627,291,380,441,19],[268,111,227,15,10,118,2],[373,135,219,59,91,84,0],[391,248,300,36,33,52,0],[148,46,93,13,28,47,0],[305,129,170,46,71,41,0],[241,123,163,20,33,40,0],[340,174,200,47,47,37,11],[26,9,15,6,10,6,0],[87,18,24,1,10,11,5],[381,212,216,48,47,5,1]],[[2560,1154,1491,291,339,388,51],[276,126,193,14,4,87,20],[372,116,236,63,71,120,0],[412,249,304,36,27,56,1],[134,41,75,12,28,34,0],[321,120,160,55,84,40,0],[231,98,122,24,36,24,0],[325,168,163,42,36,14,19],[29,11,17,9,11,6,0],[91,15,13,6,6,4,6],[369,210,208,30,36,3,5]],[[2560,1154,1594,291,368,453,13],[276,126,222,14,7,99,3],[372,116,236,63,71,120,0],[412,249,308,36,29,59,0],[134,41,78,12,29,37,0],[321,120,170,55,87,50,0],[231,98,133,24,41,35,0],[325,168,199,42,48,36,5],[29,11,17,9,11,6,0],[91,15,19,6,9,8,4],[369,210,212,30,36,3,1]],[[250,135,179,23,35,46,2],[25,12,22,1,1,10,0],[25,15,20,2,3,5,0],[25,17,24,1,0,7,0],[25,13,18,3,6,5,0],[25,12,17,5,6,5,0],[25,16,18,0,3,2,0],[25,16,16,4,5,0,0],[25,14,20,1,2,6,0],[25,5,8,2,4,5,2],[25,15,16,4,5,1,0]],[[250,135,181,21,32,48,2],[25,12,22,1,1,10,0],[25,16,21,1,2,5,0],[25,17,24,1,0,7,0],[25,12,17,3,6,5,0],[25,12,17,5,6,5,0],[25,16,19,0,2,3,0],[25,15,15,4,5,0,0],[25,15,21,0,1,6,0],[25,5,9,2,4,6,2],[25,15,16,4,5,1,0]],[[2560,1180,1618,306,361,454,16],[266,114,217,12,9,106,3],[378,132,233,74,75,101,0],[367,207,263,43,28,56,0],[134,42,80,18,37,38,0],[306,148,199,34,50,51,0],[239,108,160,17,33,52,0],[354,190,212,46,55,32,10],[28,9,14,8,13,5,0],[96,15,19,2,7,7,3],[392,215,221,52,54,6,0]]];
+const policies={"1":{"abstain":616,"correct":1612,"wrong":332},"2":{"abstain":739,"correct":1530,"wrong":291},"3":{"abstain":1054,"correct":1297,"wrong":209},"4":{"abstain":1349,"correct":1065,"wrong":146},"5":{"abstain":1584,"correct":870,"wrong":106},"6":{"abstain":1589,"correct":867,"wrong":104},"7":{"abstain":1589,"correct":867,"wrong":104},"8":{"abstain":1779,"correct":708,"wrong":73},"9":{"abstain":2326,"correct":226,"wrong":8},"10":{"abstain":2326,"correct":226,"wrong":8},"all":{"abstain":581,"correct":1618,"wrong":361}};
+const el=id=>document.getElementById(id);
+const num=n=>n.toLocaleString('zh-CN');
+const signed=n=>(n>0?'+':n<0?'−':'')+num(Math.abs(n));
+const labels=['第二批 · 最终版首测','第一批 · 中间版首测','第一批 · 最终版复测','公开验证集 · 工具截图','公开验证集 · 原始图片','第三批 · 最终版首测'];
+const types=['所有类型','标题','词内字符','短语','多句','单句','段落','实体名称','多段','样式文本','单词'];
+for(const [id,opts]of [['dataset',labels],['target',types]]){
+  opts.forEach((s,i)=>el(id).add(new Option(s,i)));
+  el(id).onchange=draw;
+}
+let risk=true;
+el('risk').onclick=()=>{risk=true;draw()};
+el('versions').onclick=()=>{risk=false;draw()};
+el('cost').oninput=draw;
+function bars(title,n,h,w){
+ const a=n-h-w,p=h+w?(100*h/(h+w)).toFixed(1)+'%':'—';
+ return '<div class="group"><div class="labels"><span>'+title+'</span><b>'+(100*h/n).toFixed(1)+'%</b></div>'+
+ '<div aria-hidden="true" class="strip"><div class="yes" style="width:'+100*h/n+'%"></div><div class="no" style="width:'+100*w/n+'%"></div></div>'+
+ '<div class="legend"><span><i class="yes"></i>命中 '+num(h)+'</span><span><i class="no"></i>误定位 '+num(w)+'</span><span><i style="background:var(--empty)"></i>放弃 '+num(a)+'</span></div>'+
+ '<div class="note" style="margin-top:3px">给出坐标后的正确比例　'+p+'</div></div>';
+}
+function draw(){
+ const cost=Number(el('cost').value),j=+el('dataset').value;
+ el('risk').setAttribute('aria-pressed',String(risk));
+ el('versions').setAttribute('aria-pressed',String(!risk));
+ el('target-label').hidden=el('dataset-label').hidden=risk;
+ el('tag').hidden=!risk;
+ el('factor').value=cost;
+ let n,x,y,a,b,wins,losses,first,second;
+ if(risk){
+  const p=policies.all,q=policies[cost];
+  n=p.correct+p.wrong+p.abstain;x=p.correct;y=q.correct;a=p.wrong;b=q.wrong;
+  first='全部候选';second='按代价筛选';
+  el('pair').textContent='筛掉 '+num(x+a-y-b)+' 个坐标，其中 '+num(a-b)+' 个会误选，'+num(x-y)+' 个原本正确。';
+  el('detail').textContent='前两批共 512 张图片用于估计历史命中率，按解析类型、端点附近的 OCR 置信度和是否跨行分组。仅当估计命中率高于 '+(cost/(1+cost)*100).toFixed(1)+'% 时给出坐标。第三批只用于评估。该规则未启用到插件中，也不保证每次操作的可靠性。';
+ }else{
+  [n,x,y,a,b,wins,losses]=data[j][+el('target').value];
+  first='旧版';second=j===1?'中间版':'交付版';
+  el('pair').textContent=num(n)+' 条指令，新增 '+num(wins)+' 条命中，丢失 '+num(losses)+' 条。两端都落在正确的框内才记为命中。';
+  el('detail').textContent=(j===3||j===4?'公开验证集参与过调试。工具截图会将宽度限制为 1,600 像素，原始图片保留原分辨率。':j===2?'第一批也用于修改解析规则，复测属于已见数据。':'每张公开训练图有 10 条指令。此批首次评分前已固定所测版本。')+' 本页仅衡量定位，不代表实际应用已完成任务。';
+ }
+ const d=y-x,f=b-a,u=d-cost*f,old=x-a*cost,next=y-b*cost;
+ el('plot').innerHTML=bars(first,n,x,a)+bars(second,n,y,b);
+ el('rate').textContent=signed(Math.round(10000*d/n)/100);
+ el('mistakes').textContent=signed(f);
+ el('skip').textContent=signed(-d-f);
+ el('benefit').textContent=signed(u);
+ el('summary').textContent=first+'得分 '+num(old)+'，'+second+'得分 '+num(next)+'。'+(u>0?'当前代价下，'+second+'得分更高。':u<0?'当前代价下，'+first+'得分更高。':'当前代价下，两者得分相同。');
+}
+draw();
+</script>
+</body>
+</html>

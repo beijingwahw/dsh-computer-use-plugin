@@ -1,0 +1,21 @@
+{
+ "tasks": [
+  {
+   "id": "k3-notepad-startmenu-save",
+   "category": "file",
+   "family": "记事本/输入/保存",
+   "difficulty": 2,
+   "estSteps": 14,
+   "prompt": "[评估纪律] 本任务是 computer-use 实战考核:只允许用视觉观察工具(take_screenshot/zoom_inspect/diff_view/ask_screen/read_text 等)和物理操作工具(click_mouse/type_text/press_hotkey/switch_window/scroll_page 等)完成与自检。禁止使用宿主 shell、宿主文件读写或任何代码执行工具。注意:win+r/alt+f4 等系统热键被安全闸拦截,请勿使用;打开应用一律走开始菜单。\n任务:1) 用 click_mouse 点击任务栏上的 Windows 开始按钮(屏幕底部任务栏的 Windows 徽标图标)打开开始菜单;2) 开始菜单顶部搜索框已聚焦,用 type_text 输入 notepad;3) 在搜索结果里用 click_mouse 点击「记事本」(Notepad)应用打开它;4) 先用 press_hotkey ctrl+n 新建空白文档，保留所有已打开的文档和标签，确认新文档为空白后在空白区用 type_text 输入 K3-SMOKE-R38-2027-01-10;5) 用 press_hotkey ctrl+s 打开保存对话框,在文件名框用 type_text 输入完整路径 C:\\dsh-bench\\test-runs\\playground\\smoke-k3-r38.txt 然后 click_mouse 点「保存」;6) take_screenshot 确认标题栏含文件名后报告完成。不要关闭或操作任何无关窗口(尤其 Edge/Qoder)。",
+   "expect": ["type_text", "take_screenshot"],
+   "timeoutMs": 1800000,
+   "verify": {
+    "mode": "all",
+    "screenshot": true,
+    "checks": [
+     { "kind": "fileExists", "path": "C:\\dsh-bench\\test-runs\\playground\\smoke-k3-r38.txt", "contains": "K3-SMOKE-R38-2027-01-10", "freshAfterTaskStart": true }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>光标落在哪里 · 逐帧回放</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172746;--paper:#f5f4ee;--blue:#293b97;--green:#067663;--rule:#ccd2df;--warm:#bc4c27}
+body{margin:0 auto;width:min(1190px,92%);color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;background:var(--paper)}
+header,footer,.toolbar,.line,.tabs,.paging,.key{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,footer,.toolbar,.paging,.line{justify-content:space-between}
+header,footer{font-size:14px;padding:20px 0}
+header{border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);color:#485774;margin-top:28px;font-size:12px}
+a{color:var(--blue);text-underline-offset:3px}
+b{letter-spacing:.06em}
+header b:before{content:'⊹';padding:0px 6px 2px;font-size:18px;background:var(--blue);color:white;margin-right:11px}
+h1{font:650 clamp(30px,4vw,44px)/1.2 SimSun,serif;letter-spacing:.05em;margin:27px 0 12px}
+p{margin:7px 0}
+.sub{font-size:14px;color:#4d5b75}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(305px,1fr);gap:24px;margin-top:24px}
+aside,section{min-width:0}
+section{background:white;border:1px solid #dfe2eb;border-radius:12px;padding:18px 20px}
+aside{display:flex;flex-direction:column;gap:15px}
+button,select{font:inherit;color:var(--ink);padding:8px 12px;border:1px solid #aab4ca;background:white;border-radius:6px;cursor:pointer;font-size:14px}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+select{width:100%;font-weight:550;margin:12px 0 6px}
+#stage{position:relative;overflow:hidden;background:#ebedf1;border:1px solid #dfe2eb;aspect-ratio:1.68;margin:15px 0;border-radius:7px}
+#frame,#marks{position:absolute;top:0;left:0}
+#marks{width:100%;height:100%;pointer-events:none}
+#frame{image-rendering:pixelated}
+.key{font-size:13px;margin-top:5px;color:#43526c;gap:18px}
+code,.num,.tag{font:600 14px/1.5 Consolas,monospace;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;letter-spacing:.08em}
+#task{font-size:14px;line-height:1.6;overflow-wrap:anywhere;color:#425373;margin:8px 0 13px}
+#verdict{color:var(--green);font-size:16px;font-weight:700}
+#verdict[data-state=error]{color:var(--warm)}
+#verdict[data-state=abstain]{color:#606982}
+.line{padding:7px 0;border-top:1px solid #e3e5ed;font-size:13px}
+#explain{margin-top:12px;font-size:14px}
+.brief{background:#1f3265;color:white;border:0;padding:19px 20px}
+.brief p{color:#d3dcef;font-size:13px}
+.brief .line{border:0;margin-top:9px;padding:4px 0}
+.track{height:9px;background:#8a98b7;border-radius:2px;display:flex;overflow:hidden}
+.track i{background:#5eddc1}
+.track em{background:#ff9b72}
+.brief b{font-size:15px}
+@media(max-width:850px){.grid{grid-template-columns:1fr;gap:14px}.toolbar{gap:12px}h1{margin-top:20px}}
+@media(max-width:510px){body{width:93%}header,footer{font-size:12px;padding:14px 0}section{padding:12px}.tabs{gap:5px}button{font-size:13px;padding:7px 9px}.grid{margin-top:16px}.key{gap:10px;font-size:12px}#stage{aspect-ratio:1.35}.num{font-size:13px}#task{font-size:13px}select{font-size:13px}}
+</style>
+<header><b>DSH　文字定位实验室</b><a href="text-pointer-2026-12-15.md">阅读报告 ↗</a></header>
+<main>
+<h1>光标落在哪里？</h1>
+<p class="sub">逐帧查看工具返回的位置。切换识别方式，比较同一张截图里的命中、误选与放弃。</p>
+<div class="grid">
+<section>
+<div class="toolbar">
+<div class="tabs"><button id="new" aria-pressed="true">放大识别</button><button id="old" aria-pressed="false">原图识别</button></div>
+<div class="tabs"><button id="detail" aria-pressed="true">局部</button><button id="full" aria-pressed="false">全图</button><button id="truth" aria-pressed="true">显示答案</button></div>
+</div>
+<div id="stage"><img id="frame" alt="待定位的原始测试截图"><svg id="marks" aria-hidden="true"></svg></div>
+<div class="toolbar"><div class="key"><span style="color:var(--green)">▣ 标准范围</span><span style="color:#b33719">⊕ 预测点 / 框</span></div><span class="tag" id="zoom"></span></div>
+<p class="sub">局部视图按标准范围居中，仅用于复核。定位器处理整张截图。</p>
+</section>
+<aside>
+<section>
+<div class="paging"><button id="prev" aria-label="上一个样本">←</button><span class="tag" id="count"></span><button id="next" aria-label="下一个样本">→</button></div>
+<select id="sample" aria-label="切换样本"></select>
+<p id="task" lang="en"></p>
+<div aria-live="polite">
+<div class="line"><span>评分</span><span id="verdict"></span></div>
+<div class="line"><span>预测位置</span><span class="num" id="point"></span></div>
+<div class="line" id="answer"><span>标准范围</span><span class="num" id="expected"></span></div>
+<div id="explain"></div>
+</div>
+</section>
+<section class="brief">
+<b>留出集 · 400 张截图</b>
+<div id="stats"></div>
+<p>绿色为命中，橙色为误选，灰色为放弃。上方 12 个样例由人工挑选，统计覆盖全部留出图。</p>
+</section>
+</aside>
+</div>
+</main>
+<footer><span>PointerBench-Text · Maximilian Schilling &amp; Warmwind AG · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://huggingface.co/datasets/WarmwindOS/pointerbench/tree/5a421276ad8bfe813116df04482f81a6201fef13/pointerbench-text">原始截图与标注</a>，叠加定位结果</span><a href="text-style-results.html">拖选与误选代价 ↗</a></footer>
+<script>
+const episodes=[{"id":"pbt_0306","image":"0306.png","task":"The caret point between the «a» and the `t` in `gates`.","box":[613,287,618,301],"old":{"ok":true,"coords":[615.5,295.5]},"new":{"ok":true,"coords":[615.25,296]}},{"id":"pbt_0279","image":"0279.png","task":"Find where the colon after \"next_cursor\" renders.","box":[891,137,898,149],"old":null,"new":{"ok":true,"coords":[892.5,143.25]}},{"id":"pbt_0374","image":"0374.png","task":"Provide the bounding rect around «Construction» just before 'and'.","box":[739,230,834,242],"old":{"ok":true,"coords":[739,229,834,243]},"new":{"ok":true,"coords":[739,229,835,243.5]}},{"id":"pbt_0107","image":"0107.png","task":"Can you find the position of the second occurrence of 'the'?","box":[281,481,298,492],"old":{"ok":true,"coords":[289.5,486.5]},"new":{"ok":true,"coords":[289.5,486.75]}},{"id":"pbt_0379","image":"0379.png","task":"find x,y in the blank between «All» and \"products\"","box":[42,13,47,33],"old":{"ok":true,"coords":[44.5,23]},"new":{"ok":true,"coords":[44.75,23.25]}},{"id":"pbt_0405","image":"0405.png","task":"bbox pls: the line beginning with `Thursday. The quarterly`","box":[91,72,933,97],"old":{"ok":false,"coords":[90,76,934,99]},"new":{"ok":false,"coords":[90,76,934.5,99.5]}},{"id":"pbt_0441","image":"0441.png","task":"Tap target center: `fehlt` right before `der`","box":[544,480,569,489],"old":{"ok":true,"coords":[555,484.5]},"new":{"ok":false,"coords":[589.75,484.75]}},{"id":"pbt_0228","image":"0228.png","task":"Box the entire customer block.","box":[531,212,623,271],"old":null,"new":null},{"id":"pbt_0100","image":"0100.png","task":"Box the invoice number.","box":[663,173,736,185],"old":null,"new":{"ok":true,"coords":[663.25,173.6,735.75,184.85]}},{"id":"pbt_0161","image":"0161.png","task":"Give the bounding box of the paragraph that starts with «No» inside 'criteria. No extra': top-left then bottom-right.","box":[532,588,980,725],"old":{"ok":true,"coords":[526,587,977,730]},"new":{"ok":false,"coords":[531.5,592,972.5,621.5]}},{"id":"pbt_0150","image":"0150.png","task":"bbox: \"können\" right before «ohne»","box":[671,332,720,342],"old":{"ok":false,"coords":[671,331,714,343]},"new":null},{"id":"pbt_0215","image":"0215.png","task":"what are the coordinates of 'o' in the first \"ago\" in the news headlines?","box":[948,664,956,672],"old":null,"new":{"ok":true,"coords":[951.5,668.25]}}];
+const labels=['字母之间的插入点','变量名后的冒号','单词的边界框','第二次出现的单词','两个词之间的空隙','整行文字的边界框','相邻词造成的误选','发票中的客户信息区','发票编号','遗漏的段落行','放弃返回单词框','单词中的字母'];
+const $=id=>document.getElementById(id);
+const set=(id,v)=>{$(id).textContent=v};
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+let mode='new',detail=true,truth=true;
+const fmt=a=>a.map(n=>Number(n.toFixed(2))).join(', ');
+const bounds=a=>'('+fmt(a.slice(0,2))+')'+(a.length>2?' – ('+fmt(a.slice(2))+')':'');
+const rect=(a,color,fill)=>'<rect x="'+a[0]+'" y="'+a[1]+'" width="'+(a[2]-a[0])+'" height="'+(a[3]-a[1])+'" fill="'+fill+'" stroke="'+color+'" stroke-width="2" vector-effect="non-scaling-stroke"/>';
+const center=a=>a.length===2?a:[(a[0]+a[2])/2,(a[1]+a[3])/2];
+function draw(){
+ const i=+$('sample').value,t=episodes[i],p=t[mode],b=t.box;
+ const c=p?.coords;
+ const stage=$('stage'),w=stage.clientWidth,h=stage.clientHeight;
+ const [cx,cy]=center(b),[dx,dy]=center(c||b);
+ const full=Math.min(w/1024,h/768);
+ const scale=detail?Math.max(full,Math.min(10,w/Math.max(75,(b[2]-b[0])*1.32,Math.abs(dx-cx)*2.6),h/Math.max(45,(b[3]-b[1])*1.45,Math.abs(dy-cy)*2.6))):full;
+ const origin=(size,total,x)=>total*scale<size?(size-total*scale)/2:Math.min(0,Math.max(size-total*scale,size/2-x*scale));
+ const x=origin(w,1024,cx),y=origin(h,768,cy);
+ const img=$('frame');
+ if(img.dataset.id!==t.id){
+   img.dataset.id=t.id;
+   img.src='../bench/evidence/text-pointer-2026-12-15/examples/'+t.image;
+ }
+ Object.assign(img.style,{width:(1024*scale)+'px',height:(768*scale)+'px',left:x+'px',top:y+'px'});
+ const pixel=([a,b])=>[a*scale+x,b*scale+y];
+ const mapBox=arr=>[...pixel(arr),...pixel(arr.slice(2))];
+ let overlay=truth?rect(mapBox(b),'#008c66','#28d69d35'):'';
+ let note='未返回位置。放弃按未命中计分。';
+ if(c?.length===4){
+   overlay+=rect(mapBox(c),'#e5441b','transparent');
+   const overlap=Math.max(0,Math.min(c[2],b[2])-Math.max(c[0],b[0]))*Math.max(0,Math.min(c[3],b[3])-Math.max(c[1],b[1]));
+   const percent=r=>(100*overlap/((r[2]-r[0])*(r[3]-r[1]))).toFixed(1)+'%';
+   note='覆盖标准框 '+percent(b)+'，预测框内有 '+percent(c)+' 落在标准框中。两项分别需达到 90% 和 70%。';
+ }else if(c){
+   const [px,py]=pixel(c);
+   overlay+='<g transform="translate('+px+' '+py+')" stroke="#e5441b" stroke-width="2.2" fill="none"><circle r="8" fill="#fff9"/><path d="M0 -15V-6 M0 6V15 M-15 0H-6 M6 0H15"/><circle r="1.4" fill="#e5441b"/></g>';
+   const dist=Math.hypot(Math.max(0,b[0]-c[0],c[0]-b[2]),Math.max(0,b[1]-c[1],c[1]-b[3]));
+   note=p.ok?'落点在标准范围内。标准范围宽 '+(b[2]-b[0])+' 像素，高 '+(b[3]-b[1])+' 像素。':'距离标准范围最近的边界还有 '+Number(dist.toFixed(2))+' 像素。';
+ }
+ $('marks').innerHTML=overlay;
+ set('task',t.task);set('point',c?bounds(c):'—');set('expected',bounds(b));
+ $('answer').style.display=truth?'flex':'none';
+ set('count',String(i+1).padStart(2,'0')+' / 12　·　'+t.id.toUpperCase());
+ set('verdict',p?(p.ok?'命中':'误选'):'放弃');
+ $('verdict').dataset.state=p?(p.ok?'hit':'error'):'abstain';
+ set('explain',note);set('zoom',Math.round(100*scale)+'%　/　1024 × 768');
+ for(const id of ['old','new'])press(id,id===mode);
+ press('detail',detail);press('full',!detail);press('truth',truth);
+ const rows=mode==='new'?[['全部',220,46,400],['单点',199,19,290],['矩形框',21,27,110]]:[['全部',182,60,400],['单点',165,35,290],['矩形框',17,25,110]];
+ $('stats').innerHTML=rows.map(([label,hits,wrong,total])=>'<div class="line"><span>'+label+'　'+hits+' / '+total+'</span><span class="num">'+(100*hits/total).toFixed(1)+'%</span></div><div class="track"><i style="width:'+100*hits/total+'%"></i><em style="width:'+100*wrong/total+'%"></em></div>').join('');
+}
+labels.forEach((l,i)=>$('sample').add(new Option(l,i)));
+$('sample').onchange=draw;
+for(const id of ['new','old'])$(id).onclick=()=>{mode=id;draw()};
+for(const id of ['detail','full'])$(id).onclick=()=>{detail=id==='detail';draw()};
+$('truth').onclick=()=>{truth=!truth;draw()};
+for(const id of ['prev','next'])$(id).onclick=()=>{$('sample').value=(+$('sample').value+(id==='next'?1:11))%12;draw()};
+new ResizeObserver(draw).observe($('stage'));
+draw();
+</script>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>通知偏好 · 本地表单试验</title>
+<style>
+  * {box-sizing:border-box}
+  :root {font:16px/1.55 "Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;color:#183b34;background:#f0f3ed;--accent:#006e53;--line:#d9e2db}
+  body {max-width:1020px;margin:auto;padding:clamp(14px,4vw,52px)}
+  h1,h2,p {margin:0}
+  h1 {font-size:clamp(22px,3.4vw,34px);letter-spacing:.025em}
+  h2 {font-size:18px;margin-bottom:12px}
+  header,.row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header {margin-bottom:18px}
+  header span {font:600 12px Consolas,monospace;letter-spacing:.07em;color:var(--accent);white-space:nowrap}
+  main {display:grid;grid-template-columns:1.08fr 1fr;gap:18px}
+  form,aside {background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+  .row,fieldset {margin:0;padding:13px 0;border:0;border-bottom:1px solid var(--line)}
+  label {display:inline-flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
+  input {margin:0;width:19px;height:19px;accent-color:var(--accent);cursor:pointer}
+  fieldset {display:flex;gap:24px;min-width:0;padding-top:6px}
+  legend {padding:12px 0 2px}
+  small,legend,.note {font-size:13px;color:#526960}
+  small {text-align:right}
+  .send {border-bottom:0;padding:20px 0 0}
+  button,select {font:inherit;cursor:pointer;padding:8px 16px;border:1px solid #bfcfc6;border-radius:9px;background:white;color:#23463c}
+  button:hover,select:hover {border-color:#007252}
+  #save {background:var(--accent);border-color:var(--accent);color:white;font-weight:bold;min-width:118px}
+  #save:hover {background:#005540}
+  :focus-visible {outline:3px solid #c88428;outline-offset:3px}
+  #result {font-size:14px;color:var(--accent);padding:6px 12px;border-radius:30px;background:#e5f6ea}
+  aside {background:#14372f;color:#f8faf6;border-color:#14372f}
+  aside p {color:#e5f4eb;font-size:15px}
+  aside .row {border-color:#386157;padding-top:0;margin-bottom:16px}
+  #count {color:#b9efd3;font:600 14px Consolas,monospace}
+  ol {list-style:none;padding:0;margin:18px 0 0;font-size:14px;counter-reset:event}
+  li {padding:7px 0;border-top:1px solid #305348;counter-increment:event}
+  li:before {content:counter(event,decimal-leading-zero);margin-right:12px;color:#91d3b2;font:13px Consolas,monospace}
+  #empty {margin-top:18px;color:#adcebe;font-size:14px}
+  footer {padding-top:16px}
+  footer .row {flex-wrap:wrap;border:0;padding:0 0 10px}
+  footer label {font-size:14px}
+  select,footer button {font-size:14px}
+  @media(max-width:700px){main{grid-template-columns:1fr}header span{display:none}}
+</style>
+<header><h1>通知偏好</h1><span>DSH &nbsp;/&nbsp; LOCAL DEMO</span></header>
+<main>
+  <form id="prefs">
+    <h2>邮件设置</h2>
+    <div class="row"><label><input id="digest" type="checkbox" checked>摘要</label><small>保留已有选择</small></div>
+    <div class="row"><label><input id="ads" type="checkbox" checked>广告</label><small>接收优惠信息</small></div>
+    <fieldset>
+      <legend>发送频率</legend>
+      <label><input id="daily" type="radio" name="frequency" value="daily" checked>每天</label>
+      <label><input id="weekly" type="radio" name="frequency" value="weekly">每周</label>
+    </fieldset>
+    <div class="row"><label><input id="alerts" type="checkbox" checked>安全提醒</label><small>保持原值</small></div>
+    <div class="row send"><button type="button" id="save">保存</button><span id="result" role="status">尚未保存</span></div>
+  </form>
+  <aside>
+    <div class="row"><h2 style="margin:0">页面事件</h2><span id="count">0 次点击</span></div>
+    <p id="goal">勾选「摘要」，取消勾选「广告」，选择单选项「每周」，然后点击「保存」按钮，然后确认状态「已保存」</p>
+    <div id="empty">等待表单操作。初始状态只需三次点击。</div>
+    <ol id="events" aria-live="polite"></ol>
+  </aside>
+</main>
+<footer>
+  <div class="row">
+    <label>测试情形
+      <select id="scenario">
+        <option value="normal">正常保存</option>
+        <option value="drift">页面额外修改安全提醒</option>
+        <option value="revert">页面撤销广告选项变更</option>
+        <option value="silent">保存后不更新提示</option>
+      </select>
+    </label>
+    <button id="reset" type="button">重置表单</button>
+  </div>
+  <p class="note">仅在当前页面内模拟保存，无网络请求。切换情形会重置表单。右侧记录实际 DOM 事件，插件的验证结果请查看工具回执。</p>
+</footer>
+<script>
+  const byId = id => document.getElementById(id);
+  const form = byId('prefs'), log = byId('events'), scenario = byId('scenario');
+  const result = byId('result');
+  let clicks = 0;
+  function record(message) {
+    byId('empty').hidden = true;
+    const item = document.createElement('li');
+    item.textContent = message;
+    log.append(item);
+    byId('count').textContent = clicks + ' 次点击';
+  }
+  function reset() {
+    form.reset();
+    result.textContent = '尚未保存';
+    log.replaceChildren();
+    clicks = 0;
+    byId('empty').hidden = false;
+    byId('count').textContent = '0 次点击';
+  }
+  form.addEventListener('click', event => {
+    if (event.target.matches('input,button')) clicks++;
+  }, true);
+  form.addEventListener('change', event => {
+    const field = event.target;
+    result.textContent = '尚未保存';
+    record(field.labels[0].innerText.trim() + (field.checked ? ' · 已选中' : ' · 已取消'));
+    if (field.id !== 'ads') return;
+    if (scenario.value === 'drift') {
+      byId('alerts').checked = false;
+      record('页面改动 · 安全提醒被关闭');
+    } else if (scenario.value === 'revert') {
+      field.checked = true;
+      record('页面改动 · 广告恢复选中');
+    }
+  });
+  byId('save').addEventListener('click', () => {
+    if (scenario.value !== 'silent') result.textContent = '已保存';
+    record('保存 · 页面收到按钮点击');
+  });
+  byId('reset').addEventListener('click', reset);
+  scenario.addEventListener('change', reset);
+</script>
+</html>

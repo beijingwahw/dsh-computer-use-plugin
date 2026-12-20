@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "runId": "desktop-20261221021400",
+  "platform": "linux",
+  "scope": "independent native Linux editor input gates in private X11 sessions",
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "evidenceCodeSha256": "1f0c6c29ea0abc0b96970183f2f0592b8f1f128b26059e5cca6df96542e35d69",
+  "editors": [
+    {
+      "editor": "gedit",
+      "status": "PASS",
+      "mode": "native-linux-editor-input-gate",
+      "inputGateExecuted": true,
+      "latencyMs": 48.59,
+      "cleanupMs": 107.67,
+      "activationRetries": 0,
+      "windowPid": 2175,
+      "appDigest": "68eed655e04a75c51f2a2cf60fcfd48947bdbadfd8fce32c9135bae764cddb2d",
+      "observedTextDigest": "1cb25130222c7cf7e54b72a0c497c112d709bd49434d133a99e26b56eb21386a",
+      "expectedTextDigest": "1cb25130222c7cf7e54b72a0c497c112d709bd49434d133a99e26b56eb21386a",
+      "phaseLatency": {
+        "groundingMs": 8.917,
+        "dispatchMs": 23.45,
+        "verificationMs": 16.227,
+        "totalMs": 48.59,
+        "scope": "editor-activation-to-readback",
+        "definition": "private editor activation through file readback; cleanup is separate"
+      },
+      "checks": {
+        "applicationOpened": true,
+        "windowFocused": true,
+        "textWritten": true,
+        "fileReadbackVerified": true,
+        "isolatedXdgProfile": true,
+        "privateDisplay": true,
+        "windowManagerReady": true,
+        "exactWindowClosed": true,
+        "pidBound": true,
+        "focusMismatchRefused": true,
+        "unauthorizedDisplayRefused": true,
+        "postCloseReadbackVerified": true,
+        "windowInventoryVerified": true,
+        "decoyUnchanged": true
+      },
+      "cleanup": {
+        "closeSent": true,
+        "closed": true,
+        "residualWindows": 0,
+        "residualProcesses": 0
+      },
+      "boundary": "isolated Xvfb editor pair with probe-level focus check",
+      "sessionMs": 536.21
+    },
+    {
+      "editor": "gnome-text-editor",
+      "status": "PASS",
+      "mode": "native-linux-editor-input-gate",
+      "inputGateExecuted": true,
+      "latencyMs": 206.06,
+      "cleanupMs": 71.72,
+      "activationRetries": 0,
+      "windowPid": 2357,
+      "appDigest": "8f9c940566d1ab29a141e9e8a9a5e0a479ea046a233a3222661415f12b535eb5",
+      "observedTextDigest": "440741e2eba7e2ce88fda734eea96e50c81e5ae3655f4df419dd8eb5b1f45594",
+      "expectedTextDigest": "440741e2eba7e2ce88fda734eea96e50c81e5ae3655f4df419dd8eb5b1f45594",
+      "phaseLatency": {
+        "groundingMs": 15.439,
+        "dispatchMs": 24.468,
+        "verificationMs": 166.154,
+        "totalMs": 206.06,
+        "scope": "editor-activation-to-readback",
+        "definition": "private editor activation through file readback; cleanup is separate"
+      },
+      "checks": {
+        "applicationOpened": true,
+        "windowFocused": true,
+        "textWritten": true,
+        "fileReadbackVerified": true,
+        "isolatedXdgProfile": true,
+        "privateDisplay": true,
+        "windowManagerReady": true,
+        "exactWindowClosed": true,
+        "pidBound": true,
+        "focusMismatchRefused": true,
+        "unauthorizedDisplayRefused": true,
+        "postCloseReadbackVerified": true,
+        "windowInventoryVerified": true,
+        "decoyUnchanged": true
+      },
+      "cleanup": {
+        "closeSent": true,
+        "closed": true,
+        "residualWindows": 0,
+        "residualProcesses": 0
+      },
+      "boundary": "isolated Xvfb editor pair with probe-level focus check",
+      "sessionMs": 980.42
+    }
+  ],
+  "status": "PASS",
+  "evidenceDigest": "f10645d3a8a3f8ea80b1767628fed3f8bb0f91e7822b0fb746312679109a034f"
+}

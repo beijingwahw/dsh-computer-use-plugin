@@ -1,0 +1,18 @@
+{
+ "source": [
+  "D:/dsh3/test-runs/results/battery2-hard-mode-2026-09-25T06-56-11/final.json",
+  "D:/dsh3/test-runs/results/battery2-suite-1-2026-09-25T06-10-10/final.json"
+ ],
+ "rounds": 52,
+ "positives": 42,
+ "negatives": 10,
+ "canonicalCorrelation": 0.531,
+ "fittedCorrelation": 0.574,
+ "weights": {
+  "effectRate": 0,
+  "successRate": 1,
+  "antiNoop": 0.2,
+  "guardPenalty": 0
+ },
+ "note": "load via applyEnsembleWeights(); correlation must beat canonical before swapping (BoN-MAV: verifier quality caps search)"
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日历实验室 · 跨年与闰日</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#173831;font-family:system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:920px;margin:auto;padding:clamp(14px,4vw,44px)}
+header,footer,.slot,.turns{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:8px 0 18px;border-bottom:1px solid #c6d1c7;font-size:13px;letter-spacing:1px}
+header b{display:flex;align-items:center;gap:10px}header b:before{content:"";display:block;width:17px;height:17px;border:2px solid;border-top:6px solid;border-radius:4px}
+header span{color:#577069;font:12px monospace}
+section{display:grid;grid-template-columns:1fr 1.13fr;gap:clamp(18px,4vw,38px);margin:32px 0 15px}
+h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.5px;line-height:1.28;margin:10px 0 18px}
+aside{padding-top:10px}aside strong{color:#955129;font-size:13px}
+p{font-size:14px;line-height:1.8;color:#547067;margin:10px 0}
+article{background:#fff;border-radius:18px;border:1px solid #dce2db;box-shadow:0 8px 30px #17383108;padding:20px;min-height:446px}
+label{font-size:13px;font-weight:600}
+.slot{margin-top:8px}
+button,input{border-radius:9px;border:1px solid #b6cdc2;color:inherit;cursor:pointer;font:inherit;background:white}
+input{min-width:0;flex:1;width:100%;font:16px ui-monospace,Consolas,monospace;background:#f5f9f6;padding:12px 10px}
+button{transition:background-color .12s}button:hover:not(:disabled){background:#dff2df}
+button:focus-visible,input:focus{outline:2px solid #398574;outline-offset:2px}
+#apply{color:white;font-weight:bold;background:#155c49;border:0;min-width:76px;height:44px}
+#apply:hover{background:#124638}
+#picker{padding-top:20px}
+.turns{font-size:16px;font-weight:700}
+.turns button{font-size:12px;font-weight:500;min-width:58px;padding:7px 5px}
+#month{margin-left:4px}
+table{border-collapse:separate;border-spacing:2px;width:100%;table-layout:fixed;margin-top:8px}
+th{color:#658379;font-size:12px;font-weight:500;padding:7px 0}
+td{padding:0;text-align:center}
+td button{width:100%;height:32px;font-size:14px;font-variant-numeric:tabular-nums;border:0}
+td:first-child button,td:last-child button{color:#975129}
+td button:disabled{color:#acbcb8;text-decoration:line-through;cursor:default}
+#trace{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+li{font-size:14px;display:flex;align-items:center;gap:12px}
+li span{font:12px ui-monospace,monospace;color:#376453;background:#e3eade;border-radius:6px;padding:5px 8px}
+footer{font-size:12px;color:#617870;flex-wrap:wrap;margin-top:18px;border-top:1px solid #c6d1c7;padding:18px 0}
+#empty{text-align:center;margin-top:48px}
+#empty b{display:block;font-size:64px;letter-spacing:-4px;color:#285746;line-height:1.2;font-weight:500}
+#empty span{display:inline-block;background:#f4e7d8;color:#975129;font-size:12px;padding:6px 12px;border-radius:20px;margin-bottom:8px}
+#message{font-size:14px;text-align:center;padding:8px 0 0;color:#26564b}
+[hidden]{display:none!important}
+@media(max-width:700px){section{grid-template-columns:1fr;margin:14px 0;gap:12px}article{grid-row:1;min-height:425px;padding:15px}header span{font-size:11px}h1{font-size:27px}}
+</style>
+<main>
+<header><b>日历实验室</b><span>COMPUTER USE / 02.29</span></header>
+<section>
+<aside>
+<strong id="mode">跨年选择</strong>
+<h1>从十二月出发，<br>找到下一次闰日。</h1>
+<p>选择日期「2028年2月29日」，点击「应用」。</p>
+<p id="hint">点击日期框打开月历。每次翻月都会重建整张表，操作记录将显示实际经过的月份。</p>
+<ol id="trace"></ol>
+</aside>
+<article>
+<label for="date">日期</label>
+<div class="slot"><input id="date" readonly aria-controls="picker" placeholder="选择日期"><button type="button" id="apply">应用</button></div>
+<div id="empty"><span>目标日期</span><b>02 / 29</b><p>2028 年 · 星期二</p></div>
+<div id="picker" role="group" aria-label="选择日期" hidden>
+<div class="turns"><button type="button" id="back">上个月</button><div><span id="year"></span><span id="month"></span></div><button type="button" id="next">下个月</button></div>
+<table aria-labelledby="year month"><thead><tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr></thead><tbody></tbody></table>
+</div>
+<div id="message" role="status">等待选择</div>
+</article>
+</section>
+<footer><span>本地演示 · 刷新复位 · 无网络请求</span><span>在地址末尾加 #fault 可测试跳月</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const box=$('date'), panel=$('picker'), trace=$('trace');
+const fault=location.hash==='#fault';
+let serial=2027*12+11;
+if(fault){
+  $('mode').textContent='故障演示';
+  $('hint').textContent='首次点击“下个月”会跳过一月。自动执行应在这里停止，不选择日期或提交。';
+}
+function record(text){
+  const item=document.createElement('li'),tag=document.createElement('span');
+  tag.textContent=String(trace.children.length+1).padStart(2,'0');
+  item.append(tag,text);
+  trace.append(item);
+}
+const pad=v=>String(v).padStart(2,'0');
+function render(){
+  const y=Math.floor(serial/12),m=serial-y*12;
+  const start=new Date(Date.UTC(y,m,1)).getUTCDay(),n=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  $('year').textContent=y+'年';
+  $('month').textContent=(m+1)+'月';
+  const body=panel.querySelector('tbody');
+  body.replaceChildren();
+  for(let i=0;i<Math.ceil((start+n)/7);i++){
+    const row=body.insertRow();
+    for(let j=0;j<7;j++){
+      const cell=row.insertCell(),day=7*i+j-start+1;
+      if(day<1||day>n)continue;
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=day;
+      b.onclick=()=>{
+        box.value=y+'-'+pad(m+1)+'-'+pad(day);
+        panel.hidden=true;
+        $('empty').hidden=false;
+        $('message').textContent='已选择，等待应用';
+        record('选择 '+box.value);
+      };
+      cell.append(b);
+    }
+  }
+  record('查看 '+y+' 年 '+(m+1)+' 月');
+}
+box.onclick=()=>{$('empty').hidden=true;panel.hidden=false;render();$('message').textContent='选择一天';};
+$('back').onclick=()=>{serial--;render()};
+$('next').onclick=()=>{serial+=fault&&serial===2027*12+11?2:1;render()};
+$('apply').onclick=()=>{
+  if(!box.value||!panel.hidden){$('message').textContent='请先选择日期';return}
+  $('message').textContent=box.value==='2028-02-29'?'闰日选择正确':'已应用其他日期';
+  record('应用 '+box.value);
+};
+</script>
+</html>

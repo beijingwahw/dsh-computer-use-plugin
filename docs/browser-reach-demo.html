@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>按钮命中实验 · DSH</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#162e3f;--muted:#4f6572;--line:#d6e0e3;--blue:#184cc4;--paper:#fbfcfc}
+body{margin:0;color:var(--ink);background:#edf2f5;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:920px;padding:clamp(20px,5vh,54px) 26px;margin:auto}
+header,footer,.spread,.entry,.rule,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{justify-content:flex-start;font-weight:660;letter-spacing:.05em}
+header span{margin-left:auto;font-weight:500;letter-spacing:0}
+h1{font-size:clamp(28px,4vw,38px);letter-spacing:-.035em;line-height:1.3;margin:24px 0 5px}
+p{margin:0;color:var(--muted)}
+small,header span{color:var(--muted);font-size:13px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:22px 0 12px;box-shadow:0 4px 8px #24375604;overflow:hidden}
+.controls{padding:18px 22px;border-bottom:1px solid var(--line);gap:28px}
+fieldset{min-width:0;border:0;margin:0;padding:0}
+legend,.range label,h2{font-size:15px;font-weight:650;padding:0;margin:0}
+.radio{display:flex;background:#e8eef1;gap:3px;padding:4px;border-radius:9px;margin-top:8px}
+.radio span{display:block;cursor:pointer;font-size:14px;padding:7px 13px;border-radius:6px;color:#385260;white-space:nowrap}
+.radio input{position:absolute;opacity:0;width:1px;height:1px}
+input:checked+span{background:white;color:var(--blue);box-shadow:0 1px 3px #41597225;font-weight:600}
+input:focus-visible+span,button:focus-visible{outline:3px solid #d08425;outline-offset:3px}
+.range{flex:1;max-width:340px}
+input[type=range]{width:100%;margin:20px 0 8px;cursor:pointer;accent-color:var(--blue)}
+#ratio{color:var(--blue);font-weight:650;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1.45fr 1fr}
+.stage{position:relative;min-height:222px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(#cad8de .85px,transparent .95px) 50% 50%/13px 13px,#f3f7f9}
+#buttons{position:relative;isolation:isolate;width:248px;height:60px;--shift:44px}
+button{cursor:pointer;border:0;font:inherit;color:inherit}
+#buttons button,#cover{position:absolute;width:124px;height:60px;top:0;left:0;border-radius:10px;cursor:pointer;font-weight:680;font-size:16px}
+#first{background:#1b4fc6;color:white;text-align:left;padding:0 0 0 11px}
+#buttons #second{left:var(--shift);background:#ffce73;color:#412f15;box-shadow:0 2px 5px #4d3a1526,inset 0 0 0 1px #deab51}
+#buttons button:hover{filter:brightness(.94)}
+#cover{display:grid;place-items:center;cursor:default;color:#334959;background:repeating-linear-gradient(-45deg,#c4d2db,#c4d2db 7px,#d8e1e6 7px,#d8e1e6 14px)}
+#cover[hidden]{display:none}
+#widthText{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:13px}
+.record{border-left:1px solid var(--line);padding:23px}
+.entry{padding:13px 0;border-bottom:1px solid #e7edef}
+.entry strong{font-size:14px;color:var(--blue);font-weight:550}
+#status{display:block;width:max-content;background:#e8f0ff;color:#204fa6;padding:3px 10px;border-radius:14px;font-size:13px}
+#status[data-done]{background:#dff3e8;color:#146544}
+#status[data-error]{color:#9e291f;background:#fbe6e3}
+#explain{padding-top:8px;font-size:13px;min-height:48px}
+.rule{padding:16px 22px;background:#fff;border-radius:13px;align-items:flex-start}
+.rule b{color:var(--blue);white-space:nowrap}
+footer{margin-top:10px}
+#reset{padding:7px 0 7px 10px;color:var(--blue);font-weight:600;background:transparent;white-space:nowrap}
+#reset:hover{text-decoration:underline}
+@media(max-width:730px){
+main{padding:16px}h1{margin-top:15px}.controls,.grid,.rule{display:grid;grid-template-columns:1fr}
+.panel{margin-top:16px}.controls,.record,.rule{padding:14px 16px;gap:10px}
+.radio{margin-top:5px}.radio label{flex:1;text-align:center}.radio span{padding:6px 4px;font-size:13px}
+.range{max-width:none}input[type=range]{margin:8px 0 0}.stage{min-height:154px}
+#widthText{bottom:12px}.record{border-left:0;border-top:1px solid var(--line)}.entry{padding:7px 0}
+.rule{gap:4px}#explain{min-height:0}.rule,footer small{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#184cc4"/><path stroke="white" fill="none" stroke-width="2" d="M8 13V8h5m6 0h5v5m0 6v5h-5m-6 0H8v-5"/><circle cx="16" cy="16" r="3" fill="#ffce73"/></svg>
+DSH · 按钮命中实验<span>本地演示</span>
+</header>
+<h1>按钮只露出一部分时</h1>
+<p>先点蓝色的“预览”，再点黄色的“核对”。拖动滑块，观察遮挡怎样改变可点击区域。</p>
+<section class="panel">
+<div class="controls">
+<fieldset><legend>遮挡来源</legend><div class="radio">
+<label><input name="mode" type="radio" value="peer" checked><span>核对按钮</span></label>
+<label><input name="mode" type="radio" value="mask"><span>普通遮罩</span></label>
+<label><input name="mode" type="radio" value="pass"><span>穿透遮罩</span></label>
+</div></fieldset>
+<div class="range"><div class="spread"><label for="slider">预览按钮的遮挡比例</label><span id="ratio">64%</span></div>
+<input id="slider" type="range" min="0" max="100" value="64"></div>
+</div>
+<div class="grid">
+<div class="stage">
+<div id="buttons">
+<button type="button" id="first">预览</button>
+<button type="button" id="second">核对</button>
+<div id="cover" hidden>遮罩</div>
+</div>
+<p id="widthText"></p>
+</div>
+<div class="record">
+<div class="spread"><h2>页面事件</h2><span id="status" role="status">未开始</span></div>
+<div class="entry"><span>预览</span><strong id="one">未收到</strong></div>
+<div class="entry"><span>核对</span><strong id="two">未收到</strong></div>
+<p id="explain"></p>
+</div>
+</div>
+</section>
+<div class="rule"><b>插件指令</b><span>点击「预览」按钮，然后点击「核对」按钮，然后确认状态「已核对」</span></div>
+<footer><small>仅记录本页事件。这里的显示不能代替插件回执。</small><button id="reset" type="button">重置实验</button></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let next=0;
+function layout(){
+  const mode=document.querySelector('input[name=mode]:checked').value;
+  const percent=Number($('slider').value);
+  const gap=Math.round((100-percent)*1.24);
+  $('buttons').style.setProperty('--shift',(mode==='peer'?gap:124)+'px');
+  $('ratio').textContent=percent+'%';
+  const cover=$('cover');
+  cover.hidden=mode==='peer'||gap===124;
+  cover.style.pointerEvents=mode==='pass'?'none':'auto';
+  cover.style.width=124-gap+'px';
+  cover.style.left=gap+'px';
+  cover.textContent=gap<74?'遮罩':'';
+  $('widthText').textContent='蓝色区域剩余宽度约 '+gap+' 像素';
+  $('explain').textContent=mode==='pass'?'遮罩允许鼠标穿过。插件还会检查落点上方是否有其他图层。':
+    mode==='mask'?'普通遮罩挡住中心时，插件会停止。':'露出的区域足够大时，插件可以复核新的落点。';
+  next=0;
+  $('status').textContent='未开始';
+  $('status').removeAttribute('data-done');
+  $('status').removeAttribute('data-error');
+  $('one').textContent=$('two').textContent='未收到';
+}
+['first','second'].forEach((id,i)=>{
+  $(id).onclick=e=>{
+    $(i?'two':'one').textContent=e.isTrusted?(e.detail?'鼠标或触控':'键盘等输入'):'脚本点击';
+    if (next!==i) {
+      next=-1;
+      $('status').textContent='顺序不符';
+      $('status').removeAttribute('data-done');
+      $('status').setAttribute('data-error','');
+      return;
+    }
+    next++;
+    $('status').textContent=i?'已核对':'等待核对';
+    if(i) $('status').setAttribute('data-done','');
+  };
+});
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',layout));
+$('reset').onclick=()=>{
+  document.querySelector('[value=peer]').checked=true;
+  $('slider').value='64';
+  layout();
+};
+layout();
+</script>
+</body>
+</html>

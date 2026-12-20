@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'">
+<title>春季展览 · 跨屏草稿演示</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ec;color:#1b3f34;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(800px,91%);margin:auto;padding:28px 0 64px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{border-bottom:1px solid #afb9ae;padding-bottom:15px}
+header b,small,.tag{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.06em}
+header span,footer{color:#56635a;font-size:14px}
+h1{font:700 clamp(28px,5vw,44px)/1.25 Georgia,"Songti SC",serif;letter-spacing:.04em;margin:32px 0 12px}
+h2{font-size:22px;letter-spacing:.04em;margin:8px 0}
+p{margin:0 0 20px;color:#4c6258}
+aside{background:#193f34;color:#fbfaf2;border-radius:12px;padding:18px 22px;margin-bottom:28px}
+aside small{display:block;color:#c7e7b7;margin-bottom:7px}
+code{font:15px/1.8 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+section{padding:clamp(18px,4vw,32px);background:#fffef9;border:1px solid #d2d7c8;border-radius:16px}
+.tag{color:#8b4418}
+label,legend{font-size:15px;font-weight:bold}
+label{display:block;margin-bottom:6px}
+input,textarea,button{font:inherit;color:inherit;border-radius:7px}
+input,textarea{display:block;width:100%;padding:10px 12px;border:1px solid #8a9b8e;background:white}
+textarea{min-height:110px;resize:vertical}
+button{border:1px solid #8d9d8f;padding:8px 16px;cursor:pointer;background:transparent}
+button:hover{background:#e5eddc}
+:focus-visible{outline:3px solid #21745b;outline-offset:3px}
+fieldset{border:1px solid #c6d1bd;background:#f3f7ed;margin:0;padding:15px;min-width:0;border-radius:10px}
+legend{color:#316042;padding:0 6px}
+figure{margin:24px 0;display:grid;grid-template-columns:2fr 1fr;min-height:clamp(265px,34vw,320px);gap:12px}
+.art{position:relative;overflow:hidden;border-radius:12px;background:#e9b974}
+.art:before,.art:after{content:"";position:absolute;inset:16% 8% -52% -28%;border-radius:50%;background:#204d42}
+.art:after{inset:44% -30% -98% 27%;background:#a7ba73}
+.second{background:#d5deb3}
+.second:before{background:#e79058;inset:10% -10% -28% 30%}
+.second:after{background:#325547;inset:49% 15% -63% -13%}
+figcaption{display:flex;flex-direction:column;justify-content:flex-end;background:#e4e6db;border-radius:12px;padding:16px;font-size:14px}
+figcaption b{font-size:18px}
+footer{margin-top:24px}
+@media(max-width:520px){figure{grid-template-columns:1.25fr 1fr;gap:8px}figcaption{padding:10px}aside{padding:16px}}
+</style>
+<main>
+<header><b>DSH / FORM LAB &nbsp; 02</b><span>本地演示 · 无网络请求</span></header>
+<h1>春季展览登记</h1>
+<p>把下方指令交给插件。先预览，页面应停在原处。执行时，观察插件怎样先看完三处字段，再按指令顺序填写。</p>
+<aside><small>复制到插件的目标栏</small><code id="draft">滚动并从记录填写草稿，{"项目名称":"春日手记","展览简介":"植物与城市的季节观察","场地 &gt; 城市":"杭州"}</code></aside>
+<form autocomplete="off">
+<section>
+<div class="tag">01 / PROJECT</div>
+<h2>展览主题</h2>
+<p>写下参展项目的正式名称。</p>
+<label for="project">项目名称</label>
+<input id="project" name="project">
+</section>
+<figure>
+<div class="art" aria-hidden="true"></div><figcaption><small>STUDY 01</small><b>新绿</b>早春的色彩采样</figcaption>
+</figure>
+<section>
+<div class="tag">02 / VENUE</div>
+<h2>举办地点</h2>
+<p>此处的城市是指展览所在地。按照示例指令，这一栏最后填写。</p>
+<fieldset><legend>场地</legend><label for="city">城市</label><input id="city" name="city"></fieldset>
+</section>
+<figure>
+<div class="art second" aria-hidden="true"></div><figcaption><small>STUDY 02</small><b>花期</b>街角的一缕暖色</figcaption>
+</figure>
+<section>
+<div class="tag">03 / INTRODUCTION</div>
+<h2>展览说明</h2>
+<p>给参观者一句简短的导览。</p>
+<label for="description">展览简介</label>
+<textarea id="description" name="description" rows="3"></textarea>
+</section>
+<footer class="row"><span>本页不会提交数据。重置会清空三个字段。</span><button type="reset">重置草稿</button></footer>
+</form>
+</main>
+</html>

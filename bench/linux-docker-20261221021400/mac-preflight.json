@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "SKIP",
+  "platform": "darwin",
+  "reason": "non-darwin-host",
+  "evidenceCodeSha256": "1f0c6c29ea0abc0b96970183f2f0592b8f1f128b26059e5cca6df96542e35d69",
+  "macPreflightCodeSha256": "d8c9d48914cc7ed0d583a985a4f468f361befefcf4b8866b1917f8cc65483afa",
+  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
+  "checks": {
+    "kernel": false,
+    "textEditor": false,
+    "osascript": false,
+    "automationPermission": false,
+    "graphicalSession": false,
+    "browser": false
+  }
+}

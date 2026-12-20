@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>鼠标事件观察台 · DSH</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f4;color:#172b33;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:868px;padding:26px 24px;margin:auto}
+header,.line,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font:600 12px ui-monospace,Consolas,monospace;letter-spacing:1px;color:#366059}
+header span{display:flex;align-items:center;gap:9px}
+header i{background:#008167;border-radius:50%;width:9px;height:9px}
+h1{font-size:clamp(25px,4vw,33px);letter-spacing:-.02em;margin:17px 0 6px;line-height:1.3}
+p{margin:0}
+#instruction{color:#42575a;margin:0 0 18px}
+section{background:white;border:1px solid #d7dfdd;border-radius:16px;padding:20px 22px;margin:12px 0;box-shadow:0 3px 5px #233e3905}
+h2{font-size:16px;margin:0}
+#progress{font:600 14px Consolas,monospace;color:#496362}
+#progress b{font:600 14px system-ui;color:#006954;padding:5px 12px;border-radius:8px;background:#def6ec;margin-left:10px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+button{font:600 16px/1.2 system-ui;cursor:pointer;background:#164e48;color:white;border-radius:10px;border:1px solid transparent;min-height:49px;padding:6px}
+button:hover{background:#14665b}
+button[data-done]{color:#125e4b;background:#eaf6f2;border-color:#8ac6b6}
+:focus-visible{outline:3px solid #de690c;outline-offset:3px}
+#reset{background:transparent;border:1px solid #bbc9c6;border-radius:7px;min-height:32px;font-size:13px;color:#345651;padding:5px 12px}
+label{display:flex;align-items:center;gap:6px;font-size:14px}
+input{width:17px;height:17px;accent-color:#006954;margin:0}
+#hint{font-size:13px;color:#645739;min-height:22px}
+#kind{font:600 13px Consolas,monospace;color:#006954}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font:14px/1.3 ui-monospace,Consolas,monospace;text-align:left;margin-top:9px}
+th{color:#51666b;font-size:12px;letter-spacing:.03em}
+td,th{border-bottom:1px solid #e6eaea;padding:6px 0;height:31px}
+td:first-child{color:#1c5751}
+td:last-child,th:last-child{text-align:right}
+tr:last-child td{border-bottom:0}
+td[data-trust="true"]{color:#006954}
+td[data-trust="false"]{color:#a33d10}
+aside{font-size:13px;color:#55696c;margin-top:14px}
+@media(max-width:620px){main{padding:18px 12px}section{padding:15px 12px}nav{gap:6px}button{font-size:14px}footer{align-items:flex-start;flex-direction:column}table{font-size:12px}th{font-size:11px}th:first-child{width:29%}th:nth-child(2){width:21%}th:last-child{width:21%}td:nth-child(3){font-size:11px}#kind{font-size:12px}#instruction{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><span><i></i>DSH / 本地演示</span><button id="reset" type="button">重置</button></header>
+<h1>鼠标事件观察台</h1>
+<p id="instruction">点击「保存草稿」按钮，然后点击「复核」按钮，然后点击「完成」按钮，然后确认状态「已完成」</p>
+<section>
+<div class="line"><h2>文档流程</h2><div id="progress"><span id="count">0 / 3</span><b role="status">未开始</b></div></div>
+<nav aria-label="文档操作"><button type="button">保存草稿</button><button type="button">复核</button><button type="button">完成</button></nav>
+<footer><label><input type="checkbox" id="only" checked>仅接受浏览器信任的点击</label><p id="hint" aria-live="polite">请按顺序操作</p></footer>
+</section>
+<section>
+<div class="line"><h2>最近一次输入</h2><span id="kind">等待按下</span></div>
+<table aria-label="最近一次输入的五种事件">
+<thead><tr><th>事件</th><th>isTrusted</th><th>坐标 px</th><th>耗时 ms</th></tr></thead>
+<tbody></tbody>
+</table>
+</section>
+<aside>在浏览器控制台运行 <code>document.querySelector('nav button').click()</code>，可观察脚本点击与鼠标操作的区别。<code>isTrusted</code> 不能证明操作者是真人。此页只演示内存中的状态变化，刷新即清空。</aside>
+</main>
+<script>
+'use strict';
+window.eventsSeen=[];
+const one=s=>document.querySelector(s);
+const buttons=[...document.querySelectorAll('nav button')];
+const phases=['pointerdown','mousedown','pointerup','mouseup','click'];
+const names=['未开始','已存草稿','已复核','已完成'];
+let step=0,started=null;
+const lines=phases.map(type=>{
+  const row=one('tbody').insertRow();
+  row.insertCell().textContent=type;
+  return [row.insertCell(),row.insertCell(),row.insertCell()];
+});
+function clearLog(){
+  started=null;
+  for(const cell of lines.flat()){cell.textContent='—';delete cell.dataset.trust;}
+}
+function show(){
+  one('#count').textContent=step+' / 3';
+  one('[role=status]').textContent=names[step];
+  buttons.forEach((b,i)=>b.toggleAttribute('data-done',i<step));
+}
+for(const b of buttons) for(const [i,type] of phases.entries()){
+  b.addEventListener(type,e=>{
+    const now=performance.now();
+    if(i===0||!e.isTrusted||started===null){clearLog();started=now;}
+    const [trust,coords,time]=lines[i];
+    trust.textContent=trust.dataset.trust=String(e.isTrusted);
+    coords.textContent=Math.round(e.clientX)+', '+Math.round(e.clientY);
+    time.textContent=(now-started).toFixed(1);
+    one('#kind').textContent=b.innerText+' · '+type;
+    if(type!=='click')return;
+    started=null;
+    window.eventsSeen.push([b.innerText,now,e.isTrusted,e.clientX,e.clientY]);
+    const hint=one('#hint');
+    if(one('#only').checked&&!e.isTrusted)hint.textContent='已忽略脚本点击';
+    else if(b!==buttons[step])hint.textContent=step===3?'本次已完成，请先重置':'顺序不符，进度保持不变';
+    else{step++;show();hint.textContent=step===3?'三步均已通过':'下一步 · '+buttons[step].innerText;}
+  });
+}
+one('#reset').onclick=()=>{
+  step=0;window.eventsSeen.length=0;
+  one('#kind').textContent='等待按下';one('#hint').textContent='请按顺序操作';
+  show();clearLog();
+};
+clearLog();
+</script>
+</body></html>

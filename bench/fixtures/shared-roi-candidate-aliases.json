@@ -1,0 +1,34 @@
+[
+  {
+    "canonical": "Report Name Field",
+    "aliases": ["REPORT NAME", "Report Name", "REPORT NAME input", "Report Name input"]
+  },
+  {
+    "canonical": "Owner Field",
+    "aliases": ["OWNER", "Owner", "OWNER input", "Owner input"]
+  },
+  {
+    "canonical": "Note Field",
+    "aliases": ["NOTE", "Note", "NOTE input", "Note input"]
+  },
+  {
+    "canonical": "Apply Report Button",
+    "aliases": ["APPLY REPORT", "Apply Report", "APPLY REPORT button", "Apply Report button"]
+  },
+  {
+    "canonical": "File Menu",
+    "aliases": ["文件", "File", "FILE menu"]
+  },
+  {
+    "canonical": "Edit Menu",
+    "aliases": ["编辑", "Edit", "EDIT menu"]
+  },
+  {
+    "canonical": "New Tab Menu",
+    "aliases": ["新建标签页", "New Tab", "NEW TAB menu"]
+  },
+  {
+    "canonical": "New Window Menu",
+    "aliases": ["新建窗口", "New Window", "NEW WINDOW menu"]
+  }
+]
