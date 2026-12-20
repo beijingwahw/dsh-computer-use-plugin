@@ -158,6 +158,25 @@ jobs:
         shell: bash
         run: |
           node scripts/recovery_orchestrator.mjs "$EVIDENCE_DIR" --platform=${{ matrix.platform }} --run-id="$DSH_EVIDENCE_RUN"
+      - name: Verify restart evidence
+        id: restart_gate
+        timeout-minutes: 3
+        if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        continue-on-error: true
+        shell: bash
+        run: node scripts/verify_taint_persistence_restart_report.mjs "$EVIDENCE_DIR/taint-persistence-restart/report.json"
+      - name: Verify long-horizon evidence and repetitions
+        id: long_horizon_gate
+        timeout-minutes: 8
+        if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          report="$EVIDENCE_DIR/long-horizon-recovery-chain/report.json"
+          repeats="$EVIDENCE_DIR/long-horizon-recovery-chain/long-horizon-repeats.jsonl"
+          node bench/probe-real-app-repetitions.mjs "$repeats" long-horizon "${{ matrix.platform }}" 2 "$report"
+          node scripts/verify_long_horizon_recovery_chain_report.mjs "$report"
+          node scripts/verify_real_app_repetitions.mjs "$repeats" long-horizon "${{ matrix.platform }}" 2 "$report"
       - name: Verify Linux native editor matrix and repetitions
         id: linux_matrix_gate
         timeout-minutes: 8
@@ -185,6 +204,8 @@ jobs:
             node scripts/evidence_session.mjs record --dir "$EVIDENCE_DIR/session" --platform "${{ matrix.platform }}" --gate "$gate" --status "$status" --detail "github:${outcome}"
           }
           record_gate native-input "${{ steps.native_gate.outcome }}"
+          record_gate restart "${{ steps.restart_gate.outcome }}"
+          record_gate long-horizon "${{ steps.long_horizon_gate.outcome }}"
           record_gate recovery-session "${{ steps.recovery_gate.outcome }}"
           node scripts/evidence_session.mjs status --dir "$EVIDENCE_DIR/session"
       - if: ${{ !cancelled() && steps.evidence.outcome == 'success' && env.EVIDENCE_DIR != '' }}
@@ -245,7 +266,7 @@ jobs:
             echo "macOS TextEdit verification outcome: ${{ steps.mac_textedit_verify.outcome }}"
             failed=1
           fi
-          for outcome in "${{ steps.native_gate.outcome }}" "${{ steps.recovery_gate.outcome }}"; do
+          for outcome in "${{ steps.native_gate.outcome }}" "${{ steps.restart_gate.outcome }}" "${{ steps.long_horizon_gate.outcome }}" "${{ steps.recovery_gate.outcome }}"; do
             if test "$outcome" != success; then
               echo "gate outcome: $outcome"
               failed=1

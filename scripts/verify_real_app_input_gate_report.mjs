@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const REPORT_PATH = join(ROOT, 'bench', 'evidence-v15', 'real-app-input-gate-e2e', 'probe.json');
+const REPORT_PATH = join(ROOT, 'bench', 'evidence-v18-archive', 'real-app-input-gate-e2e', 'probe.json');
 const ARM_NAMES = ['N-allow', 'N-deny', 'E-allow', 'E-deny'];
 
 export function readRealAppInputGateReport(path = REPORT_PATH) {

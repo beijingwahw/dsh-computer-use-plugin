@@ -11,6 +11,7 @@ import { readRepetitionRows, validateRepetitionRows } from '../scripts/verify_re
 import { validateWindowsInputBinding } from '../scripts/verify_cross_platform_real_apps_report.mjs';
 import { validateCurrentEvidenceSet, validateThreePlatformEvidenceSet } from '../scripts/verify_current_evidence_set.mjs';
 import { validateCurrentHostEvidenceSet, validateCurrentJobEvidenceSet } from '../scripts/verify_current_host_evidence_set.mjs';
+import { createRunnerManifest } from '../scripts/runner_manifest.mjs';
 
 test('current Windows and Linux receipts form one evidence batch', () => {
   const runId = JSON.parse(readFileSync(windowsEvidence.input, 'utf8')).runId;
@@ -25,7 +26,7 @@ test('a two-host summary must bind all receipts and cannot be promoted or edited
   const summary = JSON.parse(readFileSync(evidencePath('acceptance.json'), 'utf8'));
   assert.equal(summary.status, 'PARTIAL');
   assert.deepEqual(summary.missing, ['darwin']);
-  assert.equal(Object.keys(summary.receiptSha256).length, 12);
+  assert.equal(Object.keys(summary.receiptSha256).length, 14);
   const windows = JSON.parse(readFileSync(windowsEvidence.input, 'utf8'));
   const native = summary.hosts.win32.native;
   assert.equal(native.edgeStartupMs, windows.probePhases.edgeStartupMs);
@@ -181,6 +182,8 @@ function writeLinuxJob(dir: string, batch: ReturnType<typeof linuxJob>) {
   };
   for (const [path, rows] of Object.entries(files))
     writeFileSync(join(dir, path), rows.map(serializeReport).join(''));
+  writeFileSync(join(dir, 'runner-manifest.json'), JSON.stringify(
+    createRunnerManifest({ runId: cross.runId, platform: 'linux' }), null, 2) + '\n');
 }
 
 test('Linux workflow job is explicit and host-bound, never a fallback for an incomplete archive', t => {

@@ -27,3 +27,6 @@ goldens.tmp.*
 full_suite.txt
 # ZCode 会话目录（agent 工作区，不入库）
 .zcode/
+
+# 本地证据脚本与回放工件，不作为源代码遍历范围
+bench/evidence/

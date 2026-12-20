@@ -70,7 +70,8 @@
     "verify:evidence:three": "node scripts/verify_current_evidence_set.mjs --three",
     "publish:evidence:three": "node scripts/publish_desktop_evidence.mjs --three",
     "evidence:session": "node scripts/evidence_session.mjs",
-    "verify:recovery-session": "node scripts/recovery_orchestrator.mjs"
+    "verify:recovery-session": "node scripts/recovery_orchestrator.mjs",
+    "ci:preflight": "node scripts/ci_preflight.mjs"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "*",
@@ -84,8 +85,8 @@
   },
   "dependencies": {
     "pdfjs-dist": "5.4.624",
-    "sharp": "^0.35.4",
+    "sharp": "0.35.6",
     "tesseract.js": "^7.0.0",
-    "undici": "^8.10.2"
+    "undici": "7.30.5"
   }
 }

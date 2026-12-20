@@ -17,8 +17,9 @@ import { validateCurrentHostEvidenceSet } from '../scripts/verify_current_host_e
 import { readRepetitionRows } from '../scripts/verify_real_app_repetitions.mjs';
 import { validateMacTextEditReport } from '../scripts/verify_macos_textedit_report.mjs';
 import { evidenceCodeSha256 } from '../bench/evidenceCodeFingerprint.mjs';
+import { createRunnerManifest } from '../scripts/runner_manifest.mjs';
 import { collectMacPreflight } from '../bench/probe-macos-preflight.mjs';
-import { linuxEvidence, windowsEvidence } from './lib/appEvidence.ts';
+import { evidenceRoot, linuxEvidence, windowsEvidence } from './lib/appEvidence.ts';
 
 const textEdit = '/System/Applications/TextEdit.app';
 const marker = 'DSH-MAC-TEXTEDIT-' + '1a'.repeat(16);
@@ -137,6 +138,8 @@ function writeDarwinBatch(folder: string, batch: ReturnType<typeof darwinBatch>)
   save('taint-persistence-restart/report.json', sealReceipt(restart));
   save('long-horizon-recovery-chain/report.json', sealReceipt(long));
   save('long-horizon-recovery-chain/long-horizon-repeats.jsonl', ...repeats.map(sealReceipt));
+  writeFileSync(join(folder, 'runner-manifest.json'), JSON.stringify(
+    createRunnerManifest({ runId: preflight.runId, platform: 'darwin' }), null, 2) + '\n');
 }
 
 test('Darwin workflow gate validates the complete simulated batch and rejects rehashed substitutions', t => {
@@ -211,6 +214,8 @@ test('a simulated three-host job survives publication and refuses altered prefli
     copy(source.long, host, 'long-horizon-recovery-chain/report.json');
     copy(source.repeats, host, 'long-horizon-recovery-chain/long-horizon-repeats.jsonl');
   }
+  copy(join(evidenceRoot, 'win32', 'runner-manifest.json'), win, 'runner-manifest.json');
+  copy(join(evidenceRoot, 'linux', 'runner-manifest.json'), linux, 'runner-manifest.json');
   copy(windowsEvidence.input, win, 'windows-input-gate/probe.json');
   copy(linuxEvidence.matrix, linux, 'cross-platform-real-apps/linux/editor-matrix.json');
   copy(linuxEvidence.editorRepeats, linux, 'cross-platform-real-apps/linux/editor-current-repeats.jsonl');

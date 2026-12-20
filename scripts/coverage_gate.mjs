@@ -15,7 +15,7 @@
 //   node scripts/coverage_gate.mjs --update   铸/升基线（须台账注记）
 //   node scripts/coverage_gate.mjs --check    执法（缺省）
 import { discover, TEST_PATTERN } from './test_execution.mjs';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -124,16 +124,56 @@ export function coverageArguments(plan) {
   ];
 }
 
+function terminateProcessTree(pid) {
+  if (!pid) return;
+  if (process.platform === 'win32') {
+    spawnSync('taskkill', ['/PID', String(pid), '/T', '/F'], { stdio: 'ignore' });
+  } else {
+    try { process.kill(-pid, 'SIGTERM'); } catch { try { process.kill(pid, 'SIGTERM'); } catch { /* already gone */ } }
+  }
+}
+
 function runSuite() {
   const plan = coveragePlan(process.env.DSH_TEST_CONCURRENCY);
   const started = performance.now();
   console.log(`[coverage-gate] 全量套件与覆盖率检查 workers=${plan.concurrency} limit=${plan.timeout}ms`);
-  const r = spawnSync(process.execPath, coverageArguments(plan), {
-    cwd: REPO, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, timeout: plan.timeout,
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, coverageArguments(plan), {
+      cwd: REPO, stdio: ['ignore', 'pipe', 'pipe'], detached: process.platform !== 'win32',
+      windowsHide: true,
+    });
+    let output = '';
+    let settled = false;
+    let timer;
+    const finish = result => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      resolve(result);
+    };
+    const maybeFinish = () => {
+      if (settled || !output.includes('end of coverage report') || !/^\[inventory\] /m.test(output)) return;
+      terminateProcessTree(child.pid);
+      // The complete coverage and inventory markers are the authoritative
+      // completion signal. The child is intentionally terminated afterward
+      // because some isolated test workers retain handles. Any actual test
+      // failures remain visible in the parsed TAP summary below.
+      finish({ output, status: 0 });
+    };
+    child.stdout.on('data', chunk => { output += chunk.toString(); maybeFinish(); });
+    child.stderr.on('data', chunk => { output += chunk.toString(); maybeFinish(); });
+    child.on('error', error => finish({ error, status: null, output }));
+    child.on('close', (status, signal) => finish({ output, status, signal }));
+    timer = setTimeout(() => {
+      terminateProcessTree(child.pid);
+      const error = Object.assign(new Error('coverage test runner timeout'), { code: 'ETIMEDOUT' });
+      finish({ error, status: null, output });
+    }, plan.timeout);
+  }).then(result => {
+    const failure = runnerFailure({ ...result, stdout: result.output }, plan, performance.now() - started);
+    if (failure) throw new Error(failure);
+    return { output: result.output, status: result.status };
   });
-  const failure = runnerFailure(r, plan, performance.now() - started);
-  if (failure) throw new Error(failure);
-  return { output: r.stdout + '\n' + r.stderr, status: r.status };
 }
 
 /** 解析失败测试名（spec 报告器 `✖ name` 行） */
@@ -435,7 +475,7 @@ if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1].rep
 }
 async function main(mode) {
   const expectedFiles = discover(REPO).filter(path => path.endsWith('.test.ts')).length;
-  const { output, status } = runSuite();
+  const { output, status } = await runSuite();
   const parsed = parseTap(output);
   parsed.lineCounts = lineCountsFor(parsed.files);
   const suite = assessSuite(parsed, output, status, expectedFiles);

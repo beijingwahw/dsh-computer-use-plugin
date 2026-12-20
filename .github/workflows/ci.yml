@@ -25,9 +25,8 @@
 #     exit 1（qualityDoctor.ts:599 的铁律语义），不再只是手动件；
 #   · cycle_lint / wiring:census 经 verify 双臂执法（cycle_lint 当前树上有
 #     5 个 value 环在案 = DEBTS D-F5，接闸即红属如实执法，不是闸坏）；
-#   · Node 版本口径统一 engines ">=20 <24"（ΠΑΝ-102）：24 上界排除 = DEBTS
-#     D-E3（node v24/Windows libuv 退出竞态确定性红）；test 作业钉 22（区间
-#     内），floor 作业在 node 20 执法下界 —— dist 产物（纯 JS）在 engines
+#   · Node 版本口径统一 engines ">=20 <25"：test 作业钉 22（区间内），
+#     floor 作业在 Node 20 当前 LTS 线执法下界 —— dist 产物（纯 JS）在 engines
 #     下界逐模块导入 + 纯 node 闸（cycle/wiring）在 20 上可跑的实证。node 20
 #     无原生 TS type-stripping（22.18+ 才有）⇒ node --test *.ts 管线类步骤
 #     （npm test / smoke / genesis / doctor / bench）只在 22 臂跑，floor 臂
@@ -36,6 +35,9 @@ name: ci
 on:
   push:
   pull_request:
+
+permissions:
+  contents: read
 
 # CI 卫生：同一 ref 的新推送取消进行中的旧跑（省额度；PR 迭代高频场景）。
 concurrency:
@@ -52,13 +54,17 @@ jobs:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    env:
+      npm_config_registry: https://registry.npmjs.org
+      DSH_TEST_CONCURRENCY: '8'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          # ΠΑΝ-102：钉 22 —— engines ">=20 <24" 区间内的推荐线；24 被上界
-          # 排除（D-E3：v24 Windows libuv 退出竞态确定性红）。下界 20 由下方
-          # floor 作业执法。
+          # ΠΑΝ-102：钉 22 —— engines ">=20 <25" 区间内的推荐线。下界 20
+          # 由下方 floor 作业执法。
           node-version: 22
           cache: npm
       - uses: actions/setup-python@v5
@@ -67,13 +73,15 @@ jobs:
           cache: pip
           # pip 缓存键锚定服务依赖清单（本仓无 requirements.txt）
           cache-dependency-path: python_service/pyproject.toml
+      - name: CI environment preflight
+        run: npm run ci:preflight
       - name: Install JS deps
         run: npm ci
       # 生产依赖安全闸：--omit=dev 只审运行时面；high 及以上 ⇒ 红。
-      # 现状核账（2026-10，本地等价查询 registry bulk 端点）：0 advisories。
+      # 当前安全基线由 CI 每次运行时向官方 registry 重新核验。
       - name: npm audit (prod deps, high+)
         if: runner.os == 'Linux'
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --registry=https://registry.npmjs.org --omit=dev --audit-level=high
       - name: Install Python deps (service + test fixtures)
         run: python -m pip install "fastapi>=0.110" "pydantic>=2.6" "uvicorn>=0.27" "numpy>=1.24" "pillow>=10" "httpx>=0.27" "pyserial>=3.5"
       - name: Install Windows service test dependencies
@@ -235,9 +243,8 @@ jobs:
           if-no-files-found: ignore
 
   # ── ΠΑΝ-102/103：engines 下界执法臂 ─────────────────────────────────────────
-  # package.json engines ">=20 <24" 的 20 端必须有人真跑过，否则区间声明是
-  # 账面话术（C2-8 §3.5 的镜像病：CI 钉 22 + engines 放行 24——上端已由
-  # engines <24 封口，下端由本作业实证）。执法面 = 在 node 20 上真实可跑的
+  # package.json engines ">=20 <25" 的下界必须有人真跑过，否则区间声明是
+  # 账面话术。执法面 = 在 Node 20 当前 LTS 线真实可跑的
   # 子集：纯 node 闸（cycle_lint / wiring_census —— 已核两脚本零 22+ 专属
   # API）+ 工具链（typecheck / build=tsc+fix-imports+manifest）+ 发布产物
   # 可载性（smoke:dist —— dist 为纯 JS ES2022，287 模块在 engines 下界逐一
@@ -246,12 +253,18 @@ jobs:
   floor:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      npm_config_registry: https://registry.npmjs.org
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
+      - name: CI environment preflight
+        run: npm run ci:preflight
       - name: Install JS deps
         run: npm ci
       - name: Dependency-cycle lint on engines floor (node 20)

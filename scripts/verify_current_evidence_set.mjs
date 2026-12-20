@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { verifyDesktopArchive } from './desktop_evidence.mjs';
 
 // Published snapshots are separate from the working directory of one-off probes.
-export const DEFAULT_ROOT = fileURLToPath(new URL('../bench/evidence-v15/', import.meta.url));
+export const DEFAULT_ROOT = fileURLToPath(new URL('../bench/evidence-v18-archive/', import.meta.url));
 
 export function validateCurrentEvidenceSet(baseDir = DEFAULT_ROOT, expectedRunId = process.env.DSH_EVIDENCE_RUN) {
   return verifyDesktopArchive(baseDir, ['win32', 'linux'], expectedRunId);
