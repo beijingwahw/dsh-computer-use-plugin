@@ -25,11 +25,11 @@
 #     exit 1（qualityDoctor.ts:599 的铁律语义），不再只是手动件；
 #   · cycle_lint / wiring:census 经 verify 双臂执法（cycle_lint 当前树上有
 #     5 个 value 环在案 = DEBTS D-F5，接闸即红属如实执法，不是闸坏）；
-#   · Node 版本口径统一 engines ">=20 <25"：test 作业钉 22（区间内），
+#   · Node 版本口径统一 engines ">=20 <25"：test 作业钉 24（区间内），
 #     floor 作业在 Node 20 当前 LTS 线执法下界 —— dist 产物（纯 JS）在 engines
 #     下界逐模块导入 + 纯 node 闸（cycle/wiring）在 20 上可跑的实证。node 20
 #     无原生 TS type-stripping（22.18+ 才有）⇒ node --test *.ts 管线类步骤
-#     （npm test / smoke / genesis / doctor / bench）只在 22 臂跑，floor 臂
+#     （npm test / smoke / genesis / doctor / bench）只在 24 臂跑，floor 臂
 #     不虚称测过测试面（诚实边界）。
 name: ci
 on:
@@ -57,15 +57,16 @@ jobs:
     env:
       npm_config_registry: https://registry.npmjs.org
       DSH_TEST_CONCURRENCY: '4'
+      PYTHONUTF8: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          # ΠΑΝ-102：钉 22 —— engines ">=20 <25" 区间内的推荐线。下界 20
+          # ΠΑΝ-102：钉 24 —— engines ">=20 <25" 区间内的推荐线。下界 20
           # 由下方 floor 作业执法。
-          node-version: 22
+          node-version: 24
           cache: npm
       - uses: actions/setup-python@v5
         with:
