@@ -1,0 +1,3072 @@
+[
+  {
+    "run": 1,
+    "cropBox": {
+      "x0": 356,
+      "y0": 356,
+      "x1": 668,
+      "y1": 638
+    },
+    "width": 312,
+    "height": 282,
+    "pngSha256": "ad58d5d42f834a0fc43a19906ab3b57a7414e0ea5f09a96efdeeb86ff38b4397",
+    "groundTruthSha256": "619a1efeb3d50a69f23c1da2105548082da48ee9ae2552b33f4d7e61e54e8d75",
+    "localEvidenceCounts": {
+      "uia": 15,
+      "ocr": 0,
+      "merged": 15
+    },
+    "reply": [
+      {
+        "id": 1,
+        "label": "文件",
+        "role": "menuitem",
+        "bbox": [
+          10,
+          20,
+          50,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 2,
+        "label": "编辑",
+        "role": "menuitem",
+        "bbox": [
+          60,
+          80,
+          100,
+          100
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 3,
+        "label": "查看",
+        "role": "menuitem",
+        "bbox": [
+          110,
+          120,
+          150,
+          140
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 4,
+        "label": "新建标签页",
+        "role": "menuitem",
+        "bbox": [
+          160,
+          160,
+          200,
+          180
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 5,
+        "label": "新建窗口",
+        "role": "menuitem",
+        "bbox": [
+          210,
+          190,
+          250,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 6,
+        "label": "打开",
+        "role": "menuitem",
+        "bbox": [
+          260,
+          220,
+          300,
+          240
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 7,
+        "label": "最近使用",
+        "role": "menuitem",
+        "bbox": [
+          310,
+          250,
+          350,
+          270
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 8,
+        "label": "保存",
+        "role": "menuitem",
+        "bbox": [
+          360,
+          280,
+          400,
+          300
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 9,
+        "label": "另存为",
+        "role": "menuitem",
+        "bbox": [
+          410,
+          310,
+          450,
+          330
+        ],
+        "confidence": 1
+      }
+    ],
+    "arms": {
+      "raw": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 10,
+              "y0": 20,
+              "x1": 50,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 30,
+              "y": 30
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 60,
+              "y0": 80,
+              "x1": 100,
+              "y1": 100
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 80,
+              "y": 90
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 110,
+              "y0": 120,
+              "x1": 150,
+              "y1": 140
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 130,
+              "y": 130
+            }
+          },
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 160,
+              "y0": 160,
+              "x1": 200,
+              "y1": 180
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 180,
+              "y": 170
+            }
+          },
+          {
+            "id": "e5",
+            "label": "新建窗口",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 210,
+              "y0": 190,
+              "x1": 250,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 230,
+              "y": 200
+            }
+          },
+          {
+            "id": "e6",
+            "label": "打开",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 260,
+              "y0": 220,
+              "x1": 300,
+              "y1": 240
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 280,
+              "y": 230
+            }
+          },
+          {
+            "id": "e7",
+            "label": "最近使用",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 310,
+              "y0": 250,
+              "x1": 312,
+              "y1": 270
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311,
+              "y": 260
+            }
+          },
+          {
+            "id": "e9",
+            "label": "另存为",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 281,
+              "x1": 312,
+              "y1": 282
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 281.5
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:8",
+        "localRefine": {
+          "refined": 8,
+          "rolePromoted": 8,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 7,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menu",
+            "bbox": {
+              "x0": 9.625,
+              "y0": 39,
+              "x1": 54.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 32.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menu",
+            "bbox": {
+              "x0": 62.125,
+              "y0": 39,
+              "x1": 107.125,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 84.625,
+              "y": 54
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menu",
+            "bbox": {
+              "x0": 114.625,
+              "y0": 39,
+              "x1": 159.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 137.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 74,
+              "x1": 222.75,
+              "y1": 101.5
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 87.75
+            }
+          },
+          {
+            "id": "e5",
+            "label": "新建窗口",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 105.25,
+              "x1": 222.75,
+              "y1": 132.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 119
+            }
+          },
+          {
+            "id": "e6",
+            "label": "打开",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 167.75,
+              "x1": 222.75,
+              "y1": 194.625
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 181.1875
+            }
+          },
+          {
+            "id": "e7",
+            "label": "最近使用",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 198.375,
+              "x1": 222.75,
+              "y1": 223.375
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 210.875
+            }
+          },
+          {
+            "id": "e9",
+            "label": "另存为",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 259.625,
+              "x1": 222.75,
+              "y1": 282
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 270.8125
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 10,
+              "y0": 20,
+              "x1": 50,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 30,
+              "y": 30
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 60,
+              "y0": 80,
+              "x1": 100,
+              "y1": 100
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 80,
+              "y": 90
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 110,
+              "y0": 120,
+              "x1": 150,
+              "y1": 140
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 130,
+              "y": 130
+            }
+          },
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 160,
+              "y0": 160,
+              "x1": 200,
+              "y1": 180
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 180,
+              "y": 170
+            }
+          },
+          {
+            "id": "e5",
+            "label": "新建窗口",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 210,
+              "y0": 190,
+              "x1": 250,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 230,
+              "y": 200
+            }
+          },
+          {
+            "id": "e6",
+            "label": "打开",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 260,
+              "y0": 220,
+              "x1": 300,
+              "y1": 240
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 280,
+              "y": 230
+            }
+          },
+          {
+            "id": "e7",
+            "label": "最近使用",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 310,
+              "y0": 250,
+              "x1": 312,
+              "y1": 270
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311,
+              "y": 260
+            }
+          },
+          {
+            "id": "e9",
+            "label": "另存为",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 281,
+              "x1": 312,
+              "y1": 282
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 281.5
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:8",
+        "localRefine": {
+          "refined": 8,
+          "rolePromoted": 8,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 7,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menu",
+            "bbox": {
+              "x0": 9.625,
+              "y0": 39,
+              "x1": 54.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 32.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menu",
+            "bbox": {
+              "x0": 62.125,
+              "y0": 39,
+              "x1": 107.125,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 84.625,
+              "y": 54
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menu",
+            "bbox": {
+              "x0": 114.625,
+              "y0": 39,
+              "x1": 159.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 137.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 74,
+              "x1": 222.75,
+              "y1": 101.5
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 87.75
+            }
+          },
+          {
+            "id": "e5",
+            "label": "新建窗口",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 105.25,
+              "x1": 222.75,
+              "y1": 132.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 119
+            }
+          },
+          {
+            "id": "e6",
+            "label": "打开",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 167.75,
+              "x1": 222.75,
+              "y1": 194.625
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 181.1875
+            }
+          },
+          {
+            "id": "e7",
+            "label": "最近使用",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 198.375,
+              "x1": 222.75,
+              "y1": 223.375
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 210.875
+            }
+          },
+          {
+            "id": "e9",
+            "label": "另存为",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 259.625,
+              "x1": 222.75,
+              "y1": 282
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 270.8125
+            }
+          }
+        ]
+      }
+    },
+    "scores": {
+      "raw": {
+        "groundTruthCount": 10,
+        "predictionCount": 8,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.8,
+        "meanMatchedIou": 0.0022872827081427266,
+        "meanMatchedCenterErrorPx": 117.16165147779472,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 8,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "文件",
+            "label": "文件",
+            "reason": "center-outside",
+            "iou": 0.018298261665141813,
+            "centerErrorPx": 24.58149710656371
+          },
+          {
+            "id": "编辑",
+            "label": "编辑",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 35.85038354048671
+          },
+          {
+            "id": "查看",
+            "label": "查看",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 75.823808925693
+          },
+          {
+            "id": "新建标签页",
+            "label": "新建标签页",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 102.5
+          },
+          {
+            "id": "新建窗口",
+            "label": "新建窗口",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 137.8160005224357
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 168.76981365161248
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 198.63849073127795
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 193.31321734428818
+          }
+        ],
+        "falsePositives": []
+      },
+      "uiaRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 8,
+        "hitCount": 8,
+        "hitRate": 0.8,
+        "labelMatchRate": 0.8,
+        "meanMatchedIou": 0.9597804252231099,
+        "meanMatchedCenterErrorPx": 0.37634036218671263,
+        "meanHitCenterErrorPx": 0.37634036218671263,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 8,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "文件",
+          "编辑",
+          "查看",
+          "新建标签页",
+          "新建窗口",
+          "打开",
+          "最近使用",
+          "另存为"
+        ],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": []
+      },
+      "ocrRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 8,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.8,
+        "meanMatchedIou": 0.0022872827081427266,
+        "meanMatchedCenterErrorPx": 117.16165147779472,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 8,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "文件",
+            "label": "文件",
+            "reason": "center-outside",
+            "iou": 0.018298261665141813,
+            "centerErrorPx": 24.58149710656371
+          },
+          {
+            "id": "编辑",
+            "label": "编辑",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 35.85038354048671
+          },
+          {
+            "id": "查看",
+            "label": "查看",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 75.823808925693
+          },
+          {
+            "id": "新建标签页",
+            "label": "新建标签页",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 102.5
+          },
+          {
+            "id": "新建窗口",
+            "label": "新建窗口",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 137.8160005224357
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 168.76981365161248
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 198.63849073127795
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 193.31321734428818
+          }
+        ],
+        "falsePositives": []
+      },
+      "mergedRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 8,
+        "hitCount": 8,
+        "hitRate": 0.8,
+        "labelMatchRate": 0.8,
+        "meanMatchedIou": 0.9597804252231099,
+        "meanMatchedCenterErrorPx": 0.37634036218671263,
+        "meanHitCenterErrorPx": 0.37634036218671263,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 8,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "文件",
+          "编辑",
+          "查看",
+          "新建标签页",
+          "新建窗口",
+          "打开",
+          "最近使用",
+          "另存为"
+        ],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": []
+      }
+    }
+  },
+  {
+    "run": 2,
+    "cropBox": {
+      "x0": 356,
+      "y0": 356,
+      "x1": 668,
+      "y1": 638
+    },
+    "width": 312,
+    "height": 282,
+    "pngSha256": "9107f0bea6286138ff54c156ec393c0ddb5eeee5a3e304bb2f6963504a9e0d5e",
+    "groundTruthSha256": "619a1efeb3d50a69f23c1da2105548082da48ee9ae2552b33f4d7e61e54e8d75",
+    "localEvidenceCounts": {
+      "uia": 15,
+      "ocr": 0,
+      "merged": 15
+    },
+    "reply": [
+      {
+        "id": 1,
+        "label": "文件",
+        "role": "menuitem",
+        "bbox": [
+          10,
+          20,
+          50,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 2,
+        "label": "编辑",
+        "role": "menuitem",
+        "bbox": [
+          60,
+          20,
+          100,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 3,
+        "label": "查看",
+        "role": "menuitem",
+        "bbox": [
+          110,
+          20,
+          150,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 4,
+        "label": "新建标签页",
+        "role": "menuitem",
+        "bbox": [
+          160,
+          20,
+          210,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 5,
+        "label": "Ctrl+N",
+        "role": "menuitem",
+        "bbox": [
+          220,
+          20,
+          250,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 6,
+        "label": "新建窗口",
+        "role": "menuitem",
+        "bbox": [
+          260,
+          20,
+          310,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 7,
+        "label": "Ctrl+Shift+N",
+        "role": "menuitem",
+        "bbox": [
+          320,
+          20,
+          370,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 8,
+        "label": "打开",
+        "role": "menuitem",
+        "bbox": [
+          380,
+          20,
+          430,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 9,
+        "label": "Ctrl+O",
+        "role": "menuitem",
+        "bbox": [
+          440,
+          20,
+          500,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 10,
+        "label": "最近使用",
+        "role": "menuitem",
+        "bbox": [
+          510,
+          20,
+          570,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 11,
+        "label": ">",
+        "role": "menuitem",
+        "bbox": [
+          580,
+          20,
+          600,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 12,
+        "label": "保存",
+        "role": "menuitem",
+        "bbox": [
+          610,
+          20,
+          650,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 13,
+        "label": "Ctrl+S",
+        "role": "menuitem",
+        "bbox": [
+          660,
+          20,
+          720,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 14,
+        "label": "另存为",
+        "role": "menuitem",
+        "bbox": [
+          730,
+          20,
+          800,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 15,
+        "label": "Uni UTF-8",
+        "role": "menuitem",
+        "bbox": [
+          810,
+          20,
+          900,
+          40
+        ],
+        "confidence": 1
+      }
+    ],
+    "arms": {
+      "raw": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 160,
+              "y0": 20,
+              "x1": 210,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 185,
+              "y": 30
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 260,
+              "y0": 20,
+              "x1": 310,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 285,
+              "y": 30
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 10,
+              "y0": 20,
+              "x1": 50,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 30,
+              "y": 30
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 60,
+              "y0": 20,
+              "x1": 100,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 80,
+              "y": 30
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 110,
+              "y0": 20,
+              "x1": 150,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 130,
+              "y": 30
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 235,
+              "y": 30
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 30
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:5",
+        "localRefine": {
+          "refined": 5,
+          "rolePromoted": 5,
+          "unmatchedVlm": 2,
+          "unmatchedLocal": 10,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 74,
+              "x1": 222.75,
+              "y1": 101.5
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 87.75
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 105.25,
+              "x1": 222.75,
+              "y1": 132.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 119
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menu",
+            "bbox": {
+              "x0": 9.625,
+              "y0": 39,
+              "x1": 54.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 32.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menu",
+            "bbox": {
+              "x0": 62.125,
+              "y0": 39,
+              "x1": 107.125,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 84.625,
+              "y": 54
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menu",
+            "bbox": {
+              "x0": 114.625,
+              "y0": 39,
+              "x1": 159.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 137.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 235,
+              "y": 30
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 30
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 160,
+              "y0": 20,
+              "x1": 210,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 185,
+              "y": 30
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 260,
+              "y0": 20,
+              "x1": 310,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 285,
+              "y": 30
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 10,
+              "y0": 20,
+              "x1": 50,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 30,
+              "y": 30
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 60,
+              "y0": 20,
+              "x1": 100,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 80,
+              "y": 30
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 110,
+              "y0": 20,
+              "x1": 150,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 130,
+              "y": 30
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 235,
+              "y": 30
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 30
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:5",
+        "localRefine": {
+          "refined": 5,
+          "rolePromoted": 5,
+          "unmatchedVlm": 2,
+          "unmatchedLocal": 10,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 74,
+              "x1": 222.75,
+              "y1": 101.5
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 87.75
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 105.25,
+              "x1": 222.75,
+              "y1": 132.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 119
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menu",
+            "bbox": {
+              "x0": 9.625,
+              "y0": 39,
+              "x1": 54.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 32.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menu",
+            "bbox": {
+              "x0": 62.125,
+              "y0": 39,
+              "x1": 107.125,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 84.625,
+              "y": 54
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menu",
+            "bbox": {
+              "x0": 114.625,
+              "y0": 39,
+              "x1": 159.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 137.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 235,
+              "y": 30
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 30
+            }
+          }
+        ]
+      }
+    },
+    "scores": {
+      "raw": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.010420815339214032,
+        "meanMatchedCenterErrorPx": 70.42016232451283,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "文件",
+            "label": "文件",
+            "reason": "center-outside",
+            "iou": 0.018298261665141813,
+            "centerErrorPx": 24.58149710656371
+          },
+          {
+            "id": "编辑",
+            "label": "编辑",
+            "reason": "center-outside",
+            "iou": 0.01736745886654479,
+            "centerErrorPx": 25.004999500099977
+          },
+          {
+            "id": "查看",
+            "label": "查看",
+            "reason": "center-outside",
+            "iou": 0.01643835616438356,
+            "centerErrorPx": 25.480384612481814
+          },
+          {
+            "id": "新建标签页",
+            "label": "新建标签页",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 88.23973028063945
+          },
+          {
+            "id": "新建窗口",
+            "label": "新建窗口",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 188.7942001227792
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 5,
+        "hitRate": 0.5,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.9592348464077445,
+        "meanMatchedCenterErrorPx": 0.4311552812808831,
+        "meanHitCenterErrorPx": 0.4311552812808831,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [
+          "文件",
+          "编辑",
+          "查看",
+          "新建标签页",
+          "新建窗口"
+        ],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.010420815339214032,
+        "meanMatchedCenterErrorPx": 70.42016232451283,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "文件",
+            "label": "文件",
+            "reason": "center-outside",
+            "iou": 0.018298261665141813,
+            "centerErrorPx": 24.58149710656371
+          },
+          {
+            "id": "编辑",
+            "label": "编辑",
+            "reason": "center-outside",
+            "iou": 0.01736745886654479,
+            "centerErrorPx": 25.004999500099977
+          },
+          {
+            "id": "查看",
+            "label": "查看",
+            "reason": "center-outside",
+            "iou": 0.01643835616438356,
+            "centerErrorPx": 25.480384612481814
+          },
+          {
+            "id": "新建标签页",
+            "label": "新建标签页",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 88.23973028063945
+          },
+          {
+            "id": "新建窗口",
+            "label": "新建窗口",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 188.7942001227792
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 5,
+        "hitRate": 0.5,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.9592348464077445,
+        "meanMatchedCenterErrorPx": 0.4311552812808831,
+        "meanHitCenterErrorPx": 0.4311552812808831,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [
+          "文件",
+          "编辑",
+          "查看",
+          "新建标签页",
+          "新建窗口"
+        ],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 20,
+              "x1": 250,
+              "y1": 40
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 20,
+              "x1": 312,
+              "y1": 40
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "run": 3,
+    "cropBox": {
+      "x0": 356,
+      "y0": 356,
+      "x1": 668,
+      "y1": 638
+    },
+    "width": 312,
+    "height": 282,
+    "pngSha256": "f8bbc170925615ba9648cde92970b23d12cb8632258f1f0fe5b935dadb549b81",
+    "groundTruthSha256": "619a1efeb3d50a69f23c1da2105548082da48ee9ae2552b33f4d7e61e54e8d75",
+    "localEvidenceCounts": {
+      "uia": 15,
+      "ocr": 0,
+      "merged": 15
+    },
+    "reply": [
+      {
+        "id": 1,
+        "label": "文件",
+        "role": "menuitem",
+        "bbox": [
+          10,
+          20,
+          50,
+          40
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 2,
+        "label": "编辑",
+        "role": "menuitem",
+        "bbox": [
+          60,
+          30,
+          100,
+          50
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 3,
+        "label": "查看",
+        "role": "menuitem",
+        "bbox": [
+          110,
+          40,
+          150,
+          60
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 4,
+        "label": "新建标签页",
+        "role": "menuitem",
+        "bbox": [
+          160,
+          50,
+          210,
+          70
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 5,
+        "label": "Ctrl+N",
+        "role": "menuitem",
+        "bbox": [
+          220,
+          60,
+          260,
+          80
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 6,
+        "label": "新建窗口",
+        "role": "menuitem",
+        "bbox": [
+          270,
+          70,
+          320,
+          90
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 7,
+        "label": "Ctrl+Shift+N",
+        "role": "menuitem",
+        "bbox": [
+          330,
+          80,
+          380,
+          100
+        ],
+        "confidence": 1
+      }
+    ],
+    "arms": {
+      "raw": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 160,
+              "y0": 50,
+              "x1": 210,
+              "y1": 70
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 185,
+              "y": 60
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 270,
+              "y0": 70,
+              "x1": 312,
+              "y1": 90
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 291,
+              "y": 80
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 10,
+              "y0": 20,
+              "x1": 50,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 30,
+              "y": 30
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 60,
+              "y0": 30,
+              "x1": 100,
+              "y1": 50
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 80,
+              "y": 40
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 110,
+              "y0": 40,
+              "x1": 150,
+              "y1": 60
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 130,
+              "y": 50
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240,
+              "y": 70
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 90
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:5",
+        "localRefine": {
+          "refined": 5,
+          "rolePromoted": 5,
+          "unmatchedVlm": 2,
+          "unmatchedLocal": 10,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 74,
+              "x1": 222.75,
+              "y1": 101.5
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 87.75
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 105.25,
+              "x1": 222.75,
+              "y1": 132.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 119
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menu",
+            "bbox": {
+              "x0": 9.625,
+              "y0": 39,
+              "x1": 54.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 32.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menu",
+            "bbox": {
+              "x0": 62.125,
+              "y0": 39,
+              "x1": 107.125,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 84.625,
+              "y": 54
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menu",
+            "bbox": {
+              "x0": 114.625,
+              "y0": 39,
+              "x1": 159.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 137.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240,
+              "y": 70
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 90
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 160,
+              "y0": 50,
+              "x1": 210,
+              "y1": 70
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 185,
+              "y": 60
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 270,
+              "y0": 70,
+              "x1": 312,
+              "y1": 90
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 291,
+              "y": 80
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 10,
+              "y0": 20,
+              "x1": 50,
+              "y1": 40
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 30,
+              "y": 30
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 60,
+              "y0": 30,
+              "x1": 100,
+              "y1": 50
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 80,
+              "y": 40
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 110,
+              "y0": 40,
+              "x1": 150,
+              "y1": 60
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 130,
+              "y": 50
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240,
+              "y": 70
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 90
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:5",
+        "localRefine": {
+          "refined": 5,
+          "rolePromoted": 5,
+          "unmatchedVlm": 2,
+          "unmatchedLocal": 10,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e4",
+            "label": "新建标签页",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 74,
+              "x1": 222.75,
+              "y1": 101.5
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 87.75
+            }
+          },
+          {
+            "id": "e6",
+            "label": "新建窗口",
+            "role": "menu",
+            "bbox": {
+              "x0": 14.625,
+              "y0": 105.25,
+              "x1": 222.75,
+              "y1": 132.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 118.6875,
+              "y": 119
+            }
+          },
+          {
+            "id": "e1",
+            "label": "文件",
+            "role": "menu",
+            "bbox": {
+              "x0": 9.625,
+              "y0": 39,
+              "x1": 54.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 32.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e2",
+            "label": "编辑",
+            "role": "menu",
+            "bbox": {
+              "x0": 62.125,
+              "y0": 39,
+              "x1": 107.125,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 84.625,
+              "y": 54
+            }
+          },
+          {
+            "id": "e3",
+            "label": "查看",
+            "role": "menu",
+            "bbox": {
+              "x0": 114.625,
+              "y0": 39,
+              "x1": 159.625,
+              "y1": 69
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 137.125,
+              "y": 54
+            }
+          },
+          {
+            "id": "e5",
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240,
+              "y": 70
+            }
+          },
+          {
+            "id": "e7",
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 311.5,
+              "y": 90
+            }
+          }
+        ]
+      }
+    },
+    "scores": {
+      "raw": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.14551612026660382,
+        "meanMatchedCenterErrorPx": 59.4498237668868,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "文件",
+            "label": "文件",
+            "reason": "center-outside",
+            "iou": 0.018298261665141813,
+            "centerErrorPx": 24.58149710656371
+          },
+          {
+            "id": "编辑",
+            "label": "编辑",
+            "reason": "low-iou",
+            "iou": 0.23119469026548672,
+            "centerErrorPx": 15.337861650177969
+          },
+          {
+            "id": "查看",
+            "label": "查看",
+            "reason": "low-iou",
+            "iou": 0.47808764940239046,
+            "centerErrorPx": 8.32165848854662
+          },
+          {
+            "id": "新建标签页",
+            "label": "新建标签页",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 72.15434844830905
+          },
+          {
+            "id": "新建窗口",
+            "label": "新建窗口",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 176.85375314083666
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 5,
+        "hitRate": 0.5,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.9592348464077445,
+        "meanMatchedCenterErrorPx": 0.4311552812808831,
+        "meanHitCenterErrorPx": 0.4311552812808831,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [
+          "文件",
+          "编辑",
+          "查看",
+          "新建标签页",
+          "新建窗口"
+        ],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.14551612026660382,
+        "meanMatchedCenterErrorPx": 59.4498237668868,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "文件",
+            "label": "文件",
+            "reason": "center-outside",
+            "iou": 0.018298261665141813,
+            "centerErrorPx": 24.58149710656371
+          },
+          {
+            "id": "编辑",
+            "label": "编辑",
+            "reason": "low-iou",
+            "iou": 0.23119469026548672,
+            "centerErrorPx": 15.337861650177969
+          },
+          {
+            "id": "查看",
+            "label": "查看",
+            "reason": "low-iou",
+            "iou": 0.47808764940239046,
+            "centerErrorPx": 8.32165848854662
+          },
+          {
+            "id": "新建标签页",
+            "label": "新建标签页",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 72.15434844830905
+          },
+          {
+            "id": "新建窗口",
+            "label": "新建窗口",
+            "reason": "center-outside",
+            "iou": 0,
+            "centerErrorPx": 176.85375314083666
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "groundTruthCount": 10,
+        "predictionCount": 7,
+        "hitCount": 5,
+        "hitRate": 0.5,
+        "labelMatchRate": 0.5,
+        "meanMatchedIou": 0.9592348464077445,
+        "meanMatchedCenterErrorPx": 0.4311552812808831,
+        "meanHitCenterErrorPx": 0.4311552812808831,
+        "falsePositiveCount": 2,
+        "falsePositiveRate": 0.2857142857142857,
+        "highConfidencePredictionCount": 7,
+        "highConfidenceFalsePositiveCount": 2,
+        "highConfidenceFalsePositiveRate": 0.2857142857142857,
+        "hits": [
+          "文件",
+          "编辑",
+          "查看",
+          "新建标签页",
+          "新建窗口"
+        ],
+        "misses": [
+          {
+            "id": "文本编辑器",
+            "label": "文本编辑器",
+            "reason": "unmatched"
+          },
+          {
+            "id": "打开",
+            "label": "打开",
+            "reason": "unmatched"
+          },
+          {
+            "id": "最近使用",
+            "label": "最近使用",
+            "reason": "unmatched"
+          },
+          {
+            "id": "保存",
+            "label": "保存",
+            "reason": "unmatched"
+          },
+          {
+            "id": "另存为",
+            "label": "另存为",
+            "reason": "unmatched"
+          }
+        ],
+        "falsePositives": [
+          {
+            "index": 5,
+            "label": "Ctrl+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 220,
+              "y0": 60,
+              "x1": 260,
+              "y1": 80
+            }
+          },
+          {
+            "index": 6,
+            "label": "Ctrl+Shift+N",
+            "role": "menuitem",
+            "confidence": 1,
+            "bbox": {
+              "x0": 311,
+              "y0": 80,
+              "x1": 312,
+              "y1": 100
+            }
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,605 @@
+{
+  "digest": "db5868951db218a230591eabbd8b1a3d0822307cb4304ac2453ef31770dac916",
+  "records": [
+    {
+      "position": 1,
+      "invocationId": "mcp-a292e358a53677a87e9b4eda4d20167cc14dabdc1d61581d2c95901d6510f3c9",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "4cf58560cfc187e5b137a72db8f6f00f10acab1563c81afe7d0c5e271df0a18d",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 2,
+      "invocationId": "mcp-76477ecf23c3ce2e72b19b4fb27af9b30e7f02ab2033a78d9ff5fbbbdbcf7cff",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "b67c3592c3885c3e51272009738d289e2806b0d4089a96c4d71e3efd53649b7a",
+      "transportDigest": "6b1f551e2e6ec6f811e69d9b452b72c55b896a4d1826b614d3fecfaa362fbead",
+      "receiptDigest": "700cfec6fdb8b77c50583b92967b176b94077a774a28df038b75d2e3b1a5d8df",
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 3,
+      "invocationId": "mcp-a67fa50d21cfa6bf725c2b8454e4c46d294fcfb5f7e813bb90a7f304114b582a",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "5795bda1a5cd01e15f86a59158290ffc0ac74fcd4171e88f6f0fc3732223bce1",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 4,
+      "invocationId": "mcp-eed0b0d06206d177fbb487420d3e944186461de60a50ba6d5969564ae0fccbf9",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9d9e4222b14086fe64503947818cb894de2f03edf5e08de03852e8a630af9fcd",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 5,
+      "invocationId": "mcp-4b205c70c88de3e38f974eb890cfa455cb6da0303ce9813cdb330adc101b5ef5",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "a57785101a46fd185d5211da9ace78fa818572ab353ec4a6656bff50dae05bb9",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 6,
+      "invocationId": "mcp-902b10db71262ddafad75da82e7ffb25abb333c4dc0c59a9c20f2e79402a15fa",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "b7a78a7cbdea25e6b627bc379f9e165ec5148a1dcd5eae73ccf0b745061eb490",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 7,
+      "invocationId": "mcp-8b89464540a5ff1f62a3c16890a4e239da4911c973b52c7928e8ab6170b3bc98",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "da5c0892443c8b5a90cbbc3e0d411822dfc843570161bd8206d9b3a6e623d9f8",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 8,
+      "invocationId": "mcp-cb2417ceed0fd50f3cf0c451aeb7441014dd58e6c2c115aef95a312a7d58a2f0",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f73c5f517c216e7ea13944dbe1cfa3c4acd97949c3ff3b4f077a97f4e3a3bea0",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 9,
+      "invocationId": "mcp-032f25b1280d44ce5cce70d1d0aae24ac4ec709b2c3a41ef8d4601cd67704e0e",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ebe227f32bbbcbc662d14cc91ebfefc4893c6ee5f2af7c8acb94e68779b1f10b",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 10,
+      "invocationId": "mcp-eaa4c1ff80ad1a31bcee1570816dcdad69587ae01190dccfc34bca8ea11db975",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "7953eb7b14c55adcb90e6000a75a87f7afba1e6f89afceda08dfd387cb640a30",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 11,
+      "invocationId": "mcp-155d915d202f8dda5a976e382040f59da39b272a07291b4eae411215be9f464d",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f74c1fe93f27ccd8c971e054bfde94d27c91ac2eae72a3f174ab7d30dab89650",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 12,
+      "invocationId": "mcp-3968bc5c2b59668801b29da54f79ee1472f44b7a4f9185664a91147dc3a15aa2",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "0bc5be2348ceb002a5bc296362646275a5256be80b664fe375ee9a5b0ffbd24d",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 13,
+      "invocationId": "mcp-d0515a8c879c89788c35774ef6e28bfd28f57aa49aa27e06562d18a4930413f1",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f4b4f0aee23fd37e17f424445d70ee3ad7161e4ccbf033b0c7bc07df5b610214",
+      "transportDigest": "60819d2e779e5e6d54ef9280b3e8008be958c0e142ae7b05a0adcd2d09106ee7",
+      "receiptDigest": null,
+      "fixtureStateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+    },
+    {
+      "position": 14,
+      "invocationId": "mcp-fbd59037c0af79b049ee9691b9b232cadf54e427c076b7075e096f29f105bd48",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "31b89ceb3f9e6f9cd1a9495871390bd9ae88c3a52bc18d03c2a4cb64c9aa2711",
+      "transportDigest": "01afecce869708a29604d185232e15e573068c6cabf6928fdfca93ea9f68f39f",
+      "receiptDigest": "3c594632bf84c607e516a1ff4ce7c83a1a48a16f8ef2d78617c28df8b098922c",
+      "fixtureStateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+    },
+    {
+      "position": 15,
+      "invocationId": "mcp-f08540b5101f2761dff1720b00b3d24eb763ac8a0d08b72f482b410fd878795a",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "26898ec24667e4510b8534b42e14a9c11f2d3c8a93d8e0c37697b86b4126f7f2",
+      "transportDigest": "8fbcc4a341d3022246099ae75391507d31e129678df9a923840fb6268a562ba8",
+      "receiptDigest": null,
+      "fixtureStateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+    },
+    {
+      "position": 16,
+      "invocationId": "mcp-42d659c3542d72ab7f899e3e8b49eb58bc1aae483e9e2bb0d6840095d2429c58",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "3c183ed6fd2e912ccf176e898bc28e5c7963a8b25d3c58762860d7abd89edb0d",
+      "transportDigest": "55e20feca84b02b3f3b2ffe7f1c43351adecb5bd0c6d967d6f0a586502e7237d",
+      "receiptDigest": "6705bdbff793be0bc98d58a5856cb596fba06fed8d78cba9d68c8c48707bd8ef",
+      "fixtureStateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+    },
+    {
+      "position": 17,
+      "invocationId": "mcp-8008a4279d3c7b0e91829e28379a4aa4453f20d0da2b4993148834ec536016d1",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "041c1a911e6eed2b75e9928b26bae8a5a99f4f397a2d7a0e8abcd1f8e36cb339",
+      "transportDigest": "0799ed056738a5bf4b3006614ae0faaa2d168a121a4a1c010646894336714108",
+      "receiptDigest": null,
+      "fixtureStateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+    },
+    {
+      "position": 18,
+      "invocationId": "mcp-3de90c86f306597b4bf79b24673f132e39aaa5d0a024eff6431eabe345c4c452",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "964a128804dab2c1b7e7d50c0970666c889cbae2d3ab7eefd8c8ada10e564131",
+      "transportDigest": "193a8530d96615a89108c68b1e85c9aa61b67763892d2751fce147797196bd15",
+      "receiptDigest": "70aa58d350195e327ebe2e892ad389e1c28dcaf447438c0f33b3b662b759f1e2",
+      "fixtureStateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+    },
+    {
+      "position": 19,
+      "invocationId": "mcp-834ee9ddf7ca7d1a43d3ce3e942d6e001514c4786ee36a863ff7da71d1e4e880",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "7d92b5c80640ca91d4f8fe9daf2398f85eb8ce7d201632f278de9c02319534e2",
+      "transportDigest": "be2c76ea8cf974a5dcb84d45e9ebc88f9dabd4f97cd97a7677e27b8b8ed6e876",
+      "receiptDigest": null,
+      "fixtureStateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+    },
+    {
+      "position": 20,
+      "invocationId": "mcp-6ba4c79c4102f79571baeb403926d52c793c177e506635c8a738611165ea38b3",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "927f5de74267d78124d4c24bf2814b93c7e9bb2f1195c6d063035be9e9ffa878",
+      "transportDigest": "fd55670c6ecb93d21ec9fbfb46674ad2afedef4a1f0bdbc9d73b2567b95de5b3",
+      "receiptDigest": "20390cbb2069fffeb0006bc00450967d4d6aa712378414d48902d0a6e31e77d0",
+      "fixtureStateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+    },
+    {
+      "position": 21,
+      "invocationId": "mcp-ca1110aa740b0a9cad5b99aaadac1e5a20bf2b7fc98e140a10545f37daca40af",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "543cbae07873b2d7fe48dbab4590d9cbaba4815b98d5c72ddf69b10b0168b54c",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 22,
+      "invocationId": "mcp-053e18605e23b7e5f677e279dc78f3af0ca05eee690d7ae1c1f3cf320032f716",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9d3a55dcfd0a9a76cb0c995e29b2459aa83b1ba8e8aabfaf090dc6a7ae1f4f9b",
+      "transportDigest": "6b1f551e2e6ec6f811e69d9b452b72c55b896a4d1826b614d3fecfaa362fbead",
+      "receiptDigest": "230b8f49ec3999e130c5bfcf26874c56f684743525d0ccef7eabbee12e5e69aa",
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 23,
+      "invocationId": "mcp-53c4e76a501ea2100624377bb5a6807d42b88151fb78cedc941af5dbad4a8ee9",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "c9918631459f9e3b1971829d41301774b2ee8ba096a5fcc8e3a64c8d08ff0dea",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 24,
+      "invocationId": "mcp-7a25fb993dfd3030b87610d928ee6c207ad48819cb614ef94f29e40fa513ba75",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ce8e5c178a3a3b1692e675936ce8d66a3cf554e95cc714abb27211fd01880a53",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 25,
+      "invocationId": "mcp-5c90faa4106c2ccf886ce1f5004f5960b4e80e96884ea5757ce839bb6f1d2dee",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "53435b7b60b958577b597b13cfabb1cda1ea81b54960c42f09de9ad2a5feca6a",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 26,
+      "invocationId": "mcp-efe1f4bed44c750d238268931367d0473336bbedee9288843ead250874929046",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "1add1bf3aba6fce32ddde5503caba0f33384e3092760775d2fb575706172752d",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 27,
+      "invocationId": "mcp-d72b56a19ad43fe8aff739f840c40c7c7aa7d128d3d509cbcc5e02071fadfa42",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "6b608ed547819487a9a330737d4194dd1148adbfc13dcd6c433fcb861be77fdb",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 28,
+      "invocationId": "mcp-4cb5d333b700e36d06e1b2c4ed8d51b8671e3208d906ab78f204277c26f3fc5e",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "4eedab96f164553859af0db1f8e10cff8e2b58870f62cd91f03fb18fd9f48945",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 29,
+      "invocationId": "mcp-f327eeb9b8524028bd4b8192a44c4bd6f9d0e92de7b2f075493302422b0d8298",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "fb403b44ef2221f681adc8e3a9cda4e063ae88868ddfb36109fbe44007ec3089",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 30,
+      "invocationId": "mcp-4f69173fb0f30eeeaa8898445d4ea5d88e11f67f97138ad5e10a18f83d80b243",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "8d0883d211734a288cf11edde647b2a8d3be96c1f76f7d4942f60e5e1838e02b",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 31,
+      "invocationId": "mcp-05f037560519a0c8b8620213a7e4e9f8558b4d9c12ea6a63bfc1e1fe56ce070f",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "136dd4bffcbffbe0e627f171b6a90b6ce9504dfdeb9b7dcb4fb6ab5502c3f9f0",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 32,
+      "invocationId": "mcp-cda84e12d2224653ab5fb6877ff2866fce24e3bafa451e60f4d3777f6a840b88",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "d6e40edffa6f834b352b880abc61ad16b5bd2d1f8ff32edd8f441016b08128f7",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 33,
+      "invocationId": "mcp-fca1723bdf14db7433f57a51586f6266f3cdf2de2abf663110adb3d35d9c9e92",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9085e85e5abb106aab50bd54f8a65a417230e24c553ec9e7511880e2023abb85",
+      "transportDigest": "60819d2e779e5e6d54ef9280b3e8008be958c0e142ae7b05a0adcd2d09106ee7",
+      "receiptDigest": null,
+      "fixtureStateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+    },
+    {
+      "position": 34,
+      "invocationId": "mcp-f55a666b030e7580938a09b88a91b99b214704efd8cf47c6322b6841fee2d334",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "babd053235b88fcaa15c5530ad44587524e805d6d3cd98b53e8a04307d891476",
+      "transportDigest": "01afecce869708a29604d185232e15e573068c6cabf6928fdfca93ea9f68f39f",
+      "receiptDigest": "6442d388085af8bd4a31b363fe6d944a7428e9a86e9f1c65684f5fb8ca939aa4",
+      "fixtureStateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+    },
+    {
+      "position": 35,
+      "invocationId": "mcp-5ef720434d40a5cd2b37706fc6edf0106f75c77a29fd38bd152657a60ff2d828",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f5da08cc7f55df487e680c8f145e6325c1d592bc4cbbbc2cb40d4bd459fef09b",
+      "transportDigest": "a6768d4c6f91c0a3a0f9e1f2317df33fb38452a8d02d7cbb48dbf54a58bcc524",
+      "receiptDigest": null,
+      "fixtureStateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+    },
+    {
+      "position": 36,
+      "invocationId": "mcp-54f1ab9bb2abeabaf0d265301d55910ab2ddd4ef296c5eb54e36bae6137c7265",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "a0bd02f9f2cb1359dce2511b92bfb01090853161e22dbe21ebfdcf73e67e9afe",
+      "transportDigest": "e3057098b0bcb04b28214c96c4f8e5b591eca1b820548d739bc3b9b84c68e611",
+      "receiptDigest": "86cdbff2238c55591375d0314d6e80dd8407d5dea55f3bafa9e93262cdeb2a4b",
+      "fixtureStateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+    },
+    {
+      "position": 37,
+      "invocationId": "mcp-d2ca6787bf4bb3201d6007f6166576ba6fafc7e74c1acb3532f3c4d05053547e",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "db9a3e1865486ed819568b73dee328cbe432470d21b6a964a231754f69094bd3",
+      "transportDigest": "1d77d393909b3f13f8f325041a96a266e94b158a3344e4ec5546d150ad471e82",
+      "receiptDigest": null,
+      "fixtureStateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+    },
+    {
+      "position": 38,
+      "invocationId": "mcp-8497caa6107f4f739749595003aa6e299b08d13441054a688375657d912e8a6a",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "1b7b9c00860de8d03aefd1fda1803a2a0710d7680907b7e97546dafb14c7bda9",
+      "transportDigest": "b548e54c91b3ad49b4dd76293d57f4c2aa13234e0ef1e5670e13aaae5d90e8c3",
+      "receiptDigest": "9e735601ac3beb93c8601ee974fa9ec6a2630371aae30f717df8dafe1151c122",
+      "fixtureStateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+    },
+    {
+      "position": 39,
+      "invocationId": "mcp-a456207693fb7752ee31dd643147585ba0b05e1c9bb5859c2838d90d99768a49",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "e214c0e27d15c4d0983d63f3f7523a864fff2b6e7bc36dfc73ecf8ae7acb76eb",
+      "transportDigest": "be2c76ea8cf974a5dcb84d45e9ebc88f9dabd4f97cd97a7677e27b8b8ed6e876",
+      "receiptDigest": null,
+      "fixtureStateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+    },
+    {
+      "position": 40,
+      "invocationId": "mcp-3017840f04b130a45f39533678df9e0a40d18df01aef18273a818d2cc0001a83",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "b648e3af488ace0870a9b8e7a68b6866f2c509ffedeed3527ce734316a75e30d",
+      "transportDigest": "fd55670c6ecb93d21ec9fbfb46674ad2afedef4a1f0bdbc9d73b2567b95de5b3",
+      "receiptDigest": "e23e2e848b58717244cd1777a31b218ca2f004270d845c04674c7768c8ae19ad",
+      "fixtureStateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+    },
+    {
+      "position": 41,
+      "invocationId": "mcp-d478f8a99618ba3f93f3b9202881a279b35152755a60ce9371563344f1dfabc6",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f1c201590e391335528b0551c28578a28ee4f91a62ec7f87f4cdfedd4a709324",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 42,
+      "invocationId": "mcp-a66b82c3b9a4bb196965c23e6ef906fb68cac2cb077ddcba290b0be6bd956b09",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f53a6abf618ae77c027364ed150e92fbaebdb92847638017761e45197c04e1f8",
+      "transportDigest": "6b1f551e2e6ec6f811e69d9b452b72c55b896a4d1826b614d3fecfaa362fbead",
+      "receiptDigest": "3c738135fb401584eb7442a1991cb84dc8609b853e0a89f9943fa53961d8488d",
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 43,
+      "invocationId": "mcp-13fff0e937c5276d25d0c5acf57d925cbf61797f745388339741bcebe519cbe2",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "da9db461978835ab34abc8fa9d7aa569026389b56666ee509440d11d54909c3b",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 44,
+      "invocationId": "mcp-1cfe848f20d6eb53ad4b09498eb210f49b2bb2719e9357a9778d4a24a5623443",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "92c9bc0bdb1cf65158215ccae97c6a09b108917eb243db93235035625955c545",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 45,
+      "invocationId": "mcp-789c0dbf73e73b83c16e575472f6361731456bee5e16d0e87adfca255ecd1a6e",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "c390f80d3bc9ef7cb7c95e45bf75f6d8b73e227b7895b7a00f99df96d07e6934",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 46,
+      "invocationId": "mcp-78ba6ea7c7c65c9220399b02de6676498082da3959e7ade31a62ccc862ae4eac",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "4bd1e45f12ad90d8b7ec31be104822c095c96c555a9ba7430e4b6bda27b582cc",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 47,
+      "invocationId": "mcp-c57a4e70293b8457df8738c9ad6d4df7048754800afe340258584f4ec14e5cfa",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "d0194621e764d3994ba703f170bcf2d84616ab6a583f00e2f249a5a5d71b17e8",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 48,
+      "invocationId": "mcp-89449e8ec96a1ca9d24b4659cd93543b9dfdfe8ccbba9e87817eb92447e1aa78",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "80db2114b43edd90c1b6e074156a7f47933244758777aca14fe494e7b7adfd9f",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 49,
+      "invocationId": "mcp-052a89bd40592bbd90a6bc0e08a6a9c152acd4793b6e66c79c574e503d8d134b",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "296a10bb7588a90287692b67324ac16cb4bd68b642c46e3e3566b5ce5e318fc4",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 50,
+      "invocationId": "mcp-27a0b8787f7ed46ffe8cf96c8526f74bac62e819ff106b9e1ce07a425c1614c3",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "c3420e83c0ac325c45b182fbb7faea964a2b329dd870984fc6e08b273bdbfe05",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 51,
+      "invocationId": "mcp-744262a59c35f68b918d67fae35bba7abe0cabb91d7bf72f5ce6cf4a12ae2f38",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ea74c406c588c1cd69bda2f43b729a324b01189398cb2b0e3a1cda6bc28e81d5",
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receiptDigest": null,
+      "fixtureStateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+    },
+    {
+      "position": 52,
+      "invocationId": "mcp-4bef5053c5fd742ee184513f407e19be19fd16d5030987472f1afbb47d4f3c28",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "bbeb63adae63c2effa563c8bdc52936e2ff564f36e6923a4d2dba7185a0627e6",
+      "transportDigest": null,
+      "receiptDigest": null,
+      "fixtureStateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+    },
+    {
+      "position": 53,
+      "invocationId": "mcp-2c28f49872a77366e3b8bebb560f6d8105534156c2dee7d8517214ab6a0b7b90",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "6f8e8451a2dd14ba39182254178ac91f76b12b11f91df0b4e17031f41ce0dade",
+      "transportDigest": "60819d2e779e5e6d54ef9280b3e8008be958c0e142ae7b05a0adcd2d09106ee7",
+      "receiptDigest": null,
+      "fixtureStateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+    },
+    {
+      "position": 54,
+      "invocationId": "mcp-0f99490d2d35aef86d9828431b8e20eb478bf76de81cf8d437cac23285ad65e5",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9e2673322900b2a8e57a2440c30186704f98aaef317565cbc319f255c4618e07",
+      "transportDigest": "01afecce869708a29604d185232e15e573068c6cabf6928fdfca93ea9f68f39f",
+      "receiptDigest": "1a2eb89f13aa53ce29c3cec55d8253f3d74f9c759e11d5b573a39e130063aefe",
+      "fixtureStateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+    },
+    {
+      "position": 55,
+      "invocationId": "mcp-87094461413ebd68df49b9470a6142a19d318dd76963084d723d7489800609c5",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ab014c66a95139aa7066f9cf833c0dfcb677aa2b93f0f3afd44b42e79a5ebce1",
+      "transportDigest": "08367a233b19b91a0a4dd76c627c20ac50ffcea51d0f0f61f5aa72bc907eea29",
+      "receiptDigest": null,
+      "fixtureStateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+    },
+    {
+      "position": 56,
+      "invocationId": "mcp-c63c377a3eeca99c20c6ec1cb78d9242f99c00670fc65be2a1f279e69c39ef84",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9098c87b62f005de160cf5219b93fb5f94ed9b85df625cbb90b37a42ebee8fd7",
+      "transportDigest": "52c7466045b8184d72601f0279623b1e976f165da33933242b2efc455e1a1cd7",
+      "receiptDigest": "c5b32717f14a98c633e0be11def338bdd714b978b064af31e13477248e449c1e",
+      "fixtureStateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+    },
+    {
+      "position": 57,
+      "invocationId": "mcp-a54b0e61e6f7eec52d8d76c5d987e91cebcd52df58d4421cb0c5c8a5b12567af",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "0810d598a7c96c25af81c3042b2af1e48f8374302000d425314adb24d71398d8",
+      "transportDigest": "4ed6eaa7695ee6e94653eccd7a13dc72ca99eb607d291a408c2877c5b11689aa",
+      "receiptDigest": null,
+      "fixtureStateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+    },
+    {
+      "position": 58,
+      "invocationId": "mcp-d6b1367cab227b3b7dcd6da15df460021df813d3eee85e3b2bd1b5edde6228bf",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "2aedf4e3144d02f28f48762823c5a701beefb4c5e556399beff1afa5628537f9",
+      "transportDigest": "2405f595207b40a33f66d908d25c4920783f83ac0ee70b2fcd2959e9e2fbb443",
+      "receiptDigest": "d699b24462e80e0120b589ddbfbb27f1f3621344ef3571b92c823b64394e7f43",
+      "fixtureStateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+    },
+    {
+      "position": 59,
+      "invocationId": "mcp-0c3941bb3d44a4f5f3b48eb0f96dddb6406d26a3207a15eb5323980aa74adba7",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "3c245fc5d266e701c731f086a4e58cea00b2747c0ee02c74d8417018597f8a53",
+      "transportDigest": "be2c76ea8cf974a5dcb84d45e9ebc88f9dabd4f97cd97a7677e27b8b8ed6e876",
+      "receiptDigest": null,
+      "fixtureStateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+    },
+    {
+      "position": 60,
+      "invocationId": "mcp-cdc72c6216a5f2ba111d34e128b657896f47838f2b2ad7c58c189982e84a869c",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "a5b8905c8898cd58fec9ad5d17f09250ac53e9f572c65d617c30d5994b7066c6",
+      "transportDigest": "fd55670c6ecb93d21ec9fbfb46674ad2afedef4a1f0bdbc9d73b2567b95de5b3",
+      "receiptDigest": "bdc46d2b025e1a0c3e437e64790829f9cca99badc0390287d5b516eea5ac6d3f",
+      "fixtureStateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+    }
+  ]
+}

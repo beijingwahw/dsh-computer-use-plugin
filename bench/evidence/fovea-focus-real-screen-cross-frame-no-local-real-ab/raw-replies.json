@@ -1,0 +1,2884 @@
+{
+  "model": "glm-4v-flash",
+  "recordings": [
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            338,
+            254
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            338,
+            254
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            338,
+            254
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "b380f353e56d12eba97301a6826e9358e0d048ea051842b1050fb648561f32b3",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "75b48f308c024e873a074c42082c8dd6d93b9e5fbfb577812ed569dc69b05cfe",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 220,
+        "tokens": 65,
+        "imageSha256": "e76efc00133b5b58307af81829f5973569ee57b5601756021a2f9d70c3b070fd",
+        "promptSha256": "ec8d3545ac475655617d5f3319ca3deb3d1074afb7b9b5b081e2beb16754b65b",
+        "requestSha256": "4e77bfa5759e4feab29dcee9e2198c5c4c021bac018fd8e709b324a4525eddb6",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            100,
+            100,
+            120,
+            110
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            338,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            338,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            338,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "1ccf06115965e3f87f8a295f664e0fc1af7b7c893de986c625a9502feda0e609",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e1825d3c291f645f56502742c4c1d922cdb2345cfe91906dec6722b95beb5385",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 220,
+        "tokens": 65,
+        "imageSha256": "947152962bc7d3003dfb0592f6830ee6fe395825a692ff9fa5802b7bd6266af3",
+        "promptSha256": "ec8d3545ac475655617d5f3319ca3deb3d1074afb7b9b5b081e2beb16754b65b",
+        "requestSha256": "71001f97bd82f9d090b5d91d2b3abdd9d04fd5996a1d6896bc85b49945100d1f",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            90,
+            100,
+            130,
+            140
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "77ac833765e89cd05f14c4719113d3917920e30208cde54b8b2044fc987d6e4c",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "9bd9a8ee76fc17a2a31fcb3da813a72516a27b4395bff3bfc04edc3d05f7090d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            313,
+            219,
+            323,
+            229
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 58,
+        "height": 58,
+        "tokens": 5,
+        "imageSha256": "1eb259b6a4d261be5a7d7744eff2b96911440c1c62bb8c192c9fc8ed3d059602",
+        "promptSha256": "6e2b5a43b0cddc0670c169fbb99866e5dab96644411e25a72006966928441a77",
+        "requestSha256": "bb806bd820c4c19dc2ebd9ce8013750e53cd54ce41a1a1141985b4d30c93414e",
+        "cacheHit": false
+      },
+      "reply": [],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 1,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "b380f353e56d12eba97301a6826e9358e0d048ea051842b1050fb648561f32b3",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "75b48f308c024e873a074c42082c8dd6d93b9e5fbfb577812ed569dc69b05cfe",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 220,
+        "tokens": 65,
+        "imageSha256": "e76efc00133b5b58307af81829f5973569ee57b5601756021a2f9d70c3b070fd",
+        "promptSha256": "ec8d3545ac475655617d5f3319ca3deb3d1074afb7b9b5b081e2beb16754b65b",
+        "requestSha256": "4e77bfa5759e4feab29dcee9e2198c5c4c021bac018fd8e709b324a4525eddb6",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            100,
+            100,
+            120,
+            110
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "1ccf06115965e3f87f8a295f664e0fc1af7b7c893de986c625a9502feda0e609",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e1825d3c291f645f56502742c4c1d922cdb2345cfe91906dec6722b95beb5385",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 220,
+        "tokens": 65,
+        "imageSha256": "947152962bc7d3003dfb0592f6830ee6fe395825a692ff9fa5802b7bd6266af3",
+        "promptSha256": "ec8d3545ac475655617d5f3319ca3deb3d1074afb7b9b5b081e2beb16754b65b",
+        "requestSha256": "71001f97bd82f9d090b5d91d2b3abdd9d04fd5996a1d6896bc85b49945100d1f",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            60,
+            80,
+            160,
+            120
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            313,
+            219,
+            323,
+            229
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            313,
+            219,
+            323,
+            229
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            313,
+            219,
+            323,
+            229
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            255
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            365,
+            215,
+            420,
+            255
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "77ac833765e89cd05f14c4719113d3917920e30208cde54b8b2044fc987d6e4c",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "9bd9a8ee76fc17a2a31fcb3da813a72516a27b4395bff3bfc04edc3d05f7090d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 220,
+        "tokens": 65,
+        "imageSha256": "acf9d1d4f6055dcd9d434049666b149dad41d4bc969e1e1eee8ab6aecc8fada6",
+        "promptSha256": "ec8d3545ac475655617d5f3319ca3deb3d1074afb7b9b5b081e2beb16754b65b",
+        "requestSha256": "2027af1ae8b925e857d5ad9c5615430d8d49063236ecf3c4e2f1c9c1c03795bc",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            100,
+            100,
+            120,
+            110
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 2,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9d30f5807260e5b372679a6058f2d7656c4c181dd6dd0bb5ac441944099795da",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "00e2a7ad6d8b7b4241637aad627479b8fd11c9139a6ae5bcf3604f5be596a766",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "b380f353e56d12eba97301a6826e9358e0d048ea051842b1050fb648561f32b3",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "75b48f308c024e873a074c42082c8dd6d93b9e5fbfb577812ed569dc69b05cfe",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            329,
+            248
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 219,
+        "tokens": 65,
+        "imageSha256": "8a37f125e5a43367f4818609742a6346223015d9cb7c4dce05c43c4965b81219",
+        "promptSha256": "a8506019b6fa565eaa6ea6a9f6811a5201512a465bf41c0897596879d4b8a7b7",
+        "requestSha256": "95621120c42db1c30b30bb0d70c9c368d5dc9c9e10173d74893b1df5dee39c62",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            88,
+            100,
+            132,
+            140
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-0",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "e8dcbef8de304ca49dfbff5d40cfa9ec2da8f804cda154464750e2d257dbafa4",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "3735d4d526ccb710bd21ac3d81db88c329496a16b9900c1e197d6086b6896f4b",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            287,
+            214,
+            349,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "1ccf06115965e3f87f8a295f664e0fc1af7b7c893de986c625a9502feda0e609",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e1825d3c291f645f56502742c4c1d922cdb2345cfe91906dec6722b95beb5385",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 219,
+        "tokens": 65,
+        "imageSha256": "84f63ca92b27a606549dc272305404720aaf81f3c095e644a630f348dc79a6f6",
+        "promptSha256": "a8506019b6fa565eaa6ea6a9f6811a5201512a465bf41c0897596879d4b8a7b7",
+        "requestSha256": "3aae9b5d82eb196608ea4c3d686223c1252939f21967387fe92ca73dfc0db4d8",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            88,
+            100,
+            132,
+            130
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-10",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "single",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "single",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "active",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "active",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "fovea",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "9dc2532010fd252acde4695e145c36886f5cfb14e59a7d62a5368666f481d7f1",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "e42ade12d2e0fba838afbda4ac1348b4b49e1ad1c692e5c16b62ed105aa4da1d",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "6df7c4d520c86dc2dc21fc18fd924b533f3eb11f416f7c646846a4c77446f36a",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "2d8d9b87f6763353c6d49b4cd6cd7db68d91dd3705d3af5c78a1aa9ab2710550",
+        "cacheHit": true
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            285,
+            215,
+            335,
+            260
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "OCCCLUDE",
+          "role": "text",
+          "bbox": [
+            360,
+            215,
+            420,
+            260
+          ],
+          "confidence": 1
+        }
+      ],
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-1",
+      "arm": "fovea-cross-frame",
+      "frame": 1
+    },
+    {
+      "request": {
+        "width": 626,
+        "height": 438,
+        "tokens": 366,
+        "imageSha256": "77ac833765e89cd05f14c4719113d3917920e30208cde54b8b2044fc987d6e4c",
+        "promptSha256": "b2cf5ee73bc07ec568b92dbc53d0e40b4484d122c6fcd5776ae89c0db57df5c6",
+        "requestSha256": "9bd9a8ee76fc17a2a31fcb3da813a72516a27b4395bff3bfc04edc3d05f7090d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            288,
+            214,
+            339,
+            253
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    },
+    {
+      "request": {
+        "width": 220,
+        "height": 219,
+        "tokens": 65,
+        "imageSha256": "db177e8e9458b2e7b27db5266580d2e2c8e603e0057b491f008fc285e411afc5",
+        "promptSha256": "a8506019b6fa565eaa6ea6a9f6811a5201512a465bf41c0897596879d4b8a7b7",
+        "requestSha256": "bed44f13eb32511728b9dce67b69c0dcc04800686f0df4282d4613d0f9f9df0d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "TARGET",
+          "role": "text",
+          "bbox": [
+            88,
+            108,
+            132,
+            138
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "caseId": "real-screen-delta-20",
+      "run": 3,
+      "stage": "production-frame-2",
+      "arm": "fovea-cross-frame",
+      "frame": 2
+    }
+  ]
+}

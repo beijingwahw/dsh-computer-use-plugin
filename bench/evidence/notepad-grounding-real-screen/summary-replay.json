@@ -1,0 +1,412 @@
+{
+  "status": "PASS",
+  "quality": {
+    "uiaRefined": {
+      "hitRateNonDecreasing": true,
+      "falsePositiveRateNonIncreasing": true,
+      "highConfidenceFalsePositiveRateNonIncreasing": true
+    },
+    "ocrRefined": {
+      "hitRateNonDecreasing": true,
+      "falsePositiveRateNonIncreasing": true,
+      "highConfidenceFalsePositiveRateNonIncreasing": true
+    },
+    "mergedRefined": {
+      "hitRateNonDecreasing": true,
+      "falsePositiveRateNonIncreasing": true,
+      "highConfidenceFalsePositiveRateNonIncreasing": true
+    }
+  },
+  "model": "glm-4v-flash",
+  "replayOnly": true,
+  "requestCount": 0,
+  "blockedRequests": [],
+  "totalUsage": {
+    "promptTokens": 0,
+    "completionTokens": 0
+  },
+  "runs": 3,
+  "summaries": {
+    "raw": {
+      "runs": 3,
+      "groundTruthCount": 10,
+      "predictionCount": 7.333333333333333,
+      "hitCount": 0,
+      "hitRate": 0,
+      "labelMatchRate": 0.6,
+      "meanMatchedIou": 0.052741406104653527,
+      "meanMatchedCenterErrorPx": 82.34387918973145,
+      "meanHitCenterErrorPx": null,
+      "falsePositiveCount": 1.3333333333333333,
+      "falsePositiveRate": 0.19047619047619047,
+      "highConfidencePredictionCount": 7.333333333333333,
+      "highConfidenceFalsePositiveCount": 1.3333333333333333,
+      "highConfidenceFalsePositiveRate": 0.19047619047619047,
+      "missLabels": [
+        "保存",
+        "另存为",
+        "打开",
+        "文件",
+        "文本编辑器",
+        "新建标签页",
+        "新建窗口",
+        "最近使用",
+        "查看",
+        "编辑"
+      ],
+      "falsePositiveLabels": [
+        "Ctrl+N",
+        "Ctrl+Shift+N"
+      ]
+    },
+    "uiaRefined": {
+      "runs": 3,
+      "groundTruthCount": 10,
+      "predictionCount": 7.333333333333333,
+      "hitCount": 6,
+      "hitRate": 0.6,
+      "labelMatchRate": 0.6,
+      "meanMatchedIou": 0.9594167060128663,
+      "meanMatchedCenterErrorPx": 0.4128836415828263,
+      "meanHitCenterErrorPx": 0.4128836415828263,
+      "falsePositiveCount": 1.3333333333333333,
+      "falsePositiveRate": 0.19047619047619047,
+      "highConfidencePredictionCount": 7.333333333333333,
+      "highConfidenceFalsePositiveCount": 1.3333333333333333,
+      "highConfidenceFalsePositiveRate": 0.19047619047619047,
+      "missLabels": [
+        "保存",
+        "另存为",
+        "打开",
+        "文本编辑器",
+        "最近使用"
+      ],
+      "falsePositiveLabels": [
+        "Ctrl+N",
+        "Ctrl+Shift+N"
+      ]
+    },
+    "ocrRefined": {
+      "runs": 3,
+      "groundTruthCount": 10,
+      "predictionCount": 7.333333333333333,
+      "hitCount": 0,
+      "hitRate": 0,
+      "labelMatchRate": 0.6,
+      "meanMatchedIou": 0.052741406104653527,
+      "meanMatchedCenterErrorPx": 82.34387918973145,
+      "meanHitCenterErrorPx": null,
+      "falsePositiveCount": 1.3333333333333333,
+      "falsePositiveRate": 0.19047619047619047,
+      "highConfidencePredictionCount": 7.333333333333333,
+      "highConfidenceFalsePositiveCount": 1.3333333333333333,
+      "highConfidenceFalsePositiveRate": 0.19047619047619047,
+      "missLabels": [
+        "保存",
+        "另存为",
+        "打开",
+        "文件",
+        "文本编辑器",
+        "新建标签页",
+        "新建窗口",
+        "最近使用",
+        "查看",
+        "编辑"
+      ],
+      "falsePositiveLabels": [
+        "Ctrl+N",
+        "Ctrl+Shift+N"
+      ]
+    },
+    "mergedRefined": {
+      "runs": 3,
+      "groundTruthCount": 10,
+      "predictionCount": 7.333333333333333,
+      "hitCount": 6,
+      "hitRate": 0.6,
+      "labelMatchRate": 0.6,
+      "meanMatchedIou": 0.9594167060128663,
+      "meanMatchedCenterErrorPx": 0.4128836415828263,
+      "meanHitCenterErrorPx": 0.4128836415828263,
+      "falsePositiveCount": 1.3333333333333333,
+      "falsePositiveRate": 0.19047619047619047,
+      "highConfidencePredictionCount": 7.333333333333333,
+      "highConfidenceFalsePositiveCount": 1.3333333333333333,
+      "highConfidenceFalsePositiveRate": 0.19047619047619047,
+      "missLabels": [
+        "保存",
+        "另存为",
+        "打开",
+        "文本编辑器",
+        "最近使用"
+      ],
+      "falsePositiveLabels": [
+        "Ctrl+N",
+        "Ctrl+Shift+N"
+      ]
+    }
+  },
+  "comparisons": {
+    "uiaRefined": {
+      "baseline": {
+        "runs": 3,
+        "groundTruthCount": 10,
+        "predictionCount": 7.333333333333333,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.6,
+        "meanMatchedIou": 0.052741406104653527,
+        "meanMatchedCenterErrorPx": 82.34387918973145,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 1.3333333333333333,
+        "falsePositiveRate": 0.19047619047619047,
+        "highConfidencePredictionCount": 7.333333333333333,
+        "highConfidenceFalsePositiveCount": 1.3333333333333333,
+        "highConfidenceFalsePositiveRate": 0.19047619047619047,
+        "missLabels": [
+          "保存",
+          "另存为",
+          "打开",
+          "文件",
+          "文本编辑器",
+          "新建标签页",
+          "新建窗口",
+          "最近使用",
+          "查看",
+          "编辑"
+        ],
+        "falsePositiveLabels": [
+          "Ctrl+N",
+          "Ctrl+Shift+N"
+        ]
+      },
+      "candidate": {
+        "runs": 3,
+        "groundTruthCount": 10,
+        "predictionCount": 7.333333333333333,
+        "hitCount": 6,
+        "hitRate": 0.6,
+        "labelMatchRate": 0.6,
+        "meanMatchedIou": 0.9594167060128663,
+        "meanMatchedCenterErrorPx": 0.4128836415828263,
+        "meanHitCenterErrorPx": 0.4128836415828263,
+        "falsePositiveCount": 1.3333333333333333,
+        "falsePositiveRate": 0.19047619047619047,
+        "highConfidencePredictionCount": 7.333333333333333,
+        "highConfidenceFalsePositiveCount": 1.3333333333333333,
+        "highConfidenceFalsePositiveRate": 0.19047619047619047,
+        "missLabels": [
+          "保存",
+          "另存为",
+          "打开",
+          "文本编辑器",
+          "最近使用"
+        ],
+        "falsePositiveLabels": [
+          "Ctrl+N",
+          "Ctrl+Shift+N"
+        ]
+      },
+      "delta": {
+        "groundTruthCount": 0,
+        "predictionCount": 0,
+        "hitCount": 6,
+        "hitRate": 0.6,
+        "labelMatchRate": 0,
+        "meanMatchedIou": 0.9066752999082128,
+        "meanMatchedCenterErrorPx": -81.93099554814863,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 0,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0
+      },
+      "quality": {
+        "hitRateNonDecreasing": true,
+        "falsePositiveRateNonIncreasing": true,
+        "highConfidenceFalsePositiveRateNonIncreasing": true
+      }
+    },
+    "ocrRefined": {
+      "baseline": {
+        "runs": 3,
+        "groundTruthCount": 10,
+        "predictionCount": 7.333333333333333,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.6,
+        "meanMatchedIou": 0.052741406104653527,
+        "meanMatchedCenterErrorPx": 82.34387918973145,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 1.3333333333333333,
+        "falsePositiveRate": 0.19047619047619047,
+        "highConfidencePredictionCount": 7.333333333333333,
+        "highConfidenceFalsePositiveCount": 1.3333333333333333,
+        "highConfidenceFalsePositiveRate": 0.19047619047619047,
+        "missLabels": [
+          "保存",
+          "另存为",
+          "打开",
+          "文件",
+          "文本编辑器",
+          "新建标签页",
+          "新建窗口",
+          "最近使用",
+          "查看",
+          "编辑"
+        ],
+        "falsePositiveLabels": [
+          "Ctrl+N",
+          "Ctrl+Shift+N"
+        ]
+      },
+      "candidate": {
+        "runs": 3,
+        "groundTruthCount": 10,
+        "predictionCount": 7.333333333333333,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.6,
+        "meanMatchedIou": 0.052741406104653527,
+        "meanMatchedCenterErrorPx": 82.34387918973145,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 1.3333333333333333,
+        "falsePositiveRate": 0.19047619047619047,
+        "highConfidencePredictionCount": 7.333333333333333,
+        "highConfidenceFalsePositiveCount": 1.3333333333333333,
+        "highConfidenceFalsePositiveRate": 0.19047619047619047,
+        "missLabels": [
+          "保存",
+          "另存为",
+          "打开",
+          "文件",
+          "文本编辑器",
+          "新建标签页",
+          "新建窗口",
+          "最近使用",
+          "查看",
+          "编辑"
+        ],
+        "falsePositiveLabels": [
+          "Ctrl+N",
+          "Ctrl+Shift+N"
+        ]
+      },
+      "delta": {
+        "groundTruthCount": 0,
+        "predictionCount": 0,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0,
+        "meanMatchedIou": 0,
+        "meanMatchedCenterErrorPx": 0,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 0,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0
+      },
+      "quality": {
+        "hitRateNonDecreasing": true,
+        "falsePositiveRateNonIncreasing": true,
+        "highConfidenceFalsePositiveRateNonIncreasing": true
+      }
+    },
+    "mergedRefined": {
+      "baseline": {
+        "runs": 3,
+        "groundTruthCount": 10,
+        "predictionCount": 7.333333333333333,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 0.6,
+        "meanMatchedIou": 0.052741406104653527,
+        "meanMatchedCenterErrorPx": 82.34387918973145,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 1.3333333333333333,
+        "falsePositiveRate": 0.19047619047619047,
+        "highConfidencePredictionCount": 7.333333333333333,
+        "highConfidenceFalsePositiveCount": 1.3333333333333333,
+        "highConfidenceFalsePositiveRate": 0.19047619047619047,
+        "missLabels": [
+          "保存",
+          "另存为",
+          "打开",
+          "文件",
+          "文本编辑器",
+          "新建标签页",
+          "新建窗口",
+          "最近使用",
+          "查看",
+          "编辑"
+        ],
+        "falsePositiveLabels": [
+          "Ctrl+N",
+          "Ctrl+Shift+N"
+        ]
+      },
+      "candidate": {
+        "runs": 3,
+        "groundTruthCount": 10,
+        "predictionCount": 7.333333333333333,
+        "hitCount": 6,
+        "hitRate": 0.6,
+        "labelMatchRate": 0.6,
+        "meanMatchedIou": 0.9594167060128663,
+        "meanMatchedCenterErrorPx": 0.4128836415828263,
+        "meanHitCenterErrorPx": 0.4128836415828263,
+        "falsePositiveCount": 1.3333333333333333,
+        "falsePositiveRate": 0.19047619047619047,
+        "highConfidencePredictionCount": 7.333333333333333,
+        "highConfidenceFalsePositiveCount": 1.3333333333333333,
+        "highConfidenceFalsePositiveRate": 0.19047619047619047,
+        "missLabels": [
+          "保存",
+          "另存为",
+          "打开",
+          "文本编辑器",
+          "最近使用"
+        ],
+        "falsePositiveLabels": [
+          "Ctrl+N",
+          "Ctrl+Shift+N"
+        ]
+      },
+      "delta": {
+        "groundTruthCount": 0,
+        "predictionCount": 0,
+        "hitCount": 6,
+        "hitRate": 0.6,
+        "labelMatchRate": 0,
+        "meanMatchedIou": 0.9066752999082128,
+        "meanMatchedCenterErrorPx": -81.93099554814863,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 0,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0
+      },
+      "quality": {
+        "hitRateNonDecreasing": true,
+        "falsePositiveRateNonIncreasing": true,
+        "highConfidenceFalsePositiveRateNonIncreasing": true
+      }
+    }
+  },
+  "boundaries": {
+    "realScreen": true,
+    "acceptedNotepadWindowOnly": true,
+    "desktopBackgroundSent": false,
+    "containerTruthLeakage": false,
+    "savedRealVlmReplies": true,
+    "secondApplicationFamily": true,
+    "desktopHostModelE2E": false,
+    "crossPlatform": false,
+    "broadRealTaskDeterminism": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "model": "glm-4v-flash",
+  "runs": [
+    {
+      "run": 6,
+      "reply": [
+        {
+          "id": 1,
+          "label": "REPORT NAME",
+          "role": "text",
+          "bbox": [
+            100,
+            80,
+            300,
+            110
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "Q4 REPORT",
+          "role": "text",
+          "bbox": [
+            100,
+            80,
+            300,
+            110
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "OWNER",
+          "role": "text",
+          "bbox": [
+            100,
+            130,
+            200,
+            160
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "Alice",
+          "role": "text",
+          "bbox": [
+            100,
+            130,
+            200,
+            160
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 5,
+          "label": "NOTE",
+          "role": "text",
+          "bbox": [
+            100,
+            180,
+            150,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 6,
+          "label": "Ready",
+          "role": "text",
+          "bbox": [
+            100,
+            180,
+            150,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 7,
+          "label": "APPLY REPORT",
+          "role": "button",
+          "bbox": [
+            100,
+            230,
+            250,
+            260
+          ],
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "run": 7,
+      "reply": [
+        {
+          "id": 1,
+          "label": "REPORT NAME",
+          "role": "text",
+          "bbox": [
+            100,
+            80,
+            300,
+            110
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "Q4 REPORT",
+          "role": "text",
+          "bbox": [
+            100,
+            80,
+            300,
+            110
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "OWNER",
+          "role": "text",
+          "bbox": [
+            100,
+            130,
+            200,
+            160
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "Alice",
+          "role": "text",
+          "bbox": [
+            100,
+            130,
+            200,
+            160
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 5,
+          "label": "NOTE",
+          "role": "text",
+          "bbox": [
+            100,
+            180,
+            150,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 6,
+          "label": "Ready",
+          "role": "text",
+          "bbox": [
+            100,
+            180,
+            150,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 7,
+          "label": "APPLY REPORT",
+          "role": "button",
+          "bbox": [
+            100,
+            230,
+            250,
+            260
+          ],
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "run": 8,
+      "reply": [
+        {
+          "id": 1,
+          "label": "REPORT NAME",
+          "role": "text",
+          "bbox": [
+            100,
+            80,
+            300,
+            110
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "Q4 REPORT",
+          "role": "text",
+          "bbox": [
+            100,
+            80,
+            300,
+            110
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "OWNER",
+          "role": "text",
+          "bbox": [
+            100,
+            130,
+            200,
+            160
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "Alice",
+          "role": "text",
+          "bbox": [
+            100,
+            130,
+            200,
+            160
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 5,
+          "label": "NOTE",
+          "role": "text",
+          "bbox": [
+            100,
+            180,
+            150,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 6,
+          "label": "Ready",
+          "role": "text",
+          "bbox": [
+            100,
+            180,
+            150,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 7,
+          "label": "APPLY REPORT",
+          "role": "button",
+          "bbox": [
+            100,
+            250,
+            300,
+            280
+          ],
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

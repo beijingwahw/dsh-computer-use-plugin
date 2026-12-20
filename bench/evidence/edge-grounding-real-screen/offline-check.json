@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "offlineOnly": true,
+  "runs": 3,
+  "requestCount": 0,
+  "checks": [
+    {
+      "run": 6,
+      "crop": {
+        "x0": 6,
+        "y0": 6,
+        "x1": 757,
+        "y1": 507
+      },
+      "targetCount": 4,
+      "localEvidenceCounts": {
+        "uia": 8,
+        "ocr": 4,
+        "merged": 8
+      }
+    },
+    {
+      "run": 7,
+      "crop": {
+        "x0": 6,
+        "y0": 6,
+        "x1": 757,
+        "y1": 507
+      },
+      "targetCount": 4,
+      "localEvidenceCounts": {
+        "uia": 8,
+        "ocr": 4,
+        "merged": 8
+      }
+    },
+    {
+      "run": 8,
+      "crop": {
+        "x0": 6,
+        "y0": 6,
+        "x1": 757,
+        "y1": 507
+      },
+      "targetCount": 4,
+      "localEvidenceCounts": {
+        "uia": 8,
+        "ocr": 4,
+        "merged": 8
+      }
+    }
+  ],
+  "boundaries": {
+    "realScreen": true,
+    "isolatedEdgeWindowOnly": true,
+    "desktopBackgroundSent": false,
+    "vlmCalled": false
+  }
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFile, spawn } from 'node:child_process';
+import { execFile, spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -125,7 +125,12 @@ test('long-horizon wizard core: assessment requires candidate success and clean 
 });
 
 test('long-horizon wizard fixture: native Win32 process starts, resets and exits cleanly', async () => {
-  const python = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
+  const venvPython = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
+  const python = [venvPython, process.platform === 'win32' ? 'python' : 'python3', 'python']
+    .find(candidate => candidate === venvPython
+      ? existsSync(candidate)
+      : spawnSync(candidate, ['--version'], { stdio: 'ignore', windowsHide: true }).status === 0);
+  assert.ok(python, 'Python 3 is required for the native wizard fixture');
   const fixture = resolve(import.meta.dirname, '..', 'bench', 'native-long-horizon-wizard.py');
   const temp = mkdtempSync(join(tmpdir(), 'dsh-long-horizon-fixture-test-'));
   const meta = join(temp, 'meta.json');

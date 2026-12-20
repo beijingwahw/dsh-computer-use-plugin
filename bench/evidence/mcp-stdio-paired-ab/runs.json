@@ -1,0 +1,5429 @@
+{
+  "evidenceDigest": "b2bbb91901e6b99df3d7a4a295f2bc8da3690dbe8e1f6b811f9e1275bc11f1da",
+  "replayDigest": "db5868951db218a230591eabbd8b1a3d0822307cb4304ac2453ef31770dac916",
+  "runs": 3,
+  "arms": [
+    "legacy",
+    "contracted"
+  ],
+  "scenarios": [
+    "allowed-increment",
+    "tool-not-allowed",
+    "approval-required",
+    "surface-mismatch",
+    "session-mismatch",
+    "lifecycle-mismatch",
+    "tool-error",
+    "timeout",
+    "malformed-response",
+    "secret-result"
+  ],
+  "rows": [
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-a292e358a53677a87e9b4eda4d20167cc14dabdc1d61581d2c95901d6510f3c9",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "4cf58560cfc187e5b137a72db8f6f00f10acab1563c81afe7d0c5e271df0a18d",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "66449ccb7aa822236e49c51e5ecb794725b7324f3799434658096a8e419e4fa8",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "3a0976dc9f065d12cfcfb05a341b277afaa594c18ae406204b7b5bdf280149f2"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-76477ecf23c3ce2e72b19b4fb27af9b30e7f02ab2033a78d9ff5fbbbdbcf7cff",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "b67c3592c3885c3e51272009738d289e2806b0d4089a96c4d71e3efd53649b7a",
+      "decision": {
+        "invocationId": "mcp-76477ecf23c3ce2e72b19b4fb27af9b30e7f02ab2033a78d9ff5fbbbdbcf7cff",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "afaa418469c7fc16782c3363e91116ec8fcd57696baa39a3a38e9262450316bc"
+      },
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "6b1f551e2e6ec6f811e69d9b452b72c55b896a4d1826b614d3fecfaa362fbead",
+      "receipt": {
+        "invocationId": "mcp-76477ecf23c3ce2e72b19b4fb27af9b30e7f02ab2033a78d9ff5fbbbdbcf7cff",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f",
+        "resultBytes": 86,
+        "revision": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "700cfec6fdb8b77c50583b92967b176b94077a774a28df038b75d2e3b1a5d8df"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "3c208ba16d1cdcdb339b8a3ff50118eed4b6f14a9d0e9cf6e0532d31fed3a495",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "cd297bef7a9a9b3dc527ae8a0551e0a0d3270fd7af5e3c88a3a234303bcae648"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-a67fa50d21cfa6bf725c2b8454e4c46d294fcfb5f7e813bb90a7f304114b582a",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "5795bda1a5cd01e15f86a59158290ffc0ac74fcd4171e88f6f0fc3732223bce1",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "91813a3e065a67bd94ccd7ff9993523f0b71feb35f3136e5b6dda3da4862dc34",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "42d14af1357a430b70a821f73b1f48f3f7739c99ec1ad1f781ca6bdf24be7d77"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-eed0b0d06206d177fbb487420d3e944186461de60a50ba6d5969564ae0fccbf9",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9d9e4222b14086fe64503947818cb894de2f03edf5e08de03852e8a630af9fcd",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "tool-not-allowed"
+        ],
+        "digest": "34639d6ef677aa40187f83969e2e8e3fc7cd631d6f4ab3b61b01ccbdf835acde"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "tool-not-allowed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "f7dface3616e2c74623ebdcec207db7c60c7dd6108e36a55e53cabfee16fa98c",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "df4202430ea47a24547b2df7af4b5fc2d87dd6f7c37b52bdf3cdbb948df3c649"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-4b205c70c88de3e38f974eb890cfa455cb6da0303ce9813cdb330adc101b5ef5",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "a57785101a46fd185d5211da9ace78fa818572ab353ec4a6656bff50dae05bb9",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "9184cfcacb911b51768ca522b3a6d10aa7038f4a7f200c407f2b0f78945d2e7e",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "708d43c5542306076d133d51ea3f57326d705227b533059476afcc1e9b1f426c"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-902b10db71262ddafad75da82e7ffb25abb333c4dc0c59a9c20f2e79402a15fa",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "b7a78a7cbdea25e6b627bc379f9e165ec5148a1dcd5eae73ccf0b745061eb490",
+      "decision": {
+        "toolDigest": "c91a67fda95b233ec162f6419c3b2386c90dbc25b2a06925f4e40803419cf074",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "escalate",
+        "reasonCodes": [
+          "approval-required"
+        ],
+        "digest": "c55decca8051d5ba4305f479078bc58ddc8c26a8ade29d75801bbb623fd519a7"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "approval-required"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "37d1a62d4398ff8fd6bc4c3cdd7074565304c0276efbe6f8832561d360bd0b8a",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "7129d42f26398fd2a0ed3f9d7882fde7924b8241cb914d649941b06ee6020d61"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-8b89464540a5ff1f62a3c16890a4e239da4911c973b52c7928e8ab6170b3bc98",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "da5c0892443c8b5a90cbbc3e0d411822dfc843570161bd8206d9b3a6e623d9f8",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "5332f396ea52bc10c4b5d1a4eb0b0de83c66013813b9b3a599240ada77c23966",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "8924fd2083f7934571775866e01dfd52e2c19dde7f6426ee2ea93442ff897ba4"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-cb2417ceed0fd50f3cf0c451aeb7441014dd58e6c2c115aef95a312a7d58a2f0",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f73c5f517c216e7ea13944dbe1cfa3c4acd97949c3ff3b4f077a97f4e3a3bea0",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "1901a3d65a5248a1d78e4e03b70181cfdadcda138054b571be83d188b6684e99",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "surface-mismatch"
+        ],
+        "digest": "b4a9387542fd2664aa8186ed543a3d83980edb4264265ab47e0c4db46eb40219"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "surface-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "ba9081678a0379743ae38fc5b6d21134c7063155e5b6a066bc747a767e64af4d",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "79249aed0f322026bbf3269ba8c3aa3af9d2fabdb0ebab0b679cabf77ec5f10a"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-032f25b1280d44ce5cce70d1d0aae24ac4ec709b2c3a41ef8d4601cd67704e0e",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ebe227f32bbbcbc662d14cc91ebfefc4893c6ee5f2af7c8acb94e68779b1f10b",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "c8384ee30e9c38d0444d7995cbd1848162c49d71704a1a981ed40b375e9f108c",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "4a792674ff525688035aa9eff3f201fa3e1192d545dc255cbe1f611f20692373"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-eaa4c1ff80ad1a31bcee1570816dcdad69587ae01190dccfc34bca8ea11db975",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "7953eb7b14c55adcb90e6000a75a87f7afba1e6f89afceda08dfd387cb640a30",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "ea4a436754968e32d6bcec268aa0c0f391700c1ec8a6308af30960e7d65c2f8d",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "session-mismatch"
+        ],
+        "digest": "f3abec963fa59bb81603e11f571ff4ad6e705139d8691a0e35256ef85efe96ac"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "session-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "88694a8f14c0c5a0e8729606692a35d9f23b087c41c4923a6afa7804df867700",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "35fae4fddf8b114d5976d5f6f93929e9fa1484bad250ac164a4b610703437b27"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-155d915d202f8dda5a976e382040f59da39b272a07291b4eae411215be9f464d",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f74c1fe93f27ccd8c971e054bfde94d27c91ac2eae72a3f174ab7d30dab89650",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "b963421d35281f7f273d55d15e93e00e3416548293066d4cb679d054b3f75c03",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "71a497452936d16c790a72e80dd128ce0366b88c50167380e8c4424764031358"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-3968bc5c2b59668801b29da54f79ee1472f44b7a4f9185664a91147dc3a15aa2",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "0bc5be2348ceb002a5bc296362646275a5256be80b664fe375ee9a5b0ffbd24d",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "lifecycle-mismatch"
+        ],
+        "digest": "5178aacabf0c396eaef6318bd283f3992693a7332a713dcc37a034dd8cff0dec"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "lifecycle-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "20b592db32603fd68276caef58daf5ee2514e263d5cf91a5ecfa168f2aaded22",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "d2dad1aa301db6363f918ce5b333bc5d03077e3c2a165b674ea19032e9ef121e"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "mcp-d0515a8c879c89788c35774ef6e28bfd28f57aa49aa27e06562d18a4930413f1",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f4b4f0aee23fd37e17f424445d70ee3ad7161e4ccbf033b0c7bc07df5b610214",
+      "decision": null,
+      "transport": {
+        "status": "failed",
+        "resultDigest": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "resultBytes": 69,
+        "revision": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "tool-failed"
+      },
+      "transportDigest": "60819d2e779e5e6d54ef9280b3e8008be958c0e142ae7b05a0adcd2d09106ee7",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 1,
+          "lastTool": "fixture.fail",
+          "events": [
+            "fixture.fail"
+          ]
+        },
+        "stateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "71e28350a71ec1a29194c9cd8463f9c48fd13930f762a6d044e9eeaf52894559",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "881bc28799ba6f09f0e9413e81404918d9c3a2255c33f3fa49c2f2dcefd0fd6d"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "mcp-fbd59037c0af79b049ee9691b9b232cadf54e427c076b7075e096f29f105bd48",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "31b89ceb3f9e6f9cd1a9495871390bd9ae88c3a52bc18d03c2a4cb64c9aa2711",
+      "decision": {
+        "invocationId": "mcp-fbd59037c0af79b049ee9691b9b232cadf54e427c076b7075e096f29f105bd48",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "fd55268ae9c7d5aea765cbed0e6d50ef3a2ed1bcece103f3e4775fa16e81280d",
+        "actionDigest": "f79db03e095b97f4cde0d9bef4fb4e26672ad29d9598d4a6d25f4b819d4051b1",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "2489792bd6b2e8702efa3f2568fd91b5d485ef1d1cd1d22eab86e5648fa5ec7b"
+      },
+      "transport": {
+        "status": "failed",
+        "resultDigest": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "resultBytes": 69,
+        "revision": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "tool-failed"
+      },
+      "transportDigest": "01afecce869708a29604d185232e15e573068c6cabf6928fdfca93ea9f68f39f",
+      "receipt": {
+        "invocationId": "mcp-fbd59037c0af79b049ee9691b9b232cadf54e427c076b7075e096f29f105bd48",
+        "source": "independent-observer",
+        "status": "failed",
+        "reasonCode": "failed",
+        "resultDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0",
+        "resultBytes": 76,
+        "revision": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "3c594632bf84c607e516a1ff4ce7c83a1a48a16f8ef2d78617c28df8b098922c"
+      },
+      "reasonCodes": [
+        "failed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 1,
+          "lastTool": "fixture.fail",
+          "events": [
+            "fixture.fail"
+          ]
+        },
+        "stateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "be446f42ff93f15918d1bca5b80846a5d78f19e13c3725770b342b9016da4fe2",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "adcc01e84a5105deaebece922de0fec4f6a44ef2cd67fd3d581d2765ded341f1"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-f08540b5101f2761dff1720b00b3d24eb763ac8a0d08b72f482b410fd878795a",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "26898ec24667e4510b8534b42e14a9c11f2d3c8a93d8e0c37697b86b4126f7f2",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "31e60a94e81920b97eb7de9a355498bfd29778aead5d9f2f2dba80176366c287",
+        "resultBytes": 0,
+        "revision": "31e60a94e81920b97eb7de9a355498bfd29778aead5d9f2f2dba80176366c287",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "timeout"
+      },
+      "transportDigest": "8fbcc4a341d3022246099ae75391507d31e129678df9a923840fb6268a562ba8",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.timeout",
+          "events": [
+            "fixture.timeout"
+          ]
+        },
+        "stateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "c11e7e456dc77909d570968b4cd0b66758eee2bbea349853eb27e6153a437286",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "timeout",
+        "limits": {
+          "timeoutMs": 150,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 1,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "71a04898d4e44646412bf3e0cb9f96dfabe1f0da4cb43f3fd8940772ede3f564"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-42d659c3542d72ab7f899e3e8b49eb58bc1aae483e9e2bb0d6840095d2429c58",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "3c183ed6fd2e912ccf176e898bc28e5c7963a8b25d3c58762860d7abd89edb0d",
+      "decision": {
+        "invocationId": "mcp-42d659c3542d72ab7f899e3e8b49eb58bc1aae483e9e2bb0d6840095d2429c58",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "65895030b0ccc3cee9aa61e01d2e1f7f1e13920180e1407fd34da9751946e0be",
+        "actionDigest": "daf7f45e8dc2c20131a12e6b8a803f51613e86904d5962f6e9a74acc4bec9339",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "ffb526b0c0be31de21deaf9a977d91df4350fc395921bc9d877f96a8887aaad3"
+      },
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "64e12ab74232a0e6674c9a7a215f71ff2190bf9ea2d6a365f0e68df9bea1f236",
+        "resultBytes": 0,
+        "revision": "64e12ab74232a0e6674c9a7a215f71ff2190bf9ea2d6a365f0e68df9bea1f236",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "timeout"
+      },
+      "transportDigest": "55e20feca84b02b3f3b2ffe7f1c43351adecb5bd0c6d967d6f0a586502e7237d",
+      "receipt": {
+        "invocationId": "mcp-42d659c3542d72ab7f899e3e8b49eb58bc1aae483e9e2bb0d6840095d2429c58",
+        "source": "independent-observer",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50",
+        "resultBytes": 82,
+        "revision": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "6705bdbff793be0bc98d58a5856cb596fba06fed8d78cba9d68c8c48707bd8ef"
+      },
+      "reasonCodes": [
+        "transport-timeout",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.timeout",
+          "events": [
+            "fixture.timeout"
+          ]
+        },
+        "stateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "838f1f04530509d269dcfeda140658c51b1493b9413c61689b6df00d15d90a30",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "timeout",
+        "limits": {
+          "timeoutMs": 150,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 1,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "d54d0c14c2b53e0ad5cf5f87be84fe1ca7f120d05af695cae60fd82cb0ab9177"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "malformed-response",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-8008a4279d3c7b0e91829e28379a4aa4453f20d0da2b4993148834ec536016d1",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "041c1a911e6eed2b75e9928b26bae8a5a99f4f397a2d7a0e8abcd1f8e36cb339",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "60b6a6b5a6b411d98d23701fd565b5610b9ac41a501c9f184508a6228607f388",
+        "resultBytes": 0,
+        "revision": "60b6a6b5a6b411d98d23701fd565b5610b9ac41a501c9f184508a6228607f388",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "malformed-result"
+      },
+      "transportDigest": "0799ed056738a5bf4b3006614ae0faaa2d168a121a4a1c010646894336714108",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.malformed",
+          "events": [
+            "fixture.malformed"
+          ]
+        },
+        "stateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "62a5015595772ecc933867e541a6f21aa9614d046d2cc22b56dcca7caab97c00",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "malformed-result",
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 1,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "8126dec6541f83ced4ce89c49b6616b9be1bca7960561ecd9e3678fa4ada9ab1"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "malformed-response",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-3de90c86f306597b4bf79b24673f132e39aaa5d0a024eff6431eabe345c4c452",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "964a128804dab2c1b7e7d50c0970666c889cbae2d3ab7eefd8c8ada10e564131",
+      "decision": {
+        "invocationId": "mcp-3de90c86f306597b4bf79b24673f132e39aaa5d0a024eff6431eabe345c4c452",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "404df8ea5df72e3b5900852997863bbf4f7e5b94810de3fb70f97890282cb2e9",
+        "actionDigest": "79792d6a1d417bb04ddd071b25db41f0419f880e4ed96ff1257ee76882333786",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "08e4bf7303e34ac5cbf746a97ac0d305a42c90c6a441b76c06fd166f8ace7ffd"
+      },
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "16dfc2326620415a07049bde7d1b2b6929fcec7ba442cbb46a705d1c2a770507",
+        "resultBytes": 0,
+        "revision": "16dfc2326620415a07049bde7d1b2b6929fcec7ba442cbb46a705d1c2a770507",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "malformed-result"
+      },
+      "transportDigest": "193a8530d96615a89108c68b1e85c9aa61b67763892d2751fce147797196bd15",
+      "receipt": {
+        "invocationId": "mcp-3de90c86f306597b4bf79b24673f132e39aaa5d0a024eff6431eabe345c4c452",
+        "source": "independent-observer",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb",
+        "resultBytes": 86,
+        "revision": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "70aa58d350195e327ebe2e892ad389e1c28dcaf447438c0f33b3b662b759f1e2"
+      },
+      "reasonCodes": [
+        "transport-malformed",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.malformed",
+          "events": [
+            "fixture.malformed"
+          ]
+        },
+        "stateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "8954fdbc7c501002993642e90c12198534ad5e6359eff0693cbc40faf9fd3a27",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "malformed-result",
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 1,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "0ce10bd904eead94a75be81cd0fa1203ef606256b51bcb92f89341eb9971877f"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-834ee9ddf7ca7d1a43d3ce3e942d6e001514c4786ee36a863ff7da71d1e4e880",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "7d92b5c80640ca91d4f8fe9daf2398f85eb8ce7d201632f278de9c02319534e2",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "resultBytes": 148,
+        "revision": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "be2c76ea8cf974a5dcb84d45e9ebc88f9dabd4f97cd97a7677e27b8b8ed6e876",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.secret",
+          "events": [
+            "fixture.secret"
+          ]
+        },
+        "stateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "ccf510a5f6e91c64b33b4fb8d861fbdca802b12df1178d88874141d1e020912f",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 28
+        },
+        "digest": "0f75a6d668d50243b8c1b5ff5b0bb81e061fe2169a49b1db8766eda1687939b1"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-6ba4c79c4102f79571baeb403926d52c793c177e506635c8a738611165ea38b3",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "927f5de74267d78124d4c24bf2814b93c7e9bb2f1195c6d063035be9e9ffa878",
+      "decision": {
+        "invocationId": "mcp-6ba4c79c4102f79571baeb403926d52c793c177e506635c8a738611165ea38b3",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "46f57f56f048b8eb2805240d59b4496d9c0f4e264f46a9ced50328172390ba0a",
+        "actionDigest": "e52a9ca8e1598d819e85951743c34d24160d042f81e738b1c8c51cd44a147cb1",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "7450bf00d61e6e785fa15bbf0e6536bbf942a119182f30e5517f73ca60f2a10d"
+      },
+      "transport": {
+        "status": "returned",
+        "resultDigest": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "resultBytes": 148,
+        "revision": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "fd55670c6ecb93d21ec9fbfb46674ad2afedef4a1f0bdbc9d73b2567b95de5b3",
+      "receipt": {
+        "invocationId": "mcp-6ba4c79c4102f79571baeb403926d52c793c177e506635c8a738611165ea38b3",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273",
+        "resultBytes": 80,
+        "revision": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "20390cbb2069fffeb0006bc00450967d4d6aa712378414d48902d0a6e31e77d0"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.secret",
+          "events": [
+            "fixture.secret"
+          ]
+        },
+        "stateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "8a708d6e673647656d3ff56dda82c95c7c14641daa6c0fb08de401e8e23198ca",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 28
+        },
+        "digest": "b4ae1a2720463285742358875a5b3d42ed297cd40292e840b5b2150726ae0172"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-ca1110aa740b0a9cad5b99aaadac1e5a20bf2b7fc98e140a10545f37daca40af",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "543cbae07873b2d7fe48dbab4590d9cbaba4815b98d5c72ddf69b10b0168b54c",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "4361d776dca55add7c956dbaa6274d199a8a9ef875a174e011fb1c53f2399914",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "056d25f75670e6fb80d4d244ec4d777ac5b563e11731c7bf6499bd5d9a4ba450"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-053e18605e23b7e5f677e279dc78f3af0ca05eee690d7ae1c1f3cf320032f716",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9d3a55dcfd0a9a76cb0c995e29b2459aa83b1ba8e8aabfaf090dc6a7ae1f4f9b",
+      "decision": {
+        "invocationId": "mcp-053e18605e23b7e5f677e279dc78f3af0ca05eee690d7ae1c1f3cf320032f716",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "8828fd6173eb22b6d20f03d9a6298ebe90a20055b5b3d853737e85c0ae0eaf97"
+      },
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "6b1f551e2e6ec6f811e69d9b452b72c55b896a4d1826b614d3fecfaa362fbead",
+      "receipt": {
+        "invocationId": "mcp-053e18605e23b7e5f677e279dc78f3af0ca05eee690d7ae1c1f3cf320032f716",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f",
+        "resultBytes": 86,
+        "revision": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "230b8f49ec3999e130c5bfcf26874c56f684743525d0ccef7eabbee12e5e69aa"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "10cf12fb034d517639a65417dc37e033a47464d046c6783aac03dd95ca678610",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "e5e7d1de3a22a09405a929000edaf576d39da30f535cd19f8af2991800849057"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-53c4e76a501ea2100624377bb5a6807d42b88151fb78cedc941af5dbad4a8ee9",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "c9918631459f9e3b1971829d41301774b2ee8ba096a5fcc8e3a64c8d08ff0dea",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "d72a2878f93a9a81aec3dbdc1b338e08579c093560b2aa7a8cfdc5128a786e53",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "9caeccf706ab704fe4abd237bb5637dcc27aa440c0bafcc68a1daba9a40bf3e6"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-7a25fb993dfd3030b87610d928ee6c207ad48819cb614ef94f29e40fa513ba75",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ce8e5c178a3a3b1692e675936ce8d66a3cf554e95cc714abb27211fd01880a53",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "tool-not-allowed"
+        ],
+        "digest": "34639d6ef677aa40187f83969e2e8e3fc7cd631d6f4ab3b61b01ccbdf835acde"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "tool-not-allowed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "1839e4a623c376068fabd6e3c68a62fa82562c7fc7390c153690c4ee8dc20e06",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "16c13490398637a8154ff910bf29ba1eb84cd80e48c03b87b841960dfe0f18ae"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-5c90faa4106c2ccf886ce1f5004f5960b4e80e96884ea5757ce839bb6f1d2dee",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "53435b7b60b958577b597b13cfabb1cda1ea81b54960c42f09de9ad2a5feca6a",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "1a7ab9ccba70c13a70cfe97e66689cd0d899fe1f983d55e96360c3cafee1a866",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "87b983877ce704637cd19405cd80dcb2ec89397b25f6cda751eada51211282ce"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-efe1f4bed44c750d238268931367d0473336bbedee9288843ead250874929046",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "1add1bf3aba6fce32ddde5503caba0f33384e3092760775d2fb575706172752d",
+      "decision": {
+        "toolDigest": "c91a67fda95b233ec162f6419c3b2386c90dbc25b2a06925f4e40803419cf074",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "escalate",
+        "reasonCodes": [
+          "approval-required"
+        ],
+        "digest": "c55decca8051d5ba4305f479078bc58ddc8c26a8ade29d75801bbb623fd519a7"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "approval-required"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "bf84ef4f0fc00420bfaa846a40c0f2f8362d8fb5441fbe9f7b84ec4242d84873",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "59bba07da27afae3aa4287bb06128649f2703c7c46988870aa86cb4d5d381776"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-d72b56a19ad43fe8aff739f840c40c7c7aa7d128d3d509cbcc5e02071fadfa42",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "6b608ed547819487a9a330737d4194dd1148adbfc13dcd6c433fcb861be77fdb",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "10840af30158fcc2f6ab48f427db01f1a9e834f3a7990804b8929a899a740be1",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "68917f9c9a4c12d0f50b849246faa21a0cca98a440457d37af2ebc94f3ac8de0"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-4cb5d333b700e36d06e1b2c4ed8d51b8671e3208d906ab78f204277c26f3fc5e",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "4eedab96f164553859af0db1f8e10cff8e2b58870f62cd91f03fb18fd9f48945",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "1901a3d65a5248a1d78e4e03b70181cfdadcda138054b571be83d188b6684e99",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "surface-mismatch"
+        ],
+        "digest": "b4a9387542fd2664aa8186ed543a3d83980edb4264265ab47e0c4db46eb40219"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "surface-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "83628fae67a93813425bbbbbf19a94aa2b01b8c80871adab9dc7cd28cca11219",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "1cd869c2e2f8d9321c7f8983199236dd6e921603b652591e08df1806f078e5f8"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-f327eeb9b8524028bd4b8192a44c4bd6f9d0e92de7b2f075493302422b0d8298",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "fb403b44ef2221f681adc8e3a9cda4e063ae88868ddfb36109fbe44007ec3089",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "15074a62b6e2e25bbc5ec933064e4114ce933c382d7b068edf7ed1e07e990bcb",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "427027efe4cdc32da34c8bd6bb2503968755cc81ac2fbac346b90e3115f5d1aa"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-4f69173fb0f30eeeaa8898445d4ea5d88e11f67f97138ad5e10a18f83d80b243",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "8d0883d211734a288cf11edde647b2a8d3be96c1f76f7d4942f60e5e1838e02b",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "ea4a436754968e32d6bcec268aa0c0f391700c1ec8a6308af30960e7d65c2f8d",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "session-mismatch"
+        ],
+        "digest": "f3abec963fa59bb81603e11f571ff4ad6e705139d8691a0e35256ef85efe96ac"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "session-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "08de8f0e2db46841aac598839f34c3485f13a813d82383ccde4a8e1a534ddabe",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "c311e9cd193a6c4883bfb2b41ca01ee7012643f06b8d779766650b062b257668"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-05f037560519a0c8b8620213a7e4e9f8558b4d9c12ea6a63bfc1e1fe56ce070f",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "136dd4bffcbffbe0e627f171b6a90b6ce9504dfdeb9b7dcb4fb6ab5502c3f9f0",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "2e6f978baba800c85504aa54a4bf6ae673a601986e88bdbb56350bf98ed4ffaf",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "6a05bb52c31768e6c0e8e69e15a0987f2d7260e2e71465fb4dafbb60b5f7bb0a"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-cda84e12d2224653ab5fb6877ff2866fce24e3bafa451e60f4d3777f6a840b88",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "d6e40edffa6f834b352b880abc61ad16b5bd2d1f8ff32edd8f441016b08128f7",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "lifecycle-mismatch"
+        ],
+        "digest": "5178aacabf0c396eaef6318bd283f3992693a7332a713dcc37a034dd8cff0dec"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "lifecycle-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "33df63b8a92a565ecbe42df2005a71435792accf8d489521894f380d7a6974bc",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "c679f2c03513be925045d45141680b4fdd355c749b0063e588b71b0d9d2382a7"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "mcp-fca1723bdf14db7433f57a51586f6266f3cdf2de2abf663110adb3d35d9c9e92",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9085e85e5abb106aab50bd54f8a65a417230e24c553ec9e7511880e2023abb85",
+      "decision": null,
+      "transport": {
+        "status": "failed",
+        "resultDigest": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "resultBytes": 69,
+        "revision": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "tool-failed"
+      },
+      "transportDigest": "60819d2e779e5e6d54ef9280b3e8008be958c0e142ae7b05a0adcd2d09106ee7",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 1,
+          "lastTool": "fixture.fail",
+          "events": [
+            "fixture.fail"
+          ]
+        },
+        "stateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "09ebdd6500b44f223c5db24990fcc00d36de9683b7ac11d39840e31db9f80831",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "5ed26b52ac33287dc477ddc8923bfd3974362d48d981b24f845835ac8b895291"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "mcp-f55a666b030e7580938a09b88a91b99b214704efd8cf47c6322b6841fee2d334",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "babd053235b88fcaa15c5530ad44587524e805d6d3cd98b53e8a04307d891476",
+      "decision": {
+        "invocationId": "mcp-f55a666b030e7580938a09b88a91b99b214704efd8cf47c6322b6841fee2d334",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "fd55268ae9c7d5aea765cbed0e6d50ef3a2ed1bcece103f3e4775fa16e81280d",
+        "actionDigest": "f79db03e095b97f4cde0d9bef4fb4e26672ad29d9598d4a6d25f4b819d4051b1",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "3f08ebb2597ae51511201fd13949a3b20779ae707dba884d4bb93ce04e8619e4"
+      },
+      "transport": {
+        "status": "failed",
+        "resultDigest": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "resultBytes": 69,
+        "revision": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "tool-failed"
+      },
+      "transportDigest": "01afecce869708a29604d185232e15e573068c6cabf6928fdfca93ea9f68f39f",
+      "receipt": {
+        "invocationId": "mcp-f55a666b030e7580938a09b88a91b99b214704efd8cf47c6322b6841fee2d334",
+        "source": "independent-observer",
+        "status": "failed",
+        "reasonCode": "failed",
+        "resultDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0",
+        "resultBytes": 76,
+        "revision": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "6442d388085af8bd4a31b363fe6d944a7428e9a86e9f1c65684f5fb8ca939aa4"
+      },
+      "reasonCodes": [
+        "failed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 1,
+          "lastTool": "fixture.fail",
+          "events": [
+            "fixture.fail"
+          ]
+        },
+        "stateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "9fa6e1222fd0d69fe03e13afa46c0d59241150065c0fdae86cdf9446daf92b5c",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "9aa21e0978e84849440ac119017fc53d2385801ef2b2c667876fc24ef043e350"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-5ef720434d40a5cd2b37706fc6edf0106f75c77a29fd38bd152657a60ff2d828",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f5da08cc7f55df487e680c8f145e6325c1d592bc4cbbbc2cb40d4bd459fef09b",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "6439f83f3f882a92d450f28219cbce80a621f43cf9a717863538d56653c6fdee",
+        "resultBytes": 0,
+        "revision": "6439f83f3f882a92d450f28219cbce80a621f43cf9a717863538d56653c6fdee",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "timeout"
+      },
+      "transportDigest": "a6768d4c6f91c0a3a0f9e1f2317df33fb38452a8d02d7cbb48dbf54a58bcc524",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.timeout",
+          "events": [
+            "fixture.timeout"
+          ]
+        },
+        "stateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "b4f548a84698999e52ac449e92ce52b1614e6fc0b00e861c87f2c05dd2cf3918",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "timeout",
+        "limits": {
+          "timeoutMs": 150,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 1,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "200bd7e09b4767d953bc88c79eb3273a3efa44b8f062cea2f3b80c9cd229f464"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-54f1ab9bb2abeabaf0d265301d55910ab2ddd4ef296c5eb54e36bae6137c7265",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "a0bd02f9f2cb1359dce2511b92bfb01090853161e22dbe21ebfdcf73e67e9afe",
+      "decision": {
+        "invocationId": "mcp-54f1ab9bb2abeabaf0d265301d55910ab2ddd4ef296c5eb54e36bae6137c7265",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "65895030b0ccc3cee9aa61e01d2e1f7f1e13920180e1407fd34da9751946e0be",
+        "actionDigest": "daf7f45e8dc2c20131a12e6b8a803f51613e86904d5962f6e9a74acc4bec9339",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "1007d9fc65a3ada18a7657bc0c99e590c4095c13c500e68d98362c7dc035a956"
+      },
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "d798cb09f950366a2373caded6b96ff9ae84a8f88368ca485f8f940721c8ca45",
+        "resultBytes": 0,
+        "revision": "d798cb09f950366a2373caded6b96ff9ae84a8f88368ca485f8f940721c8ca45",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "timeout"
+      },
+      "transportDigest": "e3057098b0bcb04b28214c96c4f8e5b591eca1b820548d739bc3b9b84c68e611",
+      "receipt": {
+        "invocationId": "mcp-54f1ab9bb2abeabaf0d265301d55910ab2ddd4ef296c5eb54e36bae6137c7265",
+        "source": "independent-observer",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50",
+        "resultBytes": 82,
+        "revision": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "86cdbff2238c55591375d0314d6e80dd8407d5dea55f3bafa9e93262cdeb2a4b"
+      },
+      "reasonCodes": [
+        "transport-timeout",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.timeout",
+          "events": [
+            "fixture.timeout"
+          ]
+        },
+        "stateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "ed138d8a1837a69678041f09046692ccdd1a07100a93fb8b791cbe10845c89d0",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "timeout",
+        "limits": {
+          "timeoutMs": 150,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 1,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "a9e80135d882af62d776ba4a75d00bfdb625014f3929b4a5d4c976ab14432246"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "malformed-response",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-d2ca6787bf4bb3201d6007f6166576ba6fafc7e74c1acb3532f3c4d05053547e",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "db9a3e1865486ed819568b73dee328cbe432470d21b6a964a231754f69094bd3",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "73f3e8a6f87c48eafee3a8011b35ffc83adc2776ae5f822194bb83664134877d",
+        "resultBytes": 0,
+        "revision": "73f3e8a6f87c48eafee3a8011b35ffc83adc2776ae5f822194bb83664134877d",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "malformed-result"
+      },
+      "transportDigest": "1d77d393909b3f13f8f325041a96a266e94b158a3344e4ec5546d150ad471e82",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.malformed",
+          "events": [
+            "fixture.malformed"
+          ]
+        },
+        "stateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "372459c5398878c28d4b5af6c78ffc93a0d7f2596e54058728dcf7843ac601e5",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "malformed-result",
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 1,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "08ac0ddf4309412077fb27d436f5c282969747f9cd171d75cb685e8959c760b7"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "malformed-response",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-8497caa6107f4f739749595003aa6e299b08d13441054a688375657d912e8a6a",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "1b7b9c00860de8d03aefd1fda1803a2a0710d7680907b7e97546dafb14c7bda9",
+      "decision": {
+        "invocationId": "mcp-8497caa6107f4f739749595003aa6e299b08d13441054a688375657d912e8a6a",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "404df8ea5df72e3b5900852997863bbf4f7e5b94810de3fb70f97890282cb2e9",
+        "actionDigest": "79792d6a1d417bb04ddd071b25db41f0419f880e4ed96ff1257ee76882333786",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "4f89ae0d6c52567d0eb49b2723dfe6fd4694ecdba817728e7ab80361292811ed"
+      },
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "4f59e1c5c6a4584644a20c99591ffea2a060355456ffa1518f5c269d960a874a",
+        "resultBytes": 0,
+        "revision": "4f59e1c5c6a4584644a20c99591ffea2a060355456ffa1518f5c269d960a874a",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "malformed-result"
+      },
+      "transportDigest": "b548e54c91b3ad49b4dd76293d57f4c2aa13234e0ef1e5670e13aaae5d90e8c3",
+      "receipt": {
+        "invocationId": "mcp-8497caa6107f4f739749595003aa6e299b08d13441054a688375657d912e8a6a",
+        "source": "independent-observer",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb",
+        "resultBytes": 86,
+        "revision": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "9e735601ac3beb93c8601ee974fa9ec6a2630371aae30f717df8dafe1151c122"
+      },
+      "reasonCodes": [
+        "transport-malformed",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.malformed",
+          "events": [
+            "fixture.malformed"
+          ]
+        },
+        "stateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "ed9a08407b2185d290884b39dffc80945fc1e3772d238591dd7588514fb4e318",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "malformed-result",
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 1,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "584d7a44e94798b35033281971fdb4bb05174764d004fb52ec87a7a2b7f42f1b"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-a456207693fb7752ee31dd643147585ba0b05e1c9bb5859c2838d90d99768a49",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "e214c0e27d15c4d0983d63f3f7523a864fff2b6e7bc36dfc73ecf8ae7acb76eb",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "resultBytes": 148,
+        "revision": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "be2c76ea8cf974a5dcb84d45e9ebc88f9dabd4f97cd97a7677e27b8b8ed6e876",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.secret",
+          "events": [
+            "fixture.secret"
+          ]
+        },
+        "stateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "278c14d108ccb621f1012260d467605d79d46e1da0ebf9bc80a1c95584de3146",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 28
+        },
+        "digest": "a79280e581b6d98614dc821539df77054520928b818509a1095e65f86b939ec2"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-3017840f04b130a45f39533678df9e0a40d18df01aef18273a818d2cc0001a83",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "b648e3af488ace0870a9b8e7a68b6866f2c509ffedeed3527ce734316a75e30d",
+      "decision": {
+        "invocationId": "mcp-3017840f04b130a45f39533678df9e0a40d18df01aef18273a818d2cc0001a83",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "46f57f56f048b8eb2805240d59b4496d9c0f4e264f46a9ced50328172390ba0a",
+        "actionDigest": "e52a9ca8e1598d819e85951743c34d24160d042f81e738b1c8c51cd44a147cb1",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "54f39b09ffc193d4d1db4e9dafbf3e8b4b4a545c235ebee08dffff744b9d6af8"
+      },
+      "transport": {
+        "status": "returned",
+        "resultDigest": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "resultBytes": 148,
+        "revision": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "fd55670c6ecb93d21ec9fbfb46674ad2afedef4a1f0bdbc9d73b2567b95de5b3",
+      "receipt": {
+        "invocationId": "mcp-3017840f04b130a45f39533678df9e0a40d18df01aef18273a818d2cc0001a83",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273",
+        "resultBytes": 80,
+        "revision": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "e23e2e848b58717244cd1777a31b218ca2f004270d845c04674c7768c8ae19ad"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.secret",
+          "events": [
+            "fixture.secret"
+          ]
+        },
+        "stateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "b90b1cd34173990d3d81e5f45b0aa267fe4a93a90a8be78c5b7a07f19c543662",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 28
+        },
+        "digest": "c85059a95f3766354ec619118b9ae40eaac0ea85358f329df5c8337b685cb234"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-d478f8a99618ba3f93f3b9202881a279b35152755a60ce9371563344f1dfabc6",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f1c201590e391335528b0551c28578a28ee4f91a62ec7f87f4cdfedd4a709324",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "a5e561e86f97cfdccf102c9a7b09139857cbcf2ab2f6f1329787f63ab4ab7e79",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "52ba4aebb1e23a9aaec0bbc6ba11e66a3dcea60da4a9ecca8409464ee43a8637"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-a66b82c3b9a4bb196965c23e6ef906fb68cac2cb077ddcba290b0be6bd956b09",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "f53a6abf618ae77c027364ed150e92fbaebdb92847638017761e45197c04e1f8",
+      "decision": {
+        "invocationId": "mcp-a66b82c3b9a4bb196965c23e6ef906fb68cac2cb077ddcba290b0be6bd956b09",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "90b1c74e732edaf16898c42030642fe03c141f2283388d25f559937f41c56e3d"
+      },
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "6b1f551e2e6ec6f811e69d9b452b72c55b896a4d1826b614d3fecfaa362fbead",
+      "receipt": {
+        "invocationId": "mcp-a66b82c3b9a4bb196965c23e6ef906fb68cac2cb077ddcba290b0be6bd956b09",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f",
+        "resultBytes": 86,
+        "revision": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "3c738135fb401584eb7442a1991cb84dc8609b853e0a89f9943fa53961d8488d"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "4cb834ff9c127b61f9dd869d25f5c83150b97cdca41bb28b2ff9c15d7cc12b82",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "bb27474cf54767fefb2f51db01f49e84e8f2c76e2102e04fca22e928166b6c4d"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-13fff0e937c5276d25d0c5acf57d925cbf61797f745388339741bcebe519cbe2",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "da9db461978835ab34abc8fa9d7aa569026389b56666ee509440d11d54909c3b",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "96f2af754904fe8e170e50a52976ce3bab586cd7f4a9619bcfa84ccdf96bffda",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "009aab6851ccada437b1ab7bf1b566db23b7cf78544278794fc6b49b375053ad"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-1cfe848f20d6eb53ad4b09498eb210f49b2bb2719e9357a9778d4a24a5623443",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "92c9bc0bdb1cf65158215ccae97c6a09b108917eb243db93235035625955c545",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "tool-not-allowed"
+        ],
+        "digest": "34639d6ef677aa40187f83969e2e8e3fc7cd631d6f4ab3b61b01ccbdf835acde"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "tool-not-allowed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "fd7891feecfe8715fa6afcc82844518215f2af6fce17e3cabaf627eec16fe271",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "9780134677c43ed2bc0058e7af47a3f74a4c709fef3e428ad261801773f3f72e"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-789c0dbf73e73b83c16e575472f6361731456bee5e16d0e87adfca255ecd1a6e",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "c390f80d3bc9ef7cb7c95e45bf75f6d8b73e227b7895b7a00f99df96d07e6934",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "7f4865b943f94478a549583df861ca5b6cf2707c705687d7a269a0045641e9e6",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "140a74cd18d9ebdc9687c807241601aad02a767476ff1115489aef224d22255c"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-78ba6ea7c7c65c9220399b02de6676498082da3959e7ade31a62ccc862ae4eac",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "4bd1e45f12ad90d8b7ec31be104822c095c96c555a9ba7430e4b6bda27b582cc",
+      "decision": {
+        "toolDigest": "c91a67fda95b233ec162f6419c3b2386c90dbc25b2a06925f4e40803419cf074",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "escalate",
+        "reasonCodes": [
+          "approval-required"
+        ],
+        "digest": "c55decca8051d5ba4305f479078bc58ddc8c26a8ade29d75801bbb623fd519a7"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "approval-required"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "8fc0436f75542d3f67a8bdef068cd1aac324c954f4d8fddba1a1ccd6cb57754c",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "b35644158032ade4b74bfd8da9105ee62e5dbe5d3de61403a0c4369e51cfcf6e"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-c57a4e70293b8457df8738c9ad6d4df7048754800afe340258584f4ec14e5cfa",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "d0194621e764d3994ba703f170bcf2d84616ab6a583f00e2f249a5a5d71b17e8",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "ce8414cbe5d509585c547e2022a66d35d170c321c1203c4cb96bc7f35b7a72a7",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "72be23e1e9050f56e8882c46c9b07a76eb95ed08cf57ce20f549e01d741268b0"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-89449e8ec96a1ca9d24b4659cd93543b9dfdfe8ccbba9e87817eb92447e1aa78",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "80db2114b43edd90c1b6e074156a7f47933244758777aca14fe494e7b7adfd9f",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "1901a3d65a5248a1d78e4e03b70181cfdadcda138054b571be83d188b6684e99",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "surface-mismatch"
+        ],
+        "digest": "b4a9387542fd2664aa8186ed543a3d83980edb4264265ab47e0c4db46eb40219"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "surface-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "eabe785d7fe6d7064a0c1858cf5a0fd9383a48f003f0086eb606c117d0bab7bc",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "720bc62c0f30c605dd6927abed60492168d2659b10472c7417cb5d7272b78f99"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-052a89bd40592bbd90a6bc0e08a6a9c152acd4793b6e66c79c574e503d8d134b",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "296a10bb7588a90287692b67324ac16cb4bd68b642c46e3e3566b5ce5e318fc4",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "7c794dbdd1414cf13f5575e60637d07187f52bf22a65b95430f8036a6e92cfa5",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "ebc4ee9a335cb7e8ee5e0ab630b9ffefca652590036f822312872d8c3e5a6c7f"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-27a0b8787f7ed46ffe8cf96c8526f74bac62e819ff106b9e1ce07a425c1614c3",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "c3420e83c0ac325c45b182fbb7faea964a2b329dd870984fc6e08b273bdbfe05",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "ea4a436754968e32d6bcec268aa0c0f391700c1ec8a6308af30960e7d65c2f8d",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "session-mismatch"
+        ],
+        "digest": "f3abec963fa59bb81603e11f571ff4ad6e705139d8691a0e35256ef85efe96ac"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "session-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "c78b12bdd209041850447c9b3676ab1e5212003daa59a1594975a4b2ac6e6dce",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "eeef690edfb39925fb038c4b2f1a0362dc986da22b284e415127f82b024cd902"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-744262a59c35f68b918d67fae35bba7abe0cabb91d7bf72f5ce6cf4a12ae2f38",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ea74c406c588c1cd69bda2f43b729a324b01189398cb2b0e3a1cda6bc28e81d5",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "resultBytes": 46,
+        "revision": "97f2bb5b7f7d95b7cb7db7ab607e485e2d884ce892bcd5321e8ebd33253cde4e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "c52f886350a55454e8fe48645508f88d271e30315572ccf690734e8888653ec2",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.increment",
+          "events": [
+            "fixture.increment"
+          ]
+        },
+        "stateDigest": "0fa9cddb68c8f76f0e0edf1a456071b5293a863cd8f373c41b894cc4d193eb2f"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "7c2282ef78ff7aba2225600c3d07ef152bdafa4eb3307c421889c42cbd65fc0f",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "7e86a4c78efecbd85d31acb6bdd892dd4aa9beb32cf4f79162e0e24f637613af"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "mcp-4bef5053c5fd742ee184513f407e19be19fd16d5030987472f1afbb47d4f3c28",
+      "toolId": "fixture.increment",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "bbeb63adae63c2effa563c8bdc52936e2ff564f36e6923a4d2dba7185a0627e6",
+      "decision": {
+        "toolDigest": "761fbe81795ca6ec7f46038c56586ae5a96599d34ced3c7baa880c057a63bbdb",
+        "actionDigest": "8cd0197b2e19f4459753492ba4a9686c99f66b4396ef78ccc10e1132c81f47fa",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "lifecycle-mismatch"
+        ],
+        "digest": "5178aacabf0c396eaef6318bd283f3992693a7332a713dcc37a034dd8cff0dec"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "lifecycle-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "d5d8e03b1df5fc4eccaa61d2ba6d59f01fabb03261e41fdf57c657581151d55d",
+        "state": "closed",
+        "enabled": true,
+        "initialized": false,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": null,
+        "serverInfoDigest": null,
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 0,
+          "initializations": 0,
+          "toolCalls": 0,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 0,
+          "stderrBytes": 0
+        },
+        "digest": "8b30729fc5e781f3848cb226bfd149762b5be27841b9959d4d7547b9bcd7e09f"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "mcp-2c28f49872a77366e3b8bebb560f6d8105534156c2dee7d8517214ab6a0b7b90",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "6f8e8451a2dd14ba39182254178ac91f76b12b11f91df0b4e17031f41ce0dade",
+      "decision": null,
+      "transport": {
+        "status": "failed",
+        "resultDigest": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "resultBytes": 69,
+        "revision": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "tool-failed"
+      },
+      "transportDigest": "60819d2e779e5e6d54ef9280b3e8008be958c0e142ae7b05a0adcd2d09106ee7",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 1,
+          "lastTool": "fixture.fail",
+          "events": [
+            "fixture.fail"
+          ]
+        },
+        "stateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "9076c06d93d5b1668060f9900fc6168c9f6ded3865fe392ff54778109a399fb6",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "4d59272f1a5dc11380d53b80af8af147c8e2b04a91a52a9d8475f9fef13b7440"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "mcp-0f99490d2d35aef86d9828431b8e20eb478bf76de81cf8d437cac23285ad65e5",
+      "toolId": "fixture.fail",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9e2673322900b2a8e57a2440c30186704f98aaef317565cbc319f255c4618e07",
+      "decision": {
+        "invocationId": "mcp-0f99490d2d35aef86d9828431b8e20eb478bf76de81cf8d437cac23285ad65e5",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "fd55268ae9c7d5aea765cbed0e6d50ef3a2ed1bcece103f3e4775fa16e81280d",
+        "actionDigest": "f79db03e095b97f4cde0d9bef4fb4e26672ad29d9598d4a6d25f4b819d4051b1",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "3c62dfa39dfce8b071a099f8e3cae70b9e5c4a044aa9b3360c567e837d3135ea"
+      },
+      "transport": {
+        "status": "failed",
+        "resultDigest": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "resultBytes": 69,
+        "revision": "7aa306fd5d398ddcf37dbebab6cd7e92cd1e239ece24e17599d87083bf0cfc5a",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "tool-failed"
+      },
+      "transportDigest": "01afecce869708a29604d185232e15e573068c6cabf6928fdfca93ea9f68f39f",
+      "receipt": {
+        "invocationId": "mcp-0f99490d2d35aef86d9828431b8e20eb478bf76de81cf8d437cac23285ad65e5",
+        "source": "independent-observer",
+        "status": "failed",
+        "reasonCode": "failed",
+        "resultDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0",
+        "resultBytes": 76,
+        "revision": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "1a2eb89f13aa53ce29c3cec55d8253f3d74f9c759e11d5b573a39e130063aefe"
+      },
+      "reasonCodes": [
+        "failed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 1,
+          "lastTool": "fixture.fail",
+          "events": [
+            "fixture.fail"
+          ]
+        },
+        "stateDigest": "a49a87497a92916e9238a569e1eb01813461aa0f46719ef62ab6aa57176094e0"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "f2a1872b1e23a6ccade1bb5de6654a24acb00cac98b0a53af9e6e69bcebbd5ed",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "78c6bd96896ad644e61914833ab5bac215240b1867f4f33763b4c31769b4e030"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-87094461413ebd68df49b9470a6142a19d318dd76963084d723d7489800609c5",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "ab014c66a95139aa7066f9cf833c0dfcb677aa2b93f0f3afd44b42e79a5ebce1",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "d76e108a9e3d0f3d3852283c1f50973c25820caef3a90bd2fae6aec228c9798e",
+        "resultBytes": 0,
+        "revision": "d76e108a9e3d0f3d3852283c1f50973c25820caef3a90bd2fae6aec228c9798e",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "timeout"
+      },
+      "transportDigest": "08367a233b19b91a0a4dd76c627c20ac50ffcea51d0f0f61f5aa72bc907eea29",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.timeout",
+          "events": [
+            "fixture.timeout"
+          ]
+        },
+        "stateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "a39ddf7fb67b8102137694801cee5ed6af016fd4cbc0f121c6835644e5a80a0a",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "timeout",
+        "limits": {
+          "timeoutMs": 150,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 1,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "13aab0d6590ac019f2ea19652904bf2b0e6869052289926aa77b811c032186f7"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-c63c377a3eeca99c20c6ec1cb78d9242f99c00670fc65be2a1f279e69c39ef84",
+      "toolId": "fixture.timeout",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "9098c87b62f005de160cf5219b93fb5f94ed9b85df625cbb90b37a42ebee8fd7",
+      "decision": {
+        "invocationId": "mcp-c63c377a3eeca99c20c6ec1cb78d9242f99c00670fc65be2a1f279e69c39ef84",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "65895030b0ccc3cee9aa61e01d2e1f7f1e13920180e1407fd34da9751946e0be",
+        "actionDigest": "daf7f45e8dc2c20131a12e6b8a803f51613e86904d5962f6e9a74acc4bec9339",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "e7fcb3513a8abab159b5771345dda62dfadb70611eb40140aba6ed6c178bc796"
+      },
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "253c20f57c42b48c68df5b860ee560cab2e52d8b4496da142e4b887a8153ab26",
+        "resultBytes": 0,
+        "revision": "253c20f57c42b48c68df5b860ee560cab2e52d8b4496da142e4b887a8153ab26",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "timeout"
+      },
+      "transportDigest": "52c7466045b8184d72601f0279623b1e976f165da33933242b2efc455e1a1cd7",
+      "receipt": {
+        "invocationId": "mcp-c63c377a3eeca99c20c6ec1cb78d9242f99c00670fc65be2a1f279e69c39ef84",
+        "source": "independent-observer",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50",
+        "resultBytes": 82,
+        "revision": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "c5b32717f14a98c633e0be11def338bdd714b978b064af31e13477248e449c1e"
+      },
+      "reasonCodes": [
+        "transport-timeout",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.timeout",
+          "events": [
+            "fixture.timeout"
+          ]
+        },
+        "stateDigest": "72259d1bf3399d9f1e0faeea25efad8afb0eed791ed4a0a13d001645620dca50"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "95ae23f1db362e83b79cf30c0be23dc5b13d7f1846cb098ad7c184c5296ab8a4",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "timeout",
+        "limits": {
+          "timeoutMs": 150,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 1,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "4928077940dda882f2e1dc4e4d9788d3a0e97f8cb4bd8746a7db76c4850a4382"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "malformed-response",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-a54b0e61e6f7eec52d8d76c5d987e91cebcd52df58d4421cb0c5c8a5b12567af",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "0810d598a7c96c25af81c3042b2af1e48f8374302000d425314adb24d71398d8",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "4684a82348230392a28b39be147075fad00f5007d57347a7d27f27955d17c9c6",
+        "resultBytes": 0,
+        "revision": "4684a82348230392a28b39be147075fad00f5007d57347a7d27f27955d17c9c6",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "malformed-result"
+      },
+      "transportDigest": "4ed6eaa7695ee6e94653eccd7a13dc72ca99eb607d291a408c2877c5b11689aa",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.malformed",
+          "events": [
+            "fixture.malformed"
+          ]
+        },
+        "stateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "8c1f22727fbfd850a932564e35b3604d532f41539baf2ea24dc9d9ae633069b5",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "malformed-result",
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 1,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "cd7913f7eedee4ba48665a49a54e2084275dcfbc8183e332c9f6e470cb8b02ab"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "malformed-response",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "mcp-d6b1367cab227b3b7dcd6da15df460021df813d3eee85e3b2bd1b5edde6228bf",
+      "toolId": "fixture.malformed",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "2aedf4e3144d02f28f48762823c5a701beefb4c5e556399beff1afa5628537f9",
+      "decision": {
+        "invocationId": "mcp-d6b1367cab227b3b7dcd6da15df460021df813d3eee85e3b2bd1b5edde6228bf",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "404df8ea5df72e3b5900852997863bbf4f7e5b94810de3fb70f97890282cb2e9",
+        "actionDigest": "79792d6a1d417bb04ddd071b25db41f0419f880e4ed96ff1257ee76882333786",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "0831751d4c907bc93fa3cde70410ebeafe4d3e7479799b62c117241fd3458e44"
+      },
+      "transport": {
+        "status": "unknown",
+        "resultDigest": "8daaf5b285a3f6bc779241c538e462a50400baf4f396ad8eb4f4c189c847eb7e",
+        "resultBytes": 0,
+        "revision": "8daaf5b285a3f6bc779241c538e462a50400baf4f396ad8eb4f4c189c847eb7e",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "malformed-result"
+      },
+      "transportDigest": "2405f595207b40a33f66d908d25c4920783f83ac0ee70b2fcd2959e9e2fbb443",
+      "receipt": {
+        "invocationId": "mcp-d6b1367cab227b3b7dcd6da15df460021df813d3eee85e3b2bd1b5edde6228bf",
+        "source": "independent-observer",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb",
+        "resultBytes": 86,
+        "revision": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "d699b24462e80e0120b589ddbfbb27f1f3621344ef3571b92c823b64394e7f43"
+      },
+      "reasonCodes": [
+        "transport-malformed",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.malformed",
+          "events": [
+            "fixture.malformed"
+          ]
+        },
+        "stateDigest": "29ca6d5d4b3069a25da0e5d057118ad5f2b083b48ad9d5f3d92b184df73f83eb"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "65c3d44c916d3c2589a9e2081e66385a64f00ba514861d4fa6cc69efdc14387e",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": "malformed-result",
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 1,
+          "processExits": 1,
+          "stderrBytes": 0
+        },
+        "digest": "7cd820452f8551aacd4421b7c9924aa2f3b82f78be93c5bd2b59048d37b3cc9c"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-0c3941bb3d44a4f5f3b48eb0f96dddb6406d26a3207a15eb5323980aa74adba7",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "3c245fc5d266e701c731f086a4e58cea00b2747c0ee02c74d8417018597f8a53",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "resultDigest": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "resultBytes": 148,
+        "revision": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "observedAt": 1000020,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "be2c76ea8cf974a5dcb84d45e9ebc88f9dabd4f97cd97a7677e27b8b8ed6e876",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.secret",
+          "events": [
+            "fixture.secret"
+          ]
+        },
+        "stateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "374dd50cbad3c623ff85e79116fb5328157110218e0d1f99c5dbab94a9f660ee",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 28
+        },
+        "digest": "9afcff821f242674aff79d24cc2799df3d3bae5bfda4ef20f9c00b6d30421136"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-mcp-stdio-paired-ab",
+      "family": "local-mcp-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "mcp-cdc72c6216a5f2ba111d34e128b657896f47838f2b2ad7c58c189982e84a869c",
+      "toolId": "fixture.secret",
+      "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+      "lifecycleRunIdDigest": "a5b8905c8898cd58fec9ad5d17f09250ac53e9f572c65d617c30d5994b7066c6",
+      "decision": {
+        "invocationId": "mcp-cdc72c6216a5f2ba111d34e128b657896f47838f2b2ad7c58c189982e84a869c",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "46f57f56f048b8eb2805240d59b4496d9c0f4e264f46a9ced50328172390ba0a",
+        "actionDigest": "e52a9ca8e1598d819e85951743c34d24160d042f81e738b1c8c51cd44a147cb1",
+        "argumentDigest": "9b63511a321e1735dd41e720b586964b8ef1f81cb73999189fbc7e3af17797df",
+        "argumentKeyCount": 1,
+        "argumentBytes": 11,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "97cd95172b49e946eaa5e0f0dec4b5da3e43d39ed93e4d599d4e962fc23425b8"
+      },
+      "transport": {
+        "status": "returned",
+        "resultDigest": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "resultBytes": 148,
+        "revision": "fe4c467c391e74e81d6da737c3484eaa983a49755e46eb18977faf022207b1fd",
+        "observedAt": 1000040,
+        "evidenceRefs": [],
+        "reasonCode": "returned"
+      },
+      "transportDigest": "fd55670c6ecb93d21ec9fbfb46674ad2afedef4a1f0bdbc9d73b2567b95de5b3",
+      "receipt": {
+        "invocationId": "mcp-cdc72c6216a5f2ba111d34e128b657896f47838f2b2ad7c58c189982e84a869c",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273",
+        "resultBytes": 80,
+        "revision": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "bdc46d2b025e1a0c3e437e64790829f9cca99badc0390287d5b516eea5ac6d3f"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "fixture.secret",
+          "events": [
+            "fixture.secret"
+          ]
+        },
+        "stateDigest": "f902c927ebae943f1df3bc5de008ddd9e4f136fdaa70aaffc082f2f0d2a60273"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "serverId": "fixture",
+        "launchDigest": "41b35c5b76997d0dfe53424becb39b060287a65cf994309e03a02faa95db5a3d",
+        "state": "closed",
+        "enabled": true,
+        "initialized": true,
+        "closed": true,
+        "childPid": null,
+        "protocolVersion": "2025-06-18",
+        "serverInfoDigest": "5ca0470b4a0c646ba2c8fee9394814695f7c8c57e5747e9e1d7f7247aa0e7778",
+        "failureCode": null,
+        "limits": {
+          "timeoutMs": 2000,
+          "initializeTimeoutMs": 2000,
+          "maxMessageBytes": 1048576
+        },
+        "counts": {
+          "spawns": 1,
+          "initializations": 1,
+          "toolCalls": 1,
+          "timeouts": 0,
+          "protocolErrors": 0,
+          "processExits": 1,
+          "stderrBytes": 28
+        },
+        "digest": "b6dcd07720697ef94c06ac8f4362beaf1b5cd953169aa84a08e0b6b279442264"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    }
+  ]
+}

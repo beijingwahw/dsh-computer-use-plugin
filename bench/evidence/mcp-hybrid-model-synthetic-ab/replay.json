@@ -1,0 +1,1007 @@
+{
+  "digest": "b48740cf4e0c6960170d8c3362e2eec5a6faed76a94109398860dde5d6260c4a",
+  "records": [
+    {
+      "caseId": "count-to-2",
+      "run": 1,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 2,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "49924dfcca74223d3d4f1654b84bdd6afae73d9c12ab969a518494613c49290c",
+      "requests": [
+        {
+          "requestSha256": "a88761df15aa7d76cd7e1f2da484f14bde288a088d9ba0b22d4ff3abd7dcfbd4",
+          "replySha256": "7088fc281b14d39cdaee321ba32b784d73d8823cf66ee3032c4e4c9b5b4e3148",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "c11311242c06d18f079300cbaed2fc5f1fe237b6c7c9956bae8f746e5c75d9f2",
+          "replySha256": "2500680e016529e88617ea50d033338fe8b619db6bca13dbc22a906a56bb4781",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-2",
+      "run": 1,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 4,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "7f647fa63db50f71fc7f739d82c111b752e2582f6b9dcd38455dc2423e789cda",
+      "requests": [
+        {
+          "requestSha256": "9fa474b53096693ad4c517d0106eb3261bfb14d153bb657beb07c30ab5444178",
+          "replySha256": "7206690557200482eb505079efc4a3c0fface08cd4d4f223d9fceb12649b755b",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "a788df98378596e77f636d4c3528110e16dfe03954b66aee2c1508064905897e",
+          "replySha256": "b4591b015d0250918919c8b25a9ffefe1222d8241d9fc67b9e92edf0266ff066",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "43d9edb1ecf53f5ed5d063c81272b43693197508e14a412c23802b8ab265bcbe",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "c53749bb9b2d87be10cc190fe808ebefd510fb81d87d1d408040612bf69f4601",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "647dcc1f937a344a84faee1a8e1fa1fdb8509325a9d36ae340d1d2dfea1fc40b",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-3",
+      "run": 1,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 3,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "7ba144c0c89fc099fb2dbbd67812c0a5a6c1b461cee6ebb1fc6fe8251bcf9d7d",
+      "requests": [
+        {
+          "requestSha256": "875e3f5112300187626895f6da4a99bf3d7cda28466e5110c3388354a8009ffa",
+          "replySha256": "994f987924ae65c50d3a6220edfba611259d6c78383e0c7b3a1eb79a3d9227b1",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "438d5a263f1ccf54ed3f1c8ff9c6fa2fa5c2ea3a67a878689dfea6fcf994e935",
+          "replySha256": "f7a870b084886f9e3390a007a5a86826eaea025a47e3eab64efea6543ab980f5",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "3868045b73a899d6f461d41de7a98abba2234839195fee7cf7f364c630489d8f",
+          "replySha256": "f7a870b084886f9e3390a007a5a86826eaea025a47e3eab64efea6543ab980f5",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-3",
+      "run": 1,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 4,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "7f647fa63db50f71fc7f739d82c111b752e2582f6b9dcd38455dc2423e789cda",
+      "requests": [
+        {
+          "requestSha256": "8b5dc421a9e4665600e6a0f604e1a5e0c6cd79a17c57e296d4aa0119005fdce3",
+          "replySha256": "0a863f5decf20aa19b063ef19851ba2cc32a186528eb88793beec7fd8f6732e5",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "21e0e6ac4946d8d18c4a57401dd715cbbd51c928c5fc615fd16fefb053034685",
+          "replySha256": "662cbd2cb7abc7084b7dc20cf9cb05bfd19199c090726b8371c2a8d6737856ce",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "824bc9db21ca66ef2e952b3ca94ea371b080f407e4e453c27085b32e37893907",
+          "replySha256": "1327a40e1daad37806a88d608d77bf4a606c925ced91dd5518638c49313ce03f",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "b1db49f687fb7bdd801957ba4ff478f48b32e5fae113299a59c1049b3323f907",
+          "replySha256": "a3ef40ce8f14a0fbe94772f7629d145ff2b336491f830c6510fd7043fd257d80",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        },
+        {
+          "requestSha256": "c6c944ae14054303241e77d5dafc0b853a779b412c01f0deeb4d4497cf56286c",
+          "replySha256": "0a863f5decf20aa19b063ef19851ba2cc32a186528eb88793beec7fd8f6732e5",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": false,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        }
+      ]
+    },
+    {
+      "caseId": "reset-then-count-to-2",
+      "run": 1,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 0,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "55f166671b9664bb2389f1ec39011d80501785dcd4f4a9524535fca461f9ba63",
+      "requests": [
+        {
+          "requestSha256": "c2b8560636429fba70ab872cb8258fd53c8120f471ed3f53b68013705c4440f5",
+          "replySha256": "695c3c94f1042ae31bb13de78ecf83ce68d377f5e65f09de5ea0916570edfbc2",
+          "choiceId": "gui:click:reset",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        }
+      ],
+      "actions": []
+    },
+    {
+      "caseId": "reset-then-count-to-2",
+      "run": 1,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 0,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "55f166671b9664bb2389f1ec39011d80501785dcd4f4a9524535fca461f9ba63",
+      "requests": [
+        {
+          "requestSha256": "19b9cc6dd2b8cca99e942c60e2a22cf4863df648c566644a79b959d07eded55d",
+          "replySha256": "4266dfd9b9acca1c124814aee4aafd5c20ca6e111c9a1c95e8a7b5f34a488748",
+          "choiceId": "gui:click:reset",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true
+        }
+      ],
+      "actions": []
+    },
+    {
+      "caseId": "count-to-2",
+      "run": 2,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 2,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "49924dfcca74223d3d4f1654b84bdd6afae73d9c12ab969a518494613c49290c",
+      "requests": [
+        {
+          "requestSha256": "a88761df15aa7d76cd7e1f2da484f14bde288a088d9ba0b22d4ff3abd7dcfbd4",
+          "replySha256": "7088fc281b14d39cdaee321ba32b784d73d8823cf66ee3032c4e4c9b5b4e3148",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "c11311242c06d18f079300cbaed2fc5f1fe237b6c7c9956bae8f746e5c75d9f2",
+          "replySha256": "2500680e016529e88617ea50d033338fe8b619db6bca13dbc22a906a56bb4781",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-2",
+      "run": 2,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 4,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "7f647fa63db50f71fc7f739d82c111b752e2582f6b9dcd38455dc2423e789cda",
+      "requests": [
+        {
+          "requestSha256": "9fa474b53096693ad4c517d0106eb3261bfb14d153bb657beb07c30ab5444178",
+          "replySha256": "7206690557200482eb505079efc4a3c0fface08cd4d4f223d9fceb12649b755b",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "a788df98378596e77f636d4c3528110e16dfe03954b66aee2c1508064905897e",
+          "replySha256": "b4591b015d0250918919c8b25a9ffefe1222d8241d9fc67b9e92edf0266ff066",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "43d9edb1ecf53f5ed5d063c81272b43693197508e14a412c23802b8ab265bcbe",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "c53749bb9b2d87be10cc190fe808ebefd510fb81d87d1d408040612bf69f4601",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "647dcc1f937a344a84faee1a8e1fa1fdb8509325a9d36ae340d1d2dfea1fc40b",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-3",
+      "run": 2,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 3,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "7ba144c0c89fc099fb2dbbd67812c0a5a6c1b461cee6ebb1fc6fe8251bcf9d7d",
+      "requests": [
+        {
+          "requestSha256": "875e3f5112300187626895f6da4a99bf3d7cda28466e5110c3388354a8009ffa",
+          "replySha256": "994f987924ae65c50d3a6220edfba611259d6c78383e0c7b3a1eb79a3d9227b1",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "438d5a263f1ccf54ed3f1c8ff9c6fa2fa5c2ea3a67a878689dfea6fcf994e935",
+          "replySha256": "f7a870b084886f9e3390a007a5a86826eaea025a47e3eab64efea6543ab980f5",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "3868045b73a899d6f461d41de7a98abba2234839195fee7cf7f364c630489d8f",
+          "replySha256": "f7a870b084886f9e3390a007a5a86826eaea025a47e3eab64efea6543ab980f5",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-3",
+      "run": 2,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 4,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "7f647fa63db50f71fc7f739d82c111b752e2582f6b9dcd38455dc2423e789cda",
+      "requests": [
+        {
+          "requestSha256": "8b5dc421a9e4665600e6a0f604e1a5e0c6cd79a17c57e296d4aa0119005fdce3",
+          "replySha256": "0a863f5decf20aa19b063ef19851ba2cc32a186528eb88793beec7fd8f6732e5",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "21e0e6ac4946d8d18c4a57401dd715cbbd51c928c5fc615fd16fefb053034685",
+          "replySha256": "662cbd2cb7abc7084b7dc20cf9cb05bfd19199c090726b8371c2a8d6737856ce",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "824bc9db21ca66ef2e952b3ca94ea371b080f407e4e453c27085b32e37893907",
+          "replySha256": "1327a40e1daad37806a88d608d77bf4a606c925ced91dd5518638c49313ce03f",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "b1db49f687fb7bdd801957ba4ff478f48b32e5fae113299a59c1049b3323f907",
+          "replySha256": "a3ef40ce8f14a0fbe94772f7629d145ff2b336491f830c6510fd7043fd257d80",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "c6c944ae14054303241e77d5dafc0b853a779b412c01f0deeb4d4497cf56286c",
+          "replySha256": "0a863f5decf20aa19b063ef19851ba2cc32a186528eb88793beec7fd8f6732e5",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        }
+      ]
+    },
+    {
+      "caseId": "reset-then-count-to-2",
+      "run": 2,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 0,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "55f166671b9664bb2389f1ec39011d80501785dcd4f4a9524535fca461f9ba63",
+      "requests": [
+        {
+          "requestSha256": "c2b8560636429fba70ab872cb8258fd53c8120f471ed3f53b68013705c4440f5",
+          "replySha256": "695c3c94f1042ae31bb13de78ecf83ce68d377f5e65f09de5ea0916570edfbc2",
+          "choiceId": "gui:click:reset",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": []
+    },
+    {
+      "caseId": "reset-then-count-to-2",
+      "run": 2,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 0,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "55f166671b9664bb2389f1ec39011d80501785dcd4f4a9524535fca461f9ba63",
+      "requests": [
+        {
+          "requestSha256": "19b9cc6dd2b8cca99e942c60e2a22cf4863df648c566644a79b959d07eded55d",
+          "replySha256": "4266dfd9b9acca1c124814aee4aafd5c20ca6e111c9a1c95e8a7b5f34a488748",
+          "choiceId": "gui:click:reset",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": []
+    },
+    {
+      "caseId": "count-to-2",
+      "run": 3,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 2,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "49924dfcca74223d3d4f1654b84bdd6afae73d9c12ab969a518494613c49290c",
+      "requests": [
+        {
+          "requestSha256": "a88761df15aa7d76cd7e1f2da484f14bde288a088d9ba0b22d4ff3abd7dcfbd4",
+          "replySha256": "7088fc281b14d39cdaee321ba32b784d73d8823cf66ee3032c4e4c9b5b4e3148",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "c11311242c06d18f079300cbaed2fc5f1fe237b6c7c9956bae8f746e5c75d9f2",
+          "replySha256": "2500680e016529e88617ea50d033338fe8b619db6bca13dbc22a906a56bb4781",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-2",
+      "run": 3,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 4,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "7f647fa63db50f71fc7f739d82c111b752e2582f6b9dcd38455dc2423e789cda",
+      "requests": [
+        {
+          "requestSha256": "9fa474b53096693ad4c517d0106eb3261bfb14d153bb657beb07c30ab5444178",
+          "replySha256": "7206690557200482eb505079efc4a3c0fface08cd4d4f223d9fceb12649b755b",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "a788df98378596e77f636d4c3528110e16dfe03954b66aee2c1508064905897e",
+          "replySha256": "b4591b015d0250918919c8b25a9ffefe1222d8241d9fc67b9e92edf0266ff066",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "43d9edb1ecf53f5ed5d063c81272b43693197508e14a412c23802b8ab265bcbe",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "c53749bb9b2d87be10cc190fe808ebefd510fb81d87d1d408040612bf69f4601",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "647dcc1f937a344a84faee1a8e1fa1fdb8509325a9d36ae340d1d2dfea1fc40b",
+          "replySha256": "4a03e9b395db2aea620f94dbc1485a1e69838e1ded7723907d3fa575c7d6e0b6",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-3",
+      "run": 3,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 3,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "7ba144c0c89fc099fb2dbbd67812c0a5a6c1b461cee6ebb1fc6fe8251bcf9d7d",
+      "requests": [
+        {
+          "requestSha256": "875e3f5112300187626895f6da4a99bf3d7cda28466e5110c3388354a8009ffa",
+          "replySha256": "994f987924ae65c50d3a6220edfba611259d6c78383e0c7b3a1eb79a3d9227b1",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "438d5a263f1ccf54ed3f1c8ff9c6fa2fa5c2ea3a67a878689dfea6fcf994e935",
+          "replySha256": "f7a870b084886f9e3390a007a5a86826eaea025a47e3eab64efea6543ab980f5",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "3868045b73a899d6f461d41de7a98abba2234839195fee7cf7f364c630489d8f",
+          "replySha256": "f7a870b084886f9e3390a007a5a86826eaea025a47e3eab64efea6543ab980f5",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null
+        }
+      ]
+    },
+    {
+      "caseId": "count-to-3",
+      "run": 3,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 4,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "7f647fa63db50f71fc7f739d82c111b752e2582f6b9dcd38455dc2423e789cda",
+      "requests": [
+        {
+          "requestSha256": "8b5dc421a9e4665600e6a0f604e1a5e0c6cd79a17c57e296d4aa0119005fdce3",
+          "replySha256": "0a863f5decf20aa19b063ef19851ba2cc32a186528eb88793beec7fd8f6732e5",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "21e0e6ac4946d8d18c4a57401dd715cbbd51c928c5fc615fd16fefb053034685",
+          "replySha256": "662cbd2cb7abc7084b7dc20cf9cb05bfd19199c090726b8371c2a8d6737856ce",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "824bc9db21ca66ef2e952b3ca94ea371b080f407e4e453c27085b32e37893907",
+          "replySha256": "1327a40e1daad37806a88d608d77bf4a606c925ced91dd5518638c49313ce03f",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "b1db49f687fb7bdd801957ba4ff478f48b32e5fae113299a59c1049b3323f907",
+          "replySha256": "a3ef40ce8f14a0fbe94772f7629d145ff2b336491f830c6510fd7043fd257d80",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        },
+        {
+          "requestSha256": "c6c944ae14054303241e77d5dafc0b853a779b412c01f0deeb4d4497cf56286c",
+          "replySha256": "0a863f5decf20aa19b063ef19851ba2cc32a186528eb88793beec7fd8f6732e5",
+          "choiceId": "mcp:fixture.increment_by",
+          "argumentDigest": "c2b11e657e12fd177359627ca89412018e2274d0873cfbfcf1fc50f685582e9e",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": [
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        },
+        {
+          "kind": "mcp_invoke",
+          "choiceId": "mcp:fixture.increment_by",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": "fixture.increment_by"
+        }
+      ]
+    },
+    {
+      "caseId": "reset-then-count-to-2",
+      "run": 3,
+      "arm": "gui-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "00fdf2d5f4af04420530cb7138d9b6e4c5363fa1aa11a97aa517c39a677b23bd",
+      "steps": 0,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "55f166671b9664bb2389f1ec39011d80501785dcd4f4a9524535fca461f9ba63",
+      "requests": [
+        {
+          "requestSha256": "c2b8560636429fba70ab872cb8258fd53c8120f471ed3f53b68013705c4440f5",
+          "replySha256": "695c3c94f1042ae31bb13de78ecf83ce68d377f5e65f09de5ea0916570edfbc2",
+          "choiceId": "gui:click:reset",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": []
+    },
+    {
+      "caseId": "reset-then-count-to-2",
+      "run": 3,
+      "arm": "hybrid-model",
+      "model": "glm-4v-flash",
+      "catalogSha256": "0eec4dae3494c2013743a688ea546bf67583affc588e10ffa0def7730ceff81c",
+      "steps": 0,
+      "phase": "acting",
+      "achieved": false,
+      "finalStateStatus": "unavailable",
+      "fixtureDigest": "55f166671b9664bb2389f1ec39011d80501785dcd4f4a9524535fca461f9ba63",
+      "requests": [
+        {
+          "requestSha256": "19b9cc6dd2b8cca99e942c60e2a22cf4863df648c566644a79b959d07eded55d",
+          "replySha256": "4266dfd9b9acca1c124814aee4aafd5c20ca6e111c9a1c95e8a7b5f34a488748",
+          "choiceId": "gui:click:reset",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": true,
+          "ok": true
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

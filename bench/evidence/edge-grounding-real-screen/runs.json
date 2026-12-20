@@ -1,0 +1,1727 @@
+[
+  {
+    "run": 6,
+    "cropBox": {
+      "x0": 6,
+      "y0": 6,
+      "x1": 757,
+      "y1": 507
+    },
+    "width": 751,
+    "height": 501,
+    "pngSha256": "34441da1e0250c72bfcf8f972fc47a89a96c98adae32600f4aee7518fe771e98",
+    "cropSha256": "7d7826d442647f779953666531c8752a95c77dc0ba3e096bc75b2dff3a10718f",
+    "groundTruthSha256": "161586609563076516b7133bec75a9c96808edf1e6d542f36f35cb72fbfffa32",
+    "localEvidenceCounts": {
+      "uia": 8,
+      "ocr": 4,
+      "merged": 8
+    },
+    "reply": [
+      {
+        "id": 1,
+        "label": "REPORT NAME",
+        "role": "text",
+        "bbox": [
+          100,
+          80,
+          300,
+          110
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 2,
+        "label": "Q4 REPORT",
+        "role": "text",
+        "bbox": [
+          100,
+          80,
+          300,
+          110
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 3,
+        "label": "OWNER",
+        "role": "text",
+        "bbox": [
+          100,
+          130,
+          200,
+          160
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 4,
+        "label": "Alice",
+        "role": "text",
+        "bbox": [
+          100,
+          130,
+          200,
+          160
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 5,
+        "label": "NOTE",
+        "role": "text",
+        "bbox": [
+          100,
+          180,
+          150,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 6,
+        "label": "Ready",
+        "role": "text",
+        "bbox": [
+          100,
+          180,
+          150,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 7,
+        "label": "APPLY REPORT",
+        "role": "button",
+        "bbox": [
+          100,
+          230,
+          250,
+          260
+        ],
+        "confidence": 1
+      }
+    ],
+    "arms": {
+      "raw": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 80,
+              "x1": 300,
+              "y1": 110
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 95
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 100,
+              "y0": 230,
+              "x1": 250,
+              "y1": 260
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 175,
+              "y": 245
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 130,
+              "x1": 200,
+              "y1": 160
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 150,
+              "y": 145
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 180,
+              "x1": 150,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 125,
+              "y": 195
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:4",
+        "localRefine": {
+          "refined": 4,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 4,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 104,
+              "y0": 89.625,
+              "x1": 444,
+              "y1": 120.875
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 274,
+              "y": 105.25
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 30.25,
+              "y0": 240.25,
+              "x1": 140.875,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 85.5625,
+              "y": 257.125
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 70.25,
+              "y0": 131.5,
+              "x1": 410.25,
+              "y1": 162.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240.25,
+              "y": 147.125
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 57.75,
+              "y0": 173.375,
+              "x1": 396.5,
+              "y1": 219
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 227.125,
+              "y": 196.1875
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:1",
+        "localRefine": {
+          "refined": 1,
+          "unmatchedVlm": 3,
+          "unmatchedLocal": 3,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 80,
+              "x1": 300,
+              "y1": 110
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 95
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 31,
+              "y0": 242,
+              "x1": 141,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 86,
+              "y": 258
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 130,
+              "x1": 200,
+              "y1": 160
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 150,
+              "y": 145
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 180,
+              "x1": 150,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 125,
+              "y": 195
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:4",
+        "localRefine": {
+          "refined": 4,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 4,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 104,
+              "y0": 89.625,
+              "x1": 444,
+              "y1": 120.875
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 274,
+              "y": 105.25
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 30.25,
+              "y0": 240.25,
+              "x1": 140.875,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 85.5625,
+              "y": 257.125
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 70.25,
+              "y0": 131.5,
+              "x1": 410.25,
+              "y1": 162.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240.25,
+              "y": 147.125
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 57.75,
+              "y0": 173.375,
+              "x1": 396.5,
+              "y1": 219
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 227.125,
+              "y": 196.1875
+            }
+          }
+        ]
+      }
+    },
+    "scores": {
+      "raw": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.19793362420272548,
+        "meanMatchedCenterErrorPx": 89.37512583367774,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [],
+        "misses": [
+          {
+            "id": "report-name",
+            "label": "REPORT NAME",
+            "reason": "low-iou",
+            "iou": 0.3224694453149483,
+            "centerErrorPx": 74.67261881037788
+          },
+          {
+            "id": "owner",
+            "label": "OWNER",
+            "reason": "low-iou",
+            "iou": 0.26334907373774064,
+            "centerErrorPx": 90.52209674990962
+          },
+          {
+            "id": "note",
+            "label": "NOTE",
+            "reason": "low-iou",
+            "iou": 0.0959079283887468,
+            "centerErrorPx": 102.00490184299969
+          },
+          {
+            "id": "apply-report",
+            "label": "APPLY REPORT",
+            "reason": "center-outside",
+            "iou": 0.11000804936946605,
+            "centerErrorPx": 90.30088593142372
+          }
+        ],
+        "falsePositives": []
+      },
+      "uiaRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352221,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "report-name",
+          "owner",
+          "note",
+          "apply-report"
+        ],
+        "misses": [],
+        "falsePositives": []
+      },
+      "ocrRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 1,
+        "hitRate": 0.25,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.4036059626817686,
+        "meanMatchedCenterErrorPx": 67.07941284800928,
+        "meanHitCenterErrorPx": 1.118033988749895,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "apply-report"
+        ],
+        "misses": [
+          {
+            "id": "report-name",
+            "label": "REPORT NAME",
+            "reason": "low-iou",
+            "iou": 0.3224694453149483,
+            "centerErrorPx": 74.67261881037788
+          },
+          {
+            "id": "owner",
+            "label": "OWNER",
+            "reason": "low-iou",
+            "iou": 0.26334907373774064,
+            "centerErrorPx": 90.52209674990962
+          },
+          {
+            "id": "note",
+            "label": "NOTE",
+            "reason": "low-iou",
+            "iou": 0.0959079283887468,
+            "centerErrorPx": 102.00490184299969
+          }
+        ],
+        "falsePositives": []
+      },
+      "mergedRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352221,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "report-name",
+          "owner",
+          "note",
+          "apply-report"
+        ],
+        "misses": [],
+        "falsePositives": []
+      }
+    }
+  },
+  {
+    "run": 7,
+    "cropBox": {
+      "x0": 6,
+      "y0": 6,
+      "x1": 757,
+      "y1": 507
+    },
+    "width": 751,
+    "height": 501,
+    "pngSha256": "d179faea9bbfe9ec0dacc870c1179a7282d466075918f261facbcf0da931ab64",
+    "cropSha256": "17dcf232d336f67db3cbd154cbae63da4d1620a50087301fe2b45948753e748a",
+    "groundTruthSha256": "161586609563076516b7133bec75a9c96808edf1e6d542f36f35cb72fbfffa32",
+    "localEvidenceCounts": {
+      "uia": 8,
+      "ocr": 4,
+      "merged": 8
+    },
+    "reply": [
+      {
+        "id": 1,
+        "label": "REPORT NAME",
+        "role": "text",
+        "bbox": [
+          100,
+          80,
+          300,
+          110
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 2,
+        "label": "Q4 REPORT",
+        "role": "text",
+        "bbox": [
+          100,
+          80,
+          300,
+          110
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 3,
+        "label": "OWNER",
+        "role": "text",
+        "bbox": [
+          100,
+          130,
+          200,
+          160
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 4,
+        "label": "Alice",
+        "role": "text",
+        "bbox": [
+          100,
+          130,
+          200,
+          160
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 5,
+        "label": "NOTE",
+        "role": "text",
+        "bbox": [
+          100,
+          180,
+          150,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 6,
+        "label": "Ready",
+        "role": "text",
+        "bbox": [
+          100,
+          180,
+          150,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 7,
+        "label": "APPLY REPORT",
+        "role": "button",
+        "bbox": [
+          100,
+          230,
+          250,
+          260
+        ],
+        "confidence": 1
+      }
+    ],
+    "arms": {
+      "raw": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 80,
+              "x1": 300,
+              "y1": 110
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 95
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 100,
+              "y0": 230,
+              "x1": 250,
+              "y1": 260
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 175,
+              "y": 245
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 130,
+              "x1": 200,
+              "y1": 160
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 150,
+              "y": 145
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 180,
+              "x1": 150,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 125,
+              "y": 195
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:4",
+        "localRefine": {
+          "refined": 4,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 4,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 104,
+              "y0": 89.625,
+              "x1": 444,
+              "y1": 120.875
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 274,
+              "y": 105.25
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 30.25,
+              "y0": 240.25,
+              "x1": 140.875,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 85.5625,
+              "y": 257.125
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 70.25,
+              "y0": 131.5,
+              "x1": 410.25,
+              "y1": 162.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240.25,
+              "y": 147.125
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 57.75,
+              "y0": 173.375,
+              "x1": 396.5,
+              "y1": 219
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 227.125,
+              "y": 196.1875
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:1",
+        "localRefine": {
+          "refined": 1,
+          "unmatchedVlm": 3,
+          "unmatchedLocal": 3,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 80,
+              "x1": 300,
+              "y1": 110
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 95
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 31,
+              "y0": 242,
+              "x1": 141,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 86,
+              "y": 258
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 130,
+              "x1": 200,
+              "y1": 160
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 150,
+              "y": 145
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 180,
+              "x1": 150,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 125,
+              "y": 195
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:4",
+        "localRefine": {
+          "refined": 4,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 4,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 104,
+              "y0": 89.625,
+              "x1": 444,
+              "y1": 120.875
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 274,
+              "y": 105.25
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 30.25,
+              "y0": 240.25,
+              "x1": 140.875,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 85.5625,
+              "y": 257.125
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 70.25,
+              "y0": 131.5,
+              "x1": 410.25,
+              "y1": 162.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240.25,
+              "y": 147.125
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 57.75,
+              "y0": 173.375,
+              "x1": 396.5,
+              "y1": 219
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 227.125,
+              "y": 196.1875
+            }
+          }
+        ]
+      }
+    },
+    "scores": {
+      "raw": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.19793362420272548,
+        "meanMatchedCenterErrorPx": 89.37512583367774,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [],
+        "misses": [
+          {
+            "id": "report-name",
+            "label": "REPORT NAME",
+            "reason": "low-iou",
+            "iou": 0.3224694453149483,
+            "centerErrorPx": 74.67261881037788
+          },
+          {
+            "id": "owner",
+            "label": "OWNER",
+            "reason": "low-iou",
+            "iou": 0.26334907373774064,
+            "centerErrorPx": 90.52209674990962
+          },
+          {
+            "id": "note",
+            "label": "NOTE",
+            "reason": "low-iou",
+            "iou": 0.0959079283887468,
+            "centerErrorPx": 102.00490184299969
+          },
+          {
+            "id": "apply-report",
+            "label": "APPLY REPORT",
+            "reason": "center-outside",
+            "iou": 0.11000804936946605,
+            "centerErrorPx": 90.30088593142372
+          }
+        ],
+        "falsePositives": []
+      },
+      "uiaRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352221,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "report-name",
+          "owner",
+          "note",
+          "apply-report"
+        ],
+        "misses": [],
+        "falsePositives": []
+      },
+      "ocrRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 1,
+        "hitRate": 0.25,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.4036059626817686,
+        "meanMatchedCenterErrorPx": 67.07941284800928,
+        "meanHitCenterErrorPx": 1.118033988749895,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "apply-report"
+        ],
+        "misses": [
+          {
+            "id": "report-name",
+            "label": "REPORT NAME",
+            "reason": "low-iou",
+            "iou": 0.3224694453149483,
+            "centerErrorPx": 74.67261881037788
+          },
+          {
+            "id": "owner",
+            "label": "OWNER",
+            "reason": "low-iou",
+            "iou": 0.26334907373774064,
+            "centerErrorPx": 90.52209674990962
+          },
+          {
+            "id": "note",
+            "label": "NOTE",
+            "reason": "low-iou",
+            "iou": 0.0959079283887468,
+            "centerErrorPx": 102.00490184299969
+          }
+        ],
+        "falsePositives": []
+      },
+      "mergedRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352221,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "report-name",
+          "owner",
+          "note",
+          "apply-report"
+        ],
+        "misses": [],
+        "falsePositives": []
+      }
+    }
+  },
+  {
+    "run": 8,
+    "cropBox": {
+      "x0": 6,
+      "y0": 6,
+      "x1": 757,
+      "y1": 507
+    },
+    "width": 751,
+    "height": 501,
+    "pngSha256": "e88a9ded05d73a485d4ec9f7af5443f2f9d7f791b91b7d2b746c1fb61a1261dd",
+    "cropSha256": "03a8cf1ba20d15b3991063e840e140f8c8ee73b57228c1fb3eed9a9bccb9ff4b",
+    "groundTruthSha256": "161586609563076516b7133bec75a9c96808edf1e6d542f36f35cb72fbfffa32",
+    "localEvidenceCounts": {
+      "uia": 8,
+      "ocr": 4,
+      "merged": 8
+    },
+    "reply": [
+      {
+        "id": 1,
+        "label": "REPORT NAME",
+        "role": "text",
+        "bbox": [
+          100,
+          80,
+          300,
+          110
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 2,
+        "label": "Q4 REPORT",
+        "role": "text",
+        "bbox": [
+          100,
+          80,
+          300,
+          110
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 3,
+        "label": "OWNER",
+        "role": "text",
+        "bbox": [
+          100,
+          130,
+          200,
+          160
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 4,
+        "label": "Alice",
+        "role": "text",
+        "bbox": [
+          100,
+          130,
+          200,
+          160
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 5,
+        "label": "NOTE",
+        "role": "text",
+        "bbox": [
+          100,
+          180,
+          150,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 6,
+        "label": "Ready",
+        "role": "text",
+        "bbox": [
+          100,
+          180,
+          150,
+          210
+        ],
+        "confidence": 1
+      },
+      {
+        "id": 7,
+        "label": "APPLY REPORT",
+        "role": "button",
+        "bbox": [
+          100,
+          250,
+          300,
+          280
+        ],
+        "confidence": 1
+      }
+    ],
+    "arms": {
+      "raw": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is",
+        "coordinateSpace": "original",
+        "note": null,
+        "localRefine": null,
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 80,
+              "x1": 300,
+              "y1": 110
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 95
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 100,
+              "y0": 250,
+              "x1": 300,
+              "y1": 280
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 265
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 130,
+              "x1": 200,
+              "y1": 160
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 150,
+              "y": 145
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 180,
+              "x1": 150,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 125,
+              "y": 195
+            }
+          }
+        ]
+      },
+      "uiaRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:4",
+        "localRefine": {
+          "refined": 4,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 4,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 104,
+              "y0": 89.625,
+              "x1": 444,
+              "y1": 120.875
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 274,
+              "y": 105.25
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 30.25,
+              "y0": 240.25,
+              "x1": 140.875,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 85.5625,
+              "y": 257.125
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 70.25,
+              "y0": 131.5,
+              "x1": 410.25,
+              "y1": 162.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240.25,
+              "y": 147.125
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 57.75,
+              "y0": 173.375,
+              "x1": 396.5,
+              "y1": 219
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 227.125,
+              "y": 196.1875
+            }
+          }
+        ]
+      },
+      "ocrRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:1",
+        "localRefine": {
+          "refined": 1,
+          "unmatchedVlm": 3,
+          "unmatchedLocal": 3,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 80,
+              "x1": 300,
+              "y1": 110
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 200,
+              "y": 95
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 31,
+              "y0": 242,
+              "x1": 141,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 86,
+              "y": 258
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 130,
+              "x1": 200,
+              "y1": 160
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 150,
+              "y": 145
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 100,
+              "y0": 180,
+              "x1": 150,
+              "y1": 210
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 125,
+              "y": 195
+            }
+          }
+        ]
+      },
+      "mergedRefined": {
+        "ok": true,
+        "degraded": false,
+        "error": null,
+        "strategy": "vlm:as-is+local-refine",
+        "coordinateSpace": "original",
+        "note": "local-refine:4",
+        "localRefine": {
+          "refined": 4,
+          "unmatchedVlm": 0,
+          "unmatchedLocal": 4,
+          "ambiguous": 0
+        },
+        "elements": [
+          {
+            "id": "e1",
+            "label": "REPORT NAME",
+            "role": "text",
+            "bbox": {
+              "x0": 104,
+              "y0": 89.625,
+              "x1": 444,
+              "y1": 120.875
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 274,
+              "y": 105.25
+            }
+          },
+          {
+            "id": "e7",
+            "label": "APPLY REPORT",
+            "role": "button",
+            "bbox": {
+              "x0": 30.25,
+              "y0": 240.25,
+              "x1": 140.875,
+              "y1": 274
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 85.5625,
+              "y": 257.125
+            }
+          },
+          {
+            "id": "e3",
+            "label": "OWNER",
+            "role": "text",
+            "bbox": {
+              "x0": 70.25,
+              "y0": 131.5,
+              "x1": 410.25,
+              "y1": 162.75
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 240.25,
+              "y": 147.125
+            }
+          },
+          {
+            "id": "e5",
+            "label": "NOTE",
+            "role": "text",
+            "bbox": {
+              "x0": 57.75,
+              "y0": 173.375,
+              "x1": 396.5,
+              "y1": 219
+            },
+            "confidence": 1,
+            "source": "vlm",
+            "center": {
+              "x": 227.125,
+              "y": 196.1875
+            }
+          }
+        ]
+      }
+    },
+    "scores": {
+      "raw": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.19841795998322587,
+        "meanMatchedCenterErrorPx": 95.4946882844917,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [],
+        "misses": [
+          {
+            "id": "report-name",
+            "label": "REPORT NAME",
+            "reason": "low-iou",
+            "iou": 0.3224694453149483,
+            "centerErrorPx": 74.67261881037788
+          },
+          {
+            "id": "owner",
+            "label": "OWNER",
+            "reason": "low-iou",
+            "iou": 0.26334907373774064,
+            "centerErrorPx": 90.52209674990962
+          },
+          {
+            "id": "note",
+            "label": "NOTE",
+            "reason": "low-iou",
+            "iou": 0.0959079283887468,
+            "centerErrorPx": 102.00490184299969
+          },
+          {
+            "id": "apply-report",
+            "label": "APPLY REPORT",
+            "reason": "center-outside",
+            "iou": 0.11194539249146758,
+            "centerErrorPx": 114.77913573467958
+          }
+        ],
+        "falsePositives": []
+      },
+      "uiaRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352221,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "report-name",
+          "owner",
+          "note",
+          "apply-report"
+        ],
+        "misses": [],
+        "falsePositives": []
+      },
+      "ocrRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 1,
+        "hitRate": 0.25,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.4036059626817686,
+        "meanMatchedCenterErrorPx": 67.07941284800928,
+        "meanHitCenterErrorPx": 1.118033988749895,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "apply-report"
+        ],
+        "misses": [
+          {
+            "id": "report-name",
+            "label": "REPORT NAME",
+            "reason": "low-iou",
+            "iou": 0.3224694453149483,
+            "centerErrorPx": 74.67261881037788
+          },
+          {
+            "id": "owner",
+            "label": "OWNER",
+            "reason": "low-iou",
+            "iou": 0.26334907373774064,
+            "centerErrorPx": 90.52209674990962
+          },
+          {
+            "id": "note",
+            "label": "NOTE",
+            "reason": "low-iou",
+            "iou": 0.0959079283887468,
+            "centerErrorPx": 102.00490184299969
+          }
+        ],
+        "falsePositives": []
+      },
+      "mergedRefined": {
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352221,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "hits": [
+          "report-name",
+          "owner",
+          "note",
+          "apply-report"
+        ],
+        "misses": [],
+        "falsePositives": []
+      }
+    }
+  }
+]

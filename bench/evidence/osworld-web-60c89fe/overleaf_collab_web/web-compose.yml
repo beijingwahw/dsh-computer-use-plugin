@@ -1,0 +1,72 @@
+services:
+  overleaf_collab_web:
+    build: .
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - COOKIE_NAME=user_id
+      - COOKIE_MAX_AGE=2592000
+      - COOKIE_SECURE=true
+      - STATE_DIR=/app/data/state
+      - SIMULATION_TIME_SCALE=1
+      - TEX_COMPILER_URL=http://overleaf_collab_compiler:3001
+      - COMPILE_TIMEOUT_MS=90000
+    expose:
+      - "3000"
+    volumes:
+      - overleaf_collab_state:/app/data/state
+    networks:
+      - web
+      - overleaf_collab_internal
+    depends_on:
+      overleaf_collab_compiler:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:3000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    labels:
+      caddy: "${CADDY_SCHEME-https://}overleaf-collab.${HOST_SUFFIX:-localhost}"
+      caddy.reverse_proxy: "overleaf_collab_web:3000"
+
+  overleaf_collab_compiler:
+    build:
+      context: ./compiler
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - COMPILE_TIMEOUT_MS=90000
+      - MAX_REQUEST_BYTES=37748736
+      - MAX_TOTAL_INPUT_BYTES=25165824
+      - MAX_FILE_BYTES=10485760
+      - MAX_PDF_BYTES=10485760
+      - MAX_LOG_BYTES=262144
+      - MAX_WAITING_COMPILES=4
+    networks:
+      - overleaf_collab_internal
+    read_only: true
+    tmpfs:
+      - /tmp:size=268435456,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 768m
+    cpus: 1.5
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://127.0.0.1:3001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+networks:
+  overleaf_collab_internal:
+    internal: true
+
+volumes:
+  overleaf_collab_state:

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "report-name",
+    "label": "REPORT NAME",
+    "role": "input",
+    "bbox": {
+      "x0": 104,
+      "y0": 89,
+      "x1": 444,
+      "y1": 121
+    },
+    "confidence": 0.98,
+    "source": "uia"
+  },
+  {
+    "id": "owner",
+    "label": "OWNER",
+    "role": "input",
+    "bbox": {
+      "x0": 70,
+      "y0": 131,
+      "x1": 411,
+      "y1": 163
+    },
+    "confidence": 0.98,
+    "source": "uia"
+  },
+  {
+    "id": "note",
+    "label": "NOTE",
+    "role": "input",
+    "bbox": {
+      "x0": 57,
+      "y0": 173,
+      "x1": 397,
+      "y1": 219
+    },
+    "confidence": 0.98,
+    "source": "uia"
+  },
+  {
+    "id": "apply-report",
+    "label": "APPLY REPORT",
+    "role": "button",
+    "bbox": {
+      "x0": 30,
+      "y0": 240,
+      "x1": 141,
+      "y1": 274
+    },
+    "confidence": 0.98,
+    "source": "uia"
+  }
+]

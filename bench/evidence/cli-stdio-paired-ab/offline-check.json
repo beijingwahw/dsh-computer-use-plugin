@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "requestCount": 0,
+  "rows": 60,
+  "evidenceDigest": "a4c51a470cea189ff562772f37724c8dab9e707b6f4adeeb37e404308f1895d3",
+  "replayDigest": "033d05796408bdf3ec22d8033e7e50a0bbaee6426b5e9a72cc35a1c54fd5bc27",
+  "summaries": {
+    "legacy": {
+      "observations": 30,
+      "successes": 30,
+      "successRate": 1,
+      "averageDispatches": 1,
+      "zeroDispatch": 0,
+      "returned": 24,
+      "failed": 3,
+      "unknown": 3,
+      "verified": 0,
+      "failedReceipts": 0,
+      "unverified": 0,
+      "cleanupPasses": 30,
+      "secretSafePasses": 30
+    },
+    "contracted": {
+      "observations": 30,
+      "successes": 30,
+      "successRate": 1,
+      "averageDispatches": 0.5,
+      "zeroDispatch": 15,
+      "returned": 9,
+      "failed": 3,
+      "unknown": 3,
+      "verified": 6,
+      "failedReceipts": 3,
+      "unverified": 6,
+      "cleanupPasses": 30,
+      "secretSafePasses": 30
+    }
+  },
+  "assessment": {
+    "status": "PASS",
+    "benefit": "cli-stdio-policy-and-receipt-enforcement",
+    "reasonCodes": [],
+    "legacyAllPass": true,
+    "contractedAllPass": true,
+    "cleanupAllPass": true,
+    "secretSafeAllPass": true,
+    "noRetryOrRestart": true,
+    "blockedObservations": 15,
+    "independentVerificationPasses": 6,
+    "toolFailurePasses": 3,
+    "unknownDispatchPasses": 6,
+    "realProcess": true,
+    "network": false,
+    "modelPlanning": false,
+    "productionWired": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  }
+}

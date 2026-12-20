@@ -1,0 +1,571 @@
+{
+  "uia": [
+    {
+      "label": "最小化",
+      "role": "button",
+      "bbox": {
+        "x0": 659,
+        "y0": 0.875,
+        "x1": 687.75,
+        "y1": 20.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "最大化",
+      "role": "button",
+      "bbox": {
+        "x0": 687.75,
+        "y0": 0.875,
+        "x1": 716.5,
+        "y1": 20.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "关闭",
+      "role": "button",
+      "bbox": {
+        "x0": 716.5,
+        "y0": 0.875,
+        "x1": 745.25,
+        "y1": 20.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "Edge Autonomy Form 2",
+      "role": "input",
+      "bbox": {
+        "x0": 5.25,
+        "y0": 19.625,
+        "x1": 745.25,
+        "y1": 495.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "REPORT NAME",
+      "role": "input",
+      "bbox": {
+        "x0": 104,
+        "y0": 89.625,
+        "x1": 444,
+        "y1": 120.875
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "OWNER",
+      "role": "input",
+      "bbox": {
+        "x0": 70.25,
+        "y0": 131.5,
+        "x1": 410.25,
+        "y1": 162.75
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "NOTE",
+      "role": "input",
+      "bbox": {
+        "x0": 57.75,
+        "y0": 173.375,
+        "x1": 396.5,
+        "y1": 219
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "APPLY REPORT",
+      "role": "button",
+      "bbox": {
+        "x0": 30.25,
+        "y0": 240.25,
+        "x1": 140.875,
+        "y1": 274
+      },
+      "confidence": 0.98
+    }
+  ],
+  "ocr": [
+    {
+      "label": "Q4 REPORT",
+      "role": "button",
+      "bbox": {
+        "x0": 105,
+        "y0": 91,
+        "x1": 445,
+        "y1": 121
+      },
+      "confidence": 0.84,
+      "wordIndexes": [
+        10,
+        11
+      ]
+    },
+    {
+      "label": "Ready",
+      "role": "button",
+      "bbox": {
+        "x0": 58,
+        "y0": 175,
+        "x1": 397,
+        "y1": 218
+      },
+      "confidence": 0.77,
+      "wordIndexes": [
+        13
+      ]
+    },
+    {
+      "label": "APPLY REPORT",
+      "role": "button",
+      "bbox": {
+        "x0": 31,
+        "y0": 242,
+        "x1": 141,
+        "y1": 274
+      },
+      "confidence": 0.9,
+      "wordIndexes": [
+        14,
+        15
+      ]
+    },
+    {
+      "label": "Alice",
+      "role": "button",
+      "bbox": {
+        "x0": 71,
+        "y0": 133,
+        "x1": 411,
+        "y1": 163
+      },
+      "confidence": 0.9,
+      "wordIndexes": [
+        28
+      ]
+    }
+  ],
+  "merged": [
+    {
+      "label": "最小化",
+      "role": "button",
+      "bbox": {
+        "x0": 659,
+        "y0": 0.875,
+        "x1": 687.75,
+        "y1": 20.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "最大化",
+      "role": "button",
+      "bbox": {
+        "x0": 687.75,
+        "y0": 0.875,
+        "x1": 716.5,
+        "y1": 20.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "关闭",
+      "role": "button",
+      "bbox": {
+        "x0": 716.5,
+        "y0": 0.875,
+        "x1": 745.25,
+        "y1": 20.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "Edge Autonomy Form 2",
+      "role": "input",
+      "bbox": {
+        "x0": 5.25,
+        "y0": 19.625,
+        "x1": 745.25,
+        "y1": 495.25
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "REPORT NAME",
+      "role": "input",
+      "bbox": {
+        "x0": 104,
+        "y0": 89.625,
+        "x1": 444,
+        "y1": 120.875
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "OWNER",
+      "role": "input",
+      "bbox": {
+        "x0": 70.25,
+        "y0": 131.5,
+        "x1": 410.25,
+        "y1": 162.75
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "NOTE",
+      "role": "input",
+      "bbox": {
+        "x0": 57.75,
+        "y0": 173.375,
+        "x1": 396.5,
+        "y1": 219
+      },
+      "confidence": 0.98
+    },
+    {
+      "label": "APPLY REPORT",
+      "role": "button",
+      "bbox": {
+        "x0": 30.25,
+        "y0": 240.25,
+        "x1": 140.875,
+        "y1": 274
+      },
+      "confidence": 0.98
+    }
+  ],
+  "ocrText": "[© edge Form 24712 - x Local Autonomy Form REPORT Q4 REPORT OWNER Ready APPLY REPORT ENTER \"Q4 REPORT\" REPORT NAME ENTER OWNER ENTER “Ready” CLICK APPLY REPORT Alice",
+  "runtimeWords": [
+    {
+      "label": "[©",
+      "bbox": {
+        "x0": 4,
+        "y0": 0,
+        "x1": 14,
+        "y1": 23
+      },
+      "confidence": 0.8
+    },
+    {
+      "label": "edge",
+      "bbox": {
+        "x0": 21,
+        "y0": 0,
+        "x1": 39,
+        "y1": 23
+      },
+      "confidence": 0.76
+    },
+    {
+      "label": "Form",
+      "bbox": {
+        "x0": 86,
+        "y0": 0,
+        "x1": 104,
+        "y1": 23
+      },
+      "confidence": 0.87
+    },
+    {
+      "label": "24712",
+      "bbox": {
+        "x0": 108,
+        "y0": 6,
+        "x1": 132,
+        "y1": 13
+      },
+      "confidence": 0.9
+    },
+    {
+      "label": "-",
+      "bbox": {
+        "x0": 670,
+        "y0": 10,
+        "x1": 676,
+        "y1": 11
+      },
+      "confidence": 0.79
+    },
+    {
+      "label": "x",
+      "bbox": {
+        "x0": 728,
+        "y0": 7,
+        "x1": 734,
+        "y1": 13
+      },
+      "confidence": 0.86
+    },
+    {
+      "label": "Local",
+      "bbox": {
+        "x0": 32,
+        "y0": 52,
+        "x1": 83,
+        "y1": 69
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "Autonomy",
+      "bbox": {
+        "x0": 90,
+        "y0": 53,
+        "x1": 202,
+        "y1": 74
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "Form",
+      "bbox": {
+        "x0": 210,
+        "y0": 53,
+        "x1": 262,
+        "y1": 69
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "REPORT",
+      "bbox": {
+        "x0": 31,
+        "y0": 101,
+        "x1": 69,
+        "y1": 110
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "Q4",
+      "bbox": {
+        "x0": 114,
+        "y0": 89,
+        "x1": 126,
+        "y1": 120
+      },
+      "confidence": 0.73,
+      "controlBbox": {
+        "x0": 105,
+        "y0": 91,
+        "x1": 445,
+        "y1": 121
+      }
+    },
+    {
+      "label": "REPORT",
+      "bbox": {
+        "x0": 131,
+        "y0": 101,
+        "x1": 169,
+        "y1": 110
+      },
+      "confidence": 0.95,
+      "controlBbox": {
+        "x0": 105,
+        "y0": 91,
+        "x1": 445,
+        "y1": 121
+      }
+    },
+    {
+      "label": "OWNER",
+      "bbox": {
+        "x0": 31,
+        "y0": 143,
+        "x1": 71,
+        "y1": 152
+      },
+      "confidence": 0.87
+    },
+    {
+      "label": "Ready",
+      "bbox": {
+        "x0": 66,
+        "y0": 184,
+        "x1": 95,
+        "y1": 195
+      },
+      "confidence": 0.77,
+      "controlBbox": {
+        "x0": 58,
+        "y0": 175,
+        "x1": 397,
+        "y1": 218
+      }
+    },
+    {
+      "label": "APPLY",
+      "bbox": {
+        "x0": 49,
+        "y0": 241,
+        "x1": 79,
+        "y1": 271
+      },
+      "confidence": 0.88,
+      "controlBbox": {
+        "x0": 31,
+        "y0": 242,
+        "x1": 141,
+        "y1": 274
+      }
+    },
+    {
+      "label": "REPORT",
+      "bbox": {
+        "x0": 85,
+        "y0": 253,
+        "x1": 122,
+        "y1": 262
+      },
+      "confidence": 0.93,
+      "controlBbox": {
+        "x0": 31,
+        "y0": 242,
+        "x1": 141,
+        "y1": 274
+      }
+    },
+    {
+      "label": "ENTER",
+      "bbox": {
+        "x0": 31,
+        "y0": 289,
+        "x1": 63,
+        "y1": 297
+      },
+      "confidence": 0.93
+    },
+    {
+      "label": "\"Q4",
+      "bbox": {
+        "x0": 68,
+        "y0": 289,
+        "x1": 87,
+        "y1": 298
+      },
+      "confidence": 0.62
+    },
+    {
+      "label": "REPORT\"",
+      "bbox": {
+        "x0": 91,
+        "y0": 289,
+        "x1": 135,
+        "y1": 297
+      },
+      "confidence": 0.64
+    },
+    {
+      "label": "REPORT",
+      "bbox": {
+        "x0": 31,
+        "y0": 292,
+        "x1": 71,
+        "y1": 323
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "NAME",
+      "bbox": {
+        "x0": 78,
+        "y0": 305,
+        "x1": 107,
+        "y1": 313
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "ENTER",
+      "bbox": {
+        "x0": 31,
+        "y0": 320,
+        "x1": 63,
+        "y1": 328
+      },
+      "confidence": 0.88
+    },
+    {
+      "label": "OWNER",
+      "bbox": {
+        "x0": 31,
+        "y0": 336,
+        "x1": 71,
+        "y1": 344
+      },
+      "confidence": 0.81
+    },
+    {
+      "label": "ENTER",
+      "bbox": {
+        "x0": 31,
+        "y0": 351,
+        "x1": 63,
+        "y1": 360
+      },
+      "confidence": 0.91
+    },
+    {
+      "label": "“Ready”",
+      "bbox": {
+        "x0": 68,
+        "y0": 351,
+        "x1": 107,
+        "y1": 362
+      },
+      "confidence": 0.75
+    },
+    {
+      "label": "CLICK",
+      "bbox": {
+        "x0": 31,
+        "y0": 383,
+        "x1": 59,
+        "y1": 391
+      },
+      "confidence": 0.87
+    },
+    {
+      "label": "APPLY",
+      "bbox": {
+        "x0": 63,
+        "y0": 383,
+        "x1": 95,
+        "y1": 391
+      },
+      "confidence": 0.91
+    },
+    {
+      "label": "REPORT",
+      "bbox": {
+        "x0": 100,
+        "y0": 383,
+        "x1": 140,
+        "y1": 391
+      },
+      "confidence": 0.96
+    },
+    {
+      "label": "Alice",
+      "bbox": {
+        "x0": 78,
+        "y0": 143,
+        "x1": 101,
+        "y1": 153
+      },
+      "confidence": 0.96,
+      "controlBbox": {
+        "x0": 71,
+        "y0": 133,
+        "x1": 411,
+        "y1": 163
+      }
+    }
+  ]
+}

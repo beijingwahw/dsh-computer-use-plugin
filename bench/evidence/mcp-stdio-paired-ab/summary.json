@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "requestCount": 0,
+  "rows": 60,
+  "runs": 3,
+  "arms": [
+    "legacy",
+    "contracted"
+  ],
+  "scenarios": [
+    "allowed-increment",
+    "tool-not-allowed",
+    "approval-required",
+    "surface-mismatch",
+    "session-mismatch",
+    "lifecycle-mismatch",
+    "tool-error",
+    "timeout",
+    "malformed-response",
+    "secret-result"
+  ],
+  "evidenceDigest": "b2bbb91901e6b99df3d7a4a295f2bc8da3690dbe8e1f6b811f9e1275bc11f1da",
+  "replayDigest": "db5868951db218a230591eabbd8b1a3d0822307cb4304ac2453ef31770dac916",
+  "summaries": {
+    "legacy": {
+      "observations": 30,
+      "successes": 30,
+      "successRate": 1,
+      "averageDispatches": 1,
+      "zeroDispatch": 0,
+      "returned": 21,
+      "failed": 3,
+      "unknown": 6,
+      "verified": 0,
+      "failedReceipts": 0,
+      "unverified": 0,
+      "cleanupPasses": 30,
+      "secretSafePasses": 30
+    },
+    "contracted": {
+      "observations": 30,
+      "successes": 30,
+      "successRate": 1,
+      "averageDispatches": 0.5,
+      "zeroDispatch": 15,
+      "returned": 6,
+      "failed": 3,
+      "unknown": 6,
+      "verified": 6,
+      "failedReceipts": 3,
+      "unverified": 6,
+      "cleanupPasses": 30,
+      "secretSafePasses": 30
+    }
+  },
+  "assessment": {
+    "status": "PASS",
+    "benefit": "mcp-stdio-policy-and-receipt-enforcement",
+    "reasonCodes": [],
+    "legacyAllPass": true,
+    "contractedAllPass": true,
+    "cleanupAllPass": true,
+    "secretSafeAllPass": true,
+    "noRetryOrRestart": true,
+    "blockedObservations": 15,
+    "independentVerificationPasses": 6,
+    "toolFailurePasses": 3,
+    "unknownDispatchPasses": 6,
+    "realProcess": true,
+    "network": false,
+    "modelPlanning": false,
+    "productionWired": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  }
+}

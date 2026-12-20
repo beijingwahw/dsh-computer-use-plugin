@@ -1,0 +1,149 @@
+{
+  "run": 1,
+  "cropBox": {
+    "x0": 356,
+    "y0": 356,
+    "x1": 668,
+    "y1": 638
+  },
+  "width": 312,
+  "height": 282,
+  "targets": [
+    {
+      "id": "文本编辑器",
+      "label": "文本编辑器",
+      "role": "input",
+      "bbox": {
+        "x0": 5,
+        "y0": 70,
+        "x1": 306,
+        "y1": 246
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "文件",
+      "label": "文件",
+      "role": "menu",
+      "bbox": {
+        "x0": 9,
+        "y0": 39,
+        "x1": 55,
+        "y1": 70
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "编辑",
+      "label": "编辑",
+      "role": "menu",
+      "bbox": {
+        "x0": 62,
+        "y0": 39,
+        "x1": 108,
+        "y1": 70
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "查看",
+      "label": "查看",
+      "role": "menu",
+      "bbox": {
+        "x0": 114,
+        "y0": 39,
+        "x1": 160,
+        "y1": 70
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "新建标签页",
+      "label": "新建标签页",
+      "role": "menu",
+      "bbox": {
+        "x0": 14,
+        "y0": 74,
+        "x1": 223,
+        "y1": 102
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "新建窗口",
+      "label": "新建窗口",
+      "role": "menu",
+      "bbox": {
+        "x0": 14,
+        "y0": 105,
+        "x1": 223,
+        "y1": 133
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "打开",
+      "label": "打开",
+      "role": "menu",
+      "bbox": {
+        "x0": 14,
+        "y0": 167,
+        "x1": 223,
+        "y1": 195
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "最近使用",
+      "label": "最近使用",
+      "role": "menu",
+      "bbox": {
+        "x0": 14,
+        "y0": 198,
+        "x1": 223,
+        "y1": 224
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "保存",
+      "label": "保存",
+      "role": "menu",
+      "bbox": {
+        "x0": 14,
+        "y0": 228,
+        "x1": 223,
+        "y1": 256
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    },
+    {
+      "id": "另存为",
+      "label": "另存为",
+      "role": "menu",
+      "bbox": {
+        "x0": 14,
+        "y0": 259,
+        "x1": 223,
+        "y1": 282
+      },
+      "confidence": 0.98,
+      "source": "uia"
+    }
+  ],
+  "localEvidenceCounts": {
+    "uia": 15,
+    "ocr": 0,
+    "merged": 15
+  },
+  "ocrText": "ox\nE «oni» + J\nXft GE BE A = |\nRATER cuten\nE\nsan Culistiftn\n“fii Markdown\" $EIf-\n117 cutio f\nREA > E\nwF cuss i\nni utr)\nBER Cotrsnites [a\n"
+}

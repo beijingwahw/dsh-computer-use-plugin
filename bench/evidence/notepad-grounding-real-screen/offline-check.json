@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "offlineOnly": true,
+  "runs": 3,
+  "requestCount": 0,
+  "checks": [
+    {
+      "run": 1,
+      "crop": {
+        "x0": 356,
+        "y0": 356,
+        "x1": 668,
+        "y1": 638
+      },
+      "targetCount": 10,
+      "localEvidenceCounts": {
+        "uia": 15,
+        "ocr": 0,
+        "merged": 15
+      }
+    },
+    {
+      "run": 2,
+      "crop": {
+        "x0": 356,
+        "y0": 356,
+        "x1": 668,
+        "y1": 638
+      },
+      "targetCount": 10,
+      "localEvidenceCounts": {
+        "uia": 15,
+        "ocr": 0,
+        "merged": 15
+      }
+    },
+    {
+      "run": 3,
+      "crop": {
+        "x0": 356,
+        "y0": 356,
+        "x1": 668,
+        "y1": 638
+      },
+      "targetCount": 10,
+      "localEvidenceCounts": {
+        "uia": 15,
+        "ocr": 0,
+        "merged": 15
+      }
+    }
+  ],
+  "boundaries": {
+    "realScreen": true,
+    "acceptedNotepadWindowOnly": true,
+    "desktopBackgroundSent": false,
+    "vlmCalled": false,
+    "containerTruthLeakage": false
+  }
+}

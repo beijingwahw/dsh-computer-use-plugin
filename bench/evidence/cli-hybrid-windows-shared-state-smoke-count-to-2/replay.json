@@ -1,0 +1,145 @@
+{
+  "digest": "9bbf92f050f97d18abea83d67eb304cc19fcd66e5b4851a64bf7658e66374267",
+  "records": [
+    {
+      "caseId": "count-to-2",
+      "split": "search",
+      "run": 1,
+      "arm": "gui-model",
+      "candidateId": "neutral",
+      "model": "glm-4v-flash",
+      "catalogSha256": "1d8428ccaa180bd64d40c37515a820b9f7c3811bbcd452a8392c08c0e2114c1d",
+      "steps": 2,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "49924dfcca74223d3d4f1654b84bdd6afae73d9c12ab969a518494613c49290c",
+      "visibleLabel": "COUNT 2",
+      "requests": [
+        {
+          "requestSha256": "0b13c082f649a9d88b2f4dc7cce6e9b15a77571ec7896c3a60745a8c2ec9ade0",
+          "replySha256": "4bfce0f527742bcf98e4d69ba01eef40bb26a0f032f077840b82c320f29da427",
+          "choiceId": null,
+          "argumentDigest": null,
+          "cacheHit": false,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "ce71927def251a67df285c4fe19808b67baa53bbd0923ab686fb949160005ce7",
+          "replySha256": "0b71718e3da1a215aa3306fc51e1a44e82e1e92b315a21c43761aa1c2f3c8849",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "5b37fd4d0774c46723e43f283e0d38dd955d801918c7b254b8f378cac4cef302",
+          "replySha256": "af21acfdb86a51c1bf18d19a31a34a8467c8818fcfa440439661a9792bdc8705",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "646c4bc476b82a0b11635b8ec0206989eb2b1cae53f7c2253afdfcbc0d4cd80f",
+          "replySha256": "22923729bc92dcd2550e7630f4fd52f7dd6fbb410498a4675221538682619952",
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "cacheHit": false,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        }
+      ],
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null,
+          "physicalDispatches": 1
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null,
+          "physicalDispatches": 1
+        }
+      ],
+      "cliCalls": []
+    },
+    {
+      "caseId": "count-to-2",
+      "split": "search",
+      "run": 1,
+      "arm": "gui-cli-model",
+      "candidateId": "neutral",
+      "model": "glm-4v-flash",
+      "catalogSha256": "9d3ec894b03bbe3543ac7867d1f602d1c454714f7bd98725fa20f5ffd6d9b1d2",
+      "steps": 1,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "fixtureDigest": "d374659ff053da8b7cf8fa091cb51974442025bb48d483139eaf91f8ef44ba91",
+      "visibleLabel": "COUNT 2",
+      "requests": [
+        {
+          "requestSha256": "8b923ed6f26cba84b5296a4468f96450712e9b0b7a695ae725e29e28082cce70",
+          "replySha256": "4b55cf011068588680bec6d968a42dabf4e6e36bb7728d13801e61ed73a0575f",
+          "choiceId": null,
+          "argumentDigest": null,
+          "cacheHit": false,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "89db9663bcbb3407468ae60b8461c0a9604bd25b42abfa9f5aed3e1d5a936672",
+          "replySha256": "d2a8ace709061756b37bc9aad307eccf93d874fb3d1b6703de025b85d75eb91e",
+          "choiceId": "cli:increment-by",
+          "argumentDigest": "a2879a37ea1e0b8938f44d782c2ff3887f30554da489efc8634d658a95a1094d",
+          "cacheHit": false,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        }
+      ],
+      "actions": [
+        {
+          "kind": "cli_invoke",
+          "choiceId": "cli:increment-by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 2,
+          "toolId": "cli.increment_by",
+          "physicalDispatches": 1
+        }
+      ],
+      "cliCalls": [
+        {
+          "toolId": "cli.increment_by",
+          "amount": 2,
+          "status": "verified",
+          "dispatched": true,
+          "argumentCorrect": true,
+          "reasonCodes": [
+            "verified"
+          ],
+          "observationDigest": "5b65913d6fa4783d7c8fa05907913c8e4a5535c555add2afa32ebb7d1c935d1d",
+          "invocationId": "cli-e8f2012f49537048a64a4216597a6e001e23fb1cff49244e1eb183bc7b19c951"
+        }
+      ]
+    }
+  ]
+}

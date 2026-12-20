@@ -1,0 +1,18 @@
+services:
+  interfacinglinux_web:
+    build:
+      context: .
+      args:
+        # Use the Hugging Face /resolve/ URL once the ZIP has been uploaded.
+        PODMIX_ZIP_SOURCE_URL: ${PODMIX_ZIP_SOURCE_URL:-https://huggingface.co/datasets/xlangai/osworld_v2_assets/resolve/main/task_050/INTERFACINGLINUX-PODMIX-FREE-03.zip}
+        PODMIX_ZIP_FILENAME: INTERFACINGLINUX-PODMIX-FREE-03.zip
+    expose:
+      - "80"
+    networks:
+      - web
+    labels:
+      caddy: "${CADDY_SCHEME-http://}interfacinglinux.${HOST_SUFFIX:-localhost}"
+      caddy.reverse_proxy: "interfacinglinux_web:80"
+
+networks:
+  web:

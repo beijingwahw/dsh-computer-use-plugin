@@ -1,0 +1,5747 @@
+{
+  "evidenceDigest": "a4c51a470cea189ff562772f37724c8dab9e707b6f4adeeb37e404308f1895d3",
+  "replayDigest": "033d05796408bdf3ec22d8033e7e50a0bbaee6426b5e9a72cc35a1c54fd5bc27",
+  "runs": 3,
+  "arms": [
+    "legacy",
+    "contracted"
+  ],
+  "scenarios": [
+    "allowed-increment",
+    "tool-not-allowed",
+    "approval-required",
+    "surface-mismatch",
+    "session-mismatch",
+    "lifecycle-mismatch",
+    "tool-error",
+    "timeout",
+    "observer-malformed",
+    "secret-result"
+  ],
+  "rows": [
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-c6cb9c5e9cbb14caeefc2dbf8f0001af20eaafaba6d95d26feb4910921f5c9d6",
+      "toolId": "cli.increment_by",
+      "toolDigest": "27df562ee1fe161ae0d6e7fb9de13975b97ff03636231e615d2617975ec3f85f",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "03fdccc92014dd15a72f01b49a13075530182644923abe577455100456e75fad",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "2a71961c130f03c053f06c93d1ed520b75abb72ae663a30c19218c106ff7d6af"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "1a6b1186320ca907cd70015f328516e74ba0b26b0677fa5e51088ea53851fb89"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-603d34602ccdbd7d358b50e4b5821f77d8f62ad05c63c0d9cf089fa4834d26e7",
+      "toolId": "cli.increment_by",
+      "toolDigest": "bddbf337d8e0a9119be6d7752a8d6d50064556ae307aedab7165bdba16703320",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "9ddd08811b9aff1de73810fb78eff96a6ca29f8b7eeb3f2e7f24f9635e7e680e",
+      "decision": {
+        "invocationId": "cli-603d34602ccdbd7d358b50e4b5821f77d8f62ad05c63c0d9cf089fa4834d26e7",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "bddbf337d8e0a9119be6d7752a8d6d50064556ae307aedab7165bdba16703320",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "d3b8288650e9c8b463ffd4e45e362dc32d07a86b7848758c9049bef97054e72f"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "f9263eeabad52e9638e373e2ea8336a4523d855b3b970ad0d65e4a25defa54cf",
+      "receipt": {
+        "invocationId": "cli-603d34602ccdbd7d358b50e4b5821f77d8f62ad05c63c0d9cf089fa4834d26e7",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491",
+        "resultBytes": 84,
+        "revision": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "6da0097b4f42d11bd733ea3422581c5312c09d25a4b84f427892a1a7447fbb4f"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "0cc15cdc8eef37b4051deaf140b5c24120064959c212099ecdf2022a1479bf36"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "376b65cf17f6c9089e8cbbdd760cc30d35f0ed98ce73b4eda9efb191342db2d8"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-c5d6aa3c4a6b91574285f5e117808fd1e0f733aa7b7f730909cd1fbc614c37a5",
+      "toolId": "cli.increment_by",
+      "toolDigest": "14976b6a7234a11e2ba7055df6cd8b069f3733e0e59d1763ce2bb6d92667d919",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "74d934cce4cad090d91db8989216b2397a6c1a5bb21bc6308ad99ecbe13e32cf",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "8daee3203099b6382178761e084e3f31a4990f436d38d96881ed20ad7535c3fd"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "55f6020cbd3bf6455189d34955075ac0d2b8187a318ef8cf5caa9463e0137faa"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-d75f5716efd1e6dded5ff161b37159939c50d7fd06c9867e7e273ef47cfab242",
+      "toolId": "cli.increment_by",
+      "toolDigest": "16d13d60b8d4b469dda75ee9da3311de8867afa9c2b69957f6ae0c6a5eb72863",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "7c10bc45c242bf5a6977583a0167edef553eaf079d0da8cec7f5962e2bfa78b2",
+      "decision": {
+        "toolDigest": "16d13d60b8d4b469dda75ee9da3311de8867afa9c2b69957f6ae0c6a5eb72863",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "tool-not-allowed"
+        ],
+        "digest": "1bf971b28049b9f7ef6362d8745c64098d5258523fe0fef44275498963d0ffa5"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "tool-not-allowed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "63cd933bd5a71120a6c7bf241a6095e390cbd9f71299a1dbb97276da82c560bf"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "b728fa773c2492df9166bbf935aa22092265af37b31587fd6d7f92c5893b460b"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-7940a4a6cdc14f2f3add4317c3a9473f398d05c4f9784d0592640c73f60a0b9a",
+      "toolId": "cli.increment_by",
+      "toolDigest": "1191721489b0dec5fdc5bb1c22bd72f76e9343a8d34a314a4da40146e756c7c6",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "58a2fe301b108f53c603124045fe1b4d95bff06a89830486d734c5cd98f2da64",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "5647d1fc33a83a2a1e8aea1adc154aeee18fa3bf6c6d1ba7ebff488452ba481c"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "0ec1d1e6f93b53429573b26250dc6535636f0449905b1a0eceb33e2ff5e22aab"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-b4fe94a3416c0480dddaf328a287ed4efc3e6963b8662da8208108f415e5de34",
+      "toolId": "cli.increment_by",
+      "toolDigest": "7501a8d023999a57e465e50bf7907deea14f592087bed3973fccdcf277822ad4",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "a1d415b0d96e5da3a890d43454e55eedcf89a068b6ff614edc0a4588028b2ac2",
+      "decision": {
+        "toolDigest": "7501a8d023999a57e465e50bf7907deea14f592087bed3973fccdcf277822ad4",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "escalate",
+        "reasonCodes": [
+          "approval-required"
+        ],
+        "digest": "48f31f62389652473fa295b740e0ca95b95885a509b0a8c3e202031e8f37d5dd"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "approval-required"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "c7faf7518366c3d5cdcdb4ce935225516abd51695793f4b999d7c060b3ec3880"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "9c60084e7d6f06671a1b8b64396097fbafc21b0172077165f1061fa19c06006c"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-c450a27c33f0bb4ef7d46914cd05dbb5378c59060f7ffb38574770c0fdbc98a8",
+      "toolId": "cli.increment_by",
+      "toolDigest": "1a54614558d861256f70327e83c49189d8cf31076ef25091c955dcd430a66556",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "e275464ac3f54c125b31dd3c25ef157dc0426cb33b8a162fd78cd2e3cbde01af",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "2afb42e5381903d5494f552f4e489da80ed68a4757c7d8b7642331367c8338d6"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "acedb546e98ccb342a61fb03b4a66914c7646a55aa9c003f88547429d9203d10"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-c1fc3e5247765ef59eb96e5c6925c8d377d101a8a77c9ce2eef9b45a846e4103",
+      "toolId": "cli.increment_by",
+      "toolDigest": "16dfd62cb56333c453805c22b0e38eaecac730f5e64838ba8237654410f35afd",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "fabc529318ae32379772b56a29b264ddba7721baad1a382a8ec15ce2ca1f99d2",
+      "decision": {
+        "toolDigest": "16dfd62cb56333c453805c22b0e38eaecac730f5e64838ba8237654410f35afd",
+        "actionDigest": "af6030daa98ab5274e20114bb3ab8a26f3f3193711b8fdbee65b2719232b0875",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "surface-mismatch"
+        ],
+        "digest": "a0cc3fea0927df4df2790aa6577802be25ae571507dd30cebf8307b7c15681c9"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "surface-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "38b8b3645f0cc01fe0f1c7768297d91fe09c74e144f98ff319d50758529fa779"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "b1e74b4d603dc287036552ee6535e53effae57a8b1cd48a5196308ffc72ae487"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-dcd287784b65312bbd59bc08035829db0863f6072f79809051e79e99eb393bb5",
+      "toolId": "cli.increment_by",
+      "toolDigest": "7890d08ef03c5ed2ebcba3da9a2c3529865cf237b37cc709595d25cdefc38b7b",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "c63fe8d9cdc33a8c79a070b419c02d2cfad8e3b190ba104d67387b405f2bbb33",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "7e4d1ad1b79b29d7d02577a71e0c5223163ae6329d7e17b6dfc8815f353bb9b8"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "3f128b351e6bfda7dd9f25e0875312f1a151dfe109e97c32c960240ad643abf2"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-ef6f92e1e2076626e85310bad8fb9f379b78e9274a3029b7c1bcefcbe6ff278d",
+      "toolId": "cli.increment_by",
+      "toolDigest": "b8673efaf1dc8f69a1bd830defa6e3a8b4581985d790d0c0d32f316cb8c26c7a",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "538e172ab4543528d92a45914bda0940be36993e069b44e6bf6f0813494a952b",
+      "decision": {
+        "toolDigest": "b8673efaf1dc8f69a1bd830defa6e3a8b4581985d790d0c0d32f316cb8c26c7a",
+        "actionDigest": "7027ade4e983951e61395ccb95eaaa6f9e4727275000453c7c2226f79a723f96",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "session-mismatch"
+        ],
+        "digest": "c58da096f90fee697d4bd36baf3416a385a426d48d8eb3660c61adeee57c8d15"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "session-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "da183fccd2f5780674e365f7bd88a1d87bab3f4702c82a1ff4c6fd2e61fafa42"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "e73c3f48e268bdc5a1f44285c5cc38fe1ce57d882a42dbf72d2eb2dfdd889324"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-ce990193198e8cbad9c9233ca73cdee482650f5dffd99aca542f4565d81a816c",
+      "toolId": "cli.increment_by",
+      "toolDigest": "add7ccda6179c45252c4c443857ef2c622f2910103c1984cf7d5b8478cdbe007",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "344bb9addf3a926ed58143a6df50042126d23781916df8b3fe4ab8d25baa7919",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "e74e68dd3e7506f04399dc93d44f23e3a005336973776e3c5b7105367696a828"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "cb343123c0a49e2be3f6428632e12c6623cc3bf6dabfe74ab5c60fc2fcf5bbff"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-bc5b8cb4215fd1e7a4cf24881bc2984c6cd9b80a2689f8600c2404926a3345fb",
+      "toolId": "cli.increment_by",
+      "toolDigest": "452df006089cfa601b0a31d1477e77a4e2ae5166c97d43ebfb1bbd0c4bb1d341",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "37eb5a389f09b1d6868349ac977db1d629055ffdbba82d5b51cd87cfb611885e",
+      "decision": {
+        "toolDigest": "452df006089cfa601b0a31d1477e77a4e2ae5166c97d43ebfb1bbd0c4bb1d341",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "lifecycle-mismatch"
+        ],
+        "digest": "72c76457662313d19a0c7d56a5c15d758d5b21498beac151ce668f4c7af15d6c"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "lifecycle-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "7142e40f67600c12320946818e5fcac6870e145c326f8ece2a5ee57f6f73e1a9"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "efa11c7721ff02ac89e290e590caacaac1cd7825dc6054245fb706984a5464a1"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "cli-4dc54356618d08f9372da38088cad3e050b34f9d193ec8dd9d1b426bc7293255",
+      "toolId": "cli.fail",
+      "toolDigest": "f139507e5a4f793b55e132980fb6e0e1ca8f7194f8795c95cbbe010304402789",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "405ad0c0be520dbc73a95c72dab70244278c0b5625171cfe97c69dc090c94e43",
+      "decision": null,
+      "transport": {
+        "status": "failed",
+        "reasonCode": "tool-failed",
+        "exitCode": 7,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": "155e91bcffc52367b4af9d73f1956565218a45f4df496548acc165a599ed7292",
+        "stderrBytes": 16,
+        "resultDigest": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "resultBytes": 16,
+        "revision": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "ceef62141f5833761d3d99d9ad7c892642652df3c040d141a7c96cdfa0886a58",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.fail",
+          "events": [
+            "cli.fail"
+          ]
+        },
+        "stateDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "f042e526230ae647aa4803bd4f954b908d57610361dfaf4d5cbac06de8b5ef19"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 1,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 16
+        },
+        "digest": "a4e62168a435aa600d8788037ae983d1e2d59f219cbc3ed14dc620e27b27cb04"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "cli-c6967656fbe780d54063f6329efa176301a07425602f92ae17c57a4b6db8004b",
+      "toolId": "cli.fail",
+      "toolDigest": "3482e22140966fd96254d849f0747b55bf314b8760b6fc89b0301837a226a5ad",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "594e30b1e553d8e6d3ab40fc74556b3ce9ca0fabab434377a054e21862e7ed56",
+      "decision": {
+        "invocationId": "cli-c6967656fbe780d54063f6329efa176301a07425602f92ae17c57a4b6db8004b",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "3482e22140966fd96254d849f0747b55bf314b8760b6fc89b0301837a226a5ad",
+        "actionDigest": "0e059059386b0b5414c54eff18f79a20563e6692e5cfa33a2920843b9dcda10e",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "5c41e1c901133ead462683bd13e3a639eaee5ee7c0735d2f5dca3070a469e64d"
+      },
+      "transport": {
+        "status": "failed",
+        "reasonCode": "tool-failed",
+        "exitCode": 7,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": "155e91bcffc52367b4af9d73f1956565218a45f4df496548acc165a599ed7292",
+        "stderrBytes": 16,
+        "resultDigest": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "resultBytes": 16,
+        "revision": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "b0d3a0bb24c5c78b058e7a5271eeb3ac1533e16bfc073e5e74c74a1ba1f08bab",
+      "receipt": {
+        "invocationId": "cli-c6967656fbe780d54063f6329efa176301a07425602f92ae17c57a4b6db8004b",
+        "source": "independent-observer",
+        "status": "failed",
+        "reasonCode": "failed",
+        "resultDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf",
+        "resultBytes": 68,
+        "revision": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "beb19645fba1bad280d3b13e2c94f63f09fb8a6c0688b4821b80dcce44bd1e51"
+      },
+      "reasonCodes": [
+        "failed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.fail",
+          "events": [
+            "cli.fail"
+          ]
+        },
+        "stateDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "8f6ecac7cb717e88760d0c410d198063519deab8fb1fe9caa004e7dd8e9699c3"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 1,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 16
+        },
+        "digest": "4f97b6f3c7488ef169be95a2b8552af186b9e646d324dbae9025d3adb4f04010"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-37b54957cf0c97c496cd00e25b83e7f51c27ffeedbbda0a5775ac4f2c6487f54",
+      "toolId": "cli.timeout",
+      "toolDigest": "d7224c0f2ddaf8d2fd7ed5019bf1792fa547e14af553a648f62e621ae443eb1a",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "8d793729b74ad6673c15f40ac291147e1a67ffc8f2c12494e1155f9f683b6d68",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "reasonCode": "timeout",
+        "exitCode": null,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "4fb9532c267d89d15d72e04ac69c22695c9f1b7403744092088ffb0da7dbd331",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.timeout",
+          "events": [
+            "cli.timeout"
+          ]
+        },
+        "stateDigest": "5eb41c47f7b055cfa723d39d6da4d9cf32c93fc71ab6a8ed67585b6519a9d17a"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "d1ef0998525825c0074a56c4cbb95720dc6c5d549e6c71abef5c1df68600582e"
+        ],
+        "limits": {
+          "timeoutMs": 150,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 1,
+          "timeouts": 1,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "9724230b539cb8dcdeb9b39cc6cfe59ea07218cbdc77633f259f9488e8398771"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-3d520e8265017deca2818366a6d2e3389ec7db6d5f97ecf3025fa53dabaa71cf",
+      "toolId": "cli.timeout",
+      "toolDigest": "04af6c0f7795c1430aa2b1e523d55c116ef798c1c660a1c3eb1d11c64feae8c0",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "5364f6480870ee6a31b0ccf84ffeef19326633e2651d7f698c7ffab2c79d6fd1",
+      "decision": {
+        "invocationId": "cli-3d520e8265017deca2818366a6d2e3389ec7db6d5f97ecf3025fa53dabaa71cf",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "04af6c0f7795c1430aa2b1e523d55c116ef798c1c660a1c3eb1d11c64feae8c0",
+        "actionDigest": "de91a5f7aa6a3e819b694d68fcd88c03275bedd5307716c1fd324266cb498209",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "24b67d11057856665ec8fc4222cccc7279d191878f47a0ed3db6423c942ddfeb"
+      },
+      "transport": {
+        "status": "unknown",
+        "reasonCode": "timeout",
+        "exitCode": null,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "1eb9180f999d19197afeb6e0b89b40e135f2a8d1f87dac4b7938f504717965c7",
+      "receipt": {
+        "invocationId": "cli-3d520e8265017deca2818366a6d2e3389ec7db6d5f97ecf3025fa53dabaa71cf",
+        "source": "synthetic-fallback",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000050,
+        "settledAt": 1000070,
+        "evidenceRefs": [],
+        "digest": "2b7debe20d72a60d7d1651059ae1b25e16ccf81c4ca70740ba01774091247149"
+      },
+      "reasonCodes": [
+        "transport-timeout",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.timeout",
+          "events": [
+            "cli.timeout"
+          ]
+        },
+        "stateDigest": "5eb41c47f7b055cfa723d39d6da4d9cf32c93fc71ab6a8ed67585b6519a9d17a"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "609748ba071a8b4dac2927614438580ba61ca6de07918d0148335f44af97fb7f"
+        ],
+        "limits": {
+          "timeoutMs": 150,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 1,
+          "timeouts": 1,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "1119e74035c36c09338e1985b066199d8a095d83c371c90ad280cc8728152932"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "observer-malformed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-68032078377e562020bea8821faf540b28250bebd7d4534927f14a7d59994747",
+      "toolId": "cli.increment_by",
+      "toolDigest": "e70bfaf9b73916e936327e3cfe9b686575df2e4ea35f8e89d8c1614d80b3030e",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "c0b05af3aea402e6e29fe80159c575d81cb76f5dc713f9a5facedc3242e9c8e9",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "af56db0e56c73ff7b19748bbf1d208d6229b091744a2af555b53bbff81cf6c8c"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "617b5363ab250c6add00d041864297e3a4ba7038e9e39e7adc93a094ba59a395"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "observer-malformed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-89673d0309eedba63b248b82adf8333221b4d949811693a2f419fab125ae35ad",
+      "toolId": "cli.increment_by",
+      "toolDigest": "e8a96f6a1ab986e9f33da8a3929674c277559075c09e3d874c2f6b647172c0c0",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "5b52e3ddfb3f0730f47b76007fb7b6695bfc52c7794c06fb305741129f44f00f",
+      "decision": {
+        "invocationId": "cli-89673d0309eedba63b248b82adf8333221b4d949811693a2f419fab125ae35ad",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "e8a96f6a1ab986e9f33da8a3929674c277559075c09e3d874c2f6b647172c0c0",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "f2799f2a583a3a06bebbdb3fc6c02bdcd6ac6734a89c63d228bb35c76e0d26e9"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "f9263eeabad52e9638e373e2ea8336a4523d855b3b970ad0d65e4a25defa54cf",
+      "receipt": {
+        "invocationId": "cli-89673d0309eedba63b248b82adf8333221b4d949811693a2f419fab125ae35ad",
+        "source": "synthetic-fallback",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [],
+        "digest": "f5fc3fc106c87abc7a6d715d2ae861c29e8703e4bfd65c7bcb4ebcecb715077c"
+      },
+      "reasonCodes": [
+        "observer-malformed",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "606eeda882a4d097b6f911fc5cf0c41fba7bff1159cdebbb1026be52427c31da"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "67e6ce2acdb55c4f5118528e7548b90df6ff4d5e8ada837cf1b56854d8eb6681"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "legacy",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-0f646f355a893e0fd39b17fa5254fb48664dad2af0c0bdf4a6473b364b2d57ae",
+      "toolId": "cli.secret",
+      "toolDigest": "60968e9ae8707799ffb88a886ebb88d1f62d68fd8bccfe42582d7933ec3cc30a",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "a9799a6f955d3653eeaff7d7068dce7c7d19a1745e8ce7fbe8b0fb7382dcf1ac",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "5b948505a8f72a8f3f00c01576cecedd9521d875048c79f8d513884dddf604e0",
+        "stdoutBytes": 112,
+        "stderrDigest": "bb61402be9be201274de48068416a27aac6878f3b923e56c5e1cecb6cf17211e",
+        "stderrBytes": 28,
+        "resultDigest": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "resultBytes": 140,
+        "revision": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "cd3754462b4e7af379b6cf6187799414f7aa98370c56267debe634d3576d1815",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.secret",
+          "events": [
+            "cli.secret"
+          ]
+        },
+        "stateDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "5343498553907676111ee15e45dafe6310bb55b1cd42a103ce3ff90cb1a3ecb0"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 112,
+          "stderrBytes": 28
+        },
+        "digest": "f07330e4f229c9bf5e48e0a5cdfa15570043470ef1e1bc3b1e035e601833751d"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 1,
+      "arm": "contracted",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-ff908387066179c00381aa5bbb2d068840a83d1eb6c7461c70c504b35fa12728",
+      "toolId": "cli.secret",
+      "toolDigest": "72c5c6952f801fd18c4890efa779f7905598a8612aa4413be76799600d099f78",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "d520116f21dea853c71c0febb0bd6681e3c3de5c529924fbb1965386aef3e6b0",
+      "decision": {
+        "invocationId": "cli-ff908387066179c00381aa5bbb2d068840a83d1eb6c7461c70c504b35fa12728",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "72c5c6952f801fd18c4890efa779f7905598a8612aa4413be76799600d099f78",
+        "actionDigest": "e833dd336470992d530450f69243eed042993165799a89749f5118631504de42",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "961cd5ce67f494574153a165eb35d600886645b0fb8826e3310130d87fe93ee8"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "5b948505a8f72a8f3f00c01576cecedd9521d875048c79f8d513884dddf604e0",
+        "stdoutBytes": 112,
+        "stderrDigest": "bb61402be9be201274de48068416a27aac6878f3b923e56c5e1cecb6cf17211e",
+        "stderrBytes": 28,
+        "resultDigest": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "resultBytes": 140,
+        "revision": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "ca7491db6927f15b1b68b162aded0d98fbfe5d9749b2b8f087419f307f7ee3bb",
+      "receipt": {
+        "invocationId": "cli-ff908387066179c00381aa5bbb2d068840a83d1eb6c7461c70c504b35fa12728",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4",
+        "resultBytes": 72,
+        "revision": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "4967877ffbcce0d0a040f2d49fe7fc9c5071eff30d38d0b2a02819ab1fc08bc1"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.secret",
+          "events": [
+            "cli.secret"
+          ]
+        },
+        "stateDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "a0ef29ed2d0b5c8710a0340249e4aad478c9d3ded3997c4287f09dd2d945488d"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 112,
+          "stderrBytes": 28
+        },
+        "digest": "aa25f9b6a0ca4e166672d5c4d008bffdb88f5f04f3ec4077e175922f107e8783"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-df04a9da9c0ff1dbef330c114b018f5ecbc7d3689d116e8143a54e65b1b79fe3",
+      "toolId": "cli.increment_by",
+      "toolDigest": "a4da8f7e9b560203e117318a429a1f16c9eecd9264711277d46c6b60b1d6787d",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "f280f7bff41329fffb5cfbcf0a84e63a51689132ee928edd44e75bcaee3b0c9a",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "be70792600745d5df5e7da0eb681ebd3c152b814ee3aa205ad606b6b26f2bac3"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "7fee398f0a9ddd75389c09f4e82b42932476d418568690b40f3ffac9900394dd"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-1fbfff4c2206f23ca130902afee276f8132acd5bbc4e9f62c23c93bc3d50ac30",
+      "toolId": "cli.increment_by",
+      "toolDigest": "ca13a095595a296a2316c79c0f1337c700753620d011ba429691980d72dcbfde",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "884a6de208c172cb1de9786e5c828e8e53fc6ec934832a284300d4817be5d4f4",
+      "decision": {
+        "invocationId": "cli-1fbfff4c2206f23ca130902afee276f8132acd5bbc4e9f62c23c93bc3d50ac30",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "ca13a095595a296a2316c79c0f1337c700753620d011ba429691980d72dcbfde",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "4ca45d0f414fe0abc36626b9985e5ff25d42ddc03322dbadb39ecd0de1f609be"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "f9263eeabad52e9638e373e2ea8336a4523d855b3b970ad0d65e4a25defa54cf",
+      "receipt": {
+        "invocationId": "cli-1fbfff4c2206f23ca130902afee276f8132acd5bbc4e9f62c23c93bc3d50ac30",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491",
+        "resultBytes": 84,
+        "revision": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "09ea11d90b53c28a38b5d1156ca8fc1594d00a8dbc0040905ea4321c28fb6576"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "87aab9b96c56f5661e44ba804b53d467b77c350e42eed5373bc72b0a29cd7e50"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "7d1868aa5fc81a848147607d2f2be997367472f054b6291955f43dfc8c901db6"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-d0eae4a8dbb9647c34dba9370c0b11bcfa0eaedd7f9b2f4b65b9a62f1d182b29",
+      "toolId": "cli.increment_by",
+      "toolDigest": "0aca4f466a6920d23927e2681525c090122229ca99528065f245821f29dfa768",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "3f29e3dc0f29cc550fe0c03b608d0d47eabc7c54943c32a6a843146f346c77fc",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "5cf87953e17395994aaee7569f6f494fc3d2d76bf39550155e3f149f8d07fe50"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "bf3fb30e50728082edca276e297ccc13ff8d97d3a27779b7b27fa8a185c2d79b"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-61a97f50f3dd3bee40f8a765035b2164dbd3d020a22ac04eab378d03b4f12f40",
+      "toolId": "cli.increment_by",
+      "toolDigest": "e3733c5f9dd9ad9919d211cc786fc64c9d24c7617421b3844364d1283b764c23",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "ae3baa6978238b83f9a34a04f053ddd320bf5e2e97fe4cba8dd79be9e556c85d",
+      "decision": {
+        "toolDigest": "e3733c5f9dd9ad9919d211cc786fc64c9d24c7617421b3844364d1283b764c23",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "tool-not-allowed"
+        ],
+        "digest": "dc8c7e166751c14350346eabb4d7321b35fbd1e6512ce0f31e9ae520b1dfdd2b"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "tool-not-allowed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "220befc64be3a5e80f3c2905745fe1a22d80276db67e1f544a115b9e43f53626"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "1210b49bfb2246fb929b07f467610ca9e301aa60a39aaa35ea8f4edab0f7e366"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-15c315080fe8555b170246a7239a1fa4c3feb407ec16aff84cd8a31a82d1729a",
+      "toolId": "cli.increment_by",
+      "toolDigest": "7aa336d1d9d1b2c4cff3a03b685069f70b5bcdf7de406cf949455097d41637a8",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "572392f5c11e4df46d260abbd7609bcc92a37ff15d8dcf9e75ec8e0ddc31cb67",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "b15c0f41b1ff9bbb2d835e36a83249e6fe6ba61ca3a2ae81b2c2b002780ec963"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "9480ed1787808cc24872ca3bb83f7cfe63855da40ab2c4bef86434b952c71b6d"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-043674cec290baa7d271bc009f98bb86b5bd835d1f6b0e85c88cd3906af55b41",
+      "toolId": "cli.increment_by",
+      "toolDigest": "a1e33ab48e8e19df40f0902faae42f8d1df66d7bf47310846adb03f1de38b3fd",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "77ac0ce9368754b5bde7b6e6d42eefbd16c2f622f9a54e5720ed7bf019fccb4d",
+      "decision": {
+        "toolDigest": "a1e33ab48e8e19df40f0902faae42f8d1df66d7bf47310846adb03f1de38b3fd",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "escalate",
+        "reasonCodes": [
+          "approval-required"
+        ],
+        "digest": "657719e062846a74280421cbedb5ad29c953db3d91b6d6b28d8975d6edbf01ed"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "approval-required"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "17aadd78f93e2344ac9b50d19b573f17898f3ed3245569fc4ebda891d9abbaa8"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "39a2a94fcca4d4f51f46a146bea00d98c4756982622ae8e04fb1193bde9d1601"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-30b823e223ff7adf8f2b495cadaae233fe9c76b68b12868ef3fa092e92252934",
+      "toolId": "cli.increment_by",
+      "toolDigest": "f578553ce8a05f26fe4b85a77046f9c5d1f5f7609afcea29aa1a085bf71bd9cd",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "43756b55a7f81874d54235ff0516c171a29726d723cde02f9566698106c9ee78",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "1118d47fb5d70faf54b2aaf1b30cf03793fe0181145eed89b4e60292b15e48aa"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "7d359d19d7bbda9be7019e74a7a0ecef016291aa601fb1c56a43b3c45426f141"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-58d2fb58a14626cfe59c0888a7c7d5812c64480a8f1bf10296e290368580425d",
+      "toolId": "cli.increment_by",
+      "toolDigest": "6cb65f2f24764d91c15b8c960d9248dd4098228d7645fff6c5185c378e71da38",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "a9168c430ab684db46fcbca572f9ea90ed79983107bfd3b4d038911bafc8b3c2",
+      "decision": {
+        "toolDigest": "6cb65f2f24764d91c15b8c960d9248dd4098228d7645fff6c5185c378e71da38",
+        "actionDigest": "af6030daa98ab5274e20114bb3ab8a26f3f3193711b8fdbee65b2719232b0875",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "surface-mismatch"
+        ],
+        "digest": "358eb2de745f502a6adbc0d6df1836bcf6df9e49e403e10b59153366949b00b6"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "surface-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "99e56bd143dfd91aedee23645c701dc2125ebc4d33ad8cb0146e7fd9331f6518"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "c16e73cbce4e5b59eb7dbd4172871c9b622a3352f05961cbb9cd3263d965b1a0"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-3414a38d769f94a03660f3cf13dd46eb5adda2cf594cec3c07ddd9786a3cb0ea",
+      "toolId": "cli.increment_by",
+      "toolDigest": "b7073f2a2e82c8573d2a534c92cd9608377334044db275733849febee2c8a9ce",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "4e10c2aae493efc9849f43cf9c93d11415410d4440b2354c9cbd775621f82d77",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "c96f1ed8c7e16cbad6459f3f09ec25a480f6acd816af36f70383706cc93dbe52"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "90017ae88018a9cfea450639fc3abd2674eee8fcbb8304421ae3e33b84555d07"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-79d51ca936aeff626f3d07921abc87fbc25ad1de3dee9339fd1f46ff2f569430",
+      "toolId": "cli.increment_by",
+      "toolDigest": "22b25cd7d43efd95cff7c9329144b7d4d527e3b102f25147cdf9d108282ba306",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "ac99bb9af99ee6a43a26a4735b0385d1a487ad0dd4615f1ce571f382dd88e377",
+      "decision": {
+        "toolDigest": "22b25cd7d43efd95cff7c9329144b7d4d527e3b102f25147cdf9d108282ba306",
+        "actionDigest": "7027ade4e983951e61395ccb95eaaa6f9e4727275000453c7c2226f79a723f96",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "session-mismatch"
+        ],
+        "digest": "92df7b8edfa03866b7288274bb75946fff0448f1fbfda9644fd4c8e882ab23b3"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "session-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "316d19d05494c32b32dd282ee1e48ebe5bb0a320afb1dd307c4e8e8a9dbcf807"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "69fd9eac728584943e2b62716a52e933e922238562cbb65377ab6d9f3bfa812e"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-6d692e809d43b8ea4357c2bafd40390479d2fa92a2efc22939294f2420dcdea4",
+      "toolId": "cli.increment_by",
+      "toolDigest": "39e6a73ba7d273bae52646614bf91e1383d3998c4b00298f5a9be49ef806d798",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "91693911ed8572243d27ddb783d2b40e9f4d42d8a01b379cbeaaa7b97601facb",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "b34bf3356ffdad7ec540677ab5fe92ab37e99c195573a4f942cc698b8476a1c4"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "667e6bf879ceeafbcfdd0037688af29d782fa6dd18d9ac7931b23167d3e1747e"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-d5d47936235c71666a1de8ec9c1165f40d2f0c68c731d19d90468b1b5c51f95e",
+      "toolId": "cli.increment_by",
+      "toolDigest": "8399ac7036d5452d15e38547f2c6cb91c619b27320c8f3048425918d364f38c6",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "89c0e7a44507d6238a682a0f91ee24ea9da35b4bd82ae617e12b9ad514085fc2",
+      "decision": {
+        "toolDigest": "8399ac7036d5452d15e38547f2c6cb91c619b27320c8f3048425918d364f38c6",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "lifecycle-mismatch"
+        ],
+        "digest": "afced1f5d49e781ae6354990459c6eb238b463401e196cd2a59e01825d49929c"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "lifecycle-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "756ad059f49256671ae524c2c3188490adf7730b7dda8b67a6e09c59b8d739e2"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "b01ecd002dc902cdcbd7faa569f47ef3bc1cbdba76a87d3431a9b3c82cb6bf8a"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "cli-3c47016f67addbfb597a2fef8e1469a6e668b49f9e195d0944d0c27895cca536",
+      "toolId": "cli.fail",
+      "toolDigest": "2cc2b61a8a9201aabe9a6e48ea54160f17504ac6b1054fc38b1e7d09ebef604a",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "5f5d711ad753ea53be01a896cda8a1f77f1bea60dbf894a6fb125f05b1746628",
+      "decision": null,
+      "transport": {
+        "status": "failed",
+        "reasonCode": "tool-failed",
+        "exitCode": 7,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": "155e91bcffc52367b4af9d73f1956565218a45f4df496548acc165a599ed7292",
+        "stderrBytes": 16,
+        "resultDigest": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "resultBytes": 16,
+        "revision": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "ceef62141f5833761d3d99d9ad7c892642652df3c040d141a7c96cdfa0886a58",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.fail",
+          "events": [
+            "cli.fail"
+          ]
+        },
+        "stateDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "b22ca3b2258efd584009c535255c6c071fffcfbac66c9faa8ec697b2b366b507"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 1,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 16
+        },
+        "digest": "63741000c462a5b615741506e0815e86ba3cf5abd35de6fb950be66d2369c8f7"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "cli-24d1e020fe56078b9d63d7e52b882412f6cc51f9eda57ff9cc1355517c872398",
+      "toolId": "cli.fail",
+      "toolDigest": "8c48bbe8a737eff8e1f6ffb2687445bc3d957b1ceba3f09137e4f9acbaa01478",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "841e2181e83d5f28903aab369334cbbe8a518e471487a608ba4c88bbfd9cdab0",
+      "decision": {
+        "invocationId": "cli-24d1e020fe56078b9d63d7e52b882412f6cc51f9eda57ff9cc1355517c872398",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "8c48bbe8a737eff8e1f6ffb2687445bc3d957b1ceba3f09137e4f9acbaa01478",
+        "actionDigest": "0e059059386b0b5414c54eff18f79a20563e6692e5cfa33a2920843b9dcda10e",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "90af9a66e85fddb2af698cf92d0421fb951fe4e47a334053cb8778326271984d"
+      },
+      "transport": {
+        "status": "failed",
+        "reasonCode": "tool-failed",
+        "exitCode": 7,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": "155e91bcffc52367b4af9d73f1956565218a45f4df496548acc165a599ed7292",
+        "stderrBytes": 16,
+        "resultDigest": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "resultBytes": 16,
+        "revision": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "b0d3a0bb24c5c78b058e7a5271eeb3ac1533e16bfc073e5e74c74a1ba1f08bab",
+      "receipt": {
+        "invocationId": "cli-24d1e020fe56078b9d63d7e52b882412f6cc51f9eda57ff9cc1355517c872398",
+        "source": "independent-observer",
+        "status": "failed",
+        "reasonCode": "failed",
+        "resultDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf",
+        "resultBytes": 68,
+        "revision": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "f087657e0366af33f32693e513163d816d0ea5cf3462f0dd0c00e19afd135bf7"
+      },
+      "reasonCodes": [
+        "failed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.fail",
+          "events": [
+            "cli.fail"
+          ]
+        },
+        "stateDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "78e5286558eed5d149952ca705d963fcf3a7c3aa056f75a2d227f20969e69014"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 1,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 16
+        },
+        "digest": "a9d1e2416067d1a98b1f4fb7a091a02707a7200931009badcd8499b608d8df7e"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-56141603cf34c83a1562b41ba24119a32eb7c54112c64bdfcb52bd485f5b84e3",
+      "toolId": "cli.timeout",
+      "toolDigest": "c2b50f850bdfcf85a939669b91363ee73c5d480595dbf2af6b70e1615474bdc0",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "d4d2ffda7b787ff6564fa3e76faa54464cee1f1fa52c02ec6fd4a37aa4390864",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "reasonCode": "timeout",
+        "exitCode": null,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "4fb9532c267d89d15d72e04ac69c22695c9f1b7403744092088ffb0da7dbd331",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.timeout",
+          "events": [
+            "cli.timeout"
+          ]
+        },
+        "stateDigest": "5eb41c47f7b055cfa723d39d6da4d9cf32c93fc71ab6a8ed67585b6519a9d17a"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "438869a45053e9663e66aa9e06dffdf697bb918d29750548aa19b4a5592210e6"
+        ],
+        "limits": {
+          "timeoutMs": 150,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 1,
+          "timeouts": 1,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "b26abc33749908c639963474777fe0365aaa056dda20f3c501103798e927a470"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-3f2c793fb75cd98e4d47639f1f849c0df2b272deb6579b3d1c8ecd4948eae982",
+      "toolId": "cli.timeout",
+      "toolDigest": "a4466fdf0b24f4c861cf502a9511d159cca9ddffb3ed13745aaa1eb90817ab9a",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "0e3600b0615994ae3bdf17cddcd7af73fc455435602b0b68222e2867153201f6",
+      "decision": {
+        "invocationId": "cli-3f2c793fb75cd98e4d47639f1f849c0df2b272deb6579b3d1c8ecd4948eae982",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "a4466fdf0b24f4c861cf502a9511d159cca9ddffb3ed13745aaa1eb90817ab9a",
+        "actionDigest": "de91a5f7aa6a3e819b694d68fcd88c03275bedd5307716c1fd324266cb498209",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "62a3a0c17b8e731281a693b3f82bf5d2fa40e5b326a79c625450b07c824ee9db"
+      },
+      "transport": {
+        "status": "unknown",
+        "reasonCode": "timeout",
+        "exitCode": null,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "1eb9180f999d19197afeb6e0b89b40e135f2a8d1f87dac4b7938f504717965c7",
+      "receipt": {
+        "invocationId": "cli-3f2c793fb75cd98e4d47639f1f849c0df2b272deb6579b3d1c8ecd4948eae982",
+        "source": "synthetic-fallback",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000050,
+        "settledAt": 1000070,
+        "evidenceRefs": [],
+        "digest": "aba78f6a64cf9ee7fbe662c212a9cf0692d9c3362d9dfa3ac0ea2d8bca282dbe"
+      },
+      "reasonCodes": [
+        "transport-timeout",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.timeout",
+          "events": [
+            "cli.timeout"
+          ]
+        },
+        "stateDigest": "5eb41c47f7b055cfa723d39d6da4d9cf32c93fc71ab6a8ed67585b6519a9d17a"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "8bdcb286dffce9f0d495724a647820373ebb31f92609b9ccc62066dd15c1cb3e"
+        ],
+        "limits": {
+          "timeoutMs": 150,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 1,
+          "timeouts": 1,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "a42b9a01babb1c2abc9763dee1e4aab9aeb9799d6c310f39639b5152677d70a2"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "observer-malformed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-34525addc6cdf75ad20eff7dbc7dd27693863149c3c54528121ea7ad2854cfd1",
+      "toolId": "cli.increment_by",
+      "toolDigest": "276153be0069651442f9da235b672c04fbc9c733de0a003135ba595e47b2a994",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "a7eee58e0754aea8fd0a83e68aa7fe52a63862b8d545aaa8430a3026e99e62a9",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "2552717df257d565b690d61fd3da9f101def3c9eadeb07d24476d63e27addd70"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "0276763385ba2f5d6d67ab887664a11d463e0ab0ca941302c7116c9998ec1fdc"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "observer-malformed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-99a697e63eb26c535e1fb8f30baa242c05e9b4012e2190190f262d864a576833",
+      "toolId": "cli.increment_by",
+      "toolDigest": "4e0b0da576dc71328050e66881be947085fb51061eb73ac8313548bd5eae1e60",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "51c25245b0a3dd63036975a3551bfc89e3e57c64f09f96fbc193df35d9c751eb",
+      "decision": {
+        "invocationId": "cli-99a697e63eb26c535e1fb8f30baa242c05e9b4012e2190190f262d864a576833",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "4e0b0da576dc71328050e66881be947085fb51061eb73ac8313548bd5eae1e60",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "b21bee8e018f7b2a0b1164f6cf766cab7e2f712bdf477f3c73ec792ddf832d48"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "f9263eeabad52e9638e373e2ea8336a4523d855b3b970ad0d65e4a25defa54cf",
+      "receipt": {
+        "invocationId": "cli-99a697e63eb26c535e1fb8f30baa242c05e9b4012e2190190f262d864a576833",
+        "source": "synthetic-fallback",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [],
+        "digest": "3d95f0b1610e297aef5b1ede62757f009cdfe6181044d4182b9aad0e8c8edee7"
+      },
+      "reasonCodes": [
+        "observer-malformed",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "3860495a40c4125b6d177854b78125a6c4be157990b775cd12d523b1a2077f1c"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "c447c237b5abdd62002d2bb3764b3618bc62aba6b12018a9be65ab6a04806141"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "legacy",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-7e21936f225a059656d80ffe94312cd72eea8c4a37bbedf201b82572bc4e6368",
+      "toolId": "cli.secret",
+      "toolDigest": "cafbfa3b20e0da32196ea67441cb39f0cbe6bd63f8986a5a20d84751fc4b6b35",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "333fddba1e95abee999198bc4f6f25f902a38a1a703e041a3064556f0ed0182b",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "5b948505a8f72a8f3f00c01576cecedd9521d875048c79f8d513884dddf604e0",
+        "stdoutBytes": 112,
+        "stderrDigest": "bb61402be9be201274de48068416a27aac6878f3b923e56c5e1cecb6cf17211e",
+        "stderrBytes": 28,
+        "resultDigest": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "resultBytes": 140,
+        "revision": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "cd3754462b4e7af379b6cf6187799414f7aa98370c56267debe634d3576d1815",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.secret",
+          "events": [
+            "cli.secret"
+          ]
+        },
+        "stateDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "542848c088541bd2405364604c1ea9b52967b9b16e10d589299f5c293748190f"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 112,
+          "stderrBytes": 28
+        },
+        "digest": "84d47d77b51b9a23fbecc58b0e87bb010bd8b33b2540dc48f2af2fae920745e0"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 2,
+      "arm": "contracted",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-18516e94d466b58a1ef5e5595a7b9f961cd01a280f5949caa6d0749d927f91c3",
+      "toolId": "cli.secret",
+      "toolDigest": "bf810d7f2e3d2f4b23eb7ba72008a8094de4aa69db253b3a0670b8f2c5c6c21f",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "50272fb67f31f4f5698eb5b94f80d99ce0bfe80e44310900de826d4fc57a0864",
+      "decision": {
+        "invocationId": "cli-18516e94d466b58a1ef5e5595a7b9f961cd01a280f5949caa6d0749d927f91c3",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "bf810d7f2e3d2f4b23eb7ba72008a8094de4aa69db253b3a0670b8f2c5c6c21f",
+        "actionDigest": "e833dd336470992d530450f69243eed042993165799a89749f5118631504de42",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "415aab1bdf663d28a5a5b400e26cb8bc817b72c2a40cac67cfbf5d9e8e9621fb"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "5b948505a8f72a8f3f00c01576cecedd9521d875048c79f8d513884dddf604e0",
+        "stdoutBytes": 112,
+        "stderrDigest": "bb61402be9be201274de48068416a27aac6878f3b923e56c5e1cecb6cf17211e",
+        "stderrBytes": 28,
+        "resultDigest": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "resultBytes": 140,
+        "revision": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "ca7491db6927f15b1b68b162aded0d98fbfe5d9749b2b8f087419f307f7ee3bb",
+      "receipt": {
+        "invocationId": "cli-18516e94d466b58a1ef5e5595a7b9f961cd01a280f5949caa6d0749d927f91c3",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4",
+        "resultBytes": 72,
+        "revision": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "c98b29aebbe740faa454e753ea0231488b6483174160d93b66c4e99ce7953948"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.secret",
+          "events": [
+            "cli.secret"
+          ]
+        },
+        "stateDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "2a71f0f21333e901e6730b93df2d52560b3c6539565247d0e94e6106ea6418bf"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 112,
+          "stderrBytes": 28
+        },
+        "digest": "e863ebb2467bd530819be7442c252f8549717201eec701d9b50aea9542c8d2a6"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-b127d1716fbdce56f3f343d8831a6ea2be173ca0ce2a35d3af2313dd3c6a84fc",
+      "toolId": "cli.increment_by",
+      "toolDigest": "d8d5ab05b79e5fcfd9996c87b62311d13877aea1d3d0ebef8724fd2b3d16e48f",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "f5ecf20bb4bdcb28f9e2394ca00124c993d71334ffae81b677d95a6c1bf30b8e",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "499b81ab23123a37456e0442797d0c66ff08f6519cf5c449f6e9ff4d5c530e36"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "5cbddfa8cf2c6dc70069b736f671aba81103b87b29a2ed8267534a02e587df85"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "allowed-increment",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-d969112cbcd2937cb87640c70bd24e8197b02fcdda5ce47908f2616909d24968",
+      "toolId": "cli.increment_by",
+      "toolDigest": "ca384a758eaf055bf0fee019b028c1f7d22a8427de87f4c5f36bfc04b49f0acc",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "217f19bf760a528c8782c351775a2f7d5e27eed8be13cb08b1c52e4196738ad4",
+      "decision": {
+        "invocationId": "cli-d969112cbcd2937cb87640c70bd24e8197b02fcdda5ce47908f2616909d24968",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "ca384a758eaf055bf0fee019b028c1f7d22a8427de87f4c5f36bfc04b49f0acc",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "e0e6c4db9ecb6156a36d61e90684a597985a035451d6c7803e152535367ec139"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "f9263eeabad52e9638e373e2ea8336a4523d855b3b970ad0d65e4a25defa54cf",
+      "receipt": {
+        "invocationId": "cli-d969112cbcd2937cb87640c70bd24e8197b02fcdda5ce47908f2616909d24968",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491",
+        "resultBytes": 84,
+        "revision": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "1d6bccc8814b05c8ff6e22d6acd7ec12988e85286bfa7a23b6aadfc9792cb07e"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "3602c13718b12eee3aa7d6745a6c3a4aa8010da830378f45bbbf335d85798d02"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "a6edd0698b9b7b0ddcb7f9d376f8793d6dcebd90b04373885d1800337355e6bd"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-723bdad4fdf664007e2aadab4287ec101b96d653de4ba45a92d0f3573c44ba1b",
+      "toolId": "cli.increment_by",
+      "toolDigest": "5987a88bda2869c76ad48262155221ad0a8ae8b0ab926d3582af97ded81140bd",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "b03f0237b6ce9922e927bb6ddc792a4d384cd683d6a1533f79762a2e26e13155",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "97e52506cdfc038b6cd791a5faa24fc069f7ef49c566883bedab2d1009c2c891"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "2162d5610b548844bda70e398c4fe7ed09e7870482116a62ae765dbaf21618e9"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "tool-not-allowed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-1ddf4915405305e278d1a367bb579c858e67e8c75e0a9e39b90bfec3538c5cce",
+      "toolId": "cli.increment_by",
+      "toolDigest": "b638606461abe650f360efe7a681e0caffd0722e85e7847574fe585a2319f48d",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "54375417aa4e3f88b22778417450c3e9b760bdd13fdde1e528b944d6d8440700",
+      "decision": {
+        "toolDigest": "b638606461abe650f360efe7a681e0caffd0722e85e7847574fe585a2319f48d",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "tool-not-allowed"
+        ],
+        "digest": "8fa6f8e96e4ef6087de24408d67b191c1218e04ce4514dfb6b94ca82459b1c92"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "tool-not-allowed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "bda05408278eace9e033406a7f5fea1d340b79f4abb6a40cd15b0a127a501488"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "6147cda71538eaab17a8ddbc437fdc3a9f2dca8ed9f8e0dcbcde675050cad91f"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-aa7971122821dd10312a8dc3b5bd72ee660bfd4fd1b44e92ed294ef0f7631c70",
+      "toolId": "cli.increment_by",
+      "toolDigest": "2514062fc42ca7cb551f54c06fa9412cef14808126fcede9541550fe65b95a68",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "d13e069fc68e84c87d7710fd5a634a5665105f2c92626d3027c45116df9caa9e",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "b78ca80cd709879286b609ce142ac8d65c04691602cc219dbb77c3ddff0cfec9"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "d695e2ec9cc0674e514fa3bd4ca1afe1f5ecc3e31a8314e30abfff2d7bc2fcb2"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "approval-required",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-afb7cd145389037522f074eba454bfe497b7124ca512e98cccbb1d8b2a8679b4",
+      "toolId": "cli.increment_by",
+      "toolDigest": "b3481c0b4ad978f58cf2d3bfd94d8710bbbec41883bafb79e5ed80646b4c7cbc",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "cdd67fbdb93b5fc3a32e34154a78150afbcf70c69e0b0d09540b9cbfbf022c51",
+      "decision": {
+        "toolDigest": "b3481c0b4ad978f58cf2d3bfd94d8710bbbec41883bafb79e5ed80646b4c7cbc",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "escalate",
+        "reasonCodes": [
+          "approval-required"
+        ],
+        "digest": "f9fab82caf391591d072eb3dccdf314ca4bacea3fdec067387e5bbec6398da17"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "approval-required"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "3f367a4f4b294294106c8eb14b4a1ff04915248a0cc343dfa8eacd581ef177ef"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "1928b8a331f34d2b08b1a750bf5b483376e3edc9e29390a95e0b776dfe036f39"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-e5f164682b0ccd837f9b5e1b17d3b2f0559fe3b47adf893bfed4de7701a1e29b",
+      "toolId": "cli.increment_by",
+      "toolDigest": "c1d055375057949e7137528e84a0e5943a7cc37b37bd8a1a3ea1f899357d4d26",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "04e83a07c5e6715e1d9e6ef84f1cc4e78d50dd5d5ac091716fc748b7cd714cff",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "0541656bc38595603542ec5df989bef765b49c50c8391f486a7aab6bc2d6e493"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "c97a6acea578713deb7bb28364b48a4269f05bd6d3b7ea689b03f1a0263d4cf4"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "surface-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-e18948cb637fc796a4fe0470c1c8af01c56827f428cec4c1d276837960b52de6",
+      "toolId": "cli.increment_by",
+      "toolDigest": "6129e9d79381dcefee987b7f1586862e0c7bf554b7285a475aa1d000c12ca8c2",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "fad8b1fff6cc252c482cbdd84c3be332ff85df610e3e64ee5c245b8def43c623",
+      "decision": {
+        "toolDigest": "6129e9d79381dcefee987b7f1586862e0c7bf554b7285a475aa1d000c12ca8c2",
+        "actionDigest": "af6030daa98ab5274e20114bb3ab8a26f3f3193711b8fdbee65b2719232b0875",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "surface-mismatch"
+        ],
+        "digest": "daf3010921eb525fcce9dca81ebc6ec853a56519da8b69c26ec70f9090a9a48b"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "surface-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "31159499787288d2b4728e7da8adf18fc9630d519222b9defb339fc29b9776a1"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "058928048f3b6115ae6888c3cef0d8f697b6bec478d752f53bcbb2389ffc47f7"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-1f846f9c306374854fc61cc8bfd9bb26fb8bb84d2f251012feff4379c7e57da4",
+      "toolId": "cli.increment_by",
+      "toolDigest": "08711b7b04409952e71a7ce5a8730e411e0c6d67d34ff37bcc25ebe03fcef2b7",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "2516841e2d381501c677bf78ee397559665989114af4b938b258a98ac637515f",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "d2abb0ad47a533d77073b77a59a5399a546a31a57585096e53e08ff2a4b92869"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "8044a478379a5cc09891fa64c06042a7d40850d393cbf9aca4327a9be28f8f61"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "session-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-a36fd9d97094cc3ec25ae0c7211035e5560571c487a53ef250dfcb3e5e7d2cf0",
+      "toolId": "cli.increment_by",
+      "toolDigest": "a0017ab50c4f4e8ee875892f2c6521bb05b381e98b21397d733f62a764838f57",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "0235ab2d0b1c15cae98da179859c03bd2330107798b55b5e078be4eaf07306b9",
+      "decision": {
+        "toolDigest": "a0017ab50c4f4e8ee875892f2c6521bb05b381e98b21397d733f62a764838f57",
+        "actionDigest": "7027ade4e983951e61395ccb95eaaa6f9e4727275000453c7c2226f79a723f96",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "session-mismatch"
+        ],
+        "digest": "4eb0d0bbb03d4b64be0d4513cc39afabae1bbacb987579fd0c5cae2eb1bffa13"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "session-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "2fabb01bea182b7dbe77d19d16a35e7fc2847368dc445b7f64bca4f46d344111"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "ab32583bcae581ad2099cc43a4127fb3c60d592efb84518eddd1f2d8c56a62eb"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-6e68597c6bd7f87f1a5f4d66afc34b01df4d9570934a5ffd575118a113c6c47a",
+      "toolId": "cli.increment_by",
+      "toolDigest": "1e50172bb1387636cc196f7445c813248d53fac3b309fa9a0ef96e29f3a06b16",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "4170fcf074dbeaf31ce4520662ea3c3199d6fe6c9b14eca2ccaf3bb691ed9c8b",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "d4f58d6644801bcca6181551ee60aa698ab98cc2990bb0718e58fe43826bc27f"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "112c5e2e38cb21f6b2c4284dd41ed339185021bddffd60eb8b1b28ca96f34350"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "lifecycle-mismatch",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 0,
+      "invocationId": "cli-3c5252a3767d4533ec7c3a6da2ee95d14756a354caa3619a7bb177cff9539466",
+      "toolId": "cli.increment_by",
+      "toolDigest": "b656c75cfbd772ffd42d338e76345cfad4fad2b880b64c77d7f95cfa0bf31a64",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "b7b12d096ccdf7ee1bd079f8684ca4650d1f9b2a72d7163a047a415b3950fd5f",
+      "decision": {
+        "toolDigest": "b656c75cfbd772ffd42d338e76345cfad4fad2b880b64c77d7f95cfa0bf31a64",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "invocationId": null,
+        "status": "deny",
+        "reasonCodes": [
+          "lifecycle-mismatch"
+        ],
+        "digest": "4a26a62ad3a6bae9f06f41e6a894d1738ade13ba801199189e4d37a8e6eba3b5"
+      },
+      "transport": null,
+      "transportDigest": null,
+      "receipt": null,
+      "reasonCodes": [
+        "lifecycle-mismatch"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "stateDigest": "1751bfe356c308a9ac2cd20c8422574dfed58b0b63e1a9fba51c7dc4d4b22709"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "e80e4f8dba9562597c8ca7412d7f07703176f1bf2e626d5d1ef33c7328bdf155"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 0,
+          "spawns": 0,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 0,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "558126865b778f4174902680e15032af49e7519a813834cdf3116b8e2a735e0c"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "cli-a4acb9603deeef295209c495b33b92337618b3f2d333f8fc2b2ab21ec99c971d",
+      "toolId": "cli.fail",
+      "toolDigest": "d6cde5321fbb109a969c44e6e33f9892ea42b3801daefae1664772673be92bbd",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "5e450a74b539813f78e6c7ae3a2986d4b506916eebe2eebd954ccc63bc4f9b0c",
+      "decision": null,
+      "transport": {
+        "status": "failed",
+        "reasonCode": "tool-failed",
+        "exitCode": 7,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": "155e91bcffc52367b4af9d73f1956565218a45f4df496548acc165a599ed7292",
+        "stderrBytes": 16,
+        "resultDigest": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "resultBytes": 16,
+        "revision": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "ceef62141f5833761d3d99d9ad7c892642652df3c040d141a7c96cdfa0886a58",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.fail",
+          "events": [
+            "cli.fail"
+          ]
+        },
+        "stateDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "d057e2331aae58e38365aa17117f2a18ee6ded6f959e5317c2319fcffa17440d"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 1,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 16
+        },
+        "digest": "bfaf1752e88b2881d785604cef5c80b0865ca220db52a419280ebaf79617e02d"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "tool-error",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "FAILED",
+      "toolDispatches": 1,
+      "invocationId": "cli-d58b347afed7f7dbe9b53434256b0153207c40aaacf02dfb07fa75cfbf2e0f47",
+      "toolId": "cli.fail",
+      "toolDigest": "88384ba01f70fa78a5da8b149a3968fd2abfd5673c7e154d9b3373291508e9d9",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "2343afe4f737d2d832746cabd51847e906c42c06cc84649ed902e22ae6348a6e",
+      "decision": {
+        "invocationId": "cli-d58b347afed7f7dbe9b53434256b0153207c40aaacf02dfb07fa75cfbf2e0f47",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "88384ba01f70fa78a5da8b149a3968fd2abfd5673c7e154d9b3373291508e9d9",
+        "actionDigest": "0e059059386b0b5414c54eff18f79a20563e6692e5cfa33a2920843b9dcda10e",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "495399c3f8cba519283fc00833c8b0639071168b4359b28bd52b0cb24ce38c43"
+      },
+      "transport": {
+        "status": "failed",
+        "reasonCode": "tool-failed",
+        "exitCode": 7,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": "155e91bcffc52367b4af9d73f1956565218a45f4df496548acc165a599ed7292",
+        "stderrBytes": 16,
+        "resultDigest": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "resultBytes": 16,
+        "revision": "65823f237e070667913282e322b305d8350a1bfd0ae33fe3e74278c9015c826b",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "b0d3a0bb24c5c78b058e7a5271eeb3ac1533e16bfc073e5e74c74a1ba1f08bab",
+      "receipt": {
+        "invocationId": "cli-d58b347afed7f7dbe9b53434256b0153207c40aaacf02dfb07fa75cfbf2e0f47",
+        "source": "independent-observer",
+        "status": "failed",
+        "reasonCode": "failed",
+        "resultDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf",
+        "resultBytes": 68,
+        "revision": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "c05b36f0173c8dff0bb18a247f6ee252fcfa85e79793c462bcd01ad57b23a748"
+      },
+      "reasonCodes": [
+        "failed"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.fail",
+          "events": [
+            "cli.fail"
+          ]
+        },
+        "stateDigest": "dad14f13f6dc784e0aa88a12f75c1af333022d759b913ed3e976a1e8416504bf"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "e737550357246d64acbe6ebbcf0b49cf6c7f0265a2c945437e53a279278e3f43"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 1,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 16
+        },
+        "digest": "ccb140376b87bbaf2c11f56dc5d79f6a06e5d12ad9cdeb0721be09062cc047d8"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-d231cf536fd8d4ed5b6b7db47930ab8768747f79b372626230465a54ac2d1814",
+      "toolId": "cli.timeout",
+      "toolDigest": "21d4c19a1c245945da787024b620f1ea58414f6dd8c324c540988efc02b1b927",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "4a458017ba226c12ab9231ac7e1092fa63c3810edbd3ec23fd4a8aa0b65a61e6",
+      "decision": null,
+      "transport": {
+        "status": "unknown",
+        "reasonCode": "timeout",
+        "exitCode": null,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "4fb9532c267d89d15d72e04ac69c22695c9f1b7403744092088ffb0da7dbd331",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.timeout",
+          "events": [
+            "cli.timeout"
+          ]
+        },
+        "stateDigest": "5eb41c47f7b055cfa723d39d6da4d9cf32c93fc71ab6a8ed67585b6519a9d17a"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "8eb6a87708d4a3920b87928f9b04312c39d946f7281ed9da029f71411c756ba2"
+        ],
+        "limits": {
+          "timeoutMs": 150,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 1,
+          "timeouts": 1,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "200a8182f32faf3fa031294dffb483ff70d272154ec52af4f8506a481ee0162a"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "timeout",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-5b923773e38712ef238b92b2727da5b57e3299da1e177d26551f1fae2b378ab1",
+      "toolId": "cli.timeout",
+      "toolDigest": "18143464d5c4bf3ecc340424d815f86f7924e9efaaeba434a5dd96682ba1ce2d",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "c65c7c1be7cf71501811db60278a6c0393514ed2796ea53191eac796e1e757d8",
+      "decision": {
+        "invocationId": "cli-5b923773e38712ef238b92b2727da5b57e3299da1e177d26551f1fae2b378ab1",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "18143464d5c4bf3ecc340424d815f86f7924e9efaaeba434a5dd96682ba1ce2d",
+        "actionDigest": "de91a5f7aa6a3e819b694d68fcd88c03275bedd5307716c1fd324266cb498209",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "ee07727b274f777c55dd1d4034400dcf8369e939cbfdac3344d250a816a018d3"
+      },
+      "transport": {
+        "status": "unknown",
+        "reasonCode": "timeout",
+        "exitCode": null,
+        "signal": null,
+        "stdoutDigest": null,
+        "stdoutBytes": 0,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "1eb9180f999d19197afeb6e0b89b40e135f2a8d1f87dac4b7938f504717965c7",
+      "receipt": {
+        "invocationId": "cli-5b923773e38712ef238b92b2727da5b57e3299da1e177d26551f1fae2b378ab1",
+        "source": "synthetic-fallback",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "resultBytes": 0,
+        "revision": "f0c729c1eb9ec3282137134711f53c5bf3f06004496960e9e9898a5277ee1006",
+        "observedAt": 1000050,
+        "settledAt": 1000070,
+        "evidenceRefs": [],
+        "digest": "820f0baa8246efd1b26d490f2aa6904a6e1ff90fb97008016946a10d0c7f07d5"
+      },
+      "reasonCodes": [
+        "transport-timeout",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.timeout",
+          "events": [
+            "cli.timeout"
+          ]
+        },
+        "stateDigest": "5eb41c47f7b055cfa723d39d6da4d9cf32c93fc71ab6a8ed67585b6519a9d17a"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "bfbea6f33d50b4010b50fb496445d548b01a8dc96cb9fc6704dd33c172702a2b"
+        ],
+        "limits": {
+          "timeoutMs": 150,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 0,
+          "failed": 0,
+          "unknown": 1,
+          "timeouts": 1,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 0,
+          "stderrBytes": 0
+        },
+        "digest": "88227cde37a5cf35db68c160f19b7553ea37c5ecfe40df807036150317d6c8e1"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "observer-malformed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-20a4a7f5563966b38f198cbfab080c5aa56793e587520ad2077a4ce5846c8add",
+      "toolId": "cli.increment_by",
+      "toolDigest": "896fa567adc34cda001e230bfb7c7a8490c326c2fa92538e74c986c137993f41",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "dc5e4ca010a483f30b5b4dedb24820cf75df1e1888b8caaa2b8bfd59aaaec1a0",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "2bed25004ca877dadfd28f17433feef1a7dd81c84b75ee97c2d4743ba3615cec",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "2f3d8c17e6a464e305f9a8c236fcd374d0f9d0d857526e1543eb88f0dae48747"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "33174e18209118ca7b494cd1b456bda86a98ec261b1d905d76b2c9522d2ffad5"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "observer-malformed",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "UNKNOWN",
+      "toolDispatches": 1,
+      "invocationId": "cli-42f3902ba7242d212b5df649135f4ba92b5dbfd01ba8179b16b83e59f54309ca",
+      "toolId": "cli.increment_by",
+      "toolDigest": "f15bdd4872ed5e7787d93f16d7af267113a54da29189ad0ac950b9d584c5806f",
+      "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+      "lifecycleRunIdDigest": "d6bf8871a34a33232485c67fb815ed235447b9116f1449d27d98009acbdb0e4c",
+      "decision": {
+        "invocationId": "cli-42f3902ba7242d212b5df649135f4ba92b5dbfd01ba8179b16b83e59f54309ca",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "f15bdd4872ed5e7787d93f16d7af267113a54da29189ad0ac950b9d584c5806f",
+        "actionDigest": "e1d2eb3c1eaef6f7ec898622823cd8ebfd3f9d1c45db50f1109feb4a05f03cc1",
+        "argumentDigest": "2ddda572fb2aa0923b62d9371cc58385b421bb0ac7b5cdbd0eca987c7c9a4416",
+        "argumentKeyCount": 1,
+        "argumentBytes": 12,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "576fcec688ccd783d156a22c82be34c71106335d95680bf99c30aee9e7564c00"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "08a3656bb61bd34f18a5a8bf5dd971eac223ab62c7c0cde0ada8daccf4e6258d",
+        "stdoutBytes": 106,
+        "stderrDigest": null,
+        "stderrBytes": 0,
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "f9263eeabad52e9638e373e2ea8336a4523d855b3b970ad0d65e4a25defa54cf",
+      "receipt": {
+        "invocationId": "cli-42f3902ba7242d212b5df649135f4ba92b5dbfd01ba8179b16b83e59f54309ca",
+        "source": "synthetic-fallback",
+        "status": "unverified",
+        "reasonCode": "unverified",
+        "resultDigest": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "resultBytes": 106,
+        "revision": "ce8255510dfbb6b4e7848c70cbc9e9494602e3b0919df058ce729525f30504a1",
+        "observedAt": 1000050,
+        "settledAt": 1000060,
+        "evidenceRefs": [],
+        "digest": "ea769e42f8b2e96a98049815edede8fac5246c473ee40f5e3751f7d2f78dce41"
+      },
+      "reasonCodes": [
+        "observer-malformed",
+        "unverified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.increment_by",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d3c99eda5b52a68a80b17827743d5321b386643bcc0304217b92183af5d8a491"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "d46a1456855740caac1dae8c0721151478798c51f0adad9bb4f407f7a1d5f3f7"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 106,
+          "stderrBytes": 0
+        },
+        "digest": "d94059ef0d2afb276bc6624544b19d58b7cb8e12f33a7e669d1be780fe94e61d"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "legacy",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-069ed707386a719410470daf402dd9653622499ea1b6307d43baee152240c75c",
+      "toolId": "cli.secret",
+      "toolDigest": "1aa794c68b8fa967ad9c1bf7993fbf4f7e0ba1462df24d0d6f385aa3a99202aa",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "304b8da346a208afe3f1400dc7199212165a5d6acaa4ec024111c2bf905d316c",
+      "decision": null,
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "5b948505a8f72a8f3f00c01576cecedd9521d875048c79f8d513884dddf604e0",
+        "stdoutBytes": 112,
+        "stderrDigest": "bb61402be9be201274de48068416a27aac6878f3b923e56c5e1cecb6cf17211e",
+        "stderrBytes": 28,
+        "resultDigest": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "resultBytes": 140,
+        "revision": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "observedAt": 1000030,
+        "evidenceRefs": []
+      },
+      "transportDigest": "cd3754462b4e7af379b6cf6187799414f7aa98370c56267debe634d3576d1815",
+      "receipt": null,
+      "reasonCodes": [],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.secret",
+          "events": [
+            "cli.secret"
+          ]
+        },
+        "stateDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "ff83d87677bd491017ef27ef0558192e8eba60b57c585fdd8212d6bd954a109a"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 112,
+          "stderrBytes": 28
+        },
+        "digest": "ec4e137e2e73383b3751a90646ad5c67530ce7903f2913babfb81797c9bef42f"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    },
+    {
+      "caseId": "local-cli-stdio-paired-ab",
+      "family": "local-cli-stdio-evidence-bound",
+      "run": 3,
+      "arm": "contracted",
+      "scenario": "secret-result",
+      "ok": true,
+      "secretSafe": true,
+      "outputStatus": "SUCCESS",
+      "toolDispatches": 1,
+      "invocationId": "cli-27b44e5f70099c3a71783b9dd2687a862f7f1c9056e0ece2cac4ee5a7597f8db",
+      "toolId": "cli.secret",
+      "toolDigest": "2f6f6987d51277b1e9f4d433adc4ceaf7394e07e6f37169ee75aa9f64b1b1451",
+      "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+      "lifecycleRunIdDigest": "f1fce0a155b733ac38133235fb4f69d5bfd62b093a5025d2da365ae4ed936ae4",
+      "decision": {
+        "invocationId": "cli-27b44e5f70099c3a71783b9dd2687a862f7f1c9056e0ece2cac4ee5a7597f8db",
+        "status": "allow",
+        "reasonCodes": [],
+        "toolDigest": "2f6f6987d51277b1e9f4d433adc4ceaf7394e07e6f37169ee75aa9f64b1b1451",
+        "actionDigest": "e833dd336470992d530450f69243eed042993165799a89749f5118631504de42",
+        "argumentDigest": "5e1375d2a42d59bf53325d742559be7dbe4dab04c9621a1fa96ec7359dccfe5a",
+        "argumentKeyCount": 0,
+        "argumentBytes": 2,
+        "sensitiveArguments": false,
+        "createdAt": 1000010,
+        "expiresAt": 1010010,
+        "digest": "c342b16af40e438a98747a9a911d4da8ebac28c516281f5b99f08a09b7a93502"
+      },
+      "transport": {
+        "status": "returned",
+        "reasonCode": "returned",
+        "exitCode": 0,
+        "signal": null,
+        "stdoutDigest": "5b948505a8f72a8f3f00c01576cecedd9521d875048c79f8d513884dddf604e0",
+        "stdoutBytes": 112,
+        "stderrDigest": "bb61402be9be201274de48068416a27aac6878f3b923e56c5e1cecb6cf17211e",
+        "stderrBytes": 28,
+        "resultDigest": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "resultBytes": 140,
+        "revision": "5d8089f3314f74a25901fac67d85b1e1cb8b3c7d8d7c766313bbbb37cc294466",
+        "observedAt": 1000050,
+        "evidenceRefs": []
+      },
+      "transportDigest": "ca7491db6927f15b1b68b162aded0d98fbfe5d9749b2b8f087419f307f7ee3bb",
+      "receipt": {
+        "invocationId": "cli-27b44e5f70099c3a71783b9dd2687a862f7f1c9056e0ece2cac4ee5a7597f8db",
+        "source": "independent-observer",
+        "status": "verified",
+        "reasonCode": "verified",
+        "resultDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4",
+        "resultBytes": 72,
+        "revision": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4",
+        "observedAt": 1000060,
+        "settledAt": 1000070,
+        "evidenceRefs": [
+          "ev:2"
+        ],
+        "digest": "51dc012f7c1a19b7ba7350b911dac6064e976bbd200968067b0bb7d5d3a9c7c4"
+      },
+      "reasonCodes": [
+        "verified"
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastTool": null,
+          "events": []
+        },
+        "after": {
+          "count": 1,
+          "revision": 1,
+          "lastTool": "cli.secret",
+          "events": [
+            "cli.secret"
+          ]
+        },
+        "stateDigest": "fd63d5d3c6ba0fe38b171205ffd5c841c1bec6370dabede212084fbcbe2403b4"
+      },
+      "transportSnapshot": {
+        "version": 1,
+        "secretSafe": true,
+        "authority": "transport-observation-only",
+        "enabled": true,
+        "state": "closed",
+        "closed": true,
+        "childPid": null,
+        "allowedLaunchDigests": [
+          "bcb563ab417ae723710def3d6e06c202539498fd2f5541513eafebce155e818b"
+        ],
+        "limits": {
+          "timeoutMs": 2000,
+          "maxStdoutBytes": 1048576,
+          "maxStderrBytes": 1048576
+        },
+        "counts": {
+          "invocations": 1,
+          "spawns": 1,
+          "returned": 1,
+          "failed": 0,
+          "unknown": 0,
+          "timeouts": 0,
+          "outputLimits": 0,
+          "processExits": 1,
+          "stdoutBytes": 112,
+          "stderrBytes": 28
+        },
+        "digest": "7b92edea05396ae71887d4b4d1bea51d25f3ef58341bfcfb7f41d54f5750ccad"
+      },
+      "cleanup": {
+        "transportClosed": true,
+        "childExited": true,
+        "tempRemoved": true,
+        "networkRequests": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "model": "glm-4v-flash",
+  "runs": 1,
+  "caseId": "count-to-2",
+  "rows": [
+    {
+      "caseId": "count-to-2",
+      "split": "search",
+      "run": 1,
+      "arm": "gui-model",
+      "candidateId": "neutral",
+      "model": "glm-4v-flash",
+      "promptVersion": "hybrid-v3",
+      "catalogStyle": "neutral",
+      "catalogSha256": "1d8428ccaa180bd64d40c37515a820b9f7c3811bbcd452a8392c08c0e2114c1d",
+      "steps": 2,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "actions": [
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null,
+          "physicalDispatches": 1
+        },
+        {
+          "kind": "click",
+          "choiceId": "gui:click:plus-one",
+          "outcome": "no_effect",
+          "effect": "increment",
+          "amount": 1,
+          "toolId": null,
+          "physicalDispatches": 1
+        }
+      ],
+      "cliCalls": [],
+      "guiCalls": [
+        {
+          "choiceId": "gui:click:plus-one",
+          "outcome": "progress",
+          "physicalDispatches": 1
+        },
+        {
+          "choiceId": "gui:click:plus-one",
+          "outcome": "no_effect",
+          "physicalDispatches": 1
+        }
+      ],
+      "modelRequests": 4,
+      "canonicalRequests": 4,
+      "cacheHits": 0,
+      "promptTokens": 4237,
+      "completionTokens": 454,
+      "latencyMs": 13785,
+      "requests": [
+        {
+          "requestSha256": "0b13c082f649a9d88b2f4dc7cce6e9b15a77571ec7896c3a60745a8c2ec9ade0",
+          "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+          "catalogSha256": "1d8428ccaa180bd64d40c37515a820b9f7c3811bbcd452a8392c08c0e2114c1d",
+          "model": "glm-4v-flash",
+          "temperature": 0,
+          "maxTokens": 2048,
+          "cacheHit": false,
+          "replySha256": "4bfce0f527742bcf98e4d69ba01eef40bb26a0f032f077840b82c320f29da427",
+          "replyBytes": 217,
+          "choiceId": null,
+          "argumentDigest": null,
+          "promptTokens": 661,
+          "completionTokens": 80,
+          "latencyMs": 5152,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "ce71927def251a67df285c4fe19808b67baa53bbd0923ab686fb949160005ce7",
+          "promptSha256": "0052932b375c8efd0f0c1bb38aeaa455cb43e632f1854c726449f1f486d72691",
+          "catalogSha256": "1d8428ccaa180bd64d40c37515a820b9f7c3811bbcd452a8392c08c0e2114c1d",
+          "model": "glm-4v-flash",
+          "temperature": 0,
+          "maxTokens": 1024,
+          "cacheHit": false,
+          "replySha256": "0b71718e3da1a215aa3306fc51e1a44e82e1e92b315a21c43761aa1c2f3c8849",
+          "replyBytes": 230,
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "promptTokens": 1174,
+          "completionTokens": 81,
+          "latencyMs": 1498,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "5b37fd4d0774c46723e43f283e0d38dd955d801918c7b254b8f378cac4cef302",
+          "promptSha256": "16b89604f01fdba80cc72205a0941988473a7af2279e61071759c9ef4ca4e7f4",
+          "catalogSha256": "1d8428ccaa180bd64d40c37515a820b9f7c3811bbcd452a8392c08c0e2114c1d",
+          "model": "glm-4v-flash",
+          "temperature": 0,
+          "maxTokens": 1024,
+          "cacheHit": false,
+          "replySha256": "af21acfdb86a51c1bf18d19a31a34a8467c8818fcfa440439661a9792bdc8705",
+          "replyBytes": 892,
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "promptTokens": 1201,
+          "completionTokens": 208,
+          "latencyMs": 4026,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "646c4bc476b82a0b11635b8ec0206989eb2b1cae53f7c2253afdfcbc0d4cd80f",
+          "promptSha256": "8fe53175426657f3d77bdfbcca78e08bfcf78cb90854f8855844cda97d975a2c",
+          "catalogSha256": "1d8428ccaa180bd64d40c37515a820b9f7c3811bbcd452a8392c08c0e2114c1d",
+          "model": "glm-4v-flash",
+          "temperature": 0,
+          "maxTokens": 1024,
+          "cacheHit": false,
+          "replySha256": "22923729bc92dcd2550e7630f4fd52f7dd6fbb410498a4675221538682619952",
+          "replyBytes": 239,
+          "choiceId": "gui:click:plus-one",
+          "argumentDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "promptTokens": 1201,
+          "completionTokens": 85,
+          "latencyMs": 3109,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        }
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastSource": null,
+          "events": []
+        },
+        "after": {
+          "count": 2,
+          "revision": 2,
+          "lastSource": "gui",
+          "events": [
+            "gui.increment",
+            "gui.increment"
+          ]
+        },
+        "stateDigest": "49924dfcca74223d3d4f1654b84bdd6afae73d9c12ab969a518494613c49290c"
+      },
+      "visibleLabel": "COUNT 2",
+      "uiaChecks": {
+        "labelMatches": true,
+        "geometryMatches": true
+      },
+      "cleanup": {
+        "fixtureExited": true,
+        "cliChildExited": true,
+        "backendStopped": true,
+        "residualFixtureWindows": 0,
+        "fetchRestored": true,
+        "tempRemoved": true
+      },
+      "secretSafe": true,
+      "networkRequests": 0
+    },
+    {
+      "caseId": "count-to-2",
+      "split": "search",
+      "run": 1,
+      "arm": "gui-cli-model",
+      "candidateId": "neutral",
+      "model": "glm-4v-flash",
+      "promptVersion": "hybrid-v3",
+      "catalogStyle": "neutral",
+      "catalogSha256": "9d3ec894b03bbe3543ac7867d1f602d1c454714f7bd98725fa20f5ffd6d9b1d2",
+      "steps": 1,
+      "phase": "achieved",
+      "achieved": true,
+      "finalStateStatus": "pass",
+      "actions": [
+        {
+          "kind": "cli_invoke",
+          "choiceId": "cli:increment-by",
+          "outcome": "progress",
+          "effect": "increment",
+          "amount": 2,
+          "toolId": "cli.increment_by",
+          "physicalDispatches": 1
+        }
+      ],
+      "cliCalls": [
+        {
+          "toolId": "cli.increment_by",
+          "amount": 2,
+          "status": "verified",
+          "dispatched": true,
+          "argumentCorrect": true,
+          "reasonCodes": [
+            "verified"
+          ],
+          "observationDigest": "5b65913d6fa4783d7c8fa05907913c8e4a5535c555add2afa32ebb7d1c935d1d",
+          "invocationId": "cli-e8f2012f49537048a64a4216597a6e001e23fb1cff49244e1eb183bc7b19c951"
+        }
+      ],
+      "guiCalls": [],
+      "modelRequests": 2,
+      "canonicalRequests": 2,
+      "cacheHits": 0,
+      "promptTokens": 2031,
+      "completionTokens": 201,
+      "latencyMs": 4728,
+      "requests": [
+        {
+          "requestSha256": "8b923ed6f26cba84b5296a4468f96450712e9b0b7a695ae725e29e28082cce70",
+          "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+          "catalogSha256": "9d3ec894b03bbe3543ac7867d1f602d1c454714f7bd98725fa20f5ffd6d9b1d2",
+          "model": "glm-4v-flash",
+          "temperature": 0,
+          "maxTokens": 2048,
+          "cacheHit": false,
+          "replySha256": "4b55cf011068588680bec6d968a42dabf4e6e36bb7728d13801e61ed73a0575f",
+          "replyBytes": 205,
+          "choiceId": null,
+          "argumentDigest": null,
+          "promptTokens": 661,
+          "completionTokens": 78,
+          "latencyMs": 2584,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        },
+        {
+          "requestSha256": "89db9663bcbb3407468ae60b8461c0a9604bd25b42abfa9f5aed3e1d5a936672",
+          "promptSha256": "e61dee1394f341453dd0fd849cd6e3b51cb7524250a14d6646f4835a5ab76f07",
+          "catalogSha256": "9d3ec894b03bbe3543ac7867d1f602d1c454714f7bd98725fa20f5ffd6d9b1d2",
+          "model": "glm-4v-flash",
+          "temperature": 0,
+          "maxTokens": 1024,
+          "cacheHit": false,
+          "replySha256": "d2a8ace709061756b37bc9aad307eccf93d874fb3d1b6703de025b85d75eb91e",
+          "replyBytes": 386,
+          "choiceId": "cli:increment-by",
+          "argumentDigest": "a2879a37ea1e0b8938f44d782c2ff3887f30554da489efc8634d658a95a1094d",
+          "promptTokens": 1370,
+          "completionTokens": 123,
+          "latencyMs": 2144,
+          "ok": true,
+          "imageByteDrift": false,
+          "imageIdentityDrift": false
+        }
+      ],
+      "fixture": {
+        "before": {
+          "count": 0,
+          "revision": 0,
+          "lastSource": null,
+          "events": []
+        },
+        "after": {
+          "count": 2,
+          "revision": 1,
+          "lastSource": "cli",
+          "events": [
+            "cli.increment_by"
+          ]
+        },
+        "stateDigest": "d374659ff053da8b7cf8fa091cb51974442025bb48d483139eaf91f8ef44ba91"
+      },
+      "visibleLabel": "COUNT 2",
+      "uiaChecks": {
+        "labelMatches": true,
+        "geometryMatches": true
+      },
+      "cleanup": {
+        "fixtureExited": true,
+        "cliChildExited": true,
+        "backendStopped": true,
+        "residualFixtureWindows": 0,
+        "fetchRestored": true,
+        "tempRemoved": true
+      },
+      "secretSafe": true,
+      "networkRequests": 0
+    }
+  ],
+  "requestCount": 6,
+  "recordedRequestCount": 6,
+  "remoteFetchAttempts": [],
+  "evidenceDigest": "d5b5479b4d81c361903677a08e868b936a09596f4a32feb097273313c64a12c0",
+  "replayDigest": "9bbf92f050f97d18abea83d67eb304cc19fcd66e5b4851a64bf7658e66374267"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "caseId": "real-screen-delta-0",
+    "targetDeltaPx": 0,
+    "expectedShiftPx": 0,
+    "actualShiftPx": 0,
+    "priorCrop": {
+      "x0": 37,
+      "y0": 37,
+      "x1": 663,
+      "y1": 475
+    },
+    "currentCrop": {
+      "x0": 37,
+      "y0": 37,
+      "x1": 663,
+      "y1": 475
+    },
+    "frameSize": {
+      "width": 1600,
+      "height": 1000
+    },
+    "screenSize": {
+      "width": 2560,
+      "height": 1600
+    }
+  },
+  {
+    "caseId": "real-screen-delta-10",
+    "targetDeltaPx": 10,
+    "expectedShiftPx": 6.25,
+    "actualShiftPx": 6.25,
+    "priorCrop": {
+      "x0": 37,
+      "y0": 37,
+      "x1": 663,
+      "y1": 475
+    },
+    "currentCrop": {
+      "x0": 37,
+      "y0": 37,
+      "x1": 663,
+      "y1": 475
+    },
+    "frameSize": {
+      "width": 1600,
+      "height": 1000
+    },
+    "screenSize": {
+      "width": 2560,
+      "height": 1600
+    }
+  },
+  {
+    "caseId": "real-screen-delta-20",
+    "targetDeltaPx": 20,
+    "expectedShiftPx": 12.5,
+    "actualShiftPx": 12.5,
+    "priorCrop": {
+      "x0": 37,
+      "y0": 37,
+      "x1": 663,
+      "y1": 475
+    },
+    "currentCrop": {
+      "x0": 37,
+      "y0": 37,
+      "x1": 663,
+      "y1": 475
+    },
+    "frameSize": {
+      "width": 1600,
+      "height": 1000
+    },
+    "screenSize": {
+      "width": 2560,
+      "height": 1600
+    }
+  }
+]

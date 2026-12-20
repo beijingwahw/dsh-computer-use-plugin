@@ -1,0 +1,392 @@
+{
+  "model": "glm-4v-flash",
+  "runs": [
+    {
+      "run": 1,
+      "reply": [
+        {
+          "id": 1,
+          "label": "文件",
+          "role": "menuitem",
+          "bbox": [
+            10,
+            20,
+            50,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "编辑",
+          "role": "menuitem",
+          "bbox": [
+            60,
+            80,
+            100,
+            100
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "查看",
+          "role": "menuitem",
+          "bbox": [
+            110,
+            120,
+            150,
+            140
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "新建标签页",
+          "role": "menuitem",
+          "bbox": [
+            160,
+            160,
+            200,
+            180
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 5,
+          "label": "新建窗口",
+          "role": "menuitem",
+          "bbox": [
+            210,
+            190,
+            250,
+            210
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 6,
+          "label": "打开",
+          "role": "menuitem",
+          "bbox": [
+            260,
+            220,
+            300,
+            240
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 7,
+          "label": "最近使用",
+          "role": "menuitem",
+          "bbox": [
+            310,
+            250,
+            350,
+            270
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 8,
+          "label": "保存",
+          "role": "menuitem",
+          "bbox": [
+            360,
+            280,
+            400,
+            300
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 9,
+          "label": "另存为",
+          "role": "menuitem",
+          "bbox": [
+            410,
+            310,
+            450,
+            330
+          ],
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "reply": [
+        {
+          "id": 1,
+          "label": "文件",
+          "role": "menuitem",
+          "bbox": [
+            10,
+            20,
+            50,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "编辑",
+          "role": "menuitem",
+          "bbox": [
+            60,
+            20,
+            100,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "查看",
+          "role": "menuitem",
+          "bbox": [
+            110,
+            20,
+            150,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "新建标签页",
+          "role": "menuitem",
+          "bbox": [
+            160,
+            20,
+            210,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 5,
+          "label": "Ctrl+N",
+          "role": "menuitem",
+          "bbox": [
+            220,
+            20,
+            250,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 6,
+          "label": "新建窗口",
+          "role": "menuitem",
+          "bbox": [
+            260,
+            20,
+            310,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 7,
+          "label": "Ctrl+Shift+N",
+          "role": "menuitem",
+          "bbox": [
+            320,
+            20,
+            370,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 8,
+          "label": "打开",
+          "role": "menuitem",
+          "bbox": [
+            380,
+            20,
+            430,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 9,
+          "label": "Ctrl+O",
+          "role": "menuitem",
+          "bbox": [
+            440,
+            20,
+            500,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 10,
+          "label": "最近使用",
+          "role": "menuitem",
+          "bbox": [
+            510,
+            20,
+            570,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 11,
+          "label": ">",
+          "role": "menuitem",
+          "bbox": [
+            580,
+            20,
+            600,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 12,
+          "label": "保存",
+          "role": "menuitem",
+          "bbox": [
+            610,
+            20,
+            650,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 13,
+          "label": "Ctrl+S",
+          "role": "menuitem",
+          "bbox": [
+            660,
+            20,
+            720,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 14,
+          "label": "另存为",
+          "role": "menuitem",
+          "bbox": [
+            730,
+            20,
+            800,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 15,
+          "label": "Uni UTF-8",
+          "role": "menuitem",
+          "bbox": [
+            810,
+            20,
+            900,
+            40
+          ],
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "run": 3,
+      "reply": [
+        {
+          "id": 1,
+          "label": "文件",
+          "role": "menuitem",
+          "bbox": [
+            10,
+            20,
+            50,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "编辑",
+          "role": "menuitem",
+          "bbox": [
+            60,
+            30,
+            100,
+            50
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "查看",
+          "role": "menuitem",
+          "bbox": [
+            110,
+            40,
+            150,
+            60
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "新建标签页",
+          "role": "menuitem",
+          "bbox": [
+            160,
+            50,
+            210,
+            70
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 5,
+          "label": "Ctrl+N",
+          "role": "menuitem",
+          "bbox": [
+            220,
+            60,
+            260,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 6,
+          "label": "新建窗口",
+          "role": "menuitem",
+          "bbox": [
+            270,
+            70,
+            320,
+            90
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 7,
+          "label": "Ctrl+Shift+N",
+          "role": "menuitem",
+          "bbox": [
+            330,
+            80,
+            380,
+            100
+          ],
+          "confidence": 1
+        }
+      ]
+    }
+  ]
+}

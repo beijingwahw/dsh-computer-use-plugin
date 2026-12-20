@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "requestCount": 0,
+  "rows": 60,
+  "evidenceDigest": "58e4067fe29d6a16ef0cb9c5c0e456801c04f5e60f0c395d8aaecfbb192c3588",
+  "replayDigest": "a65f1ece571b12ae9a4500c73208c963883e6da060b981e4946d8fe2ba2f884d",
+  "summaries": {
+    "legacy": {
+      "observations": 30,
+      "successes": 30,
+      "successRate": 1,
+      "averageDispatches": 1,
+      "zeroDispatch": 0,
+      "returned": 24,
+      "failed": 3,
+      "unknown": 3,
+      "verified": 0,
+      "failedReceipts": 0,
+      "unverified": 0,
+      "changedObservations": 27,
+      "noopObservations": 3,
+      "cleanupPasses": 30,
+      "secretSafePasses": 30
+    },
+    "contracted": {
+      "observations": 30,
+      "successes": 30,
+      "successRate": 1,
+      "averageDispatches": 0.7,
+      "zeroDispatch": 9,
+      "returned": 15,
+      "failed": 3,
+      "unknown": 3,
+      "verified": 12,
+      "failedReceipts": 3,
+      "unverified": 6,
+      "changedObservations": 18,
+      "noopObservations": 3,
+      "cleanupPasses": 30,
+      "secretSafePasses": 30
+    }
+  },
+  "assessment": {
+    "status": "PASS",
+    "benefit": "report-cli-policy-receipt-and-file-truth",
+    "reasonCodes": [],
+    "legacyAllPass": true,
+    "contractedAllPass": true,
+    "cleanupAllPass": true,
+    "secretSafeAllPass": true,
+    "noRetryOrRestart": true,
+    "blockedObservations": 9,
+    "independentVerificationPasses": 12,
+    "toolFailurePasses": 3,
+    "unknownDispatchPasses": 6,
+    "idempotentNoopPasses": 3,
+    "realProcess": true,
+    "network": false,
+    "productionWired": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  }
+}

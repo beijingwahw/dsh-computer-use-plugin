@@ -1,0 +1,318 @@
+{
+  "status": "PASS",
+  "quality": {
+    "uiaRefined": {
+      "hitRateNonDecreasing": true,
+      "falsePositiveRateNonIncreasing": true,
+      "highConfidenceFalsePositiveRateNonIncreasing": true
+    },
+    "ocrRefined": {
+      "hitRateNonDecreasing": true,
+      "falsePositiveRateNonIncreasing": true,
+      "highConfidenceFalsePositiveRateNonIncreasing": true
+    },
+    "mergedRefined": {
+      "hitRateNonDecreasing": true,
+      "falsePositiveRateNonIncreasing": true,
+      "highConfidenceFalsePositiveRateNonIncreasing": true
+    }
+  },
+  "model": "glm-4v-flash",
+  "replayOnly": false,
+  "requestCount": 3,
+  "blockedRequests": [],
+  "totalUsage": {
+    "promptTokens": 2391,
+    "completionTokens": 1074
+  },
+  "runs": 3,
+  "summaries": {
+    "raw": {
+      "runs": 3,
+      "groundTruthCount": 4,
+      "predictionCount": 4,
+      "hitCount": 0,
+      "hitRate": 0,
+      "labelMatchRate": 1,
+      "meanMatchedIou": 0.19809506946289226,
+      "meanMatchedCenterErrorPx": 91.41497998394907,
+      "meanHitCenterErrorPx": null,
+      "falsePositiveCount": 0,
+      "falsePositiveRate": 0,
+      "highConfidencePredictionCount": 4,
+      "highConfidenceFalsePositiveCount": 0,
+      "highConfidenceFalsePositiveRate": 0,
+      "missLabels": [
+        "APPLY REPORT",
+        "NOTE",
+        "OWNER",
+        "REPORT NAME"
+      ],
+      "falsePositiveLabels": []
+    },
+    "uiaRefined": {
+      "runs": 3,
+      "groundTruthCount": 4,
+      "predictionCount": 4,
+      "hitCount": 4,
+      "hitRate": 1,
+      "labelMatchRate": 1,
+      "meanMatchedIou": 0.9819390071352222,
+      "meanMatchedCenterErrorPx": 0.22365242512442748,
+      "meanHitCenterErrorPx": 0.22365242512442748,
+      "falsePositiveCount": 0,
+      "falsePositiveRate": 0,
+      "highConfidencePredictionCount": 4,
+      "highConfidenceFalsePositiveCount": 0,
+      "highConfidenceFalsePositiveRate": 0,
+      "missLabels": [],
+      "falsePositiveLabels": []
+    },
+    "ocrRefined": {
+      "runs": 3,
+      "groundTruthCount": 4,
+      "predictionCount": 4,
+      "hitCount": 1,
+      "hitRate": 0.25,
+      "labelMatchRate": 1,
+      "meanMatchedIou": 0.40360596268176857,
+      "meanMatchedCenterErrorPx": 67.07941284800928,
+      "meanHitCenterErrorPx": 1.118033988749895,
+      "falsePositiveCount": 0,
+      "falsePositiveRate": 0,
+      "highConfidencePredictionCount": 4,
+      "highConfidenceFalsePositiveCount": 0,
+      "highConfidenceFalsePositiveRate": 0,
+      "missLabels": [
+        "NOTE",
+        "OWNER",
+        "REPORT NAME"
+      ],
+      "falsePositiveLabels": []
+    },
+    "mergedRefined": {
+      "runs": 3,
+      "groundTruthCount": 4,
+      "predictionCount": 4,
+      "hitCount": 4,
+      "hitRate": 1,
+      "labelMatchRate": 1,
+      "meanMatchedIou": 0.9819390071352222,
+      "meanMatchedCenterErrorPx": 0.22365242512442748,
+      "meanHitCenterErrorPx": 0.22365242512442748,
+      "falsePositiveCount": 0,
+      "falsePositiveRate": 0,
+      "highConfidencePredictionCount": 4,
+      "highConfidenceFalsePositiveCount": 0,
+      "highConfidenceFalsePositiveRate": 0,
+      "missLabels": [],
+      "falsePositiveLabels": []
+    }
+  },
+  "comparisons": {
+    "uiaRefined": {
+      "baseline": {
+        "runs": 3,
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.19809506946289226,
+        "meanMatchedCenterErrorPx": 91.41497998394907,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "missLabels": [
+          "APPLY REPORT",
+          "NOTE",
+          "OWNER",
+          "REPORT NAME"
+        ],
+        "falsePositiveLabels": []
+      },
+      "candidate": {
+        "runs": 3,
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352222,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "missLabels": [],
+        "falsePositiveLabels": []
+      },
+      "delta": {
+        "groundTruthCount": 0,
+        "predictionCount": 0,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 0,
+        "meanMatchedIou": 0.78384393767233,
+        "meanMatchedCenterErrorPx": -91.19132755882464,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 0,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0
+      },
+      "quality": {
+        "hitRateNonDecreasing": true,
+        "falsePositiveRateNonIncreasing": true,
+        "highConfidenceFalsePositiveRateNonIncreasing": true
+      }
+    },
+    "ocrRefined": {
+      "baseline": {
+        "runs": 3,
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.19809506946289226,
+        "meanMatchedCenterErrorPx": 91.41497998394907,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "missLabels": [
+          "APPLY REPORT",
+          "NOTE",
+          "OWNER",
+          "REPORT NAME"
+        ],
+        "falsePositiveLabels": []
+      },
+      "candidate": {
+        "runs": 3,
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 1,
+        "hitRate": 0.25,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.40360596268176857,
+        "meanMatchedCenterErrorPx": 67.07941284800928,
+        "meanHitCenterErrorPx": 1.118033988749895,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "missLabels": [
+          "NOTE",
+          "OWNER",
+          "REPORT NAME"
+        ],
+        "falsePositiveLabels": []
+      },
+      "delta": {
+        "groundTruthCount": 0,
+        "predictionCount": 0,
+        "hitCount": 1,
+        "hitRate": 0.25,
+        "labelMatchRate": 0,
+        "meanMatchedIou": 0.2055108932188763,
+        "meanMatchedCenterErrorPx": -24.335567135939783,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 0,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0
+      },
+      "quality": {
+        "hitRateNonDecreasing": true,
+        "falsePositiveRateNonIncreasing": true,
+        "highConfidenceFalsePositiveRateNonIncreasing": true
+      }
+    },
+    "mergedRefined": {
+      "baseline": {
+        "runs": 3,
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 0,
+        "hitRate": 0,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.19809506946289226,
+        "meanMatchedCenterErrorPx": 91.41497998394907,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "missLabels": [
+          "APPLY REPORT",
+          "NOTE",
+          "OWNER",
+          "REPORT NAME"
+        ],
+        "falsePositiveLabels": []
+      },
+      "candidate": {
+        "runs": 3,
+        "groundTruthCount": 4,
+        "predictionCount": 4,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 1,
+        "meanMatchedIou": 0.9819390071352222,
+        "meanMatchedCenterErrorPx": 0.22365242512442748,
+        "meanHitCenterErrorPx": 0.22365242512442748,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 4,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0,
+        "missLabels": [],
+        "falsePositiveLabels": []
+      },
+      "delta": {
+        "groundTruthCount": 0,
+        "predictionCount": 0,
+        "hitCount": 4,
+        "hitRate": 1,
+        "labelMatchRate": 0,
+        "meanMatchedIou": 0.78384393767233,
+        "meanMatchedCenterErrorPx": -91.19132755882464,
+        "meanHitCenterErrorPx": null,
+        "falsePositiveCount": 0,
+        "falsePositiveRate": 0,
+        "highConfidencePredictionCount": 0,
+        "highConfidenceFalsePositiveCount": 0,
+        "highConfidenceFalsePositiveRate": 0
+      },
+      "quality": {
+        "hitRateNonDecreasing": true,
+        "falsePositiveRateNonIncreasing": true,
+        "highConfidenceFalsePositiveRateNonIncreasing": true
+      }
+    }
+  },
+  "boundaries": {
+    "realScreen": true,
+    "isolatedEdgeWindowOnly": true,
+    "desktopBackgroundSent": false,
+    "savedRealVlmReplies": false,
+    "desktopHostModelE2E": false,
+    "crossPlatform": false,
+    "broadRealTaskDeterminism": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  }
+}
