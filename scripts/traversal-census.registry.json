@@ -4402,6 +4402,11 @@
       "note": "Deterministic tiered test-plan runner with fail-closed reconciliation"
     },
     {
+      "path": "scripts/runner_manifest.d.mts",
+      "verdict": "exempt",
+      "reason": "纯 TypeScript 声明文件，与同名 runner_manifest.mjs 保持导出类型同步"
+    },
+    {
       "path": "scripts/runner_manifest.mjs",
       "verdict": "upgraded",
       "epoch": "V18",
