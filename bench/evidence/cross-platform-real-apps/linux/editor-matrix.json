@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "runId": "local-20261220144013-v15",
+  "platform": "linux",
+  "scope": "independent native Linux editor input gates in private X11 sessions",
+  "distManifestSha256": "fdebee203e88541530ad8ce51ca54ab73d1842bcb1d73c6154fad7e3d5280223",
+  "evidenceCodeSha256": "a7f6f58d0344c92e95041ddf4649ce67380a181210310a01244944cb11a80912",
+  "editors": [
+    {
+      "editor": "gedit",
+      "status": "PASS",
+      "mode": "native-linux-editor-input-gate",
+      "inputGateExecuted": true,
+      "latencyMs": 56.81,
+      "activationRetries": 0,
+      "windowPid": 130342,
+      "appDigest": "68eed655e04a75c51f2a2cf60fcfd48947bdbadfd8fce32c9135bae764cddb2d",
+      "observedTextDigest": "9619a115e4831ac900ad21179732e565098dac50700b366485875238b83be51d",
+      "expectedTextDigest": "9619a115e4831ac900ad21179732e565098dac50700b366485875238b83be51d",
+      "phaseLatency": {
+        "groundingMs": 17.616,
+        "dispatchMs": 30.785,
+        "verificationMs": 8.408,
+        "totalMs": 56.81
+      },
+      "checks": {
+        "applicationOpened": true,
+        "windowFocused": true,
+        "textWritten": true,
+        "fileReadbackVerified": true,
+        "isolatedXdgProfile": true,
+        "privateDisplay": true,
+        "windowManagerReady": true,
+        "exactWindowClosed": true,
+        "pidBound": true,
+        "focusMismatchRefused": true,
+        "decoyUnchanged": true
+      },
+      "cleanup": {
+        "closeSent": true,
+        "closed": true,
+        "residualWindows": 0,
+        "residualProcesses": 0
+      },
+      "boundary": "isolated Xvfb editor pair with probe-level focus check",
+      "sessionMs": 702.28
+    },
+    {
+      "editor": "gnome-text-editor",
+      "status": "PASS",
+      "mode": "native-linux-editor-input-gate",
+      "inputGateExecuted": true,
+      "latencyMs": 131.69,
+      "activationRetries": 0,
+      "windowPid": 130546,
+      "appDigest": "8f9c940566d1ab29a141e9e8a9a5e0a479ea046a233a3222661415f12b535eb5",
+      "observedTextDigest": "a7224a7a1c70a93f31d7ad58588f11c409e7cfee6a8baaad495d702e9147380a",
+      "expectedTextDigest": "a7224a7a1c70a93f31d7ad58588f11c409e7cfee6a8baaad495d702e9147380a",
+      "phaseLatency": {
+        "groundingMs": 23.738,
+        "dispatchMs": 91.664,
+        "verificationMs": 16.285,
+        "totalMs": 131.69
+      },
+      "checks": {
+        "applicationOpened": true,
+        "windowFocused": true,
+        "textWritten": true,
+        "fileReadbackVerified": true,
+        "isolatedXdgProfile": true,
+        "privateDisplay": true,
+        "windowManagerReady": true,
+        "exactWindowClosed": true,
+        "pidBound": true,
+        "focusMismatchRefused": true,
+        "decoyUnchanged": true
+      },
+      "cleanup": {
+        "closeSent": true,
+        "closed": true,
+        "residualWindows": 0,
+        "residualProcesses": 0
+      },
+      "boundary": "isolated Xvfb editor pair with probe-level focus check",
+      "sessionMs": 912.52
+    }
+  ],
+  "status": "PASS",
+  "evidenceDigest": "e0f09ad102f02ba722471904e4423cd0f71912669cd4ef48f741e934a9722f19"
+}

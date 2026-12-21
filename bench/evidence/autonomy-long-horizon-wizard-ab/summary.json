@@ -1,0 +1,103 @@
+{
+  "status": "PASS",
+  "model": "glm-4v-flash",
+  "replayOnly": false,
+  "realScreenCapture": true,
+  "productionPath": true,
+  "requestCount": 37,
+  "blockedRequests": [],
+  "remoteFetchAttempts": [],
+  "totalUsage": {
+    "promptTokens": 18443,
+    "completionTokens": 4545
+  },
+  "runs": 3,
+  "cases": 1,
+  "observationsPerArm": 3,
+  "arms": [
+    "baseline",
+    "stage-aware"
+  ],
+  "requestReuse": {
+    "enabled": true,
+    "scope": "per-run",
+    "logicalRequests": 37,
+    "uncachedRequests": 37,
+    "cacheHits": 0,
+    "accountingValid": true
+  },
+  "allRequestsOk": true,
+  "replayMatches": null,
+  "evidenceDigest": "928e5d4c48d7b6eaf54fa15b5fbc7601069d5889768c19c403060d20962aebb7",
+  "assessment": {
+    "status": "PASS",
+    "benefit": "long-horizon-dynamic-update",
+    "reasonCodes": [],
+    "baselineSuccess": false,
+    "candidateSuccess": true,
+    "candidateAllPass": true,
+    "candidateUpdateObserved": true,
+    "cleanupAllPass": true,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  },
+  "summaries": {
+    "baseline": {
+      "observations": 3,
+      "successes": 0,
+      "successRate": 0,
+      "averageSteps": 8,
+      "averageRequests": 4.333333333333333,
+      "averageTokens": 894.6666666666666,
+      "staleStageRecoveries": 0,
+      "repeatedCompletedStages": 0,
+      "finalStatePasses": 0,
+      "semanticUpdateObservations": 3,
+      "cleanupPasses": 3,
+      "requestFailures": 0
+    },
+    "stage-aware": {
+      "observations": 3,
+      "successes": 3,
+      "successRate": 1,
+      "averageSteps": 8,
+      "averageRequests": 8,
+      "averageTokens": 1355.3333333333333,
+      "staleStageRecoveries": 3,
+      "repeatedCompletedStages": 0,
+      "finalStatePasses": 3,
+      "semanticUpdateObservations": 3,
+      "cleanupPasses": 3,
+      "requestFailures": 0
+    }
+  },
+  "cleanup": {
+    "fixtureExited": true,
+    "residualFixtureWindows": 0,
+    "backendStopped": true,
+    "fetchRestored": true,
+    "tempRemoved": true
+  },
+  "boundaries": {
+    "realVlm": true,
+    "realScreen": true,
+    "productionPerceivePath": true,
+    "productionAutonomousRun": true,
+    "sceneSemanticsScripted": false,
+    "injectedVlmClient": true,
+    "injectedGroundVlm": false,
+    "baselineBuiltInPolicy": true,
+    "uiaClickGuardBothArms": true,
+    "candidateWorkflowStageRecoveryPolicy": true,
+    "candidateCustomPolicy": false,
+    "workflowStagePlanHostProvided": true,
+    "semanticUpdateHostInjected": true,
+    "sensitiveSaveExplicitlyAllowedBothArms": true,
+    "independentWin32FileFinalState": true,
+    "desktopHostModelE2E": false,
+    "crossPlatform": false,
+    "broadRealTaskDeterminism": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  }
+}

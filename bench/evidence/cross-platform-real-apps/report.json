@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "runId": "local-20261220144013-v15",
+  "scope": "cross-platform native application capability matrix with Windows, Linux and macOS editor gates and diagnostic browser fallback",
+  "host": {
+    "platform": "win32",
+    "arch": "x64",
+    "nodeVersion": "v24.21.0"
+  },
+  "distManifestSha256": "fdebee203e88541530ad8ce51ca54ab73d1842bcb1d73c6154fad7e3d5280223",
+  "evidenceCodeSha256": "a7f6f58d0344c92e95041ddf4649ce67380a181210310a01244944cb11a80912",
+  "platforms": [
+    {
+      "platform": "win32",
+      "status": "PASS",
+      "mode": "delegated-full-input-gate",
+      "capabilities": {
+        "textEditor": "notepad.exe",
+        "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "gui": true
+      },
+      "inputGateExecuted": true,
+      "environment": {
+        "schema": 1,
+        "status": "DEGRADED",
+        "required": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "tempWritable",
+          "processControl"
+        ],
+        "missing": [],
+        "degradations": [
+          "network-boundary-unconfirmed"
+        ],
+        "facts": {
+          "automationReady": true,
+          "browserPresent": true,
+          "defaultRouteAbsent": false,
+          "graphicalSession": true,
+          "isolatedProfile": true,
+          "loopbackOnly": false,
+          "networkDisabled": false,
+          "privateDisplayReady": true,
+          "processControl": true,
+          "tempWritable": true,
+          "textEditorPresent": true,
+          "userProfileUntouched": true
+        },
+        "networkBoundary": {
+          "schema": 1,
+          "loopbackOnly": false,
+          "defaultRouteAbsent": false,
+          "networkDisabled": false,
+          "externalNetworkProbed": false,
+          "evidence": "non-loopback-interface-or-route"
+        }
+      },
+      "sourceEvidenceDigest": "a35594bfb668c352537cbbee50fb186220845431228e4fba8554bf88c85dda6e",
+      "latency": {
+        "n": 4,
+        "p50": 935.42,
+        "p95": 1209.98,
+        "max": 1209.98,
+        "unit": "ms",
+        "definition": "autonomous_run execute only, after fixture windows are ready"
+      },
+      "probeTotalMs": 16122.05,
+      "emptyBufferRenamed": true
+    },
+    {
+      "platform": "linux",
+      "status": "SKIP",
+      "reason": "non-host-platform",
+      "capabilities": {
+        "textEditor": null,
+        "browser": null,
+        "gui": false
+      },
+      "environment": {
+        "schema": 1,
+        "status": "BLOCKED",
+        "required": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "privateDisplayReady",
+          "tempWritable",
+          "processControl"
+        ],
+        "missing": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "privateDisplayReady"
+        ],
+        "degradations": [
+          "network-boundary-unconfirmed"
+        ],
+        "facts": {
+          "automationReady": true,
+          "browserPresent": false,
+          "defaultRouteAbsent": true,
+          "graphicalSession": false,
+          "isolatedProfile": true,
+          "loopbackOnly": false,
+          "networkDisabled": false,
+          "privateDisplayReady": false,
+          "processControl": true,
+          "tempWritable": true,
+          "textEditorPresent": false,
+          "userProfileUntouched": true
+        },
+        "networkBoundary": {
+          "schema": 1,
+          "loopbackOnly": false,
+          "defaultRouteAbsent": true,
+          "networkDisabled": false,
+          "externalNetworkProbed": false,
+          "evidence": "non-loopback-interface-or-route"
+        }
+      },
+      "inputGateExecuted": false
+    },
+    {
+      "platform": "darwin",
+      "status": "SKIP",
+      "reason": "non-host-platform",
+      "capabilities": {
+        "textEditor": null,
+        "browser": null,
+        "gui": false
+      },
+      "environment": {
+        "schema": 1,
+        "status": "BLOCKED",
+        "required": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "automationReady",
+          "tempWritable",
+          "processControl"
+        ],
+        "missing": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "automationReady"
+        ],
+        "degradations": [
+          "isolated-profile-unconfirmed",
+          "network-boundary-unconfirmed"
+        ],
+        "facts": {
+          "automationReady": false,
+          "browserPresent": false,
+          "defaultRouteAbsent": true,
+          "graphicalSession": false,
+          "isolatedProfile": false,
+          "loopbackOnly": false,
+          "networkDisabled": false,
+          "privateDisplayReady": true,
+          "processControl": true,
+          "tempWritable": true,
+          "textEditorPresent": false,
+          "userProfileUntouched": true
+        },
+        "networkBoundary": {
+          "schema": 1,
+          "loopbackOnly": false,
+          "defaultRouteAbsent": true,
+          "networkDisabled": false,
+          "externalNetworkProbed": false,
+          "evidence": "non-loopback-interface-or-route"
+        }
+      },
+      "inputGateExecuted": false
+    }
+  ],
+  "boundary": {
+    "currentHostOnly": true,
+    "inputGateRequiredForPass": true,
+    "nonWindowsInputGatePending": true,
+    "userBrowserProfileTouched": false,
+    "crossPlatform": true
+  },
+  "status": "PASS",
+  "evidenceDigest": "a44b1cd2d6b47c75d3f996f076d50a7dd801f97b5ad0668a6ef4653e554b54a6"
+}

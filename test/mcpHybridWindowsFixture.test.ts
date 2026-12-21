@@ -1,13 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
+import { spawn, spawnSync, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { createInterface } from 'node:readline';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const python = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
+const venvPython = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
+const python = [venvPython, process.platform === 'win32' ? 'python' : 'python3', 'python']
+  .find(candidate => candidate === venvPython
+    ? existsSync(candidate)
+    : spawnSync(candidate, ['--version'], { stdio: 'ignore', windowsHide: true }).status === 0);
 const fixture = resolve(import.meta.dirname, '..', 'bench', 'native-mcp-gui-shared-fixture.py');
 const mcpFixture = resolve(import.meta.dirname, '..', 'bench', 'native-mcp-stdio-fixture.mjs');
 const sleep = (ms: number) => new Promise(resolveSleep => setTimeout(resolveSleep, ms));
@@ -61,12 +65,12 @@ test('Windows GUI/MCP fixture converges one locked state and visible label acros
   const statePath = join(temp, 'state.json');
   const commandPath = join(temp, 'command.json');
   const stopPath = join(temp, 'stop');
+  assert.ok(python, 'Python 3 is required for the GUI/MCP fixture');
   const window = spawn(python, ['-u', fixture, metaPath, statePath, commandPath, stopPath], { stdio: ['ignore', 'pipe', 'pipe'] });
   let windowStderr = '';
   window.stderr.on('data', chunk => { windowStderr = (windowStderr + chunk.toString()).slice(-4_000); });
   let mcp: ReturnType<typeof startMcp> | null = null;
   try {
-    assert.equal(existsSync(python), true);
     await waitFor(metaPath, value => typeof value.target_id === 'string');
     await waitFor(statePath, state => state.visibleLabel === 'COUNT 0');
     const commandTemp = `${commandPath}.${process.pid}.tmp`;

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFile, spawn } from 'node:child_process';
+import { execFile, spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -8,7 +8,11 @@ import { join, resolve } from 'node:path';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-const python = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
+const venvPython = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
+const python = [venvPython, process.platform === 'win32' ? 'python' : 'python3', 'python']
+  .find(candidate => candidate === venvPython
+    ? existsSync(candidate)
+    : spawnSync(candidate, ['--version'], { stdio: 'ignore', windowsHide: true }).status === 0);
 const guiFixture = resolve(import.meta.dirname, '..', 'bench', 'native-mcp-gui-shared-fixture.py');
 const cliFixture = resolve(import.meta.dirname, '..', 'bench', 'native-cli-shared-fixture.mjs');
 const childEnv = (): NodeJS.ProcessEnv => ({ ...process.env, NODE_V8_COVERAGE: '' });
@@ -38,6 +42,7 @@ test('Windows GUI/CLI fixture converges one locked state and visible label acros
   const statePath = join(temp, 'state.json');
   const commandPath = join(temp, 'command.json');
   const stopPath = join(temp, 'stop');
+  assert.ok(python, 'Python 3 is required for the GUI/CLI fixture');
   const window = spawn(python, ['-u', guiFixture, metaPath, statePath, commandPath, stopPath], {
     stdio: ['ignore', 'pipe', 'pipe'],
     env: childEnv(),
@@ -51,7 +56,6 @@ test('Windows GUI/CLI fixture converges one locked state and visible label acros
     lockExists: existsSync(`${statePath}.lock`),
   });
   try {
-    assert.equal(existsSync(python), true);
     await waitFor(metaPath, value => typeof value.target_id === 'string', 10_000, diagnostic);
     await waitFor(statePath, state => state.visibleLabel === 'COUNT 0', 10_000, diagnostic);
 

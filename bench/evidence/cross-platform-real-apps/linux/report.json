@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "runId": "local-20261220144013-v15",
+  "scope": "cross-platform native application capability matrix with Windows, Linux and macOS editor gates and diagnostic browser fallback",
+  "host": {
+    "platform": "linux",
+    "arch": "x64",
+    "nodeVersion": "v24.24.0"
+  },
+  "distManifestSha256": "fdebee203e88541530ad8ce51ca54ab73d1842bcb1d73c6154fad7e3d5280223",
+  "evidenceCodeSha256": "a7f6f58d0344c92e95041ddf4649ce67380a181210310a01244944cb11a80912",
+  "platforms": [
+    {
+      "platform": "win32",
+      "status": "SKIP",
+      "reason": "non-host-platform",
+      "capabilities": {
+        "textEditor": null,
+        "browser": null,
+        "gui": false
+      },
+      "environment": {
+        "schema": 1,
+        "status": "BLOCKED",
+        "required": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "tempWritable",
+          "processControl"
+        ],
+        "missing": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent"
+        ],
+        "degradations": [
+          "network-boundary-unconfirmed"
+        ],
+        "facts": {
+          "automationReady": true,
+          "browserPresent": false,
+          "defaultRouteAbsent": true,
+          "graphicalSession": false,
+          "isolatedProfile": true,
+          "loopbackOnly": false,
+          "networkDisabled": false,
+          "privateDisplayReady": true,
+          "processControl": true,
+          "tempWritable": true,
+          "textEditorPresent": false,
+          "userProfileUntouched": true
+        },
+        "networkBoundary": {
+          "schema": 1,
+          "loopbackOnly": false,
+          "defaultRouteAbsent": true,
+          "networkDisabled": false,
+          "externalNetworkProbed": false,
+          "evidence": "non-loopback-interface-or-route"
+        }
+      },
+      "inputGateExecuted": false
+    },
+    {
+      "platform": "linux",
+      "capabilities": {
+        "textEditor": "gedit",
+        "browser": "chromium",
+        "gui": false,
+        "privateDisplay": true
+      },
+      "environment": {
+        "schema": 1,
+        "status": "DEGRADED",
+        "required": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "privateDisplayReady",
+          "tempWritable",
+          "processControl"
+        ],
+        "missing": [],
+        "degradations": [
+          "network-boundary-unconfirmed"
+        ],
+        "facts": {
+          "automationReady": true,
+          "browserPresent": true,
+          "defaultRouteAbsent": false,
+          "graphicalSession": true,
+          "isolatedProfile": true,
+          "loopbackOnly": false,
+          "networkDisabled": false,
+          "privateDisplayReady": true,
+          "processControl": true,
+          "tempWritable": true,
+          "textEditorPresent": true,
+          "userProfileUntouched": true
+        },
+        "networkBoundary": {
+          "schema": 1,
+          "loopbackOnly": false,
+          "defaultRouteAbsent": false,
+          "networkDisabled": false,
+          "externalNetworkProbed": false,
+          "evidence": "non-loopback-interface-or-route"
+        }
+      },
+      "status": "PASS",
+      "mode": "native-linux-editor-input-gate",
+      "inputGateExecuted": true,
+      "latencyMs": 55.55,
+      "activationRetries": 0,
+      "windowPid": 130104,
+      "appDigest": "68eed655e04a75c51f2a2cf60fcfd48947bdbadfd8fce32c9135bae764cddb2d",
+      "observedTextDigest": "193b45935ba9ddad5cfb57dc58ad51f7555b5ce0a5427b14fbab7c6701d2b4b2",
+      "expectedTextDigest": "193b45935ba9ddad5cfb57dc58ad51f7555b5ce0a5427b14fbab7c6701d2b4b2",
+      "phaseLatency": {
+        "groundingMs": 10.018,
+        "dispatchMs": 28.747,
+        "verificationMs": 16.781,
+        "totalMs": 55.55
+      },
+      "checks": {
+        "applicationOpened": true,
+        "windowFocused": true,
+        "textWritten": true,
+        "fileReadbackVerified": true,
+        "isolatedXdgProfile": true,
+        "privateDisplay": true,
+        "windowManagerReady": true,
+        "exactWindowClosed": true,
+        "pidBound": true,
+        "focusMismatchRefused": true,
+        "decoyUnchanged": true
+      },
+      "cleanup": {
+        "closeSent": true,
+        "closed": true,
+        "residualWindows": 0,
+        "residualProcesses": 0
+      },
+      "boundary": "isolated Xvfb editor pair with probe-level focus check",
+      "sessionMs": 654.4
+    },
+    {
+      "platform": "darwin",
+      "status": "SKIP",
+      "reason": "non-host-platform",
+      "capabilities": {
+        "textEditor": null,
+        "browser": null,
+        "gui": false
+      },
+      "environment": {
+        "schema": 1,
+        "status": "BLOCKED",
+        "required": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "automationReady",
+          "tempWritable",
+          "processControl"
+        ],
+        "missing": [
+          "graphicalSession",
+          "textEditorPresent",
+          "browserPresent",
+          "automationReady"
+        ],
+        "degradations": [
+          "isolated-profile-unconfirmed",
+          "network-boundary-unconfirmed"
+        ],
+        "facts": {
+          "automationReady": false,
+          "browserPresent": false,
+          "defaultRouteAbsent": true,
+          "graphicalSession": false,
+          "isolatedProfile": false,
+          "loopbackOnly": false,
+          "networkDisabled": false,
+          "privateDisplayReady": true,
+          "processControl": true,
+          "tempWritable": true,
+          "textEditorPresent": false,
+          "userProfileUntouched": true
+        },
+        "networkBoundary": {
+          "schema": 1,
+          "loopbackOnly": false,
+          "defaultRouteAbsent": true,
+          "networkDisabled": false,
+          "externalNetworkProbed": false,
+          "evidence": "non-loopback-interface-or-route"
+        }
+      },
+      "inputGateExecuted": false
+    }
+  ],
+  "boundary": {
+    "currentHostOnly": true,
+    "inputGateRequiredForPass": true,
+    "nonWindowsInputGatePending": false,
+    "userBrowserProfileTouched": false,
+    "crossPlatform": true
+  },
+  "status": "PASS",
+  "evidenceDigest": "3167a548021f5923deccd06a3369bfd09ee91f146f95b46cdcdba912d805630c"
+}

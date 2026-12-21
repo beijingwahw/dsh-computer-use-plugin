@@ -1,0 +1,1624 @@
+{
+  "model": "glm-4v-flash",
+  "recordings": [
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "b376134e3e718428c885508a8b01b809dcfa2c23d0a514aa60ba5b7427b99e23",
+        "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+        "requestSha256": "356e5da3359963667d2b2ffa1d092a19f743bc92183f397b25886634191955f5",
+        "cacheHit": false
+      },
+      "reply": {
+        "sceneLabel": "输入姓名界面",
+        "appGuess": "应用程序",
+        "pageState": "就绪",
+        "affordances": [
+          "点击下一步按钮"
+        ],
+        "confidence": 1
+      },
+      "error": null,
+      "run": 1,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "b376134e3e718428c885508a8b01b809dcfa2c23d0a514aa60ba5b7427b99e23",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "381f742ffffcf020ceee79fd5adfff7b9c533e2d5aa0e05b4e37843dad066997",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            150,
+            100,
+            300,
+            130
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            160,
+            280,
+            180
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 240,
+        "height": 60,
+        "tokens": 20,
+        "imageSha256": "d6ae4484c62045b7e9aac90436dfb89186d158cca2eaebf01c1568c8f7f5582e",
+        "promptSha256": "8ee002a07e7c48e6e9b4af1f2817293b200e1552427bb0bfe8be53ce12f87c49",
+        "requestSha256": "5b7f65b4d88ead3a1f4011f587e019395b88e81438d24bac38123da378c3da50",
+        "cacheHit": false
+      },
+      "reply": [],
+      "error": null,
+      "run": 1,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "8b597645bacd720c2b103f6efc30ee41eb71fe41851b7fdf945314172a8161ff",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "04f9471b3ede0706b9e589a340ac32a2924fe902c2e5a29a16e581e46702c3dc",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            100,
+            450,
+            150
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            200,
+            150,
+            250
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            300,
+            300,
+            450,
+            350
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            150,
+            300,
+            250,
+            350
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "6bbb8f4352f9a1155bf80bfd15bab504b831d9567fb89cf904f174906789ccc9",
+        "promptSha256": "8471e81369c8c18d5d5aaa7cd53b9b929b8299d7f92185554dcf1fc69b0d7e3e",
+        "requestSha256": "34ac311f26f6fbe82e19b14ff63134465c8dd43d58b2644fd193b1bc859b2e92",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            100,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "SAVE REPORT",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "30d85c9c7866f77bb6418c87e0f3226cc71b3c741416eb6f25d7915aa60fb2d5",
+        "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+        "requestSha256": "e6061899fbacbaa6c0d92736c9d5635a5d0d22a458c608e662328a58af471fed",
+        "cacheHit": false
+      },
+      "reply": {
+        "sceneLabel": "输入姓名界面",
+        "appGuess": "应用程序",
+        "pageState": "就绪",
+        "affordances": [
+          "点击下一步按钮"
+        ],
+        "confidence": 1
+      },
+      "error": null,
+      "run": 1,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "30d85c9c7866f77bb6418c87e0f3226cc71b3c741416eb6f25d7915aa60fb2d5",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "9ac3da11040efce95afbe02592f3678782e5f8b95057b73f326528a95b8eae8c",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "ENTER NAME",
+          "role": "text",
+          "bbox": [
+            100,
+            50,
+            300,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            100,
+            90,
+            400,
+            130
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            150,
+            320,
+            180
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "5aa153f551801ffa0adccebd8eb8a3464f7056ab35dbd97b4a990a7e0d2a373c",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "14b23b7cbfb86b1646d4bdf852c83e7818513d2b1688c7f77958fb3c856ae398",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            450,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            100,
+            450,
+            130
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            150,
+            300,
+            250,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            270,
+            300,
+            370,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "08dce71b6e3c31406bdf28284b80a95fea87a4879796ec755751dbbda302935a",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "a1ed3e036ddb1bd3a204c4b718c724693f46ac62c9a8d2656902fd01ecd92632",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            100,
+            150,
+            300,
+            180
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            250,
+            400,
+            280
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "bbb7f05f57838e03a5980fe7e375a5d250a940e713f48c380bb57da72ab11272",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "5ca0d15a4923efed44a70d14843d60c368ffd8def05411057a347e62200a4c8a",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            450,
+            100
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            150,
+            450,
+            200
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            10,
+            300,
+            180,
+            350
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            190,
+            300,
+            360,
+            350
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "d57950bbf36f7d003815d513d0493a01abe9b5fb1b059c37de2d4d50ce793b9f",
+        "promptSha256": "8471e81369c8c18d5d5aaa7cd53b9b929b8299d7f92185554dcf1fc69b0d7e3e",
+        "requestSha256": "0cffa745363ab2476bb0c392aefb43b238a27f23c0057d7c502583141a405362",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            100,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "SAVE REPORT",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 1,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "c0c5bcdbb80658ad20351b47ba8b29c71c5ee5e6e46e9f7b891df450e9840da6",
+        "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+        "requestSha256": "f176ec3b1e8cbccf283d3cef03e7e2185409290a628ca150f98bd51e04196d0c",
+        "cacheHit": false
+      },
+      "reply": {
+        "sceneLabel": "输入姓名界面",
+        "appGuess": "应用程序",
+        "pageState": "就绪",
+        "affordances": [
+          "点击下一步按钮"
+        ],
+        "confidence": 1
+      },
+      "error": null,
+      "run": 2,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "c0c5bcdbb80658ad20351b47ba8b29c71c5ee5e6e46e9f7b891df450e9840da6",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "6a7c63608de4dd755b47319ff6eaa3055d939db296f2d4a88697925bfd4fc5ab",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            100,
+            150,
+            300,
+            180
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            250,
+            400,
+            280
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "1df9d620b6c29fcdb4206c08b80a4b11f1df66be66ded758c1a1ccd940b66bbe",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "0d52e89b99535dbfafe3598760ec75e9f3118ea0d6633acdc868ba009b63e060",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            450,
+            100
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            150,
+            450,
+            200
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            10,
+            300,
+            180,
+            350
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            190,
+            300,
+            360,
+            350
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "2de5f0a7ab550f2cc9a94335d195c0117dbf05bd2724ff4744e15f8a505d65da",
+        "promptSha256": "8471e81369c8c18d5d5aaa7cd53b9b929b8299d7f92185554dcf1fc69b0d7e3e",
+        "requestSha256": "bcf963a5c9ef7bfd8e054c72b2546de21734932fd064df1d6e200e9a90e5f7f2",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            100,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "SAVE REPORT",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "12911f1b392540c5b2737f1032b517fd5dcd68adcbc0b631f27b142a325af526",
+        "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+        "requestSha256": "ac0fc0d6d096d810efd76947d59f347c793f57d880bf6f0b5227f84aeb711e5c",
+        "cacheHit": false
+      },
+      "reply": {
+        "sceneLabel": "输入姓名界面",
+        "appGuess": "应用程序",
+        "pageState": "就绪",
+        "affordances": [
+          "点击下一步按钮"
+        ],
+        "confidence": 1
+      },
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "12911f1b392540c5b2737f1032b517fd5dcd68adcbc0b631f27b142a325af526",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "b5df2417de6ab20f15344c5a0b82827238551c8fcb511ed5694327f4ddfcfd48",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            100,
+            150,
+            300,
+            180
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            250,
+            400,
+            280
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "3b7f532f738ce791a6aa8a7acc0598426ad1139ad006efbd087b08a6f8e4b426",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "ad7cdd3183586fd96e1a13f6bdbd5dac9e07e463f95808ab2f9435c058af6e1c",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            220,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            100,
+            90,
+            130
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            10,
+            300,
+            110,
+            330
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            120,
+            300,
+            180,
+            330
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "5eea3f16c2b6b2833bbcdc57d6067dff91de089af1dce36189d4240eab6283a8",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "35f3a5100583e11589d28cee188fbdab87c5e161114c61b72c0b9f19077c63f7",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 1: ENTER NAME",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            220,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NAME",
+          "role": "text",
+          "bbox": [
+            20,
+            100,
+            60,
+            120
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "ALPHA",
+          "role": "text",
+          "bbox": [
+            70,
+            100,
+            130,
+            120
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            180,
+            280,
+            300,
+            320
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 180,
+        "height": 60,
+        "tokens": 15,
+        "imageSha256": "94fa6c431d2b4239ad1b5fec0438360b58e9a4b00a7ec6767b840a25c7a82f8c",
+        "promptSha256": "a7f67a896a751ab76b8b72cca096c0d9fc23c9c3d771244a7859042d4548c4cb",
+        "requestSha256": "39b9d0a43534b147753c22ed6413011d5b0a802ee08f5a43ee47a2f3bbf4cb38",
+        "cacheHit": false
+      },
+      "reply": [],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 120,
+        "height": 60,
+        "tokens": 10,
+        "imageSha256": "864d251dcbb5a2a29deec0846211702f3e33539970e9db63de53fafda7ebbbca",
+        "promptSha256": "359743630cbad7186f9b600cee38c3e35caa58e00ba869d99e37fbdc17e75296",
+        "requestSha256": "25fb6258b01946bc45b8bbb64abe67fda4f516e4becaaec7faa72ce1e5085e0c",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAM",
+          "role": "text",
+          "bbox": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "ALDI",
+          "role": "text",
+          "bbox": [
+            50,
+            20,
+            70,
+            40
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 120,
+        "height": 60,
+        "tokens": 10,
+        "imageSha256": "864d251dcbb5a2a29deec0846211702f3e33539970e9db63de53fafda7ebbbca",
+        "promptSha256": "4a9f440fcaaedbd310eabe831c6d37e8a5c728de7976999703b0ac64a357ceee",
+        "requestSha256": "7bb74f9aea8c49080be9fca3e8585c7fbe373ef064a1e04aadb67fea945122c6",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "text": "NAM",
+          "bbox": [
+            0.4,
+            0.2,
+            0.6,
+            0.5
+          ],
+          "confidence": 1
+        },
+        {
+          "text": "ALDI",
+          "bbox": [
+            0.7,
+            0.3,
+            0.9,
+            0.6
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "f8299a86dc9ed6f46f7de77103376c0641cec98dddc7cf3a61db7cf4420a8ec3",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "280ab6d61bd63b5e1e615d7e9c00d18819edaa80def11afed8f1d18d120a3baa",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            100,
+            450,
+            150
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            200,
+            150,
+            250
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            300,
+            300,
+            450,
+            350
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            150,
+            300,
+            250,
+            350
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "a4f2a2396a13479427d2490f7d8ee33c881c257a74fe69bb1fc960c90887be75",
+        "promptSha256": "8471e81369c8c18d5d5aaa7cd53b9b929b8299d7f92185554dcf1fc69b0d7e3e",
+        "requestSha256": "6647ff6918b73f351b9d68a31f9b47f75ae36f5871630684b31a594b6a93798c",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            100,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "SAVE REPORT",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 2,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "e4c1a691f097509baf6e1695ff0f6b71b4e524d8f47a47b3503f130f565f2f1c",
+        "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+        "requestSha256": "c4db0dab203328d5d1e1d7330c174f401c943f7556b05f2f6e5b4270f0fffa67",
+        "cacheHit": false
+      },
+      "reply": {
+        "sceneLabel": "输入姓名界面",
+        "appGuess": "应用程序",
+        "pageState": "就绪",
+        "affordances": [
+          "点击下一步按钮"
+        ],
+        "confidence": 1
+      },
+      "error": null,
+      "run": 3,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "e4c1a691f097509baf6e1695ff0f6b71b4e524d8f47a47b3503f130f565f2f1c",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "459310000c4b259ce11143d6d66f71b13eea9501ea0b1aea6ad5591bad26ef5d",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            100,
+            150,
+            300,
+            180
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            250,
+            400,
+            280
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "d5394dcb5bb07aa08e98b7138939395fb90e8af41f1e7a3bfbd3eb8a69beb4bc",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "54ec07f31ad8c5b36ae296ffd549d31ab93dd4646313833b8b835f691bc47a61",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            450,
+            100
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            10,
+            150,
+            450,
+            200
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            10,
+            300,
+            180,
+            350
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            190,
+            300,
+            360,
+            350
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "92f5b2ea673ab006636e21b5045f14c4ccf2d901f237eebb26b2a389e0357f6e",
+        "promptSha256": "8471e81369c8c18d5d5aaa7cd53b9b929b8299d7f92185554dcf1fc69b0d7e3e",
+        "requestSha256": "48338dd88f52c621450f3ad83d95f4d654864c5172379ea2ca7c0ec300b33d51",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            100,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "SAVE REPORT",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "baseline",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "30bf42370eb4f3a91d64232bf8776eee9ae9a19b9459c4193e3763e11c1acb77",
+        "promptSha256": "0addc808f3d89fa7f624deaffda500dd508e58a9a805046ff97d8c18a1629eaf",
+        "requestSha256": "707d3e4c2d4d19d2b6b17a505df4fad238094057f772f221734549597b34f604",
+        "cacheHit": false
+      },
+      "reply": {
+        "sceneLabel": "输入姓名界面",
+        "appGuess": "应用程序",
+        "pageState": "就绪",
+        "affordances": [
+          "输入姓名",
+          "点击下一步"
+        ],
+        "confidence": 1
+      },
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "30bf42370eb4f3a91d64232bf8776eee9ae9a19b9459c4193e3763e11c1acb77",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "276fd85c585f02b7026b2e65fdbbfa15bc826a0493e4c5ad3a5a03f056ea2176",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "ENTER NAME",
+          "role": "text",
+          "bbox": [
+            100,
+            50,
+            300,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NAME",
+          "role": "input",
+          "bbox": [
+            100,
+            90,
+            400,
+            120
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            200,
+            150,
+            300,
+            180
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "cf1a4681fc91050ab114c9b8c1afc38661328a513f3359c0937abb57c24d64cf",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "3a68fee2f3f2df4a81a7377a6def1a660aec8f63594c13dd4b619bfd6b6654c7",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            100,
+            450,
+            150
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            200,
+            250,
+            250
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            300,
+            300,
+            450,
+            350
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            50,
+            300,
+            200,
+            350
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "baebb9380842b5c70e092ce9bb84be70b7644ab116e463e748d678599cfe4e6e",
+        "promptSha256": "3ce8ca798576ca0cb108ec7af1f01e3975dd27f49bb68ea63e84a33ee54b504a",
+        "requestSha256": "cd12f47e4499790dbb504e0e98c2a00b6e28ab5b8a0ee630a180e0eabfa73241",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 1: ENTER NAME",
+          "role": "text",
+          "bbox": [
+            10,
+            50,
+            220,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "NAME",
+          "role": "text",
+          "bbox": [
+            20,
+            100,
+            60,
+            120
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "ALPHA",
+          "role": "text",
+          "bbox": [
+            70,
+            100,
+            130,
+            120
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "NEXT NAME",
+          "role": "button",
+          "bbox": [
+            180,
+            250,
+            320,
+            280
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 180,
+        "height": 60,
+        "tokens": 15,
+        "imageSha256": "6fb75bd36a8cc7478f2fdb98c0661bc1120a3b5a32e35ae6221de4cf21b6917e",
+        "promptSha256": "a7f67a896a751ab76b8b72cca096c0d9fc23c9c3d771244a7859042d4548c4cb",
+        "requestSha256": "058e781aa34f4877f163e54d4494de67593ca78256c075d15cc4932fc6e78f2b",
+        "cacheHit": false
+      },
+      "reply": [],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 120,
+        "height": 60,
+        "tokens": 10,
+        "imageSha256": "864d251dcbb5a2a29deec0846211702f3e33539970e9db63de53fafda7ebbbca",
+        "promptSha256": "359743630cbad7186f9b600cee38c3e35caa58e00ba869d99e37fbdc17e75296",
+        "requestSha256": "25fb6258b01946bc45b8bbb64abe67fda4f516e4becaaec7faa72ce1e5085e0c",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "NAM",
+          "role": "text",
+          "bbox": [
+            10,
+            20,
+            30,
+            40
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "ALDI",
+          "role": "text",
+          "bbox": [
+            50,
+            20,
+            70,
+            40
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 120,
+        "height": 60,
+        "tokens": 10,
+        "imageSha256": "864d251dcbb5a2a29deec0846211702f3e33539970e9db63de53fafda7ebbbca",
+        "promptSha256": "4a9f440fcaaedbd310eabe831c6d37e8a5c728de7976999703b0ac64a357ceee",
+        "requestSha256": "7bb74f9aea8c49080be9fca3e8585c7fbe373ef064a1e04aadb67fea945122c6",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "text": "NAM",
+          "bbox": [
+            0.5,
+            0.5,
+            0.6,
+            0.7
+          ]
+        },
+        {
+          "text": "ALDI",
+          "bbox": [
+            0.4,
+            0.3,
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "40bc50143adc9f6254a6c4ef5ccd229c3c5333c6b7b088338bfb0a24824da28d",
+        "promptSha256": "d854918024da5a74fef1ef6cb1fedab48022cf9d0150b4877c1a4cb65c2312dc",
+        "requestSha256": "98a25abb1a60ad2380cb183d17dbc2a9f5fc21df494a8118a56e8e16bcafe62a",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "STAGE 2: ENTER AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            40,
+            450,
+            80
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "AMOUNT",
+          "role": "text",
+          "bbox": [
+            50,
+            100,
+            150,
+            140
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 3,
+          "label": "NEXT AMOUNT",
+          "role": "button",
+          "bbox": [
+            50,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 4,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    },
+    {
+      "request": {
+        "width": 475,
+        "height": 350,
+        "tokens": 222,
+        "imageSha256": "7758a0479fdcd99606979da7f6141dc7bf34ff7c45037b1a3ed6e2c7943b7aa5",
+        "promptSha256": "8471e81369c8c18d5d5aaa7cd53b9b929b8299d7f92185554dcf1fc69b0d7e3e",
+        "requestSha256": "0f7a30f11c835f66a5757dc645d479e17d12cfa008ee8e15e3f82e72af77de5e",
+        "cacheHit": false
+      },
+      "reply": [
+        {
+          "id": 1,
+          "label": "BACK",
+          "role": "button",
+          "bbox": [
+            100,
+            300,
+            200,
+            340
+          ],
+          "confidence": 1
+        },
+        {
+          "id": 2,
+          "label": "SAVE REPORT",
+          "role": "button",
+          "bbox": [
+            250,
+            300,
+            400,
+            340
+          ],
+          "confidence": 1
+        }
+      ],
+      "error": null,
+      "run": 3,
+      "arm": "stage-aware",
+      "stage": "long-horizon"
+    }
+  ]
+}

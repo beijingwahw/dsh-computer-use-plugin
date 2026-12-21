@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "scope": "cross-process taint incident WAL restart, crash-lock recovery, and tamper rejection",
+  "nodeVersion": "v24.24.0",
+  "distManifestSha256": "fdebee203e88541530ad8ce51ca54ab73d1842bcb1d73c6154fad7e3d5280223",
+  "evidenceCodeSha256": "a7f6f58d0344c92e95041ddf4649ce67380a181210310a01244944cb11a80912",
+  "runId": "local-20261220144013-v15",
+  "platform": "linux",
+  "security": {
+    "rawIncidentTextPersisted": false,
+    "keyOrOwnerTokenPersisted": false
+  },
+  "durability": {
+    "fileFsync": true,
+    "directoryFsync": "supported",
+    "powerLossBoundary": "file-and-directory-fsync"
+  },
+  "restart": {
+    "status": "PASS",
+    "first": {
+      "status": "trusted",
+      "restored": 0,
+      "maxRevision": 1,
+      "appendOk": true,
+      "appendError": null,
+      "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+    },
+    "second": {
+      "status": "trusted",
+      "restored": 1,
+      "maxRevision": 2,
+      "appendOk": true,
+      "appendError": null,
+      "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+    },
+    "third": {
+      "status": "trusted",
+      "restored": 2,
+      "maxRevision": 2,
+      "appendOk": null,
+      "appendError": null,
+      "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+    },
+    "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+  },
+  "crashLockRecovery": {
+    "status": "PASS",
+    "killedSignal": "SIGKILL",
+    "recovered": {
+      "status": "trusted",
+      "restored": 0,
+      "maxRevision": 1,
+      "appendOk": true,
+      "appendError": null,
+      "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+    },
+    "staleLockQuarantined": true
+  },
+  "tamperRejection": {
+    "status": "PASS",
+    "restart": {
+      "status": "tampered",
+      "restored": 0,
+      "maxRevision": 0,
+      "appendOk": false,
+      "appendError": "taint-persistence-untrusted",
+      "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+    },
+    "walUnchanged": true
+  },
+  "rollbackRejection": {
+    "status": "PASS",
+    "restart": {
+      "status": "tampered",
+      "restored": 0,
+      "maxRevision": 0,
+      "appendOk": false,
+      "appendError": "taint-persistence-untrusted",
+      "incidentDigest": "852aa1c6256c9ce04e85d41459d6e357c76651146faacb94aadcc2953f76227b"
+    },
+    "walUnchanged": true,
+    "sidecarWitnessRetained": true
+  },
+  "checks": {
+    "restartTrusted": true,
+    "revisionMonotonic": true,
+    "crashLockRecovered": true,
+    "tamperFailClosed": true,
+    "rollbackFailClosed": true,
+    "rawIncidentTextExcluded": true,
+    "noSecretsInReport": true
+  },
+  "evidenceDigest": "37d8f2f5292f1648ed8e2bbd80302544989112f812c40fb61f422f41251b52ea"
+}
