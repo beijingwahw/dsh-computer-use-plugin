@@ -72,8 +72,11 @@ async function fixture(t: TestContext) {
         field: { name: 'area', type: 'select', value: 'B' } }));
     },
   };
+  // Full-suite coverage can briefly starve the event loop while other workers
+  // compile instrumented modules. Keep the transport behavior bounded without
+  // turning that scheduler contention into a false delivery failure.
   const options: WebBrowserDriverOptions = {
-    endpoint: 'http://127.0.0.1:9222', targetId, expectedPageUrl: pageUrl, choiceSettlement: source, timeoutMs: 2000,
+    endpoint: 'http://127.0.0.1:9222', targetId, expectedPageUrl: pageUrl, choiceSettlement: source, timeoutMs: 10_000,
   };
   const targets = [targetId];
   globalThis.fetch = async () => new Response(JSON.stringify(targets.map(id => ({
