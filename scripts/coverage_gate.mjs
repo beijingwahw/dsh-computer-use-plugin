@@ -271,7 +271,14 @@ export function parseTap(output) {
         if (dirs[lv]) parts.push(dirs[lv]);
       }
       parts.push(name);
-      const path = parts.join('/');
+      // Node's coverage reporter can expose temporary fixtures through an
+      // absolute Windows drive prefix. Keep those files in the same external
+      // fixture namespace as POSIX `../...` paths so the baseline stays
+      // portable across hosted runners.
+      const pathParts = /^[A-Za-z]:$/.test(parts[0] ?? '')
+        ? ['..', ...parts.slice(1)]
+        : parts;
+      const path = pathParts.join('/');
       if (files.has(path)) {
         coverageErrors++;
       } else {

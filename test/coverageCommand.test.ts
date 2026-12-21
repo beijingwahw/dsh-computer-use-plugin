@@ -500,6 +500,21 @@ test('覆盖率解析接纳带数字覆盖率的未知扩展名文件', () => {
   assert.equal(parsed.coverageErrors, 0);
 });
 
+test('覆盖率解析将 Windows 驱动器绝对路径归入外部夹具命名空间', () => {
+  const parsed = coverageGate.parseTap([
+    'start of coverage report',
+    'ℹ all files | 95 | 90 | 90 |',
+    'ℹ C: | | | |',
+    'ℹ  Users | | | |',
+    'ℹ   runner | | | |',
+    'ℹ    Temp | | | |',
+    'ℹ     fixture.mjs | 100 | 100 | 100 |',
+    'end of coverage report',
+  ].join('\n'));
+  assert.equal(parsed.files.get('../Users/runner/Temp/fixture.mjs'), 100);
+  assert.equal(parsed.coverageErrors, 0);
+});
+
 test('覆盖率解析拒绝重复文件行与不完整报告边界', () => {
   const duplicate = coverageGate.parseTap([
     'start of coverage report',

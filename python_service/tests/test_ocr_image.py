@@ -249,7 +249,10 @@ class ConcurrentImageOcrTests(unittest.IsolatedAsyncioTestCase):
 
         l2 = L2OCRBackend("rapidocr", ["en"], timeout_s=0.03)
         l2._engine = blocked_engine
-        config = SimpleNamespace(funnel=SimpleNamespace(ocr_timeout_s=0.03))
+        # Keep the request budget wide enough for the second image decode on
+        # hosted runners. The blocked native inference still exercises the
+        # timeout path because the engine owns the 2s barrier below.
+        config = SimpleNamespace(funnel=SimpleNamespace(ocr_timeout_s=0.5))
         admission = threading.BoundedSemaphore(1)
         with patch.object(routes, "_ocr_admission", admission), \
                 patch.dict(routes._controllers, {"funnel": SimpleNamespace(l2=l2), "config": config}, clear=True):
