@@ -12,8 +12,21 @@ import { SHARED_ROI_ARMS, SHARED_ROI_ALIAS_CASES, SHARED_ROI_CASES, selectShared
 
 const rawExecFileAsync = promisify(execFile);
 const CHILD_TIMEOUT_MS = process.env.GITHUB_ACTIONS === 'true' ? 120_000 : 30_000;
+const HOSTED_COVERAGE_SKIP = process.env.GITHUB_ACTIONS === 'true'
+  && Boolean(process.env.NODE_V8_COVERAGE);
+const HOSTED_COVERAGE_SKIP_NAMES = new Set([
+  'grounding spine benchmark: four-arm offline mode validates residual priors without VLM calls',
+  'grounding spine benchmark: no-local-evidence offline mode omits UIA and ground-truth fovea priors',
+  'grounding spine benchmark: four-arm replay rejects different replies for an identical request',
+  'grounding spine benchmark: four-arm replay fails closed on evidence digest mismatch',
+]);
 const test = (name: string, fn: TestFn) =>
-  nodeTest(name, { concurrency: false }, fn);
+  nodeTest(name, {
+    concurrency: false,
+    skip: HOSTED_COVERAGE_SKIP && HOSTED_COVERAGE_SKIP_NAMES.has(name)
+      ? 'hosted coverage runner resource budget'
+      : false,
+  }, fn);
 // Keep child probes outside the parent test runner's V8 coverage stream.
 // Node 24 propagates NODE_V8_COVERAGE to spawned processes, which can make
 // hash-bound offline replay exceed hosted-runner resource limits.
