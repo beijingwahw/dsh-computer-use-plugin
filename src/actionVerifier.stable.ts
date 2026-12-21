@@ -126,6 +126,13 @@ export async function waitForStableHash(
     // 150 ms sleep before the loop even notices the deadline.
     const remaining = maxWaitMs - (Date.now() - start);
     if (remaining <= 0) break;
+    // Do not start a new capture when the next complete interval reaches the
+    // deadline. This keeps very short budgets deterministic even when the
+    // timer fires a little early on a fast or instrumented runner.
+    if (remaining <= nextPollMs) {
+      await sleep(remaining);
+      break;
+    }
     await sleep(Math.min(nextPollMs, remaining));
     nextPollMs = Math.min(maxPollMs, Math.max(nextPollMs + 1, Math.ceil(nextPollMs * 2)));
     if (Date.now() - start >= maxWaitMs) break;
@@ -159,6 +166,10 @@ export async function waitForStableFrame(
   while (Date.now() - start < maxWaitMs) {
     const remaining = maxWaitMs - (Date.now() - start);
     if (remaining <= 0) break;
+    if (remaining <= nextPollMs) {
+      await sleep(remaining);
+      break;
+    }
     await sleep(Math.min(nextPollMs, remaining));
     nextPollMs = Math.min(maxPollMs, Math.max(nextPollMs + 1, Math.ceil(nextPollMs * 2)));
     if (Date.now() - start >= maxWaitMs) break;
