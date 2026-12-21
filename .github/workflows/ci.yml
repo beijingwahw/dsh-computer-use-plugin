@@ -56,8 +56,11 @@ jobs:
     timeout-minutes: 30
     env:
       npm_config_registry: https://registry.npmjs.org
-      DSH_TEST_CONCURRENCY: '4'
+      # Resource-heavy process and display fixtures share one hosted runner.
+      # Two workers retain parallelism while avoiding cross-fixture starvation.
+      DSH_TEST_CONCURRENCY: '2'
       PYTHONUTF8: '1'
+      PYTHONPATH: ${{ github.workspace }}/python_service
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,7 +97,7 @@ jobs:
       # cwd=python_service 的 sys.path 侥幸）。Linux 臂专属，E2E 预起服务需要。
       - name: Install dsh_physical (editable, full declared deps)
         if: runner.os == 'Linux'
-        run: pip install -e python_service
+        run: python -m pip install -e python_service
       - name: Typecheck
         run: npm run typecheck
       # ΠΑΝ-100：verify = 五闸串联（package.json "verify"）—— fatal-fixes（python）
