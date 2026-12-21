@@ -9,9 +9,14 @@
     "src": 95.79,
     "..": 100
   },
-  "skipped": 1,
+  "skipped": 5,
   "skippedTests": [
-    "readShm: POSIX shm transport cross-process round trip (/dev/shm)"
+    "Windows GUI/CLI fixture converges one locked state and visible label across processes",
+    "Σ-5②d: display 越界/负索引 ⇒ invalid_args 失败信封（HTTP 恒 200 的 400 语义）",
+    "long-horizon wizard fixture: native Win32 process starts, resets and exits cleanly",
+    "Windows GUI/MCP fixture converges one locked state and visible label across processes",
+    "readShm: POSIX shm transport cross-process round trip (/dev/shm)",
+    "real-screen cross-frame benchmark: replay-from copies hash-bound fixtures and reuses saved replies across evidence modes"
   ],
   "files": {
     "../Users/ASUS/AppData/Local/Temp/r26-gate-zdBX4p/mock-drive.mjs": 100,

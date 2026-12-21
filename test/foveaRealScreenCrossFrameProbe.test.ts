@@ -18,6 +18,7 @@ import {
 } from '../bench/foveaRealScreenCrossFrameCore.mjs';
 
 const execFileAsync = promisify(execFile);
+const CHILD_TIMEOUT_MS = process.env.GITHUB_ACTIONS === 'true' ? 120_000 : 30_000;
 const test = (
   name: string,
   optionsOrFn: TestOptions | TestFn,
@@ -143,7 +144,7 @@ test('real-screen cross-frame probe: manifest rejects path traversal and malform
   }
 });
 
-test('real-screen cross-frame benchmark: replay-from copies hash-bound fixtures and reuses saved replies across evidence modes', { skip: process.platform !== 'win32' ? 'requires real Windows screen capture' : false }, async () => {
+test('real-screen cross-frame benchmark: replay-from copies hash-bound fixtures and reuses saved replies across evidence modes', { skip: process.platform !== 'win32' || process.env.GITHUB_ACTIONS === 'true' ? 'requires an interactive Windows screen capture session' : false }, async () => {
   const { outDir: sourceDir } = await fixtureDir();
   const outDir = await mkdtemp(join(tmpdir(), 'dsh-fovea-real-screen-replay-'));
   try {
@@ -176,14 +177,14 @@ test('real-screen cross-frame benchmark: replay-from copies hash-bound fixtures 
       await writeFile(sourceDir + '/runs.json', JSON.stringify({ model: 'glm-4v-flash', runs: 1, evidenceDigest: '0'.repeat(64) }));
     `);
     await execFileAsync(process.execPath, [generator], {
-      timeout: 30_000,
+      timeout: CHILD_TIMEOUT_MS,
       env: { ...process.env, NODE_V8_COVERAGE: '' },
     });
     const script = join(import.meta.dirname, '..', 'bench', 'probe-fovea-focus-real-screen-cross-frame.mjs');
     await execFileAsync(process.execPath, [
       script, '--runs', '1', '--replay-only', '--ocr-anchors',
       '--replay-from', sourceDir, '--out-dir', outDir,
-    ], { timeout: 30_000, env: { ...process.env, NODE_V8_COVERAGE: '' } });
+    ], { timeout: CHILD_TIMEOUT_MS, env: { ...process.env, NODE_V8_COVERAGE: '' } });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     assert.notEqual(report.status, 'FAIL');
     assert.equal(report.requestCount, 0);
@@ -206,7 +207,7 @@ test('real-screen cross-frame benchmark: offline CLI validates saved fixtures wi
   try {
     const script = join(import.meta.dirname, '..', 'bench', 'probe-fovea-focus-real-screen-cross-frame.mjs');
     await execFileAsync(process.execPath, [script, '--offline-only', '--out-dir', outDir], {
-      timeout: 30_000,
+      timeout: CHILD_TIMEOUT_MS,
       env: { ...process.env, NODE_V8_COVERAGE: '' },
     });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));

@@ -11,6 +11,7 @@ import { FOVEA_FOCUS_ARMS } from '../bench/activeRoiBenchmarkCore.mjs';
 import { SHARED_ROI_ARMS, SHARED_ROI_ALIAS_CASES, SHARED_ROI_CASES, selectSharedRoiTargets } from '../bench/sharedRoiBenchmarkCore.mjs';
 
 const rawExecFileAsync = promisify(execFile);
+const CHILD_TIMEOUT_MS = process.env.GITHUB_ACTIONS === 'true' ? 120_000 : 30_000;
 const test = (name: string, fn: TestFn) =>
   nodeTest(name, { concurrency: false }, fn);
 // Keep child probes outside the parent test runner's V8 coverage stream.
@@ -18,6 +19,7 @@ const test = (name: string, fn: TestFn) =>
 // hash-bound offline replay exceed hosted-runner resource limits.
 const execFileAsync = (file: string, args: string[], options: any = {}) =>
   rawExecFileAsync(file, args, {
+    maxBuffer: 8 * 1024 * 1024,
     ...options,
     env: { ...process.env, NODE_V8_COVERAGE: '', ...(options.env ?? {}) },
   });
@@ -26,7 +28,7 @@ test('grounding spine benchmark: offline CLI validates real fixtures and local U
   const outDir = await mkdtemp(join(tmpdir(), 'dsh-grounding-spine-offline-'));
   try {
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
-    await execFileAsync(process.execPath, [script, '--offline-only', '--out-dir', outDir], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, '--offline-only', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -47,7 +49,7 @@ test('grounding spine benchmark: four-arm offline mode validates residual priors
   const outDir = await mkdtemp(join(tmpdir(), 'dsh-grounding-spine-roi-offline-'));
   try {
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
-    await execFileAsync(process.execPath, [script, '--offline-only', '--roi-planner', '--out-dir', outDir], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, '--offline-only', '--roi-planner', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     const priors = JSON.parse(await readFile(join(outDir, 'residual-priors.json'), 'utf8'));
@@ -71,7 +73,7 @@ test('grounding spine benchmark: no-local-evidence offline mode omits UIA and gr
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--roi-planner', '--no-local-evidence', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -91,7 +93,7 @@ test('grounding spine benchmark: shared-ROI offline mode validates eight targets
   const outDir = await mkdtemp(join(tmpdir(), 'dsh-grounding-spine-shared-offline-'));
   try {
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
-    await execFileAsync(process.execPath, [script, '--offline-only', '--shared-roi', '--out-dir', outDir], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, '--offline-only', '--shared-roi', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -118,7 +120,7 @@ test('grounding spine benchmark: candidate-scoped shared-ROI offline mode is exp
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--shared-roi', '--candidate-scope', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -129,7 +131,7 @@ test('grounding spine benchmark: candidate-scoped shared-ROI offline mode is exp
     assert.ok(manifest.every((item: { candidateScoped: boolean }) => item.candidateScoped === true));
     await assert.rejects(execFileAsync(process.execPath, [
       script, '--offline-only', '--candidate-scope', '--out-dir', outDir,
-    ], { timeout: 30_000 }), /requires --shared-roi/);
+    ], { timeout: CHILD_TIMEOUT_MS }), /requires --shared-roi/);
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
@@ -157,7 +159,7 @@ test('grounding spine benchmark: candidate-scoped shared-ROI replay binds candid
     try {
       await execFileAsync(process.execPath, [
         script, '--runs', '1', '--replay-only', '--shared-roi', '--candidate-scope', '--out-dir', outDir,
-      ], { timeout: 30_000 });
+      ], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -177,7 +179,7 @@ test('grounding spine benchmark: candidate-scoped shared-ROI replay binds candid
     }));
     await execFileAsync(process.execPath, [
       script, '--runs', '1', '--replay-only', '--shared-roi', '--candidate-scope', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     const rows = JSON.parse(await readFile(join(outDir, 'runs-replay.json'), 'utf8'));
     assert.equal(report.status, 'INCONCLUSIVE');
@@ -205,7 +207,7 @@ test('grounding spine benchmark: candidate-alias shared-ROI offline mode is expl
     const aliasDigest = createHash('sha256').update(aliasSource).digest('hex');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--shared-roi', '--candidate-scope', '--candidate-aliases-file', aliasFile, '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -220,10 +222,10 @@ test('grounding spine benchmark: candidate-alias shared-ROI offline mode is expl
       item.candidateAliases === true && item.candidateAliasSourceSha256 === aliasDigest && item.candidateLabels.length === 2));
     await assert.rejects(execFileAsync(process.execPath, [
       script, '--offline-only', '--shared-roi', '--candidate-aliases-file', aliasFile, '--out-dir', outDir,
-    ], { timeout: 30_000 }), /requires --shared-roi --candidate-scope/);
+    ], { timeout: CHILD_TIMEOUT_MS }), /requires --shared-roi --candidate-scope/);
     await assert.rejects(execFileAsync(process.execPath, [
       script, '--offline-only', '--shared-roi', '--candidate-scope', '--local-sufficiency', '--candidate-aliases-file', aliasFile, '--out-dir', outDir,
-    ], { timeout: 30_000 }), /cannot be combined/);
+    ], { timeout: CHILD_TIMEOUT_MS }), /cannot be combined/);
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
@@ -273,7 +275,7 @@ test('grounding spine benchmark: candidate-alias shared-ROI replay binds exact/a
     ];
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -293,7 +295,7 @@ test('grounding spine benchmark: candidate-alias shared-ROI replay binds exact/a
       localEvidenceMode: 'uia',
       requestReuse: replay.requestReuse,
     }));
-    await assert.rejects(execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 }));
+    await assert.rejects(execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS }));
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     const rows = JSON.parse(await readFile(join(outDir, 'runs-replay.json'), 'utf8'));
     assert.equal(report.status, 'FAIL');
@@ -381,7 +383,7 @@ test('grounding spine benchmark: candidate-alias repair replay binds consolidati
     ];
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -403,7 +405,7 @@ test('grounding spine benchmark: candidate-alias repair replay binds consolidati
       localEvidenceMode: 'uia',
       requestReuse: replay.requestReuse,
     }));
-    await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     const rows = JSON.parse(await readFile(join(outDir, 'runs-replay.json'), 'utf8'));
     assert.equal(report.requestCount, 0);
@@ -433,7 +435,7 @@ test('grounding spine benchmark: local-sufficiency shared-ROI offline mode is ex
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--shared-roi', '--local-sufficiency', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -444,7 +446,7 @@ test('grounding spine benchmark: local-sufficiency shared-ROI offline mode is ex
     assert.ok(manifest.every((item: { localSufficiency: boolean }) => item.localSufficiency === true));
     await assert.rejects(execFileAsync(process.execPath, [
       script, '--offline-only', '--local-sufficiency', '--out-dir', outDir,
-    ], { timeout: 30_000 }), /requires --shared-roi/);
+    ], { timeout: CHILD_TIMEOUT_MS }), /requires --shared-roi/);
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
@@ -476,7 +478,7 @@ test('grounding spine benchmark: local-sufficiency shared-ROI replay binds early
     try {
       await execFileAsync(process.execPath, [
         script, '--runs', '1', '--replay-only', '--shared-roi', '--local-sufficiency', '--out-dir', outDir,
-      ], { timeout: 30_000 });
+      ], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -496,7 +498,7 @@ test('grounding spine benchmark: local-sufficiency shared-ROI replay binds early
     }));
     await execFileAsync(process.execPath, [
       script, '--runs', '1', '--replay-only', '--shared-roi', '--local-sufficiency', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     const rows = JSON.parse(await readFile(join(outDir, 'runs-replay.json'), 'utf8'));
     assert.equal(report.status, 'INCONCLUSIVE');
@@ -529,7 +531,7 @@ test('grounding spine benchmark: shared-ROI replay rejects different replies for
     await writeFile(join(outDir, 'runs.json'), JSON.stringify({ evidenceDigest: 'deliberately-wrong', sharedRoi: true, localEvidenceMode: 'uia' }));
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--shared-roi', '--out-dir', outDir], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--shared-roi', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -559,7 +561,7 @@ test('grounding spine benchmark: shared-ROI replay checks digest and records rea
     await writeFile(join(outDir, 'runs.json'), JSON.stringify({ evidenceDigest: 'deliberately-wrong', sharedRoi: true, localEvidenceMode: 'uia' }));
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--shared-roi', '--out-dir', outDir], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--shared-roi', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -577,7 +579,7 @@ test('grounding spine benchmark: shared-ROI replay checks digest and records rea
       localEvidenceMode: 'uia',
       requestReuse: replay.requestReuse,
     }));
-    await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--shared-roi', '--out-dir', outDir], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--shared-roi', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     assert.equal(report.status, 'INCONCLUSIVE');
     assert.equal(report.requestCount, 0);
@@ -610,7 +612,7 @@ test('grounding spine benchmark: four-arm replay rejects different replies for a
     await writeFile(join(outDir, 'runs.json'), JSON.stringify({ evidenceDigest: 'deliberately-wrong' }));
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--roi-planner', '--out-dir', outDir], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--roi-planner', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -632,7 +634,7 @@ test('grounding spine benchmark: FoveaFocus offline mode is explicit and zero-ne
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--fovea-focus', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -645,7 +647,7 @@ test('grounding spine benchmark: FoveaFocus offline mode is explicit and zero-ne
     assert.ok(manifest.every((item: { foveaFocus: boolean }) => item.foveaFocus === true));
     await assert.rejects(execFileAsync(process.execPath, [
       script, '--offline-only', '--fovea-focus', '--shared-roi', '--out-dir', outDir,
-    ], { timeout: 30_000 }), /cannot be combined/);
+    ], { timeout: CHILD_TIMEOUT_MS }), /cannot be combined/);
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
@@ -657,7 +659,7 @@ test('grounding spine benchmark: FoveaFocus depth mode is explicit, three-pass, 
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--fovea-depth', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -671,7 +673,7 @@ test('grounding spine benchmark: FoveaFocus depth mode is explicit, three-pass, 
       item.foveaFocus === true && item.foveaDepth === true && item.maxPasses === 3));
     await assert.rejects(execFileAsync(process.execPath, [
       script, '--offline-only', '--fovea-depth', '--shared-roi', '--out-dir', outDir,
-    ], { timeout: 30_000 }), /cannot be combined/);
+    ], { timeout: CHILD_TIMEOUT_MS }), /cannot be combined/);
   } finally {
     await rm(outDir, { recursive: true, force: true });
   }
@@ -683,7 +685,7 @@ test('grounding spine benchmark: FoveaFocus unanchored depth mode is explicit an
     const script = join(import.meta.dirname, '..', 'bench', 'probe-grounding-spine-active-ab.mjs');
     await execFileAsync(process.execPath, [
       script, '--offline-only', '--fovea-depth-unanchored', '--out-dir', outDir,
-    ], { timeout: 30_000 });
+    ], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'offline-check.json'), 'utf8'));
     const manifest = JSON.parse(await readFile(join(outDir, 'fixture-manifest.json'), 'utf8'));
     assert.equal(report.status, 'PASS');
@@ -725,7 +727,7 @@ test('grounding spine benchmark: FoveaFocus unanchored depth replay binds no-loc
     const args = ['--runs', '1', '--replay-only', '--fovea-depth-unanchored', '--out-dir', outDir];
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -745,7 +747,7 @@ test('grounding spine benchmark: FoveaFocus unanchored depth replay binds no-loc
       localEvidenceMode: 'none',
       requestReuse: replay.requestReuse,
     }));
-    await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     assert.equal(report.status, 'INCONCLUSIVE');
     assert.equal(report.requestCount, 0);
@@ -780,7 +782,7 @@ test('grounding spine benchmark: FoveaFocus depth replay binds three-pass mode i
     const args = ['--runs', '1', '--replay-only', '--fovea-depth', '--out-dir', outDir];
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -799,7 +801,7 @@ test('grounding spine benchmark: FoveaFocus depth replay binds three-pass mode i
       localEvidenceMode: 'uia',
       requestReuse: replay.requestReuse,
     }));
-    await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     assert.equal(report.status, 'INCONCLUSIVE');
     assert.equal(report.requestCount, 0);
@@ -833,7 +835,7 @@ test('grounding spine benchmark: FoveaFocus replay binds width/depth reports int
     const args = ['--runs', '1', '--replay-only', '--fovea-focus', '--out-dir', outDir];
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }
@@ -850,7 +852,7 @@ test('grounding spine benchmark: FoveaFocus replay binds width/depth reports int
       localEvidenceMode: 'uia',
       requestReuse: replay.requestReuse,
     }));
-    await execFileAsync(process.execPath, [script, ...args], { timeout: 30_000 });
+    await execFileAsync(process.execPath, [script, ...args], { timeout: CHILD_TIMEOUT_MS });
     const report = JSON.parse(await readFile(join(outDir, 'summary-replay.json'), 'utf8'));
     const rows = JSON.parse(await readFile(join(outDir, 'runs-replay.json'), 'utf8'));
     assert.equal(report.status, 'INCONCLUSIVE');
@@ -880,7 +882,7 @@ test('grounding spine benchmark: four-arm replay fails closed on evidence digest
     await writeFile(join(outDir, 'runs.json'), JSON.stringify({ evidenceDigest: 'deliberately-wrong' }));
     let failure: unknown = null;
     try {
-      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--roi-planner', '--out-dir', outDir], { timeout: 30_000 });
+      await execFileAsync(process.execPath, [script, '--runs', '1', '--replay-only', '--roi-planner', '--out-dir', outDir], { timeout: CHILD_TIMEOUT_MS });
     } catch (error) {
       failure = error;
     }

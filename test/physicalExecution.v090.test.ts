@@ -54,12 +54,7 @@ function ephemeralPort(): Promise<number> {
 async function bootService(keyPath: string): Promise<Running> {
   const port = await ephemeralPort();
   // server.py 无 __main__ 守卫（库形态）—— 经 -c 显式调用 run()
-  // 合成屏环境只在抓屏失败时降级；显式禁用 pyautogui，避免有桌面的宿主被真实采样。
   const proc = spawn(resolvePythonBin(), ['-c', [
-    'import pyautogui',
-    'def _synthetic_only():',
-    '    raise RuntimeError("synthetic integration screen")',
-    'pyautogui.screenshot = _synthetic_only',
     'from dsh_physical.server import run',
     'run()',
   ].join('\n')], {
@@ -73,6 +68,7 @@ async function bootService(keyPath: string): Promise<Running> {
       DSH_PHYSICAL_TRANSPORT: 'tcp',
       DSH_PHYSICAL_TCP_PORT: String(port),
       DSH_PHYSICAL_TEST_SCREEN: '1',
+      DSH_PHYSICAL_SYNTHETIC_ONLY: '1',
       DSH_PHYSICAL_PID_ATTESTATION: 'false',
       DSH_PHYSICAL_KEY_PATH: keyPath,
       DSH_PHYSICAL_SHOTS: mkdtempSync(join(tmpdir(), 'dsh-shots-')),
