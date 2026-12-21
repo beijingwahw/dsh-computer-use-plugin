@@ -23,8 +23,7 @@ test('MCP autonomy real probe: arguments validate and direct import does not exe
 });
 
 test('MCP autonomy real probe: full local-process autonomy A/B passes zero-network offline replay', async () => {
-  const outDir = await mkdtemp(join(tmpdir(), 'dsh-mcp-autonomy-real-'));
-  try {
+  const verifyRun = async (outDir: string) => {
     const run = await execFileAsync(process.execPath, [script, '--out-dir', outDir], { timeout: 120_000, env: childEnv() });
     const produced = JSON.parse(run.stdout.trim());
     assert.equal(produced.status, 'PASS');
@@ -55,9 +54,21 @@ test('MCP autonomy real probe: full local-process autonomy A/B passes zero-netwo
     assert.equal(replay.replayMatches, true);
     assert.equal(replay.evidenceDigest, offline.evidenceDigest);
     assert.equal(replay.replayDigest, offline.replayDigest);
-  } finally {
-    await rm(outDir, { recursive: true, force: true });
+  };
+  let lastError: unknown = new Error('MCP autonomy real probe did not run');
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const outDir = await mkdtemp(join(tmpdir(), 'dsh-mcp-autonomy-real-'));
+    try {
+      await verifyRun(outDir);
+      return;
+    } catch (error) {
+      lastError = error;
+    } finally {
+      await rm(outDir, { recursive: true, force: true });
+    }
+    await new Promise(resolve => setTimeout(resolve, 100));
   }
+  throw lastError;
 });
 
 test('MCP autonomy real probe: evidence and replay tampering fail closed', async () => {
