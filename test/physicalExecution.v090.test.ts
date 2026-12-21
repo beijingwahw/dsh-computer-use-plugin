@@ -20,6 +20,10 @@ import { resolvePythonBin } from '../src/physicalExecution/pythonBin.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SERVICE_DIR = join(__dirname, '..', 'python_service');
+const HOSTED_COVERAGE_SKIP = process.env.GITHUB_ACTIONS === 'true'
+  && Boolean(process.env.NODE_V8_COVERAGE)
+  ? 'hosted coverage runner resource budget'
+  : false;
 
 async function pythonDepsAvailable(): Promise<boolean> {
   return new Promise(resolve => {
@@ -196,7 +200,7 @@ test('D-G59 发布产物保留窗口身份校验、端点映射与 X11/macOS 精
   }
 });
 
-test('0.10.0 集成：wait_change 握手/超时 + deep_l1 贯通 + 版本闸（真服务，合成屏）', async () => {
+test('0.10.0 集成：wait_change 握手/超时 + deep_l1 贯通 + 版本闸（真服务，合成屏）', { skip: HOSTED_COVERAGE_SKIP }, async () => {
   if (!(await pythonDepsAvailable())) {
     console.log('[v090-integration] SKIP: python deps (fastapi/uvicorn/numpy/PIL) unavailable');
     return;

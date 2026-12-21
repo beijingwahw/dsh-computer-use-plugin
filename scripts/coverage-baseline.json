@@ -9,7 +9,7 @@
     "src": 95.79,
     "..": 100
   },
-  "skipped": 9,
+  "skipped": 10,
   "skippedTests": [
     "Windows GUI/CLI fixture converges one locked state and visible label across processes",
     "Σ-5②d: display 越界/负索引 ⇒ invalid_args 失败信封（HTTP 恒 200 的 400 语义）",
@@ -20,7 +20,8 @@
     "grounding spine benchmark: four-arm offline mode validates residual priors without VLM calls",
     "grounding spine benchmark: no-local-evidence offline mode omits UIA and ground-truth fovea priors",
     "grounding spine benchmark: four-arm replay rejects different replies for an identical request",
-    "grounding spine benchmark: four-arm replay fails closed on evidence digest mismatch"
+    "grounding spine benchmark: four-arm replay fails closed on evidence digest mismatch",
+    "0.10.0 集成：wait_change 握手/超时 + deep_l1 贯通 + 版本闸（真服务，合成屏）"
   ],
   "files": {
     "../Users/ASUS/AppData/Local/Temp/r26-gate-zdBX4p/mock-drive.mjs": 100,
