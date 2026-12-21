@@ -56,10 +56,10 @@ jobs:
     timeout-minutes: 30
     env:
       npm_config_registry: https://registry.npmjs.org
-      # Keep the coverage gate on the same four-worker plan as the local
-      # verification baseline. Individual process/display tests own their
-      # temporary resources and the ordinary suite already uses four workers.
-      DSH_TEST_CONCURRENCY: '4'
+      # Hosted runners have a tight process/display budget. Keep the coverage
+      # gate serial so its many child probes do not compete for the runner.
+      # Child probes clear NODE_V8_COVERAGE and ordinary npm test remains four-worker.
+      DSH_TEST_CONCURRENCY: '1'
       PYTHONUTF8: '1'
       PYTHONPATH: ${{ github.workspace }}/python_service
     steps:
