@@ -6,7 +6,7 @@
 // （旧门槛 = 自检本身无执法的治理缺口）。校验点：进程退出 0、弱测试得低分
 // （只断言导出的测试近乎全盲）、算子登记册在报告可见、等价变异豁免按类列示
 // （显式理由、不计分母）、沙箱探针与弱测试零残留。
-import { test } from 'node:test';
+import { test as nodeTest, type TestFn, type TestOptions } from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
@@ -17,6 +17,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUN_ID = `${process.pid}-${randomUUID()}`;
 const childEnv = { ...process.env, NODE_V8_COVERAGE: '' };
+const test = (
+  name: string,
+  optionsOrFn: TestOptions | TestFn,
+  maybeFn?: TestFn,
+) => typeof optionsOrFn === 'function'
+  ? nodeTest(name, { concurrency: false }, optionsOrFn)
+  : nodeTest(name, { ...optionsOrFn, concurrency: false }, maybeFn);
 
 function runMutationFixture(
   targetRel: string,

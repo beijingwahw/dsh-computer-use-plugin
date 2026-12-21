@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test as nodeTest, type TestFn } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -18,6 +18,8 @@ import {
 } from '../bench/foveaRealScreenCrossFrameCore.mjs';
 
 const execFileAsync = promisify(execFile);
+const test = (name: string, fn: TestFn) =>
+  nodeTest(name, { concurrency: false }, fn);
 const sha256 = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 
 async function png(width = 320, height = 240, background = '#203040'): Promise<Buffer> {

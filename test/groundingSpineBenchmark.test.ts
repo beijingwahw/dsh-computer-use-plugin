@@ -1,4 +1,4 @@
-import { test } from 'node:test';
+import { test as nodeTest, type TestFn } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -11,6 +11,8 @@ import { FOVEA_FOCUS_ARMS } from '../bench/activeRoiBenchmarkCore.mjs';
 import { SHARED_ROI_ARMS, SHARED_ROI_ALIAS_CASES, SHARED_ROI_CASES, selectSharedRoiTargets } from '../bench/sharedRoiBenchmarkCore.mjs';
 
 const rawExecFileAsync = promisify(execFile);
+const test = (name: string, fn: TestFn) =>
+  nodeTest(name, { concurrency: false }, fn);
 // Keep child probes outside the parent test runner's V8 coverage stream.
 // Node 24 propagates NODE_V8_COVERAGE to spawned processes, which can make
 // hash-bound offline replay exceed hosted-runner resource limits.
