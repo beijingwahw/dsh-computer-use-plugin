@@ -634,16 +634,11 @@ async def _host_remap(display_idx: int | None, x: float, y: float) -> tuple[floa
 
     InputController 以主屏尺寸归一化（pyautogui 坐标 = 全屏虚拟坐标系，
     主屏原点即虚拟原点）⇒ 目标显示器矩形上的 (x,y) 先映射虚拟像素、再除以
-    主屏宽高。非 Windows / 越界索引 ⇒ 与 Σ-5 同律：诚实降级主屏 + note
-    （Windows 越界 ⇒ INVALID_ARGS —— 枚举是事实源）。
+    主屏宽高。非 Windows 的合法索引诚实降级主屏并附带 note。索引边界在
+    所有平台都依据同一显示器枚举校验，避免 host:99 被静默接受。
     """
     if display_idx is None:
         return x, y, None
-    if platform.system() != "Windows":
-        return x, y, (
-            f"surface host:{display_idx} ignored: cross-screen input is Windows-only; "
-            "degraded to primary"
-        )
     screen_ctrl: ScreenCapture = _get("screen")
     displays = await list_displays(screen_ctrl)
     if display_idx < 0 or display_idx >= len(displays):
@@ -651,6 +646,11 @@ async def _host_remap(display_idx: int | None, x: float, y: float) -> tuple[floa
             ErrorKind.INVALID_ARGS,
             f"invalid surface host:{display_idx}: {len(displays)} display(s) enumerated "
             f"(valid indices: 0..{len(displays) - 1})",
+        )
+    if platform.system() != "Windows":
+        return x, y, (
+            f"surface host:{display_idx} ignored: cross-screen input is Windows-only; "
+            "degraded to primary"
         )
     d = displays[display_idx]
     primary = next((p for p in displays if p.get("primary")), displays[0])
