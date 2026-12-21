@@ -1,4 +1,4 @@
-import { test as nodeTest, type TestFn } from 'node:test';
+import { test as nodeTest, type TestFn, type TestOptions } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -18,8 +18,13 @@ import {
 } from '../bench/foveaRealScreenCrossFrameCore.mjs';
 
 const execFileAsync = promisify(execFile);
-const test = (name: string, fn: TestFn) =>
-  nodeTest(name, { concurrency: false }, fn);
+const test = (
+  name: string,
+  optionsOrFn: TestOptions | TestFn,
+  maybeFn?: TestFn,
+) => typeof optionsOrFn === 'function'
+  ? nodeTest(name, { concurrency: false }, optionsOrFn)
+  : nodeTest(name, { ...optionsOrFn, concurrency: false }, maybeFn);
 const sha256 = (value: Buffer | string) => createHash('sha256').update(value).digest('hex');
 
 async function png(width = 320, height = 240, background = '#203040'): Promise<Buffer> {
@@ -138,7 +143,7 @@ test('real-screen cross-frame probe: manifest rejects path traversal and malform
   }
 });
 
-test('real-screen cross-frame benchmark: replay-from copies hash-bound fixtures and reuses saved replies across evidence modes', async () => {
+test('real-screen cross-frame benchmark: replay-from copies hash-bound fixtures and reuses saved replies across evidence modes', { skip: process.platform !== 'win32' ? 'requires real Windows screen capture' : false }, async () => {
   const { outDir: sourceDir } = await fixtureDir();
   const outDir = await mkdtemp(join(tmpdir(), 'dsh-fovea-real-screen-replay-'));
   try {

@@ -410,6 +410,24 @@ function signalTree(child, force) {
     return Promise.resolve({ ok: err.code === 'ESRCH', error: err.code === 'ESRCH' ? undefined : `进程组信号失败：${err.message}` });
   }
 }
+function linuxProcessGroupHasLiveMember(pgid) {
+  if (process.platform !== 'linux') return null;
+  try {
+    for (const entry of fs.readdirSync('/proc')) {
+      if (!/^\d+$/.test(entry)) continue;
+      let stat;
+      try { stat = fs.readFileSync(`/proc/${entry}/stat`, 'utf8'); } catch { continue; }
+      const closeParen = stat.lastIndexOf(')');
+      if (closeParen < 0) continue;
+      const fields = stat.slice(closeParen + 2).split(' ');
+      // After pid/comm, fields are state (3), ppid (4), pgrp (5).
+      if (fields[2] === String(pgid) && fields[0] !== 'Z') return true;
+    }
+    return false;
+  } catch {
+    return null;
+  }
+}
 function capture(current, chunk, limit = 65_536) {
   return current.length < limit ? current + chunk.toString('utf8').slice(0, limit - current.length) : current;
 }
@@ -455,9 +473,23 @@ function runTests(testFiles) {
     const terminate = () => {
       if (termination) return termination;
       termination = (async () => {
+        const terminationStarted = Date.now();
         let cleanupError = null;
         const note = (result) => {
           if (!result.ok && cleanupError === null) cleanupError = result.error ?? '测试进程树终止失败';
+        };
+        // A child can report an asynchronous kill error just after its pipes
+        // close. Keep the cleanup verdict open for one short turn window so
+        // that error still blocks restore.
+        const settleCleanupErrors = async () => {
+          await new Promise(resolve => setTimeout(resolve, 250));
+          if (cleanupError === null) return;
+          // Once an error is observed, retain the full SIGTERM→SIGKILL
+          // escalation window even if the group already looks gone. This
+          // keeps an injected child error from racing ahead of the verdict.
+          const remaining = 2_000 - (Date.now() - terminationStarted);
+          if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+          note(await signalTree(child, true));
         };
         // child.kill 可能异步 emit error（如 EPERM）；记录失败但仍须等待树消失。
         child.once('error', (err) => note({ ok: false, error: `测试子进程错误：${err.message}` }));
@@ -485,10 +517,13 @@ function runTests(testFiles) {
               child.stderr.destroy();
             }
           }
+          await settleCleanupErrors();
           return { ok: cleanupError === null, error: cleanupError ?? undefined };
         }
         const groupAlive = () => {
           if (!child.pid) return false;
+          const procfs = linuxProcessGroupHasLiveMember(child.pid);
+          if (procfs !== null) return procfs;
           try {
             process.kill(-child.pid, 0);
             return true;
@@ -497,7 +532,10 @@ function runTests(testFiles) {
             return err.code !== 'ESRCH';
           }
         };
-        const treeGone = () => closed && !groupAlive();
+        // A closed ChildProcess can still have descendants holding inherited
+        // pipes, while a zombie group leader is no longer able to read the
+        // mutation target. The live-member check above is the safety boundary.
+        const treeGone = () => !groupAlive();
         const waitForTree = async (timeoutMs) => {
           const deadline = Date.now() + timeoutMs;
           while (!treeGone()) {
@@ -509,12 +547,22 @@ function runTests(testFiles) {
           return true;
         };
         note(await signalTree(child, false));
-        if (await waitForTree(2_000)) return { ok: cleanupError === null, error: cleanupError ?? undefined };
+        if (await waitForTree(2_000)) {
+          await settleCleanupErrors();
+          return { ok: cleanupError === null, error: cleanupError ?? undefined };
+        }
         note(await signalTree(child, true));
-        if (await waitForTree(2_000)) return { ok: cleanupError === null, error: cleanupError ?? undefined };
+        if (await waitForTree(2_000)) {
+          await settleCleanupErrors();
+          return { ok: cleanupError === null, error: cleanupError ?? undefined };
+        }
         note({ ok: false, error: '测试进程树在有界升级后仍未关闭，可能仍有后代存活' });
         child.stdout.destroy();
         child.stderr.destroy();
+        // A failed cleanup deliberately leaves the target dirty. Drop the
+        // ChildProcess event-loop reference so the caller can exit with code 4
+        // and report the blocked restore instead of hanging on the survivor.
+        try { child.unref(); } catch { /* 已解除或已退出 */ }
         return { ok: false, error: cleanupError };
       })();
       return termination;
@@ -723,9 +771,15 @@ if (selfcheckProbe) {
   fs.mkdirSync(path.dirname(probeAbs), { recursive: true });
   fs.writeFileSync(probeAbs, PROBE_CONTENT, 'utf8');
   console.log(`[mutation_lint] 自检探针路径：${PROBE_REL}`);
-  fs.mkdirSync(path.dirname(weakTestAbs), { recursive: true });
-  fs.writeFileSync(weakTestAbs, weakTestContent(targetRel), 'utf8');
-  console.log(`[mutation_lint] 弱测试路径：${WEAK_TEST_REL}`);
+  // POSIX delivers a self-SIGTERM after synchronous JavaScript yields. Give
+  // the handler a turn before creating the second artifact so an early signal
+  // cannot recreate files after the cleanup guard has run.
+  await new Promise(resolve => setImmediate(resolve));
+  if (!shuttingDown) {
+    fs.mkdirSync(path.dirname(weakTestAbs), { recursive: true });
+    fs.writeFileSync(weakTestAbs, weakTestContent(targetRel), 'utf8');
+    console.log(`[mutation_lint] 弱测试路径：${WEAK_TEST_REL}`);
+  }
 }
 
 try {
