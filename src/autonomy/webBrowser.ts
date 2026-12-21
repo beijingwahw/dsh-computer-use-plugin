@@ -253,8 +253,13 @@ function targetSocketUrl(targets: unknown, targetId: string): string {
   return url.href;
 }
 
-function createSocketTransport(url: string, timeoutMs: number): Promise<WebBrowserTransport> {
-  const Socket = (globalThis as unknown as { WebSocket?: SocketConstructor }).WebSocket;
+function createSocketTransport(
+  url: string,
+  timeoutMs: number,
+  capturedSocket?: SocketConstructor | null,
+): Promise<WebBrowserTransport> {
+  const Socket = capturedSocket === null ? undefined :
+    capturedSocket ?? (globalThis as unknown as { WebSocket?: SocketConstructor }).WebSocket;
   if (typeof Socket !== 'function') throw new Error('WebSocket is unavailable for the CDP driver');
   return new Promise((resolve, reject) => {
     let socket: SocketLike;
@@ -731,6 +736,7 @@ function validateObservation(raw: unknown): WebTutorialFormObservation {
 // Polling reads are never sent through a connection whose write reply was lost.
 async function dispatchSettledChoice(binding: ReturnType<typeof bindBrowserChoiceSettlement>,
   choice: WebBrowserChoice, observer: WebBrowserTransport, socket: string, timeoutMs: number,
+  connect: (webSocketUrl: string, timeoutMs: number) => Promise<WebBrowserTransport>,
   outer: AbortSignal | undefined, changed: () => boolean, begin: () => void): Promise<WebBrowserChoiceResult> {
   const { plan } = binding;
   if (choice.label !== plan.label || choice.value !== plan.value || choice.checked !== plan.checked)
@@ -785,7 +791,7 @@ async function dispatchSettledChoice(binding: ReturnType<typeof bindBrowserChoic
       objectId: handle, functionDeclaration: fn, returnByValue: true, silent: true, userGesture: false,
     }));
     if (await readHandle('function(){return this.prepare()}') !== true) throw new Error('Unbound choice');
-    const channel = await connectTransport(createSocketTransport, socket, Math.max(1, Math.ceil(expiry - performance.now())));
+    const channel = await connectTransport(connect, socket, Math.max(1, Math.ceil(expiry - performance.now())));
     if (signal.aborted) { await channel.close(); throw new Error('Choice expired'); }
     writer = channel;
     const writerContext = await world(channel);
@@ -904,7 +910,10 @@ async function openBrowserSession(options: WebBrowserDriverOptions, mode: 'read'
   if (expectedPageUrl !== undefined && new URL(socketUrl).host !== endpoint.host) {
     throw new Error('Page WebSocket must match the configured debugger host and port');
   }
-  const connect = customConnect ?? createSocketTransport;
+  const capturedSocket = (globalThis as unknown as { WebSocket?: SocketConstructor }).WebSocket ?? null;
+  const nativeConnect = customConnect === undefined;
+  const connect = customConnect ?? ((url: string, timeout: number) =>
+    createSocketTransport(url, timeout, capturedSocket));
   if (typeof connect !== 'function') throw new Error('CDP connection transport is unavailable');
   const transport = await connectTransport(connect, socketUrl, timeoutMs);
   let closed = false;
@@ -933,7 +942,7 @@ async function openBrowserSession(options: WebBrowserDriverOptions, mode: 'read'
   const bindRequest = () => {
     const send: WebBrowserTransport['request'] = (method, args) =>
       withDeadline(transport.request(method, args), timeoutMs, 'Browser evidence request timed out');
-    return connect === createSocketTransport ?
+    return nativeConnect ?
       correlatedBrowserRequest(send, (socket.port || '80') + socket.pathname) : send;
   };
   const formRequest = bindRequest();
@@ -988,7 +997,7 @@ async function openBrowserSession(options: WebBrowserDriverOptions, mode: 'read'
       const requested = { label: choice.label, value: choice.value, checked: choice.checked };
       return writeForm(signal, async beginWrite => {
         if (settlement) {
-          return dispatchSettledChoice(settlement, requested, transport, socketUrl, timeoutMs, signal,
+          return dispatchSettledChoice(settlement, requested, transport, socketUrl, timeoutMs, connect, signal,
             () => closed || (stillAuthorized !== undefined && stillAuthorized() !== true) ||
               options.choiceSettlement !== settlementSource ||
               options.expectedPageUrl !== settlement.plan.pageUrl || options.targetId !== settlement.plan.targetId, beginWrite);
