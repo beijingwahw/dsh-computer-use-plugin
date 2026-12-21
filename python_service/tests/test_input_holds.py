@@ -302,9 +302,19 @@ class TestInputHolds(unittest.IsolatedAsyncioTestCase):
         with patch.object(dsh_input.time, "monotonic", side_effect=self.real_monotonic):
             await self.ctrl.hold_key("alt", ttl_ms=10)
             self.fake.fail.add("keyUp")
-            await asyncio.sleep(0.04)
+            # Wait for the first failed release instead of assuming a fixed
+            # event-loop turn.  Hosted Windows runners can delay the expiry
+            # task long enough to miss a 40 ms window.
+            for _ in range(100):
+                if ("keyUp", ("alt",)) in self.fake.calls:
+                    break
+                await asyncio.sleep(0.01)
+            self.assertIn(("keyUp", ("alt",)), self.fake.calls)
             self.fake.fail.clear()
-            await asyncio.sleep(0.04)
+            for _ in range(100):
+                if not self.ctrl._holds and not self.ctrl._hold_expiry_tasks:
+                    break
+                await asyncio.sleep(0.02)
             self.assertEqual(self.ctrl._holds, {})
             self.assertEqual(self.ctrl._hold_expiry_tasks, {})
 

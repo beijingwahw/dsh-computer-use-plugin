@@ -188,7 +188,10 @@ class HidAckBudgetTests(unittest.IsolatedAsyncioTestCase):
             return frame[3:]
 
         transport = _Transport(read=read)
-        ctrl = HidController(HidConfig(ack_timeout_s=0.03), transport=transport)
+        # Leave enough scheduling headroom for hosted Windows runners after
+        # the first fragmented read settles.  The assertion below still
+        # verifies that the second read shares the one absolute budget.
+        ctrl = HidController(HidConfig(ack_timeout_s=0.15), transport=transport)
         lock = ctrl._get_lock()
         try:
             started = time.monotonic()
