@@ -192,7 +192,7 @@ test('PDF 教程按连续编号、续行与元数据生产步骤', async () => {
     '',
     '   Use the account created for this task.',
     '2) Click "Save".',
-  ], 'Accounts guide'), { source: SOURCE });
+  ], 'Accounts guide'), { source: SOURCE, timeoutMs: 15_000 });
   assert.equal(document.source, SOURCE);
   assert.equal(document.title, 'Accounts guide');
   assert.deepEqual(document.steps.map(step => step.stepId), ['step-1', 'step-2']);
