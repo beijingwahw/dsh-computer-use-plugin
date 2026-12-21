@@ -338,7 +338,7 @@ class BackendDispatchTests(unittest.TestCase):
             try:
                 import pyautogui as pag
                 ctx = mock.patch.object(pag, "screenshot", side_effect=RuntimeError("forced"))
-            except ImportError:
+            except Exception:
                 ctx = mock.patch.dict(os.environ, {"DSH_PHYSICAL_TEST_SCREEN": "1"})
             with ctx:
                 _h, extras = asyncio.run(ctrl.capture(want_hashes=True, meta_only=True))

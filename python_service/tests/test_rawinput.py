@@ -541,7 +541,7 @@ class DefaultOffZeroRegressionTests(unittest.TestCase):
 
         try:
             import pyautogui  # noqa: F401
-        except ImportError:
+        except Exception:
             self.skipTest("pyautogui absent — /v1/cursor fallback path needs it")
 
         from dsh_physical import routes

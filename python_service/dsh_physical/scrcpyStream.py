@@ -1473,7 +1473,14 @@ class StreamHub:
                     self._ensure_watchdog_locked()
                     return st
         # 关停或并发双检命中:迟到/重复流必须在 Hub 锁外结算。
-        self._start_cleanup(st)
+        # A stream created while close() was racing the spawn has no map entry
+        # for close() to observe. Settle that late resource synchronously so a
+        # successful acquire can never leave its source alive after the hub is
+        # closed. Duplicate streams still use the bounded cleanup worker.
+        if self._closed:
+            st.stop()
+        else:
+            self._start_cleanup(st)
         return existing
 
     def _retire(self, serial: str, st: ScrcpyStream, reason: str) -> None:
