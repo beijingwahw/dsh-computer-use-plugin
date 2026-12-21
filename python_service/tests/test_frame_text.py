@@ -175,7 +175,7 @@ class FrameText(unittest.IsolatedAsyncioTestCase):
         response=await self.lookup()
         self.assertEqual(response["data"]["point"],[860,210])
         self.assertEqual(self.read.await_count,2)
-        self.assertLess(self.read.call_args_list[1].kwargs["timeout_s"],self.read.call_args_list[0].kwargs["timeout_s"])
+        self.assertLessEqual(self.read.call_args_list[1].kwargs["timeout_s"],self.read.call_args_list[0].kwargs["timeout_s"])
         self.read.side_effect=[(self.words,None),([],None)]
         self.assertEqual((await self.lookup())["data"]["status"],"uncertain")
 

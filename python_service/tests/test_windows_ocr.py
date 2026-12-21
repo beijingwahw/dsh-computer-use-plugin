@@ -52,7 +52,7 @@ class WindowsOcrTests(unittest.TestCase):
     def test_opt_in_and_unavailable_dependencies(self):
         with patch.dict(os.environ, {"DSH_PHYSICAL_L2_BACKEND": "windows-ocr"}):
             self.assertEqual(load_config_from_env().funnel.l2_backend, "windows-ocr")
-        with patch.dict(sys.modules, {"winrt.windows.media.ocr": None}):
+        with patch.dict(sys.modules, {"winrt.windows.media.ocr": None, "onnxruntime": Obj()}):
             rows, fault = asyncio.run(L2OCRBackend("windows-ocr", ["en"]).extract(b"frame"))
             self.assertEqual(rows, [])
             self.assertIn("windows-ocr", fault)
@@ -117,7 +117,8 @@ asyncio.run(check())
 
         mock_engine = Obj(is_language_supported=lambda _: False)
         mocks = {"winrt.windows.globalization": Obj(Language=Language),
-                 "winrt.windows.media.ocr": Obj(OcrEngine=mock_engine)}
+                 "winrt.windows.media.ocr": Obj(OcrEngine=mock_engine),
+                 "onnxruntime": Obj()}
         with patch.dict(sys.modules, mocks):
             rows, fault = asyncio.run(L2OCRBackend("windows-ocr", ["eng"]).extract(b"frame"))
         self.assertEqual(rows, [])
