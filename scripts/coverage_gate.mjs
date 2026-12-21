@@ -183,7 +183,7 @@ function runSuite() {
         // because some isolated test workers retain handles. Any actual test
         // failures remain visible in the parsed TAP summary below.
         finish({ output, status: 0 });
-      }, 750);
+      }, 5_000);
     };
     child.stdout.on('data', chunk => { output += chunk.toString(); maybeFinish(); });
     child.stderr.on('data', chunk => { output += chunk.toString(); maybeFinish(); });
