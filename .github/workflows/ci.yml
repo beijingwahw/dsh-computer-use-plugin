@@ -57,8 +57,10 @@ jobs:
     env:
       npm_config_registry: https://registry.npmjs.org
       # Resource-heavy process and display fixtures share one hosted runner.
-      # Two workers retain parallelism while avoiding cross-fixture starvation.
-      DSH_TEST_CONCURRENCY: '2'
+      # A serial test lane keeps service, display and child-process fixtures
+      # isolated while the coverage gate extends its timeout for the lower
+      # worker count.
+      DSH_TEST_CONCURRENCY: '1'
       PYTHONUTF8: '1'
       PYTHONPATH: ${{ github.workspace }}/python_service
     steps:

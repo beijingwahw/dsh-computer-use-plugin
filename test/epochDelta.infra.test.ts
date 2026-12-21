@@ -62,7 +62,15 @@ function sleeperPythonRoot(): string {
 
 /** 空 python 根：`python -m dsh_physical` 立即 No-module 退出（exit 1） */
 function bogusPythonRoot(): string {
-  return mkdtempSync(join(tmpdir(), 'dsh-infra-nosvc-'));
+  // CI installs dsh_physical as an editable package. An actually empty root
+  // would then resolve that installed package and stop testing the early-exit
+  // path. Shadow it with a local package whose entry point exits immediately.
+  const root = mkdtempSync(join(tmpdir(), 'dsh-infra-nosvc-'));
+  const packageRoot = join(root, 'dsh_physical');
+  mkdirSync(packageRoot);
+  writeFileSync(join(packageRoot, '__init__.py'), '');
+  writeFileSync(join(packageRoot, '__main__.py'), 'raise SystemExit(1)\n');
+  return root;
 }
 
 function rmTemp(root: string): void {
