@@ -10,7 +10,15 @@ import { SEMANTIC_FOVEA_CASES } from '../bench/semanticFoveaBenchmarkCore.mjs';
 import { FOVEA_FOCUS_ARMS } from '../bench/activeRoiBenchmarkCore.mjs';
 import { SHARED_ROI_ARMS, SHARED_ROI_ALIAS_CASES, SHARED_ROI_CASES, selectSharedRoiTargets } from '../bench/sharedRoiBenchmarkCore.mjs';
 
-const execFileAsync = promisify(execFile);
+const rawExecFileAsync = promisify(execFile);
+// Keep child probes outside the parent test runner's V8 coverage stream.
+// Node 24 propagates NODE_V8_COVERAGE to spawned processes, which can make
+// hash-bound offline replay exceed hosted-runner resource limits.
+const execFileAsync = (file: string, args: string[], options: any = {}) =>
+  rawExecFileAsync(file, args, {
+    ...options,
+    env: { ...process.env, NODE_V8_COVERAGE: '', ...(options.env ?? {}) },
+  });
 
 test('grounding spine benchmark: offline CLI validates real fixtures and local UIA targets without VLM calls', async () => {
   const outDir = await mkdtemp(join(tmpdir(), 'dsh-grounding-spine-offline-'));

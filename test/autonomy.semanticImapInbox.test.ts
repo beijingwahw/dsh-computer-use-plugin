@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, test } from 'node:test';
+import { afterEach, beforeEach, test as nodeTest } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
@@ -15,6 +15,12 @@ import {
   type SemanticImapSession,
 } from '../src/autonomy/semanticImapInbox.ts';
 import type { Config } from '../src/config.ts';
+
+// These hooks snapshot and restore process.env. Keep the cases serial within
+// this file so one test cannot restore another test's credentials or receipt
+// directory while it is still running.
+const test = (name: string, fn: () => void | Promise<void>) =>
+  nodeTest(name, { concurrency: false }, fn);
 
 const KEY = 'ab'.repeat(32);
 const NOW = 1_800_000_000_000;

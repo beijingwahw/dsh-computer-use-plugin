@@ -16,6 +16,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const RUN_ID = `${process.pid}-${randomUUID()}`;
+const childEnv = { ...process.env, NODE_V8_COVERAGE: '' };
 
 function runMutationFixture(
   targetRel: string,
@@ -43,7 +44,7 @@ function runMutationFixture(
         ...(preloadRel ? ['--import', pathToFileURL(path.join(root, preloadRel)).href] : []),
         path.join(root, 'scripts', 'mutation_lint.mjs'), '--target', targetRel, '--tests', testRel, ...extraArgs,
       ],
-      { cwd: root, encoding: 'utf8', timeout: timeoutMs },
+      { cwd: root, encoding: 'utf8', timeout: timeoutMs, env: childEnv },
     );
     if (expectRestored) {
       assert.equal(fs.readFileSync(target, 'utf8'), targetText, '变异器必须字节级还原一次性靶');
@@ -498,7 +499,7 @@ test('D-G97⑧: 弱测试临时文件删除失败必须非零退出', { timeout:
     r = spawnSync(process.execPath, [
       '--import', pathToFileURL(preloadAbs).href,
       path.join(root, 'scripts', 'mutation_lint.mjs'), '--selfcheck-weak', '--budget', '1', '--seed', '42',
-    ], { cwd: root, encoding: 'utf8', timeout: 50_000 });
+    ], { cwd: root, encoding: 'utf8', timeout: 50_000, env: childEnv });
   } finally {
     // 先披露/观察/清理再断言：任一断言失败都不能泄漏弱测试。
     if (r) {
@@ -546,7 +547,7 @@ test('D-G97⑨: 首个探针写入前的 SIGTERM 也由已安装护栏清理', {
     const r = spawnSync(process.execPath, [
       '--import', pathToFileURL(preloadAbs).href,
       path.join(root, 'scripts', 'mutation_lint.mjs'), '--selfcheck-weak', '--dry-run', '--budget', '1',
-    ], { cwd: root, encoding: 'utf8', timeout: 20_000 });
+    ], { cwd: root, encoding: 'utf8', timeout: 20_000, env: childEnv });
     assert.notEqual(r.status, 0, `stdout:\n${r.stdout}\nstderr:\n${r.stderr}\nsignal:${r.signal}`);
     assert.ok(fs.existsSync(markerAbs), '信号必须真实注入到首个探针写入窗口');
     const probeAbs = fs.readFileSync(markerAbs, 'utf8');
