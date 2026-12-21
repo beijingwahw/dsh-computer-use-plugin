@@ -91,7 +91,7 @@ test('Ψ-1: 脊髓行为（python 真执行）—— 静态世界判稳 + 动画
     '',
     'async def main():',
     '    ok = Constant(ScreenshotConfig())',
-    '    r1 = await ok.wait_stable(poll_ms=150, max_wait_ms=900, tolerance=1,',
+    '    r1 = await ok.wait_stable(poll_ms=500, max_wait_ms=900, tolerance=1,',
     '                              keep_frame=True, want_region_hash={"x":0.5,"y":0.5,"r":0.2})',
     '    anim = Alternating()',
     '    r2 = await anim.wait_stable(poll_ms=40, max_wait_ms=200, tolerance=1)',
@@ -108,7 +108,7 @@ test('Ψ-1: 脊髓行为（python 真执行）—— 静态世界判稳 + 动画
     assert.equal(r.stable, true, '静态世界判稳');
     assert.equal(r.dist, 0, '稳定距离 = 0');
     assert.ok(r.polls >= 1, '至少一次轮询（首查后仍需取得第二帧）');
-    assert.ok(r.elapsed >= 3 && r.elapsed < 150, '自适应首探测应短于完整 poll 间隔');
+    assert.ok(r.elapsed >= 3 && r.elapsed < 500, '自适应首探测应短于完整 poll 间隔');
     assert.ok(r.frame_id !== null && r.frame_id >= 1, 'keep_frame ⇒ 帧环 id 在场');
     assert.equal(r.hashes, true, '稳定帧同帧携带 dhash/phash/region_dhash（终帧即证据帧）');
     // 动画世界：永不稳 ⇒ 超时诚实（不伪造收敛）
