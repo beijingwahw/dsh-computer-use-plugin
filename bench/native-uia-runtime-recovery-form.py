@@ -11,6 +11,8 @@ import pathlib
 import sys
 import time
 from ctypes import wintypes
+_HCURSOR = getattr(wintypes, "HCURSOR", wintypes.HANDLE)
+_HBRUSH = getattr(wintypes, "HBRUSH", wintypes.HANDLE)
 
 META = pathlib.Path(sys.argv[1])
 STATE = pathlib.Path(sys.argv[2])
@@ -32,8 +34,8 @@ class WNDCLASSW(ctypes.Structure):
         ("cbWndExtra", ctypes.c_int),
         ("hInstance", wintypes.HINSTANCE),
         ("hIcon", wintypes.HICON),
-        ("hCursor", wintypes.HCURSOR),
-        ("hbrBackground", wintypes.HBRUSH),
+        ("hCursor", _HCURSOR),
+        ("hbrBackground", _HBRUSH),
         ("lpszMenuName", wintypes.LPCWSTR),
         ("lpszClassName", wintypes.LPCWSTR),
     ]
@@ -53,7 +55,7 @@ class MSG(ctypes.Structure):
 kernel32.GetModuleHandleW.argtypes = [wintypes.LPCWSTR]
 kernel32.GetModuleHandleW.restype = wintypes.HINSTANCE
 user32.LoadCursorW.argtypes = [wintypes.HINSTANCE, wintypes.LPCWSTR]
-user32.LoadCursorW.restype = wintypes.HCURSOR
+user32.LoadCursorW.restype = _HCURSOR
 user32.RegisterClassW.argtypes = [ctypes.POINTER(WNDCLASSW)]
 user32.RegisterClassW.restype = wintypes.ATOM
 user32.CreateWindowExW.argtypes = [

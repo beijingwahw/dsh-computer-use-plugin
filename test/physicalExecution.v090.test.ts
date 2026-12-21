@@ -66,6 +66,10 @@ async function bootService(keyPath: string): Promise<Running> {
     cwd: SERVICE_DIR,
     env: {
       ...process.env,
+      // pyautogui imports the X11 backend before the synthetic-screen fallback
+      // can run. A headless runner may omit DISPLAY entirely, so provide a
+      // harmless X11 identity for import-time initialization only.
+      DISPLAY: process.env.DISPLAY ?? ':99',
       DSH_PHYSICAL_TRANSPORT: 'tcp',
       DSH_PHYSICAL_TCP_PORT: String(port),
       DSH_PHYSICAL_TEST_SCREEN: '1',
