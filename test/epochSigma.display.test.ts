@@ -50,6 +50,7 @@ const svc = await startPythonService({
     DSH_PHYSICAL_KEY_PATH: keyPath,
     DSH_PHYSICAL_SHOT_TRANSPORT: 'base64',
     DSH_PHYSICAL_PID_ATTESTATION: 'false',
+    DSH_PHYSICAL_TEST_SCREEN: '1',
   }),
 });
 

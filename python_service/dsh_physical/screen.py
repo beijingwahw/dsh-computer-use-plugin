@@ -1004,7 +1004,10 @@ class ScreenCapture:
                 f"display={display_eff} ignored: cross-screen capture is Windows-only; "
                 f"degraded to primary capture"
             )
-            display_used = None
+            # The non-Windows contract has one primary display. Keep the
+            # requested field observable as the actual primary index instead
+            # of returning a successful response with `display: null`.
+            display_used = 0
 
         surface_note: str | None = None
         # ΝΩ-51：dxgi backend 记账容器（经 _capture_image 出参回填 —— 成功收

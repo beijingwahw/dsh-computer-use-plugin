@@ -97,6 +97,7 @@ async function startPythonService(): Promise<PyService | null> {
       DSH_PHYSICAL_KEY_PATH: keyPath,
       DSH_PHYSICAL_SHOT_TRANSPORT: 'base64',
       DSH_PHYSICAL_PID_ATTESTATION: 'false',
+      DSH_PHYSICAL_TEST_SCREEN: '1',
       // 硬件缺席律的判决环境：uvc=auto（cv2 缺席 ⇒ 诚实 unsupported 路径）、
       // hid 端口不设（pyserial 缺席/无 CH340 ⇒ 诚实 unsupported 路径）、
       // audio 走缺省 WASAPI 探测（comtypes 缺席 ⇒ available=false 诚实信封）。

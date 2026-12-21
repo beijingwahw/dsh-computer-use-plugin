@@ -609,6 +609,7 @@ async function startPythonService(): Promise<PyService | null> {
       DSH_PHYSICAL_KEY_PATH: keyPath,
       DSH_PHYSICAL_SHOT_TRANSPORT: 'base64',
       DSH_PHYSICAL_PID_ATTESTATION: 'false',
+      DSH_PHYSICAL_TEST_SCREEN: '1',
       DSH_PHYSICAL_ANDROID_CMD_TIMEOUT_MS: '3000', // 真机缺席时 adb 探测快速失败
     },
     stdio: ['ignore', 'pipe', 'pipe'],
