@@ -138,6 +138,36 @@ class WaitCaptureBudgetTests(unittest.IsolatedAsyncioTestCase):
             release.set()
         self.assertTrue(await asyncio.to_thread(finished.wait, 1))
 
+    async def test_wait_change_late_capture_timeout_returns_last_quiet_frame(self):
+        entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+        calls = []
+        frame = Image.new("RGB", (8, 8), (18, 52, 86))
+
+        def capture(*_args, **_kwargs):
+            calls.append(1)
+            if len(calls) == 1:
+                return frame
+            entered.set()
+            try:
+                if not release.wait(1):
+                    raise RuntimeError("test barrier timed out")
+                return frame
+            finally:
+                finished.set()
+
+        ctrl = ScreenCapture(ScreenshotConfig(capture_timeout_s=0.03, transport="base64"))
+        ctrl._capture_image = capture
+        try:
+            result = await ctrl.wait_change(
+                reference_dhash="0000000000000000", timeout_ms=1000, poll_ms=20,
+            )
+            self.assertFalse(result["changed"])
+            self.assertEqual(calls, [1, 1])
+            self.assertTrue(await asyncio.to_thread(entered.wait, 1))
+        finally:
+            release.set()
+        self.assertTrue(await asyncio.to_thread(finished.wait, 1))
+
     async def test_busy_backpressure_propagates_for_both_waits(self):
         ctrl = ScreenCapture(ScreenshotConfig(capture_timeout_s=0.03, transport="base64"))
         error = PhysicalError(ErrorKind.BUSY, "executor pool queue full")
