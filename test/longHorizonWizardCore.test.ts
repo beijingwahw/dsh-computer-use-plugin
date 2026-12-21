@@ -124,7 +124,11 @@ test('long-horizon wizard core: assessment requires candidate success and clean 
   assert.throws(() => validateLongHorizonRows(dirty), /cleanup/);
 });
 
-test('long-horizon wizard fixture: native Win32 process starts, resets and exits cleanly', async () => {
+test('long-horizon wizard fixture: native Win32 process starts, resets and exits cleanly', async (t) => {
+  if (process.platform !== 'win32') {
+    t.skip('native-long-horizon-wizard.py is a Win32 fixture and is unavailable on this runner');
+    return;
+  }
   const venvPython = resolve(import.meta.dirname, '..', 'python_service', '.venv', 'Scripts', 'python.exe');
   const python = [venvPython, process.platform === 'win32' ? 'python' : 'python3', 'python']
     .find(candidate => candidate === venvPython
