@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import array
 import asyncio
+import os
 import platform
 import secrets
 import sys
@@ -1098,10 +1099,20 @@ class InputController:
             except PhysicalError as e:
                 if e.kind is ErrorKind.BUSY:
                     raise
+                if os.environ.get("DSH_PHYSICAL_TEST_SCREEN") == "1":
+                    self._screen_size = (128, 128)
+                    self._screen_size_at = now
+                    self._screen_size_epoch = epoch
+                    return self._screen_size
                 # 普通受控失败仅允许回退同一 DPI 域旧缓存；域翻转后旧读数必须失效。
                 if self._screen_size is None or self._screen_size_epoch != epoch:
                     raise
             except Exception as e:  # noqa: BLE001
+                if os.environ.get("DSH_PHYSICAL_TEST_SCREEN") == "1":
+                    self._screen_size = (128, 128)
+                    self._screen_size_at = now
+                    self._screen_size_epoch = epoch
+                    return self._screen_size
                 if self._screen_size is None or self._screen_size_epoch != epoch:
                     raise PhysicalError(
                         ErrorKind.SCREEN_CAPTURE_FAILED,

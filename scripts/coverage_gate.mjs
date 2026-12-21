@@ -52,7 +52,16 @@ function parseFailureEvidence(output) {
   const detailed = [];
   let inDetails = false;
   let current = null;
+  let captureOutput = 0;
   for (const raw of output.split('\n')) {
+    if (captureOutput > 0) {
+      const line = raw.trim();
+      if (line) {
+        if (current) current.diagnostics.push(line);
+        captureOutput--;
+      }
+      continue;
+    }
     if (/^\s*✖ failing tests:/.test(raw)) {
       inDetails = true;
       current = null;
@@ -62,6 +71,13 @@ function parseFailureEvidence(output) {
     if (failure) {
       current = { name: failure[1].trim(), diagnostics: [] };
       (inDetails ? detailed : primary).push(current);
+      continue;
+    }
+    if (current && /^\s*stdout:\s*$/.test(raw)) {
+      // Mutation self-checks include their actionable reason in a multiline
+      // captured child stdout block. Keep the first non-empty line bounded so
+      // the coverage gate can surface it without replaying private paths.
+      captureOutput = 8;
       continue;
     }
     const diagnostic = parseDiagnostic(raw);
@@ -496,6 +512,9 @@ async function main(mode) {
   if (suite.error !== null) {
     console.error(`✖ coverage-gate：${suite.error}`);
     for (const n of suite.realFailures) console.error(`  · ${n}`);
+    if (parsed.skippedTests?.length) {
+      console.error(`  ⏭ skipped ${parsed.skippedTests.length}: ${parsed.skippedTests.join('；')}`);
+    }
     // Keep CI failure artifacts actionable without replaying the full TAP
     // stream. The reporter already extracts assertion diagnostics, so expose
     // one bounded, path-redacted line per failed test.
