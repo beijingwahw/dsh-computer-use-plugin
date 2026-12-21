@@ -14,23 +14,41 @@ const choice = { label: 'Area', value: 'B' };
 const receipt = { name: 'area', type: 'select', value: 'B', validityValid: true, ariaInvalid: false };
 const uncertain = (error: unknown) => error instanceof Error && !(error instanceof BrowserFormRefused);
 
+// The production settlement path deliberately uses the native global CDP
+// transport. Keep each fixture's globals isolated until all of its drivers are
+// closed, because settlement may open a second writer socket after discovery.
+let nativeTransportTail = Promise.resolve();
+async function acquireNativeTransport(): Promise<() => void> {
+  const prior = nativeTransportTail;
+  let release!: () => void;
+  nativeTransportTail = new Promise(resolve => { release = resolve; });
+  await prior;
+  return release;
+}
+
 // Keep both real CDP transport state machines and the durable claim. Mock only
 // the loopback endpoints and application. Drive faults by events, not read counts.
 async function fixture(t: TestContext) {
   const { DatabaseSync } = await import('node:sqlite');
+  const releaseNativeTransport = await acquireNativeTransport();
   const dir = mkdtempSync(join(tmpdir(), 'dsh-choice-transport-'));
   const path = join(dir, 'dispatch.sqlite');
   const db = new DatabaseSync(path);
   const peer = new DatabaseSync(path);
-  const originalFetch = globalThis.fetch, originalSocket = globalThis.WebSocket;
   const drivers: WebBrowserDriver[] = [];
+  const originalFetch = globalThis.fetch, originalSocket = globalThis.WebSocket;
   t.after(async () => {
-    globalThis.fetch = originalFetch;
-    globalThis.WebSocket = originalSocket;
-    await Promise.all(drivers.map(d => d.close()));
-    peer.close();
-    db.close();
-    rmSync(dir, { recursive: true, force: true });
+    try {
+      await Promise.all(drivers.map(d => d.close()));
+      globalThis.fetch = originalFetch;
+      if (originalSocket === undefined) delete (globalThis as { WebSocket?: typeof WebSocket }).WebSocket;
+      else globalThis.WebSocket = originalSocket;
+      peer.close();
+      db.close();
+      rmSync(dir, { recursive: true, force: true });
+    } finally {
+      releaseNativeTransport();
+    }
   });
   const targetId = randomUUID(), pageUrl = 'http://localhost/form';
   const key = randomBytes(32), operation = randomUUID();
