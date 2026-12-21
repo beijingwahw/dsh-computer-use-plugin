@@ -158,7 +158,10 @@ class DeviceCloseBudgetTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_uvc_close_normal_response_is_unchanged(self):
         src = _UvcSource()
-        ctrl = UvcController(UvcConfig(close_timeout_s=0.03), source=src)
+        # This assertion covers the normal response shape.  A wider budget
+        # prevents hosted Windows executor scheduling from turning it into a
+        # timeout before the worker starts.
+        ctrl = UvcController(UvcConfig(close_timeout_s=0.15), source=src)
         ctrl._opened_at = time.monotonic()
         self.assertEqual(await ctrl.close(), {"closed": True})
         self.assertEqual(src.close_calls, 1)
@@ -245,7 +248,10 @@ class DeviceCloseBudgetTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_hid_close_normal_response_is_unchanged(self):
         transport = _HidTransport()
-        ctrl = HidController(HidConfig(close_timeout_s=0.03), transport=transport)
+        # This assertion covers the normal response shape.  A wider budget
+        # prevents hosted Windows executor scheduling from turning it into a
+        # timeout before the worker starts.
+        ctrl = HidController(HidConfig(close_timeout_s=0.15), transport=transport)
         lock = ctrl._get_lock()
         result = await ctrl.close()
         self.assertEqual(result, {"closed": True, "transport": {"backend": "fake"}})

@@ -299,7 +299,14 @@ class TestInputHolds(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.fake.calls.count(("keyDown", ("ctrl",))), 1)
 
     async def test_expiry_retries_after_a_transient_release_failure(self):
-        with patch.object(dsh_input.time, "monotonic", side_effect=self.real_monotonic):
+        async def dispatch(func, *args, _release=False, **kwargs):
+            # Keep this expiry-state test independent from hosted runner
+            # executor contention.  Executor cancellation and queue behavior
+            # have dedicated coverage elsewhere in the service tests.
+            return func(*args, **kwargs)
+
+        with patch.object(dsh_input.time, "monotonic", side_effect=self.real_monotonic), \
+                patch.object(dsh_input, "_run_in_executor", side_effect=dispatch):
             await self.ctrl.hold_key("alt", ttl_ms=10)
             self.fake.fail.add("keyUp")
             # Wait for the first failed release instead of assuming a fixed
