@@ -48,7 +48,7 @@
     "bench:integrity": "node bench/integrity-gate.selftest.mjs",
     "lint:cycle": "node scripts/cycle_lint.mjs",
     "wiring:census": "node scripts/wiring_census.mjs --check",
-    "audit:genesis": "node scripts/genesis_audit.mjs --check",
+    "audit:genesis": "node scripts/genesis_audit.mjs --check --conc 1",
     "lint:discard": "node scripts/discard_census.mjs --check",
     "lint:traversal": "node scripts/traversal_census.mjs --check",
     "judge:coverage": "node scripts/coverage_gate.mjs --check",
