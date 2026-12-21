@@ -6,7 +6,7 @@
   ],
   "runId": "desktop-v18-win-20261221",
   "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
-  "evidenceCodeSha256": "d4eea88750cac7dee31d4a51b165eb499ca6f063039cc8b8f46d1eaf1107b98c",
+  "evidenceCodeSha256": "78f152d07d6047acafb5d36afe00ee0e8c08869434fa9343cf3c98248bedd94d",
   "hosts": {
     "win32": {
       "native": {
@@ -266,19 +266,19 @@
     }
   },
   "receiptSha256": {
-    "cross-platform-real-apps/report.json": "5770b74c7b69bbbf506a1d9b537bbf897ed2d1321c41c02c7ed0f8239fc34492",
-    "taint-persistence-restart/report.json": "f935ca5835db5ef56c30db5d0fdce5092b38142460b4d227806a1e840cae027b",
-    "long-horizon-recovery-chain/report.json": "1d73b13cd0286ab0cc8c927d7f6ee6f6947089081b3af5b4d5b110994a1435f9",
-    "long-horizon-recovery-chain/long-horizon-repeats.jsonl": "585acb222277c7dfd849a73f8b69d2468d59018da23e5f3b4b38cb46d1443e7a",
-    "real-app-input-gate-e2e/probe.json": "474098b2a06fd9cf739e54f9641386bd5eb843fefdee2613ac06c63a66d2bc2d",
-    "win32/runner-manifest.json": "275883563241aaf683224e2da62803eff2c8f3aeb5ec74b4f75a927ac88be401",
-    "cross-platform-real-apps/linux/report.json": "8ffb2577c82448fd84edf8f298abd43c60779ce71830bea82da2a1cafa8770c7",
-    "cross-platform-real-apps/linux/restart.json": "8f42441784d80b48507c96c6756e455eba4b3ca09699da61d269d2479fd29bbf",
-    "cross-platform-real-apps/linux/long-horizon.json": "f812db88d5e24f76b50870e752f19f08b1d6289967261c2976161fa69e6557d3",
-    "cross-platform-real-apps/linux/long-horizon-repeats.jsonl": "3d2868d0f03afc0bc256e831b53ce495d251acdc485114c23f912e4943a42c54",
-    "cross-platform-real-apps/linux/editor-matrix.json": "9743fddc45460162165266c4b0e268a2ad2d169da3cba6b062c8b1927a82544b",
-    "cross-platform-real-apps/linux/editor-current-repeats.jsonl": "48f4c28a053159134820797d711a0c959c5c71f1552b1d0aaf6197fc1ed4b6c5",
-    "linux/runner-manifest.json": "27618251569fe7de3062a826de6a6707e2668b912e2a38c2a4b6769d80e2ec7b",
-    "cross-platform-real-apps/mac-preflight.json": "5150307f0a33aad0475656f59388dfb0e924e6fcfda7837e14dd69c239e48fc2"
+    "cross-platform-real-apps/report.json": "0d6439afdad9eb9912299e2de2354eace630611fda43848d810a7fc0199a2b7f",
+    "taint-persistence-restart/report.json": "0e3d369af12d58afc34e9975f83a6d3d933770d99fba1a48dbfb4ada996b4aa4",
+    "long-horizon-recovery-chain/report.json": "7dea8c0226086fb49d781d778444c0ffd3459b427d55cea539c86325c92badcb",
+    "long-horizon-recovery-chain/long-horizon-repeats.jsonl": "7e59a78f7cb40a5f91dfa881efe6da0813d0b0933889220b799b0e1c3607d5bf",
+    "real-app-input-gate-e2e/probe.json": "b34698a546b985914094137daf1cf7032c3caf5cc166e0bc06da9d9c92e1e9a2",
+    "win32/runner-manifest.json": "e74bb1270ed248b40705eba5e3c3cd87d31d6c295a04679e3bf1283b586f98ce",
+    "cross-platform-real-apps/linux/report.json": "a0076f390d2c9cea07915e677ecfdc545dfb986aeb62568165d93f3561c018c4",
+    "cross-platform-real-apps/linux/restart.json": "6ec4b96e9fc830f2fbb834c35dee7d94ddfe74fe3f1bc589ccb592718e2b6a8a",
+    "cross-platform-real-apps/linux/long-horizon.json": "bf19fc169048c1bd12b58d921da475ae9bbccc95d136efddf1543eb7eef93172",
+    "cross-platform-real-apps/linux/long-horizon-repeats.jsonl": "6b0c74e919ec7057c51bfd4ccb3e2c93068224cbba9cc2453661d61111bff7b4",
+    "cross-platform-real-apps/linux/editor-matrix.json": "3317d07a7f4e455989ef6c55d7d38c7948d026dbfabafca8d988c3fd685df2cb",
+    "cross-platform-real-apps/linux/editor-current-repeats.jsonl": "4c8624b9a310694335d188598d296cdd3f09e13489cf1be43a50b27eb2b62687",
+    "linux/runner-manifest.json": "3c7ad2fb8b0cc891b31c767e5fc03aec816e37b66f85225a96306a10fe4b606f",
+    "cross-platform-real-apps/mac-preflight.json": "c0f438562ede0c0d78f665272204da153ef6671585d0b24a4efa5199dcfe9f52"
   }
 }
