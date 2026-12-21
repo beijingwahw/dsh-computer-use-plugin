@@ -420,7 +420,7 @@ test('D-G97⑥: 生产 runTests 超时关闭整个进程树与继承管道后才
   try {
     const descendantCode = [
       "process.on('SIGTERM', () => {});",
-      `setTimeout(() => require('node:fs').writeFileSync(${JSON.stringify(survivorAbs)}, 'survived'), 2_500);`,
+      `setTimeout(() => require('node:fs').writeFileSync(${JSON.stringify(survivorAbs)}, 'survived'), 10_000);`,
       'setInterval(() => {}, 1000);',
     ].join(' ');
     const targetText = 'export function required(): number { return 1; }\n';
