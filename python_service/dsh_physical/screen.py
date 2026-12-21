@@ -1645,15 +1645,6 @@ class ScreenCapture:
           - ``display=i``：``region`` 归一化 [0,1]² 的基准矩形 = **显示器 i**
             （而非主屏）—— overlay 全屏归一化坐标同理。
         """
-        # The integration harness can request a deterministic frame without
-        # importing a desktop backend. This keeps headless hosted runners out
-        # of pyautogui/X11 initialization while leaving the normal test-screen
-        # fallback and production capture paths unchanged.
-        if os.environ.get("DSH_PHYSICAL_SYNTHETIC_ONLY") == "1":
-            img = self._synthetic_test_image()
-            if region:
-                img = self._crop_region(img, region)
-            return img
         if (
             getattr(self.cfg, "backend", "gdi") == "dxgi"
             and display is None

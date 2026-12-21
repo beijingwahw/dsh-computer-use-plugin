@@ -55,6 +55,13 @@ async function bootService(keyPath: string): Promise<Running> {
   const port = await ephemeralPort();
   // server.py 无 __main__ 守卫（库形态）—— 经 -c 显式调用 run()
   const proc = spawn(resolvePythonBin(), ['-c', [
+    'import sys, types',
+    'pyautogui = types.ModuleType("pyautogui")',
+    'def _synthetic_only():',
+    '    raise RuntimeError("synthetic integration screen")',
+    'pyautogui.screenshot = _synthetic_only',
+    'pyautogui.size = lambda: (128, 128)',
+    'sys.modules["pyautogui"] = pyautogui',
     'from dsh_physical.server import run',
     'run()',
   ].join('\n')], {
