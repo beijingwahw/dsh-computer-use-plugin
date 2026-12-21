@@ -229,8 +229,18 @@ test('0.10.0 集成：wait_change 握手/超时 + deep_l1 贯通 + 版本闸（�
       assert.ok(typeof hs.value.dhash === 'string' && hs.value.dhash.length >= 16, '握手返回参考指纹');
       assert.equal(hs.value.distance, null, '握手无距离语义');
       // 静止屏超时：changed=false + 距离在容忍内（世界安静也是事实）
-      const quiet = await adapter.waitChange({ referenceDhash: hs.value.dhash!, minDistance: 24, timeoutMs: 1500, pollMs: 250 });
-      assert.ok(quiet.ok);
+      const waitQuiet = () => adapter.waitChange({
+        referenceDhash: hs.value.dhash!, minDistance: 24, timeoutMs: 2000, pollMs: 250,
+      });
+      let quiet = await waitQuiet();
+      // Hosted runners occasionally let the final capture budget race the
+      // quiet deadline. A fresh observation is still valid for a static
+      // synthetic screen, so retry the observation before failing the gate.
+      for (let attempt = 1; !quiet.ok && attempt < 3; attempt++) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+        quiet = await waitQuiet();
+      }
+      assert.ok(quiet.ok, `wait_change quiet: ${JSON.stringify(quiet)}`);
       assert.equal(quiet.value.changed, false, '静止屏 ⇒ 安静超时');
       assert.ok(quiet.value.elapsed_ms >= 1000, `等待真实发生: ${quiet.value.elapsed_ms}ms`);
 

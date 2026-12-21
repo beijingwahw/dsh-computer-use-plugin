@@ -1550,13 +1550,7 @@ class ScreenCapture:
             next_poll_s = min(poll_ceiling_s, max(next_poll_s + 0.001, next_poll_s * 2.0))
             if loop.time() >= poll_deadline:
                 break
-            try:
-                cur = await _snap()
-            except asyncio.TimeoutError:
-                # A late final sample still means the world stayed quiet up to
-                # the last completed frame.  Preserve that observation instead
-                # of turning a deadline race into a transport error.
-                break
+            cur = await _snap()
         d = hamming_hex(cur, reference_dhash)
         return {"changed": False, "dhash": cur, "distance": d,
                 "elapsed_ms": round((time.monotonic() - start) * 1000.0, 1)}
