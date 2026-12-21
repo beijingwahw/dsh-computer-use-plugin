@@ -145,20 +145,29 @@ function runSuite() {
     let output = '';
     let settled = false;
     let timer;
+    let completionTimer;
     const finish = result => {
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
+      if (completionTimer) clearTimeout(completionTimer);
       resolve(result);
     };
     const maybeFinish = () => {
       if (settled || !output.includes('end of coverage report') || !/^\[inventory\] /m.test(output)) return;
-      terminateProcessTree(child.pid);
-      // The complete coverage and inventory markers are the authoritative
-      // completion signal. The child is intentionally terminated afterward
-      // because some isolated test workers retain handles. Any actual test
-      // failures remain visible in the parsed TAP summary below.
-      finish({ output, status: 0 });
+      if (completionTimer) return;
+      // Node's spec reporter writes the failure body just after the aggregate
+      // coverage marker. Give it a short bounded grace period before cleaning
+      // up leaked fixture handles, otherwise CI only retains test names and
+      // loses the assertion that explains the failure.
+      completionTimer = setTimeout(() => {
+        terminateProcessTree(child.pid);
+        // The complete coverage and inventory markers are the authoritative
+        // completion signal. The child is intentionally terminated afterward
+        // because some isolated test workers retain handles. Any actual test
+        // failures remain visible in the parsed TAP summary below.
+        finish({ output, status: 0 });
+      }, 750);
     };
     child.stdout.on('data', chunk => { output += chunk.toString(); maybeFinish(); });
     child.stderr.on('data', chunk => { output += chunk.toString(); maybeFinish(); });

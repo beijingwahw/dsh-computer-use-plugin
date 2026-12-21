@@ -110,11 +110,16 @@ export function mintVirtualScene(src: RealitySource, opts: { maxWidgets?: number
   const skipped: MintResult['skipped'] = [];
   const widgets: MintedWidget[] = [];
 
-  const ranked = [...src.landmarks].sort((a, b) => {
-    const trustA = (a.successCount + 1) / (a.successCount + a.failCount + 2);
-    const trustB = (b.successCount + 1) / (b.successCount + b.failCount + 2);
-    return trustB - trustA || a.description.localeCompare(b.description);
-  });
+  // Keep equal-trust landmarks in their supplied order.  `localeCompare` made
+  // equal-score minting depend on the host ICU locale, so Linux and Windows
+  // could mint different widgets from the same evidence.
+  const ranked = src.landmarks.map((landmark, index) => ({ landmark, index })).sort((a, b) => {
+    const trustA = (a.landmark.successCount + 1) /
+      (a.landmark.successCount + a.landmark.failCount + 2);
+    const trustB = (b.landmark.successCount + 1) /
+      (b.landmark.successCount + b.landmark.failCount + 2);
+    return trustB - trustA || a.index - b.index;
+  }).map(entry => entry.landmark);
 
   for (const lm of ranked) {
     if (widgets.length >= cap) {

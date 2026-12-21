@@ -785,7 +785,10 @@ test('R2-11: 防御 —— 垃圾入参与极端场景绝不抛', () => {
     assert.ok(ledger.advise(ctx({ snapshot: null })) !== null);
     // persist 到非法路径 ⇒ ok:false 绝不抛
     assert.equal(ledger.persist('').ok, false);
-    assert.equal(ledger.persist('X:\\\\不存在的卷\\\\x.json' as string).ok, false);
+    // A NUL byte is rejected by every host filesystem.  A Windows drive path
+    // is merely a relative filename on Linux and made this portability guard
+    // fail only on the hosted Ubuntu runner.
+    assert.equal(ledger.persist('\0invalid-path' as string).ok, false);
     // LRU 有界：容量 16 的小账本灌 32 格 ⇒ 不超界
     const tiny = new ExplorationLedger('打开设置', { enabled: true, maxCells: 16 });
     for (let r = 0; r < 32; r++) {

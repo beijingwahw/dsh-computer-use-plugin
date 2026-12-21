@@ -63,6 +63,10 @@ jobs:
       DSH_TEST_CONCURRENCY: '1'
       PYTHONUTF8: '1'
       PYTHONPATH: ${{ github.workspace }}/python_service
+      # Hosted Linux runners have no desktop session.  The service fixtures
+      # must use their explicit synthetic screen fallback so environment
+      # absence is not reported as an application failure.
+      DSH_PHYSICAL_TEST_SCREEN: '1'
     steps:
       - uses: actions/checkout@v4
         with:
