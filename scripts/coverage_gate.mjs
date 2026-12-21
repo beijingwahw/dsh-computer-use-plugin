@@ -366,9 +366,9 @@ export function assessSuite(parsed, output, status, expectedFiles) {
     error = '计时豁免缺少逐条预算与耗时数值详情，或夹带普通失败 —— 名称命中不能单独豁免';
   } else if (!inventoryMatches(output, parsed.tests, expectedFiles)) {
     error = '测试清单回执缺失、重复或与文件及用例总数不符，禁止计时豁免';
-    return { failing, timingExempt: [], realFailures, error };
+    return { failing, timingExempt: [], realFailures, records, error };
   }
-  return { failing, timingExempt, realFailures, error };
+  return { failing, timingExempt, realFailures, records, error };
 }
 
 function isPercent(value) {
@@ -487,6 +487,16 @@ async function main(mode) {
   if (suite.error !== null) {
     console.error(`✖ coverage-gate：${suite.error}`);
     for (const n of suite.realFailures) console.error(`  · ${n}`);
+    // Keep CI failure artifacts actionable without replaying the full TAP
+    // stream. The reporter already extracts assertion diagnostics, so expose
+    // one bounded, path-redacted line per failed test.
+    for (const record of suite.records ?? []) {
+      if (!record.diagnostics?.length) continue;
+      const detail = record.diagnostics[0]
+        .replace(/[A-Za-z]:\\[^\s;,)]+|\/home\/runner\/[^\s;,)]+/g, '[path]')
+        .slice(0, 400);
+      console.error(`  ↳ ${record.name}: ${detail}`);
+    }
     process.exit(1);
   }
   const dirs = dirAverages(parsed.files);
