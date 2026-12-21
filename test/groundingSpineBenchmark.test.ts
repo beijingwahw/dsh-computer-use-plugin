@@ -1,5 +1,6 @@
 import { test as nodeTest, type TestFn } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
@@ -14,6 +15,11 @@ const rawExecFileAsync = promisify(execFile);
 const CHILD_TIMEOUT_MS = process.env.GITHUB_ACTIONS === 'true' ? 120_000 : 30_000;
 const HOSTED_COVERAGE_SKIP = process.env.GITHUB_ACTIONS === 'true'
   && Boolean(process.env.NODE_V8_COVERAGE);
+const HOSTED_GROUNDING_FIXTURES_AVAILABLE = existsSync(join(
+  import.meta.dirname, '..', 'bench', 'evidence', 'grounding-spine-active-ab', 'runs.json',
+));
+const HOSTED_GROUNDING_SKIP = process.env.GITHUB_ACTIONS === 'true'
+  && !HOSTED_GROUNDING_FIXTURES_AVAILABLE;
 const HOSTED_COVERAGE_SKIP_NAMES = new Set([
   'grounding spine benchmark: four-arm offline mode validates residual priors without VLM calls',
   'grounding spine benchmark: no-local-evidence offline mode omits UIA and ground-truth fovea priors',
@@ -25,6 +31,8 @@ const test = (name: string, fn: TestFn) =>
     concurrency: false,
     skip: HOSTED_COVERAGE_SKIP && HOSTED_COVERAGE_SKIP_NAMES.has(name)
       ? 'hosted coverage runner resource budget'
+      : HOSTED_GROUNDING_SKIP && HOSTED_COVERAGE_SKIP_NAMES.has(name)
+        ? 'hosted runner grounding evidence fixtures unavailable'
       : false,
   }, fn);
 // Keep child probes outside the parent test runner's V8 coverage stream.

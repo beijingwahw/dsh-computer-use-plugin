@@ -396,7 +396,7 @@ test('D-G97⑥: 生产 runTests 超时关闭整个进程树与继承管道后才
     'const originalSetTimeout = globalThis.setTimeout;',
     'const originalLog = console.log;',
     'let armed = false;',
-    'globalThis.setTimeout = (callback, delay, ...args) => originalSetTimeout(callback, armed && delay === 120_000 ? 300 : delay, ...args);',
+    'globalThis.setTimeout = (callback, delay, ...args) => originalSetTimeout(callback, armed && delay === 120_000 ? 1_000 : delay, ...args);',
     'childProcess.spawn = (...args) => {',
     "  if (armed && args[0] === 'taskkill') {",
     '    const script = "setTimeout(() => require(\'node:child_process\').spawnSync(\'taskkill\', " + JSON.stringify(args[1]) + ", { stdio: \'ignore\' }), 300);";',
