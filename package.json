@@ -23,6 +23,7 @@
     "cordis.patch.yml",
     "dsh.plugin.json",
     "README.md",
+    "docs/assets/readme/*.webp",
     "LICENSE"
   ],
   "dsh": {
