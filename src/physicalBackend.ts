@@ -838,7 +838,7 @@ export async function switchWindow(keyword: string): Promise<{ method: string; m
   return live('switch_window', a => a.switchWindow({ keyword }));
 }
 
-export async function switchWindowById(windowId: string): Promise<{ method: string; matched: string | null; window_id?: string; next_step?: string }> {
+export async function switchWindowById(windowId: string): Promise<import('./physicalExecution/contracts').SwitchWindowResult> {
   return live('switch_window_by_id', async a => {
     if (typeof a.switchWindowById !== 'function') {
       return { ok: false, error: {

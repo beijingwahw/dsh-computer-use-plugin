@@ -9,6 +9,8 @@ import {
   settleRecoveryAction,
 } from '../src/autonomy/workflowRecoveryDispatch.ts';
 import type { StageContract } from '../src/autonomy/stageContract.ts';
+import { CausalSpine } from '../src/kernel/causalSpine.ts';
+import { CausalSpineForkLedger } from '../src/kernel/causalSpineFork.ts';
 
 function contract(nodeId: string, nodeDigest: string): StageContract {
   return {
@@ -107,6 +109,45 @@ test('an invalidated recovery action rejects a late no-effect callback', () => {
   assert.equal(recoveryStillBound(current, graph, folded(binding, node.id, canonicalDigest(node))), true);
   assert.equal(recoveryDispatch(current)?.checkEvidence?.(101), false);
   assert.equal(settleRecoveryAction(current, { outcome: 'no_effect', physicalDispatches: 0 }, 102), false);
+});
+
+test('recovery settlement rejects an unverified causal spine even for a no-effect callback', () => {
+  const graph = new EvidenceGraph({ now: () => 100 });
+  const node = graph.addNode({
+    kind: 'fact', subject: 'workflow-stage:proof', claim: 'ready', source: 'verifier',
+    sessionId: 'session', surface: 'host:0', at: 90,
+  });
+  assert.ok(node);
+  const binding = contract(node.id, canonicalDigest(node));
+  const current = action();
+  bindRecoveryAction(current, 0, 'prepare', binding);
+  const spine = new CausalSpine({ runId: 'recovery-correlation' });
+  spine.observe();
+  const ledger = new CausalSpineForkLedger();
+  const id = ledger.fork(spine).forkId!;
+  ledger.record(id, { stage: 'terminal', status: 'completed' });
+  assert.ok(ledger.seal(id).ok);
+  const proposal = ledger.adopt(id, spine).proposal;
+  assert.ok(proposal);
+  const simulated = action();
+  bindRecoveryAction(simulated, 0, 'prepare', binding);
+  assert.equal(settleRecoveryAction(simulated, {
+    outcome: 'no_effect', physicalDispatches: 0, causalEvidence: JSON.parse(JSON.stringify(proposal)),
+  }, 102), false);
+  assert.equal(recoveryDispatch(simulated)?.invalidated, 'proof-mismatch');
+  const contradictory = action();
+  bindRecoveryAction(contradictory, 0, 'prepare', binding);
+  const completed = new CausalSpine({ runId: 'real-completion' });
+  completed.terminal('completed');
+  assert.equal(settleRecoveryAction(contradictory, {
+    outcome: 'no_effect', physicalDispatches: 0, causalEvidence: completed.snapshot(),
+  }, 102), false);
+  assert.equal(recoveryDispatch(contradictory)?.invalidated, 'proof-mismatch');
+  const invalid = { ...spine.snapshot(), stage: 'terminal' as const };
+  assert.equal(settleRecoveryAction(current, {
+    outcome: 'no_effect', physicalDispatches: 0, causalEvidence: invalid,
+  }, 102), false);
+  assert.equal(recoveryDispatch(current)?.invalidated, 'proof-mismatch');
 });
 
 test('serialized recovery action stays invalidated after live binding is lost', () => {

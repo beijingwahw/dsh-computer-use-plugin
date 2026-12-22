@@ -14,6 +14,7 @@ import * as backend from '../src/physicalBackend.ts';
 import { system } from '../src/system.ts';
 import { sandboxLog } from '../src/sandbox/log.ts';
 import { journal } from '../src/journal.ts';
+import { CausalSpine } from '../src/kernel/causalSpine.ts';
 
 const FP = '01'.repeat(32);
 const engines: SandboxEngineImpl[] = [];
@@ -341,6 +342,27 @@ test('sandbox object executor routes explicit-surface click/drag and captures th
     assert.match(rejected.note, /surface must be a non-empty identity/);
   }
   assert.equal(calls.length, beforeInvalid);
+});
+
+test('sandbox object executor projects a verified secret-safe causal snapshot', async () => {
+  const spine = new CausalSpine({ runId: 'sandbox-object-private-correlation' });
+  const executor = physicalBackendHostExecutor({
+    system: {
+      scroll: async () => {},
+    },
+    isHotkeyBlacklistError: () => false,
+  } as never, { appendMarker: () => {} }, {
+    captureBeforeProbe: async () => null,
+    causalSpine: spine,
+  });
+  const result = await executor.executeAction({
+    kind: 'scroll_page', args: { direction: 'down', amount: 1 },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.causal?.stage, 'terminal');
+  assert.equal(result.causal?.status, 'unknown');
+  assert.equal(spine.validate().ok, true);
+  assert.doesNotMatch(JSON.stringify(result.causal), /sandbox-object-private-correlation/);
 });
 
 async function surfaceRuntime(t: TestContext) {

@@ -52,6 +52,8 @@ import { planNativeGoal } from '../autonomy/nativeGoal.js';
 import { createTransitionGate, planTransitions, transitionStages } from '../autonomy/nativeTransitions.js';
 import { normalizeUiaPerceptionPayload } from '../autonomy/uiaPerception.js';
 import { captureRuntime } from '../autonomy/runtime.surface.js';
+import { AutonomousCausalRun } from '../autonomy/causalRun.js';
+import { CausalSpine } from '../kernel/causalSpine.js';
 import { UnresolvedBrowserContact } from '../autonomy/browserContactDeadline.js';
 import { toolOk, toolErr, toolActionRequired } from '../toolResult.js';
 import { buildAutonomyStack, scopedUiaReader, createLazyExecProbe, createExecute, createWebBrowserDriver, runAutonomousLoop, auditTrajectory, EvolutionEngine, GoalStateMachine, PilotStore, activeSteerSession, buildBehaviorNarrative, evaluateTrajectoryTrust, verifyContinuationCompactionSnapshot, } from '../autonomy/index.js';
@@ -593,8 +595,13 @@ async function runPilotLoopInner(opts) {
         persistenceError = 'Could not persist the publication reservation';
         return false;
     };
+    // Each invocation owns a run ledger. The detailed runtime trace resets per action.
+    // Fresh autonomous runs own the bounded multi-step selector. Resume keeps
+    // the historical step contract while retaining the causal execution ledger.
+    const causalRun = new AutonomousCausalRun(token, toolName === 'autonomous_run');
     const rawExecute = createExecute({
         ...executionDeps,
+        causalSpine: executionDeps.causalSpine ?? new CausalSpine({ runId: token }),
         reserveBrowserFormPublication: () => reserve('browser-form'),
         spec: () => {
             if (plannedChoice && goalMachine.specRevision !== choiceRevision)
@@ -831,6 +838,7 @@ async function runPilotLoopInner(opts) {
     let finalState;
     const result = await runAutonomousLoop({
         ...stack,
+        causalRun,
         reserveSpeculativePublication: () => reserve('speculative'),
         ...(deps.browserGoal ? { browserGoal: deps.browserGoal, policy: deps.browserGoal,
             constitution: deps.browserGoal.constitution(stack.constitution) } : {}),
@@ -952,8 +960,9 @@ async function runPilotLoopInner(opts) {
             'Actions already executed are not rolled back.');
     }
     // A one-shot application intent cannot be learned as a reusable action.
+    const causalAnchor = result.causalRun ? { causal_run: result.causalRun } : {};
     if (plannedChoice) {
-        const anchor = { phase: result.phase, steps: result.steps, duration_ms: result.durationMs, ...unknownCommit };
+        const anchor = { phase: result.phase, steps: result.steps, duration_ms: result.durationMs, ...unknownCommit, ...causalAnchor };
         if (result.phase === 'achieved' && !unknownCommit)
             return toolOk('Confirmed the requested choice and its application record.', { ...anchor, browser_choice_commit: 'confirmed' }, 'No further input is needed.');
         const advice = 'Use the host read-only operation lookup. Do not replay this choice.';
@@ -1047,6 +1056,7 @@ async function runPilotLoopInner(opts) {
     const transferReport = deps.nativeTransfer?.report();
     const transitionReport = deps.nativeTransitions?.report();
     const anchor = {
+        ...causalAnchor,
         ...(textReport ? { native_text: textReport } : {}),
         ...(readbackReport ? { native_readback: readbackReport } : {}),
         ...(transferReport ? { native_transfer: transferReport } : {}),
@@ -1313,7 +1323,7 @@ async function runPilotLoopInner(opts) {
     }
     if (trajectoryTrustVetoed) {
         return toolErr(`${toolName} trajectory trust gate failed.`, finalStateSummary, 'Cross-source trajectory consistency failed. Review trajectory_trust and re-ground with take_screenshot before retrying. ' +
-            'No resume token is issued for a trust-vetoed achievement; actions already executed are not rolled back.', { ...(finalState !== undefined ? { final_state: finalState } : {}),
+            'No resume token is issued for a trust-vetoed achievement; actions already executed are not rolled back.', { ...causalAnchor, ...(finalState !== undefined ? { final_state: finalState } : {}),
             ...(behaviorNarrative !== null ? { behavior_narrative: behaviorNarrative } : {}),
             ...(result.taskState !== undefined ? { task_state: result.taskState } : {}),
             ...(result.continuationCarriers !== undefined ? { continuation_carriers: result.continuationCarriers } : {}),
@@ -1337,7 +1347,7 @@ async function runPilotLoopInner(opts) {
     return toolErr(`${toolName} ended in phase '${result.phase}' (not achieved).`, `${finalStateSummary}（resume_token: ${token}）`, 'Read lessons and next_run_advice in the anchor, re-ground with take_screenshot, then either ' +
         're-invoke autonomous_run with sharper success_criteria or drive the remaining steps yourself. ' +
         `You can also resume THIS exact run later with autonomy_resume('${token}') — saved criteria are replayed and re-verified against final evidence; prior met status is not carried forward without fresh evidence. ` +
-        (evolveReport.nextRunAdvice.length > 0 ? `Advice: ${evolveReport.nextRunAdvice.join(' ')}` : ''), { resume_token: token, ...(finalState !== undefined ? { final_state: finalState } : {}),
+        (evolveReport.nextRunAdvice.length > 0 ? `Advice: ${evolveReport.nextRunAdvice.join(' ')}` : ''), { resume_token: token, ...causalAnchor, ...(finalState !== undefined ? { final_state: finalState } : {}),
         ...(behaviorNarrative !== null ? { behavior_narrative: behaviorNarrative } : {}),
         ...(result.taskState !== undefined ? { task_state: result.taskState } : {}),
         ...(result.continuationCarriers !== undefined ? { continuation_carriers: result.continuationCarriers } : {}),

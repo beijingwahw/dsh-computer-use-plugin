@@ -1,12 +1,14 @@
 # 三平台真实运行器 V18
 
-## 本轮归档
+## 当前构建与历史归档
 
-Windows 与隔离 Linux runner 使用同一个 `runId`、构建指纹和证据源码指纹。双平台归档位于 [bench/evidence-v18-archive](../bench/evidence-v18-archive)，并已通过 `verify_current_evidence_set.mjs`。
+当前构建的双平台回执和采样范围见[自主执行实验记录](causal-choice-stress.md)及[验收清单](../bench/evidence-horizon-archive/acceptance.json)。
+以下 V18 数据属于历史实验。保留的 [V18 旧归档](../bench/evidence-v18-archive) 绑定当时的构建及源码，
+当前构建的门禁会拒绝旧归档。不同批次的耗时不能直接用来判断这次重构的性能变化。
 
-Windows 真实链路包含 Notepad/Edge 输入门、跨重启安全持久化、篡改与回滚拒绝、长程恢复和重复样本。Windows 输入门的 fixture-to-readback p50 为 1042.8ms，p95 为 3149.17ms。长程恢复 crash-to-decision 为 220.1ms。
+旧目录当前保存的是 `genesis-repair-20261222` 批次。Windows 链路包含 Notepad/Edge 输入门、跨重启持久化、篡改与回滚拒绝、长程恢复和重复样本。[输入门原始回执](../bench/evidence-v18-archive/real-app-input-gate-e2e/probe.json)记录了 4 组从夹具创建到独立读回的耗时，p50 为 776.58 ms，p95 为 1282.97 ms。
 
-Linux 真实链路运行于私有 Xvfb 与禁网 Docker runner，包含 gedit、gnome-text-editor、5 次编辑器重复、跨重启安全持久化、篡改与回滚拒绝、长程恢复和 2 次长程重复。最新长程恢复 crash-to-decision 为 272.29ms。目录级 fsync 在 Linux runner 可用。
+Linux 历史链路使用私有 Xvfb，包含 gedit、gnome-text-editor、5 次编辑器重复、跨重启持久化、篡改与回滚拒绝、长程恢复和 2 次长程重复。[旧批次运行环境记录](../bench/evidence-v18-archive/linux/runner-manifest.json)中 `networkDisabled` 为 `false`。当前批次的隔离状态单独记录在[新批次运行环境记录](../bench/evidence-horizon-archive/linux/runner-manifest.json)中。
 
 ## macOS 状态
 
@@ -15,8 +17,9 @@ macOS 仍保留为远端 runner 待验收。当前工作站没有 macOS 图形�
 ## 复现与门禁
 
 ```bash
-node scripts/verify_current_host_evidence_set.mjs --pair bench/evidence-v18-windows-job bench/evidence-v18-linux-job
-node scripts/verify_current_evidence_set.mjs bench/evidence-v18-archive
+npm run smoke:dist
+npm run verify:evidence
+node scripts/verify_current_evidence_set.mjs bench/evidence-horizon-archive
 ```
 
 旧归档若源码指纹不同会被拒绝。重新执行 runner 后必须重新生成所有收据，不能复制旧报告改写身份字段。

@@ -156,10 +156,15 @@ export const DOCTOR_RULES_CORE = [
             const out = [];
             const SANITIZED = /Math\.(round|floor|min|max)|Number\(|String\(|parseInt|encodeURIComponent/;
             for (const f of ctx.sources) {
+                // Only a bare `exec(...)` imported from child_process is a process
+                // boundary. Injected execution ports use the same method name and
+                // must not be mistaken for shell command construction.
+                const childProcessImport = /(?:from\s+|require\s*\(\s*)['"](?:node:)?child_process['"]/.test(f.content);
                 const ls = lines(f.content);
                 for (let i = 0; i < ls.length; i++) {
                     // 负向后顾排除方法调用：regex.exec() / coordinator.spawn() 不是子进程
-                    if (!/(?<![\w.])\b(?:execFile|exec|spawnSync|spawn)\s*\(/.test(ls[i]))
+                    const call = ls[i].match(/(?<![\w.])\b(execFile|execFileSync|spawnSync|spawn|exec)\s*\(/);
+                    if (!call || (call[1] === 'exec' && !childProcessImport))
                         continue;
                     const stmt = ls.slice(i, Math.min(i + 4, ls.length)).join(' ');
                     for (const m of stmt.matchAll(/\$\{([^}]*)\}/g)) {

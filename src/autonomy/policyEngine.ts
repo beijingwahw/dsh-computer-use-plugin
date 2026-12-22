@@ -120,6 +120,8 @@ export interface PolicyRecoverySummary {
 
 /** decide 的全部输入 —— 一次世界状态 + 目标状态 + 行动史 + 可选技能与预算 */
 export interface PolicyContext {
+  /** Descriptive feedback from the last execution, never a capability to repeat it. */
+  causalFeedback?: Readonly<import('./causalRun').CausalFeedback>;
   snapshot: WorldSnapshot;
   spec: GoalSpec;
   goal: GoalProgress;
@@ -846,7 +848,16 @@ export class PolicyEngine {
       //    hotkey#tab 同先例）；轮换状态按最近一次切换家族动作（见 nextSwitchKind）
       //    stagnation 已在 ② 级单点求出（history 全程不变），此处复用。
       if (stagnation) {
-        const next = nextSwitchKind(history);
+        // Once the existing stagnation rule has exhausted click candidates,
+        // inspect a surprising, dispatched click before moving the viewport.
+        // This can only replace a scroll with a budgeted observation.
+        const fallback = nextSwitchKind(history);
+        const feedback = ctx?.causalFeedback;
+        const inspectMiss = fallback === 'scroll' && stagnation.kind === 'click' &&
+          history.at(-1)?.action.kind === 'click' && history.at(-2)?.action.kind === 'click' &&
+          feedback?.forecast === 'effect' && feedback.observed === 'unchanged' &&
+          feedback.firstDifference !== undefined && feedback.physicalDispatches === 1;
+        const next = inspectMiss ? 'inspect' : fallback;
         if (next === 'scroll') {
           return {
             action: {
@@ -876,7 +887,9 @@ export class PolicyEngine {
             action: {
               kind: 'inspect',
               payload: { region },
-              rationale: `「${stagnation.kind}」连续 ${stagnation.count} 次无效果，切换策略：聚焦区域放大细察`,
+              rationale: inspectMiss
+                ? '连续点击未生效。上次点击已派发，画面未出现预期变化，先检查当前区域'
+                : `「${stagnation.kind}」连续 ${stagnation.count} 次无效果，切换策略：聚焦区域放大细察`,
               expectedEffect: '聚焦区域被放大细察，识别出更精细的元素或文本',
               utility: 0.5,
               riskTier: 'benign',

@@ -86,6 +86,22 @@ export function createSemanticReceiptStore(options) {
     const baseDirectory = typeof options.directory === 'string' ? options.directory.trim() : '';
     const receiptsDir = () => join(baseDirectory, RECEIPT_DIR);
     const load = (now, secret, pilot) => {
+        // A caller may point the receipt root at an existing file to exercise the
+        // fail-closed persistence path. Treat that root as an empty store during
+        // reads so delivery can still be replayed. `persist` will reject the same
+        // root when it tries to create the receipt directory.
+        try {
+            const baseStat = lstatSync(baseDirectory);
+            if (!baseStat.isDirectory()) {
+                receiptCache = null;
+                return new Map();
+            }
+        }
+        catch (err) {
+            if (err?.code !== 'ENOENT') {
+                throw new Error('semantic inbox receipt directory is unavailable');
+            }
+        }
         const directory = receiptsDir();
         const keyId = createHash('sha256').update(secret).digest('hex');
         let stat;

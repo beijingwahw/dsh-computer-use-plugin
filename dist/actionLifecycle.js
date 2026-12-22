@@ -5,6 +5,7 @@ import { reserveActionAttempt, settleActionAttemptDetailed, } from './tools/acti
 import { getCompensationTracker, } from './compensationTracker.js';
 import { waitForCompensation } from './compensationRecovery.js';
 import { createDurableActionLifecycleId, durableActionLifecycleBindingDigest, durableActionLifecycleTraceDigest, } from './actionLifecycleJournal.js';
+import { CausalSpine, causalEffectStatus, readCausalSpineSnapshot } from './kernel/causalSpine.js';
 export const ACTION_LIFECYCLE_MAX_TRACE = 128;
 export const ACTION_LIFECYCLE_MAX_INVARIANTS = 32;
 const ALLOWED = {
@@ -180,6 +181,78 @@ function auditCompensation(input) {
         catch { /* 审计旁路不阻断补偿 */ }
     }).catch(() => { });
 }
+function causalStageForPhase(phase) {
+    if (phase === 'preparing' || phase === 'prepared')
+        return 'decide';
+    if (phase === 'reserving' || phase === 'reserved' || phase === 'dispatching' || phase === 'dispatched')
+        return 'act';
+    if (phase === 'verifying' || phase === 'settling' || phase === 'settled')
+        return 'verify';
+    if (phase === 'aborted' || phase === 'failed' || phase === 'finished')
+        return 'terminal';
+    return 'observe';
+}
+function causalStatusForEvent(event, effect) {
+    if (event.phase === 'aborted')
+        return 'aborted';
+    if (event.phase === 'failed')
+        return 'failed';
+    if (event.phase === 'finished') {
+        if (event.verdict === 'redemption-failed')
+            return 'failed';
+        if (event.verdict === 'attempt-registered')
+            return 'escalated';
+        return causalEffectStatus(true, effect);
+    }
+    if (event.phase === 'settled') {
+        if (event.verdict === 'consumed')
+            return 'completed';
+        if (event.verdict === 'redemption-failed')
+            return 'failed';
+        if (event.verdict === 'attempt-registered')
+            return 'escalated';
+        return 'unknown';
+    }
+    if (event.kind.endsWith('failed') || event.kind === 'reserve-denied')
+        return 'rejected';
+    if (event.kind === 'prepared' || event.kind === 'reserved' || event.kind === 'dispatch-boundary')
+        return 'accepted';
+    return 'started';
+}
+function projectLifecycle(spine) {
+    let active = spine instanceof CausalSpine;
+    let terminal = false;
+    return {
+        record(event, effect) {
+            // A bookkeeping finish after an abort or failure carries no new world evidence.
+            if (!active || !spine || terminal)
+                return;
+            try {
+                const stage = causalStageForPhase(event.phase);
+                active = spine.record({
+                    stage,
+                    status: causalStatusForEvent(event, effect),
+                    evidence: {
+                        phase: event.phase, kind: event.kind, verdict: event.verdict,
+                        actionKey: event.actionKey, surface: event.surface, windowId: event.windowId, planId: event.planId,
+                    },
+                    ...(event.reason !== undefined ? { reasonCode: event.reason } : {}),
+                    at: event.at,
+                }).accepted;
+                terminal = stage === 'terminal';
+            }
+            catch {
+                active = false;
+            }
+        },
+        receipt() {
+            if (!active || !spine)
+                return {};
+            const causal = readCausalSpineSnapshot(spine);
+            return causal ? { causal } : {};
+        },
+    };
+}
 function createDurableLifecycleWriter(input) {
     if (input.enabled !== true)
         return undefined;
@@ -250,6 +323,7 @@ function createDurableLifecycleWriter(input) {
 }
 /** 全生命周期 runner；审批/托管事实源仍由 actionSpine 与 approval hook 承担。 */
 export async function runActionLifecycle(hooks) {
+    const projection = projectLifecycle(hooks.causalSpine);
     const machine = new ActionLifecycleMachine();
     let targetHint = hooks.targetHint;
     let escrowPlanId = hooks.escrowPlanId;
@@ -281,8 +355,10 @@ export async function runActionLifecycle(hooks) {
         const accepted = machine.dispatch(input);
         if (!accepted)
             return;
+        const event = machine.snapshot().trace.at(-1);
+        projection.record(event, !hooks.dryRun && verification.available ? verification.verified : null);
         try {
-            hooks.onEvent?.(machine.snapshot().trace.at(-1));
+            hooks.onEvent?.(event);
         }
         catch { /* 审计旁路不阻断生命周期 */ }
     };
@@ -345,6 +421,7 @@ export async function runActionLifecycle(hooks) {
             ...(compensation ? { compensation } : {}),
             ...(durable ? { durability: { ...durable.summary } } : {}),
             phase: machine.snapshot().phase, trace: machine.snapshot().trace,
+            ...projection.receipt(),
             ...(value !== undefined ? { value } : {}),
             ...(error !== undefined ? { error } : {}),
         };
@@ -460,6 +537,8 @@ export async function runActionLifecycle(hooks) {
  * 适用于 replay/skill 等“步循环才知道死步或同 surface 证据”的通道。
  */
 export async function runActionLifecycleDeferred(hooks) {
+    const projection = projectLifecycle(hooks.causalSpine);
+    let effect = null;
     const machine = new ActionLifecycleMachine();
     let targetHint = hooks.targetHint;
     let escrowPlanId = hooks.escrowPlanId;
@@ -489,8 +568,10 @@ export async function runActionLifecycleDeferred(hooks) {
         const accepted = machine.dispatch(input);
         if (!accepted)
             return;
+        const event = machine.snapshot().trace.at(-1);
+        projection.record(event, effect);
         try {
-            hooks.onEvent?.(machine.snapshot().trace.at(-1));
+            hooks.onEvent?.(event);
         }
         catch { /* 审计旁路不阻断生命周期 */ }
     };
@@ -540,6 +621,7 @@ export async function runActionLifecycleDeferred(hooks) {
         if (finalization)
             return finalization;
         const dispatched = boundaryCrossed;
+        effect = dispatched && !hooks.dryRun && input.available ? input.worldVerified : null;
         const reason = reasonCode(input.reason);
         const terminalReason = reasonCode(terminal?.reason);
         settleWithTrace({
@@ -582,6 +664,7 @@ export async function runActionLifecycleDeferred(hooks) {
             ...(durable ? { durability: { ...durable.summary } } : {}),
             phase: machine.snapshot().phase,
             trace: machine.snapshot().trace,
+            ...projection.receipt(),
         };
         return finalization;
     };
@@ -594,6 +677,7 @@ export async function runActionLifecycleDeferred(hooks) {
         ...(durable ? { durability: { ...durable.summary } } : {}),
         phase: machine.snapshot().phase,
         trace: machine.snapshot().trace,
+        ...projection.receipt(),
         ...(error !== undefined ? { error } : {}),
         finalize,
     });
@@ -611,6 +695,7 @@ export async function runActionLifecycleDeferred(hooks) {
         finalization = {
             settlement, settlementResult, durability: { ...durable.summary },
             phase: machine.snapshot().phase, trace: machine.snapshot().trace,
+            ...projection.receipt(),
         };
         return outcome(false, error);
     }

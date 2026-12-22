@@ -4,91 +4,91 @@
   "missing": [
     "darwin"
   ],
-  "runId": "desktop-v18-win-20261221",
-  "distManifestSha256": "323950500cd865d0ff5248b701e00fb232148f79c4b3b6802542a9b02df73beb",
-  "evidenceCodeSha256": "0cef0d6e16cc633113951a68e9932f7c6c0923e37e6f34a802a19398cd44f429",
+  "runId": "genesis-repair-20261222",
+  "distManifestSha256": "30dd70c7acbe1ed671859ec4a91a556ae9a8847080be64b5aeaf3a0b36ef5853",
+  "evidenceCodeSha256": "64466f28edc25c1b066dcda2d5dcedc51d1e36a74742aa240726a11ea455ccd4",
   "hosts": {
     "win32": {
       "native": {
         "scope": "fixture-to-readback",
-        "probeTotalMs": 18635.74,
-        "edgeStartupMs": 993.02,
-        "notepadStartupMs": 1704.86,
-        "applicationStartupMs": 1704.92,
-        "startupMs": 7978.48,
-        "startupAndReadbackMs": 14287.49,
+        "probeTotalMs": 11268.23,
+        "edgeStartupMs": 883.76,
+        "notepadStartupMs": 1459.15,
+        "applicationStartupMs": 1459.21,
+        "startupMs": 4335.38,
+        "startupAndReadbackMs": 7976.8,
         "windows": {
           "N-allow": {
-            "fileMs": 0.68,
-            "readyMs": 83.39,
-            "openMs": 214.26,
-            "bindMs": 49.68,
-            "baselineMs": 6.18,
-            "setupMs": 0.43,
-            "totalMs": 354.62
+            "fileMs": 0.69,
+            "readyMs": 55.82,
+            "openMs": 170.44,
+            "bindMs": 88.84,
+            "baselineMs": 4.14,
+            "setupMs": 0.49,
+            "totalMs": 320.43
           },
           "N-deny": {
-            "fileMs": 0.45,
-            "readyMs": 42.6,
-            "openMs": 123.55,
-            "bindMs": 117.77,
-            "baselineMs": 5.64,
-            "setupMs": 0.36,
-            "totalMs": 290.39
+            "fileMs": 0.41,
+            "readyMs": 42.34,
+            "openMs": 160.16,
+            "bindMs": 43.86,
+            "baselineMs": 4.23,
+            "setupMs": 0.37,
+            "totalMs": 251.36
           },
           "E-allow": {
-            "fileMs": 0.5,
-            "readyMs": 51,
-            "openMs": 168.55,
-            "bindMs": 67.93,
-            "baselineMs": 5.23,
-            "setupMs": 0.61,
-            "totalMs": 293.82
+            "fileMs": 0.56,
+            "readyMs": 40.97,
+            "openMs": 165.51,
+            "bindMs": 41.81,
+            "baselineMs": 3.81,
+            "setupMs": 0.36,
+            "totalMs": 253.03
           },
           "E-deny": {
-            "fileMs": 0.71,
-            "readyMs": 44.2,
-            "openMs": 169.69,
-            "bindMs": 47.28,
-            "baselineMs": 3.85,
-            "setupMs": 0.37,
-            "totalMs": 266.09
+            "fileMs": 0.45,
+            "readyMs": 45.77,
+            "openMs": 125.32,
+            "bindMs": 54.65,
+            "baselineMs": 3.42,
+            "setupMs": 0.52,
+            "totalMs": 230.12
           }
         },
         "captures": {
           "N-allow": {
             "observations": 9,
-            "reused": 5,
-            "payloadBytes": 1662863
+            "reused": 6,
+            "payloadBytes": 527214
           },
           "N-deny": {
-            "observations": 12,
-            "reused": 8,
-            "payloadBytes": 656623
+            "observations": 8,
+            "reused": 6,
+            "payloadBytes": 344642
           },
           "E-allow": {
             "observations": 9,
-            "reused": 6,
-            "payloadBytes": 423983
+            "reused": 5,
+            "payloadBytes": 694705
           },
           "E-deny": {
             "observations": 8,
             "reused": 5,
-            "payloadBytes": 435030
+            "payloadBytes": 523822
           }
         },
         "armsMs": {
-          "N-allow": 3149.17,
-          "N-deny": 1185.4,
-          "E-allow": 1042.8,
-          "E-deny": 931.64
+          "N-allow": 1282.97,
+          "N-deny": 660.09,
+          "E-allow": 921.78,
+          "E-deny": 776.58
         }
       },
       "securityRestart": "PASS",
       "suiteMs": [
-        15692.44,
-        17127.54,
-        17542.73
+        12879.61,
+        12430.95,
+        12849.69
       ],
       "editsPerScenario": 24,
       "settled": 9,
@@ -98,57 +98,57 @@
         "committed": {
           "decision": "settled",
           "crashToDecisionMs": [
-            220.1,
-            225.25,
-            236.13
+            174.57,
+            167.02,
+            168.59
           ]
         },
         "missing": {
           "decision": "hold",
           "crashToDecisionMs": [
-            189.12,
-            232.01,
-            190.75
+            155.54,
+            158.87,
+            167.96
           ]
         },
         "stale": {
           "decision": "hold",
           "crashToDecisionMs": [
-            196.75,
-            171.01,
-            165.76
+            148.1,
+            156.58,
+            143.24
           ]
         },
         "drift": {
           "decision": "hold",
           "crashToDecisionMs": [
-            203.98,
-            214.59,
-            202.89
+            145.65,
+            154.2,
+            164.47
           ]
         },
         "cold": {
           "decision": "settled",
           "crashToDecisionMs": [
-            463.86,
-            525.66,
-            528.34
+            399.38,
+            369.92,
+            389.94
           ]
         },
         "concurrent": {
           "decision": "hold",
           "crashToDecisionMs": [
-            1238.9,
-            1651.72,
-            1527.97
+            1129.43,
+            1062.77,
+            1100.17
           ]
         },
         "browser-cold": {
           "decision": "settled",
           "crashToDecisionMs": [
-            1408.62,
-            1226.88,
-            1477.31
+            1076.23,
+            1047.69,
+            1059.47
           ]
         }
       }
@@ -159,47 +159,47 @@
         "editors": {
           "gedit": {
             "readbackMs": [
-              49.62,
-              50.14,
-              50.15,
-              50,
-              49.23,
-              50.94
+              66.79,
+              50.64,
+              57.43,
+              54.3,
+              45.5,
+              53.86
             ],
             "sessionMs": [
-              941.78,
-              896.5,
-              526.44,
-              521.61,
-              506.71,
-              542.67
+              2163.43,
+              585.13,
+              604.84,
+              538.15,
+              578.06,
+              548.6
             ]
           },
           "gnome-text-editor": {
             "readbackMs": [
-              53.11,
-              52.43,
+              49.35,
+              65.5,
+              51.69,
+              48.51,
               52.01,
-              49.96,
-              45.03,
-              51.7
+              51.1
             ],
             "sessionMs": [
-              549.8,
-              564.99,
-              511.06,
-              529.09,
-              516.26,
-              524.38
+              545.23,
+              547.51,
+              558.06,
+              606.93,
+              571.01,
+              532.7
             ]
           }
         }
       },
       "securityRestart": "PASS",
       "suiteMs": [
-        10464.42,
-        10821.6,
-        10777.33
+        7801.97,
+        9025.47,
+        8131.03
       ],
       "editsPerScenario": 24,
       "settled": 9,
@@ -209,76 +209,76 @@
         "committed": {
           "decision": "settled",
           "crashToDecisionMs": [
-            272.29,
-            313.63,
-            288.89
+            137.18,
+            164.94,
+            157.97
           ]
         },
         "missing": {
           "decision": "hold",
           "crashToDecisionMs": [
-            255.45,
-            323.08,
-            667.67
+            102.77,
+            149.13,
+            143.14
           ]
         },
         "stale": {
           "decision": "hold",
           "crashToDecisionMs": [
-            253.44,
-            259.95,
-            681.79
+            109.68,
+            119.71,
+            124.78
           ]
         },
         "drift": {
           "decision": "hold",
           "crashToDecisionMs": [
-            345.06,
-            252.49,
-            242.44
+            118.21,
+            122.3,
+            98.42
           ]
         },
         "cold": {
           "decision": "settled",
           "crashToDecisionMs": [
-            684.34,
-            730.04,
-            604.94
+            298.46,
+            358.97,
+            313.5
           ]
         },
         "concurrent": {
           "decision": "hold",
           "crashToDecisionMs": [
-            679.06,
-            728.53,
-            608.59
+            496.66,
+            558.86,
+            457
           ]
         },
         "browser-cold": {
           "decision": "settled",
           "crashToDecisionMs": [
-            737.98,
-            756.38,
-            754.17
+            458,
+            524.5,
+            448.17
           ]
         }
       }
     }
   },
   "receiptSha256": {
-    "cross-platform-real-apps/report.json": "715754a9db6777404ca6dd1e507ecc48a9f98d726dbfeddc106684b770c56d5c",
-    "taint-persistence-restart/report.json": "2834d21996c4ff64b1be573ec706b6108eac059cd55ce1bb1e04be538b204be0",
-    "long-horizon-recovery-chain/report.json": "85873aec76066b10f9ea91cfb224fff687d032ead4f1f88e3cb63b6372d19d8c",
-    "long-horizon-recovery-chain/long-horizon-repeats.jsonl": "8da4778e5e40c8753b30a2d681f0efd5e4f166f8b1bf28807536559ffc5db47b",
-    "real-app-input-gate-e2e/probe.json": "a4b1dba919204c3b4d1324513aeb0182a8d8c87c65091146d024fea02883f9ad",
-    "win32/runner-manifest.json": "08dcd92603777b58b73805c3bc5f500640f1930abb22f00f25df4fb55e05553b",
-    "cross-platform-real-apps/linux/report.json": "4345e9eabd9890c574ee7f7a13c3eebbcc5b0deabe829c0b78490e5345a64d26",
-    "cross-platform-real-apps/linux/restart.json": "bc129fa9816f28319262012f42ce3ff9d5fe7242d912788091fb73fcf9804a46",
-    "cross-platform-real-apps/linux/long-horizon.json": "1007f34195d7905c1b93243e16dba1f236fb2f55cf25f8a7ec6d9bd5fef63a8b",
-    "cross-platform-real-apps/linux/long-horizon-repeats.jsonl": "ca30e2587e88d8d4f36308e2e8f92dda245da26ba4e70ea7c7582ff0fa82b35b",
-    "cross-platform-real-apps/linux/editor-matrix.json": "a9b1bbdb75d14be2a2a20e33de8282de5b81beff3cf7f3289bd64db3698d4ab8",
-    "cross-platform-real-apps/linux/editor-current-repeats.jsonl": "97d41a63b63791b22c0735ad23fbf3fd8f512bbf386dfc7fed0f0e64f57b1f68",
-    "linux/runner-manifest.json": "e5173024c40645074e51da28913f1c5f4a03ce4214cc7ba8add37badc9e104f4",
-    "cross-platform-real-apps/mac-preflight.json": "94d0753ceb03c13d74919e2b53fb72ed8b57e91cf1cc73623e733b2c345f1d6a"
+    "cross-platform-real-apps/report.json": "efde1e1d87ce1820cbe8acf0fc8e22bc194639b99f036b1f2fd5c2361102f404",
+    "taint-persistence-restart/report.json": "88dfc960ca9101c28d2efd10ae1be2723fc7523946a309b29accd4ca88dd15a3",
+    "long-horizon-recovery-chain/report.json": "f74880188da53ab1e5c7bd56de3f73393f83fb630caf56f2b3a4b25a9885d5c2",
+    "long-horizon-recovery-chain/long-horizon-repeats.jsonl": "f4ddc812dd3071ef8545cb50b59e6dc2d128f9025d0c2d27a5c80043c708da03",
+    "real-app-input-gate-e2e/probe.json": "70de6b79bc196e31c2856a1c67efa0948eef076c822b0f40a4551edc44354c0a",
+    "win32/runner-manifest.json": "9dc61252d75d4dcd865d08f0c2e5b322fb1dd33fae4df34a0ade2b93315b1cf6",
+    "cross-platform-real-apps/linux/report.json": "7cdf981c05724d22c0674db1accf6dd9252181c2d48b350eba7115bbe19036e7",
+    "cross-platform-real-apps/linux/restart.json": "d0c401dd1d8957d7d9304434dbec80e699f055d046a27dd31215e71d48c8b948",
+    "cross-platform-real-apps/linux/long-horizon.json": "ac59c2260a7c2bc8a8746dadf5caac381d207c832e1e5bf8a7e2a09bc2e37a82",
+    "cross-platform-real-apps/linux/long-horizon-repeats.jsonl": "b14c0754189d50b7d47f6785f7df138bcb1acdfdc73cfa6e01c2e435ca6a796b",
+    "cross-platform-real-apps/linux/editor-matrix.json": "9ecd03e6bbcfe3ec1de9d0615f132ad1b45e0ad57fd70c7d4c3916f4fdf1156c",
+    "cross-platform-real-apps/linux/editor-current-repeats.jsonl": "57d997f491322d755ac09f71b34152f19a1da9ecdb90ab08ee07cd6c6cb5bdb5",
+    "linux/runner-manifest.json": "7f79df18614ec9c03389417436b8693dc57ceb6b7e012e12f1812657c375bd50",
+    "cross-platform-real-apps/mac-preflight.json": "a9d9d54ef51ca253b7863ddcd1672a58f1b1ddd2dd2c5d7669ef215165346c05"
   }
 }

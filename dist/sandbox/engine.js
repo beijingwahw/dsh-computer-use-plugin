@@ -30,6 +30,7 @@ import { sandboxLog, REHEARSAL_FP_FORMAT } from './log.js';
 // Γ 沙-2（铸世界，融合保留）：mint 单源静态引入（纯函数模块无环 ——
 // engine.mintScene 转发，组合根铸币面；见该方法注）。
 import { mintVirtualScene } from './mint.js';
+import { verifyCausalSpineSnapshot } from '../kernel/causalSpine.js';
 import { createDefaultIdGenerator, fpSimilarity, muscleReliability, resolveConsolidation, } from './types.js';
 // ΠΑΝ-41：指纹相似度唯一事实源已收编契约层（types.fpSimilarity —— 位宽鲁棒：
 // 按实际比对长度归一，128 位等宽串不再产出负数）。此处再导出维持引擎既有的
@@ -846,6 +847,7 @@ export class SandboxEngineImpl {
         // 盲跑）；结局如实入 divergence 与可靠度计数（宿主重放计数是唯一可信源，
         // 成功与否都记 —— 失败也是校准）。
         const divergences = [];
+        let causalEvidence;
         const createdHoldIds = new Set();
         let executed = 0;
         let dispatchFailed = false;
@@ -859,6 +861,8 @@ export class SandboxEngineImpl {
                 // 端口契约本就永不抛 —— 双保险：执行器实现违约也不击穿数据流
                 r = { ok: false, note: `executor threw: ${e?.message ?? 'unknown'}` };
             }
+            if (r?.causal && verifyCausalSpineSnapshot(r.causal).ok)
+                causalEvidence = r.causal;
             if (!r || r.ok !== true || r.effectVerified === false) {
                 divergences.push({
                     stepIndex: i,
@@ -945,7 +949,7 @@ export class SandboxEngineImpl {
             // 链上轨迹在宿主账本侧，引用哈希仍不可得（appendMarker 无回执）。
             journalRefs: 'host action surface exposes no journal hashes (honest empty; '
                 + 'per-dispatch SANDBOX_HOST_REPLAY markers submitted via appendMarker)',
-        });
+        }, [], causalEvidence);
     }
     /** Δ 纪元（断桥三，融合保留）：函数通道真值回路 —— 执行器自持闸门（生产
      *  装配经 replayGate 四律逐步执法），引擎只做回执对齐/分歧收敛/可靠度回写/
@@ -968,9 +972,12 @@ export class SandboxEngineImpl {
             }
             const divergences = [];
             const journalRefs = [];
+            let causalEvidence;
             results.forEach((r, i) => {
                 if (r.journalRef)
                     journalRefs.push(r.journalRef);
+                if (r.causal && verifyCausalSpineSnapshot(r.causal).ok)
+                    causalEvidence = r.causal;
                 const act = entry.steps[i];
                 if (!r.ok) {
                     divergences.push({
@@ -994,7 +1001,7 @@ export class SandboxEngineImpl {
                 gate: 'passed', executor: 'wired', verdict,
                 steps: entry.steps.length, divergences: divergences.length,
                 journalRefs: journalRefs.length, createdAt, ...lane,
-            }, journalRefs);
+            }, journalRefs, causalEvidence);
         }
         catch (e) {
             const msg = e instanceof Error ? e.message : String(e);
@@ -1011,15 +1018,21 @@ export class SandboxEngineImpl {
      *  共用 —— 三路的观测面形状逐字节同构）。运行层方法：永不抛。
      *  journalRefs：函数通道真值回填；对象通道诚实空（宿主动作面不回 journal
      *  哈希 —— 伪造引用即伪造因果链成员籍；ΝΩ-1 派发存证在宿主账本侧）。 */
-    async settleHostReplay(entryId, createdAt, verdict, divergences, reliabilityAfter, reportData, journalRefs = []) {
+    async settleHostReplay(entryId, createdAt, verdict, divergences, reliabilityAfter, reportData, journalRefs = [], causalEvidence) {
+        const verifiedCausalEvidence = causalEvidence && verifyCausalSpineSnapshot(causalEvidence).ok
+            ? causalEvidence : undefined;
         const outcome = {
             muscleMemoryId: entryId,
             verdict,
             journalRefs,
             divergences,
             reliabilityAfter,
-            reportPath: this.persistReport(`replay-${entryId}-${createdAt}.json`, reportData),
+            reportPath: this.persistReport(`replay-${entryId}-${createdAt}.json`, {
+                ...reportData,
+                ...(verifiedCausalEvidence ? { causalEvidence: verifiedCausalEvidence } : {}),
+            }),
             createdAt,
+            ...(verifiedCausalEvidence ? { causalEvidence: verifiedCausalEvidence } : {}),
         };
         await sandboxLog.append('host-replay-end', {
             entryId, verdict: outcome.verdict, divergences: divergences.length,

@@ -1232,7 +1232,9 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
              mock.patch.object(dsh_window, "_window_pid_win32", return_value=111), \
              mock.patch.object(dsh_window, "_process_identity_win32", return_value=("app.exe", r"C:\App\app.exe", 123456, 41)):
             await mgr.list_windows()
-            out = await mgr.switch_by_id("win32:101")
+            with mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=101):
+                out = await mgr.switch_by_id("win32:101")
+        self.assertEqual(out["activation"], "direct")
         self.assertEqual(out["window_id"], "win32:101")
         win.activate.assert_called_once_with()
 
@@ -1300,7 +1302,8 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
              mock.patch.object(dsh_window, "_window_pid_win32", return_value=111), \
              mock.patch.object(dsh_window, "_process_identity_win32", return_value=("app.exe", r"C:\App\app.exe", 123456, 41)):
             observed = await mgr.active_window()
-            out = await mgr.switch_by_id("win32:101")
+            with mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=101):
+                out = await mgr.switch_by_id("win32:101")
         self.assertEqual(observed["window_id"], "win32:101")
         self.assertEqual(out["window_id"], "win32:101")
         win.activate.assert_called_once_with()
@@ -1315,9 +1318,11 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
         with mock.patch.object(dsh_window.sys, "platform", "win32"), \
              mock.patch.dict(sys.modules, {"pygetwindow": gw}):
             await mgr.list_windows()
-            out = await mgr.switch_by_id("win32:202")
+            with mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=202):
+                out = await mgr.switch_by_id("win32:202")
         self.assertEqual(out, {
             "method": "native", "matched": "Projects", "keyword": "win32:202", "window_id": "win32:202",
+            "activation": "direct",
         })
         wins[0].restore.assert_not_called()
         wins[0].activate.assert_not_called()
@@ -1382,6 +1387,7 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
         gw = mock.Mock(getAllWindows=mock.Mock(return_value=[win]))
         mgr = WindowManager(WindowConfig(backend="pygetwindow"))
         with mock.patch.object(dsh_window.sys, "platform", "win32"), \
+             mock.patch.object(dsh_window, "_focus_origin_win32", return_value=None), \
              mock.patch.dict(sys.modules, {"pygetwindow": gw}), \
              mock.patch.object(dsh_window, "_window_pid_win32", return_value=42), \
              mock.patch.object(dsh_window, "_process_identity_win32",
@@ -1402,6 +1408,8 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
         with mock.patch.object(dsh_window.sys, "platform", "win32"), \
              mock.patch.dict(sys.modules, {"pygetwindow": gw}), \
              mock.patch.object(dsh_window, "_wait_for_foreground_hwnd", side_effect=[False, True], create=True), \
+             mock.patch.object(dsh_window, "_foreground_hwnd_win32", side_effect=[999, 999, 101]), \
+             mock.patch.object(dsh_window, "_foreground_barrier_win32"), \
              mock.patch.object(dsh_window, "_set_foreground_window_win32", return_value=True) as fallback:
             await mgr.list_windows()
             out = await mgr.switch_by_id("win32:101")
@@ -1429,7 +1437,7 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
         mgr = WindowManager(WindowConfig(backend="pygetwindow"))
         with mock.patch.object(dsh_window.sys, "platform", "win32"), \
              mock.patch.dict(sys.modules, {"pygetwindow": gw}), \
-             mock.patch.object(dsh_window, "_foreground_hwnd_win32", side_effect=[999, 999, 101], create=True), \
+             mock.patch.object(dsh_window, "_foreground_hwnd_win32", side_effect=[999, 999, 101, 101], create=True), \
              mock.patch.object(dsh_window, "_set_foreground_window_win32", return_value=False) as fallback:
             await mgr.list_windows()
             out = await mgr.switch_by_id("win32:101")
@@ -1445,13 +1453,101 @@ class WindowExactIdentityTests(unittest.IsolatedAsyncioTestCase):
         with mock.patch.object(dsh_window.sys, "platform", "win32"), \
              mock.patch.dict(sys.modules, {"pygetwindow": gw}), \
              mock.patch.object(dsh_window, "_wait_for_foreground_hwnd", return_value=False, create=True), \
+             mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=999), \
+             mock.patch.object(dsh_window, "_foreground_barrier_win32"), \
              mock.patch.object(dsh_window, "_set_foreground_window_win32", return_value=False):
             await mgr.list_windows()
             out = await safe_call(mgr.switch_by_id)("win32:101")
         self.assertEqual(out["status"], "failure")
-        self.assertEqual(out["error"]["kind"], "internal_error")
+        self.assertEqual(out["error"]["kind"], "window_unavailable")
+        self.assertIn("foreground-request-refused", out["error"]["detail"])
         self.assertNotIn("delivery", out["error"])
         win.activate.assert_called_once_with()
+
+    def test_exact_accepted_activation_requires_foreground_and_never_replays(self):
+        win = mock.Mock(_hWnd=101)
+        with mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=999), \
+             mock.patch.object(dsh_window, "_foreground_barrier_win32") as barrier, \
+             mock.patch.object(dsh_window, "_wait_for_foreground_hwnd", return_value=False), \
+             mock.patch.object(dsh_window, "_set_foreground_window_win32") as fallback:
+            with self.assertRaisesRegex(dsh_window.PhysicalError, "foreground-handoff-unconfirmed"):
+                dsh_window._activate_window_win32(win, lambda: None, exact=True)
+        win.activate.assert_called_once_with()
+        barrier.assert_called_once_with(101)
+        fallback.assert_not_called()
+
+    def test_exact_delayed_false_return_allows_readback_beyond_old_200ms_without_replay(self):
+        win = mock.Mock(_hWnd=101)
+        win.activate.side_effect = RuntimeError("request refused")
+        clock = [0.0]
+        with mock.patch.object(dsh_window.time, "monotonic", side_effect=lambda: clock[0]), \
+             mock.patch.object(dsh_window.time, "sleep", side_effect=lambda dt: clock.__setitem__(0, clock[0] + dt)), \
+             mock.patch.object(dsh_window, "_foreground_hwnd_win32", side_effect=lambda: 101 if clock[0] >= .31 else 999), \
+             mock.patch.object(dsh_window, "_foreground_barrier_win32"), \
+             mock.patch.object(dsh_window, "_set_foreground_window_win32", return_value=False) as fallback:
+            activation = dsh_window._activate_window_win32(win, lambda: None, exact=True)
+        self.assertEqual(activation, "late-fallback")
+        self.assertLess(clock[0], .35)
+        win.activate.assert_called_once_with()
+        fallback.assert_called_once_with(101)
+
+    def test_reacquisition_is_bounded_and_requires_same_idle_origin(self):
+        origin = (999, 77, 123456, 88)
+        for name, last, accepted, reached, expected, calls in [
+            ("refused then confirmed", origin, False, True, "reacquired", 2),
+            ("twice refused", origin, False, False, "foreground-reacquire-unconfirmed", 2),
+            ("new input", (999, 77, 123456, 89), False, False, "foreground-origin-changed-input", 1),
+            ("new source", (888, 77, 123456, 88), False, False, "foreground-origin-changed-window", 1),
+            ("pid reused", (999, 77, 123457, 88), False, False, "foreground-origin-changed-owner", 1),
+            ("owner missing", None, False, False, "foreground-origin-changed-unavailable", 1),
+            ("ambiguous result", origin, None, False, "foreground-fallback-unconfirmed", 1),
+            ("accepted", origin, True, False, "foreground-fallback-unconfirmed", 1),
+        ]:
+            win = mock.Mock(_hWnd=101)
+            win.activate.side_effect = RuntimeError("foreground denied")
+            with self.subTest(name=name), \
+                 mock.patch.object(dsh_window, "_focus_origin_win32", side_effect=[origin, origin, last]), \
+                 mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=999), \
+                 mock.patch.object(dsh_window, "_foreground_barrier_win32"), \
+                 mock.patch.object(dsh_window, "_wait_for_foreground_hwnd", side_effect=[False, False, reached]), \
+                 mock.patch.object(dsh_window, "_set_foreground_window_win32", side_effect=[accepted, reached]) as request:
+                if reached:
+                    self.assertEqual(dsh_window._activate_window_win32(
+                        win, lambda: None, exact=True, bound_owner=True), expected)
+                else:
+                    with self.assertRaisesRegex(dsh_window.PhysicalError, expected):
+                        dsh_window._activate_window_win32(win, lambda: None, exact=True, bound_owner=True)
+                self.assertEqual(request.call_args_list, [mock.call(101)] * calls)
+                win.activate.assert_called_once_with()
+
+    def test_initial_origin_change_prevents_even_the_first_fallback(self):
+        win = mock.Mock(_hWnd=101)
+        win.activate.side_effect = RuntimeError("foreground denied")
+        with mock.patch.object(dsh_window, "_focus_origin_win32", side_effect=[(999, 77, 1, 88), (999, 77, 1, 89)]), \
+             mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=999), \
+             mock.patch.object(dsh_window, "_foreground_barrier_win32"), \
+             mock.patch.object(dsh_window, "_wait_for_foreground_hwnd", return_value=False), \
+             mock.patch.object(dsh_window, "_set_foreground_window_win32") as request:
+            with self.assertRaisesRegex(dsh_window.PhysicalError, "foreground-origin-changed-input"):
+                dsh_window._activate_window_win32(win, lambda: None, exact=True, bound_owner=True)
+            request.assert_not_called()
+
+    async def test_exact_owner_reuse_after_accepted_activation_fails_closed(self):
+        win = mock.Mock(title="Target", isMinimized=False, _hWnd=101)
+        gw = mock.Mock(getAllWindows=mock.Mock(return_value=[win]))
+        mgr = WindowManager(WindowConfig(backend="pygetwindow"))
+        with mock.patch.object(dsh_window.sys, "platform", "win32"), \
+             mock.patch.object(dsh_window, "_focus_origin_win32", return_value=None), \
+             mock.patch.dict(sys.modules, {"pygetwindow": gw}), \
+             mock.patch.object(dsh_window, "_window_pid_win32", return_value=42), \
+             mock.patch.object(dsh_window, "_process_identity_win32",
+                               side_effect=[("app.exe", "app.exe", t, 1) for t in (1, 1, 2)]), \
+             mock.patch.object(dsh_window, "_foreground_hwnd_win32", return_value=101):
+            await mgr.list_windows()
+            out = await safe_call(mgr.switch_by_id)("win32:101")
+        self.assertEqual(out["status"], "failure")
+        self.assertEqual(out["error"]["kind"], "invalid_state")
+        self.assertNotIn("delivery", out["error"])
 
     async def test_linux_exact_id_switch_uses_native_id_without_title_fallback(self):
         for use_wmctrl in (True, False):

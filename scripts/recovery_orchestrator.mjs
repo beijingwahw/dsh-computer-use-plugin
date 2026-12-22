@@ -3,7 +3,7 @@
 // It owns phase ordering, atomic session state, fail-closed verification and resumability.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
-import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { evidenceCodeSha256 } from '../bench/evidenceCodeFingerprint.mjs';
@@ -60,10 +60,19 @@ export function validateRecoverySession(manifest, { expectedRunId, expectedPlatf
 function atomicWrite(path, value) {
   mkdirSync(dirname(path), { recursive: true });
   const tmp = `${path}.tmp-${process.pid}-${Math.random().toString(16).slice(2)}`;
-  writeFileSync(tmp, JSON.stringify(value, null, 2) + '\n', { flag: 'wx' });
-  const descriptor = openSync(tmp, 'r');
-  try { fsyncSync(descriptor); } finally { closeSync(descriptor); }
-  renameSync(tmp, path);
+  // Windows requires write access for FlushFileBuffers. Keep the exclusive
+  // creation handle through the flush so the bytes and handle stay together.
+  const descriptor = openSync(tmp, 'wx', 0o600);
+  try {
+    try {
+      writeFileSync(descriptor, JSON.stringify(value, null, 2) + '\n');
+      fsyncSync(descriptor);
+    } finally { closeSync(descriptor); }
+    renameSync(tmp, path);
+  } catch (error) {
+    rmSync(tmp, { force: true });
+    throw error;
+  }
   try {
     const directory = openSync(dirname(path), 'r');
     try { fsyncSync(directory); } finally { closeSync(directory); }
@@ -124,7 +133,11 @@ export async function runRecoverySession({ outputDir, platform = process.platfor
       const phase = phases.find(p => p.id === spec.id);
       currentPhase = phase;
       const path = resolve(out, spec.report);
-      if (phase.status === 'PASS') { verifyPhase(spec.id, path, platform, runId, resolve(out, RECOVERY_PHASES[1].report)); continue; }
+      if (phase.status === 'PASS') {
+        if (fileSha(path) !== phase.reportSha256) throw new Error(spec.id + ':previous report changed');
+        verifyPhase(spec.id, path, platform, runId, resolve(out, RECOVERY_PHASES[1].report));
+        continue;
+      }
       phase.status = 'RUNNING'; save('IN_PROGRESS', spec.id);
       mkdirSync(dirname(path), { recursive: true });
       if (spec.id === 'restart-security') runNode(spec.probe, [path], env);

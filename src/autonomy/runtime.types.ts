@@ -11,6 +11,7 @@ import type { VepRuntimeEvidence } from './visualEvidencePersistenceRuntime';
 import type { McpExecutionOutcome } from './mcpExecution';
 import type { CliExecutionOutcome } from './cliExecution';
 import type { MemoryAuthorityDecision } from '../memoryProvenance';
+import type { CausalSpineSnapshot } from '../kernel/causalSpine';
 import type {
   ActiveInputHold,
   InputHoldAuditEntry,
@@ -106,6 +107,8 @@ export interface ExecOutcome {
   cliEvidence?: CliExecutionOutcome;
   /** Opt-in secret-safe executable skill-memory authority decision. */
   skillProvenance?: MemoryAuthorityDecision;
+  /** Opt-in digest-only end-to-end causal spine for this execution. */
+  causalEvidence?: CausalSpineSnapshot;
 }
 
 /**

@@ -40,6 +40,9 @@ import {
   KernelCalibrator,
   EvolutionConductor,
 } from './kernel/index';
+export * from './kernel/causalSpine';
+export * from './kernel/causalSpinePersistence';
+export * from './kernel/causalSpineFork';
 import { configureIoTimeout } from './ioMutex';
 import { notary, notaryAutoAnchorIfConfigured } from './notary/index';
 import { stopBackend, configurePhysicalRuntimeProfile } from './physicalBackend';

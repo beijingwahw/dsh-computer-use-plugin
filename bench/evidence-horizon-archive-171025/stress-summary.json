@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "runId": "horizon-20261222-171025",
+  "distManifestSha256": "0d0644429f839e9fc8795f08440c772f1cbd265365eef4f2d50db2629147dd5a",
+  "evidenceCodeSha256": "25908f7bdbffa04019a0174c0d11a0b5619a2c8e7677b91163fe18b50d791e71",
+  "windows": [
+    {
+      "file": "real-app-input-gate-e2e/windows-stress400.json",
+      "requested": 400,
+      "workers": 16,
+      "status": "PASS",
+      "rows": 400,
+      "validated": true,
+      "durationMs": 47251.45,
+      "cpuMean": 0.9655702144806726,
+      "latencyMs": {
+        "p50": 104.05,
+        "p95": 117.26,
+        "p99": 125.16,
+        "max": 142.28
+      },
+      "cleanupResiduals": {
+        "notepadProbeWindows": 0,
+        "notepadProbeProcesses": 0,
+        "edgeProbeWindows": 0,
+        "edgeResidualProcesses": 0,
+        "residualFixtureWindows": 0,
+        "tempRemoved": true,
+        "notepadBaseWindowClosed": true,
+        "residualCreatedWindows": 0,
+        "notepadProbeTabStateResidual": 0,
+        "notepadUserTabsPreserved": true,
+        "notepadUserBuffersPreserved": true,
+        "notepadUserBufferAdditions": 0,
+        "emptyBufferRenamed": false,
+        "notepadPreexistingWindowsPreserved": true,
+        "observerClosed": true,
+        "servicesClosed": true
+      }
+    },
+    {
+      "file": "real-app-input-gate-e2e/windows-stress800-round1-boundary.json",
+      "requested": 800,
+      "workers": 16,
+      "status": "SAFE STOP",
+      "rowsRecorded": 401,
+      "successfulReadbacks": 400,
+      "stopReason": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+      "cleanupResiduals": {
+        "notepadProbeWindows": 0,
+        "notepadProbeProcesses": 0,
+        "edgeProbeWindows": 0,
+        "edgeResidualProcesses": 0,
+        "residualFixtureWindows": 0,
+        "tempRemoved": true,
+        "notepadBaseWindowClosed": true,
+        "residualCreatedWindows": 0,
+        "notepadProbeTabStateResidual": 0,
+        "notepadUserTabsPreserved": true,
+        "notepadUserBuffersPreserved": true,
+        "notepadUserBufferAdditions": 0,
+        "emptyBufferRenamed": false,
+        "notepadPreexistingWindowsPreserved": true,
+        "observerClosed": true,
+        "servicesClosed": true
+      }
+    },
+    {
+      "file": "real-app-input-gate-e2e/windows-stress800-round2-boundary.json",
+      "requested": 800,
+      "workers": 16,
+      "status": "SAFE STOP",
+      "rowsRecorded": 85,
+      "successfulReadbacks": 84,
+      "stopReason": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+      "cleanupResiduals": {
+        "notepadProbeWindows": 0,
+        "notepadProbeProcesses": 0,
+        "edgeProbeWindows": 0,
+        "edgeResidualProcesses": 0,
+        "residualFixtureWindows": 0,
+        "tempRemoved": true,
+        "notepadBaseWindowClosed": true,
+        "residualCreatedWindows": 0,
+        "notepadProbeTabStateResidual": 0,
+        "notepadUserTabsPreserved": true,
+        "notepadUserBuffersPreserved": true,
+        "notepadUserBufferAdditions": 0,
+        "emptyBufferRenamed": false,
+        "notepadPreexistingWindowsPreserved": true,
+        "observerClosed": true,
+        "servicesClosed": true
+      }
+    }
+  ],
+  "linux": {
+    "file": "cross-platform-real-apps/linux/linux-long-stress120.json",
+    "requested": 120,
+    "workers": 16,
+    "status": "PASS",
+    "rows": 120,
+    "validated": true,
+    "durationMs": 155370.37,
+    "cpuMean": 0.8765362942979977,
+    "latencyMs": {
+      "p50": 124.81,
+      "p95": 166.43,
+      "p99": 233.61,
+      "max": 245.54
+    },
+    "cleanupResiduals": true
+  },
+  "boundary": "Windows safety stops are retained as diagnostics and excluded from PASS counts."
+}

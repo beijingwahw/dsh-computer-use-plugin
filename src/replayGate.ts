@@ -40,6 +40,7 @@ import { assessReplayStep, replayTargetHintOf, type ReplayStep, type ReplayGateC
 import { runActionLifecycleDeferred, type ActionLifecycleFinalizeInput, type DeferredActionLifecycleOutcome } from './actionLifecycle';
 import { compensationStateAnchor } from './compensationRecovery';
 import { prepareReplayCompensation } from './replayCompensation';
+import { CausalSpine, causalEffectStatus, readCausalSpineSnapshot, type CausalSpineSnapshot } from './kernel/causalSpine';
 
 // 纯函数岛再导出（单源在 replayCore —— 既有 import 面零变更）
 export {
@@ -77,6 +78,8 @@ export interface GatedReplayOptions {
   origin?: string;
   /** 执行后同 surface 世界证据；在场时闸门先结算审批，再写最终审计状态。 */
   verifyEffect?: () => Promise<boolean | null>;
+  /** Optional digest-only causal spine for this replay step. */
+  causalSpine?: CausalSpine;
   /** 执行器（缺省 = 动态加载 tools/replayActions.replayOneTraced —— 测试注入桩） */
   exec?: (step: ReplayStep, boundary?: { markDispatched(): void }) => Promise<string | ReplayExecutionReceipt>;
 }
@@ -101,6 +104,8 @@ export interface GatedReplayResult {
   inputHold?: Record<string, unknown>;
   reversibilityLane?: Record<string, unknown>;
   compensation?: Record<string, unknown>;
+  /** Optional verified digest-only causal snapshot. */
+  causal?: CausalSpineSnapshot;
 }
 
 /**
@@ -114,7 +119,23 @@ export async function gatedReplayOne(
   opts: GatedReplayOptions = {},
 ): Promise<GatedReplayResult> {
   const origin = opts.origin ?? 'macro';
+  const causalSpine = opts.causalSpine instanceof CausalSpine ? opts.causalSpine : undefined;
+  const recordCausal = (write: () => void): void => {
+    try { write(); } catch { /* causal telemetry is a fail-open sidecar */ }
+  };
+  let causalStarted = false;
+  const beginCausal = (): void => {
+    if (!causalSpine || causalStarted) return;
+    causalStarted = true;
+    recordCausal(() => causalSpine.observe('started', { tool: step.tool, origin }, 'replay-observe'));
+    recordCausal(() => causalSpine.decide('started', { tool: step.tool }, 'replay-decide'));
+  };
   const markBlocked = async (assessment: ReplayGateAssessment): Promise<GatedReplayResult> => {
+    beginCausal();
+    if (causalSpine) {
+      recordCausal(() => causalSpine.decide('rejected', { tool: step.tool, kind: assessment.kind }, 'replay-blocked'));
+      recordCausal(() => causalSpine.terminal('failed', { tool: step.tool, kind: assessment.kind }, 'replay-blocked-terminal'));
+    }
     const line = blockLine(step, assessment);
     try {
       await journal.appendMarker({
@@ -122,9 +143,14 @@ export async function gatedReplayOne(
         reason: `${step.tool}: ${assessment.kind ?? 'unknown'} — ${assessment.reason ?? ''}`.slice(0, 300),
       });
     } catch { /* 标记失败不改变拦截判决 —— 审计缺席在回执里如实可见 */ }
-    return { line, executed: false, ok: false, danger: assessment.danger, journalRef: null };
+    const causal = readCausalSpineSnapshot(causalSpine);
+    return {
+      line, executed: false, ok: false, danger: assessment.danger, journalRef: null,
+      ...(causal ? { causal } : {}),
+    };
   };
 
+  beginCausal();
   const assessment = assessReplayStep(step, config);
   if (!assessment.ok) return markBlocked(assessment);
   const sa = (step.args ?? {}) as Record<string, unknown>;
@@ -219,6 +245,7 @@ export async function gatedReplayOne(
       allowUnverifiedDangerous: config.allowUnverifiedDangerous === true,
       audit: config.actionSpineLifecycleAudit === true,
       durable: config.actionSpineLifecycleDurable === true,
+      causalSpine,
       dispatch: async boundary => exec(step, boundary),
     });
     if (!lifecycle.ok) {
@@ -309,6 +336,18 @@ export async function gatedReplayOne(
       }
     }
   }
+  if (causalSpine && !lifecycleEnabled) {
+    recordCausal(() => causalSpine.act(ok ? 'accepted' : 'rejected', { tool: step.tool, executed: true },
+      ok ? 'replay-dispatch' : 'replay-dispatch-failed'));
+    recordCausal(() => causalSpine.verify(
+      effectVerified === true ? 'completed' : effectVerified === false ? 'failed' : 'unknown',
+      { tool: step.tool, effectVerified },
+      effectVerified === true ? 'replay-effect-verified'
+        : effectVerified === false ? 'replay-effect-missing' : 'replay-effect-unverified',
+    ));
+    const status = causalEffectStatus(ok, config.dryRun ? null : effectVerified);
+    recordCausal(() => causalSpine.terminal(status, { tool: step.tool, ok }, `replay-${status}`));
+  }
   let journalRef: string | null = null;
   try {
     await journal.append({
@@ -319,6 +358,7 @@ export async function gatedReplayOne(
     });
     journalRef = journal.list().at(-1)?.hash ?? null;
   } catch { journalRef = null; /* 入链失败不阻断重放 —— 审计缺席如实呈现于回执 */ }
+  const causal = readCausalSpineSnapshot(causalSpine);
   return {
     line, executed: true, ok, danger: dangerous, journalRef,
     ...(effectVerified !== undefined ? { effectVerified } : {}),
@@ -336,5 +376,6 @@ export async function gatedReplayOne(
       ? { reservedTargetHint } : {}),
     ...(reversibilityLane ? { reversibilityLane } : {}),
     ...compensationAnchor,
+    ...(causal ? { causal } : {}),
   };
 }

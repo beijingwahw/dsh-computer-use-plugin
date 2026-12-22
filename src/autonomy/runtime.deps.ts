@@ -52,6 +52,7 @@ import type { VepProbePort } from './visualEvidencePersistenceRuntime';
 import type { VepCalibrationProfile } from '../visualEvidencePersistence';
 import type { McpExecutionPort, McpTaskEvidencePort } from './mcpExecution';
 import type { CliExecutionPort, CliTaskEvidencePort } from './cliExecution';
+import type { CausalSpine } from '../kernel/causalSpine';
 
 export interface FinalStateObservationRequest {
   goal: string;
@@ -271,6 +272,8 @@ export interface RuntimeDeps {
   actionSpineInputHoldLifecycle?: boolean;
   /** Secret-safe 16-hex correlation for the current autonomous run; never a raw pilot token. */
   lifecycleRunId?: string;
+  /** Optional digest-only Observe → Decide → Act → Verify → Recover causal spine. */
+  causalSpine?: CausalSpine;
   /** Trusted canonical surface used by the opt-in recovery re-perception gate. */
   recoverySurface?: () => string | null;
   /** Optional deterministic surface director; absent preserves the historical host-only path. */

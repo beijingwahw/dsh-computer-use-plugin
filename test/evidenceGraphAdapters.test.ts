@@ -14,6 +14,7 @@ import {
 import type { WorldSnapshot } from '../src/autonomy/worldSnapshot.ts';
 import type { VerifiedFact } from '../src/verifiedFacts.ts';
 import type { DurableActionLifecycleRecovery } from '../src/actionLifecycleJournal.ts';
+import { CausalSpine } from '../src/kernel/causalSpine.ts';
 
 function snapshot(overrides: Partial<WorldSnapshot> = {}): WorldSnapshot {
   return {
@@ -85,6 +86,27 @@ test('evidence adapters: actions retain causal structure but never typed text or
   const edges = graph.snapshot().edges;
   assert.equal(edges.some(edge => edge.from === result.action.id && edge.to === result.outcome.id && edge.relation === 'causes'), true);
   assert.equal(edges.some(edge => edge.from === result.action.id && edge.to === before.id && edge.relation === 'used'), true);
+});
+
+test('evidence adapters: action outcomes carry only a verified causal spine summary', () => {
+  const graph = new EvidenceGraph({ now: () => 3_000 });
+  const spine = new CausalSpine({ runId: 'private-correlation' });
+  spine.observe('accepted', { token: 'raw-secret' }, 'frame-ready');
+  spine.decide('accepted', { payload: 'raw-payload' }, 'policy-bound');
+  spine.act('completed', { windowTitle: 'private-window' }, 'dispatch');
+  spine.verify('completed', { response: 'private-response' }, 'verified');
+  spine.terminal('completed', { raw: 'private-terminal' }, 'complete');
+
+  const result = recordActionEvidence(graph, {
+    kind: 'click', rationale: 'save', expectedEffect: 'saved', utility: 0.8, riskTier: 'benign',
+  }, { outcome: 'progress', causalEvidence: spine.snapshot() }, { sessionId: 's1', surface: 'win32:1', at: 2_000 })!;
+
+  const causal = result.outcome.value.causal as Record<string, unknown>;
+  assert.equal(causal.stage, 'terminal');
+  assert.equal(causal.status, 'completed');
+  assert.equal(causal.eventCount, 5);
+  assert.equal(typeof causal.snapshotDigest, 'string');
+  assert.doesNotMatch(JSON.stringify(result.outcome.value), /raw-secret|raw-payload|private-window|private-response|private-terminal/);
 });
 
 test('evidence adapters: a later observation follows the most recent action', () => {

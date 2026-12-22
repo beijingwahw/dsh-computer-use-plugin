@@ -1,5 +1,6 @@
 import { verifyActionEvidenceContract } from './actionEvidenceContract.js';
 import { safeCount } from '../dialects/numbers.js';
+import { verifyCausalSpineSnapshot } from '../kernel/causalSpine.js';
 const clip = (value, max = 256) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 const fold = (value) => clip(value, 256).normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
 const surfaceKey = (surface) => surface && surface.trim() !== '' ? surface.trim() : 'main';
@@ -84,6 +85,22 @@ function safeOutcomeValue(outcome) {
     }
     const verification = outcome.verification;
     const flag = (value) => typeof value === 'boolean' ? value : null;
+    let causal;
+    if (outcome.causalEvidence && verifyCausalSpineSnapshot(outcome.causalEvidence).ok) {
+        const snapshot = outcome.causalEvidence;
+        causal = {
+            version: snapshot.version,
+            runId: snapshot.runId,
+            stage: snapshot.stage,
+            status: snapshot.status,
+            seq: snapshot.seq,
+            anchorDigest: snapshot.anchorDigest,
+            headDigest: snapshot.headDigest,
+            snapshotDigest: snapshot.snapshotDigest,
+            eventCount: snapshot.events.length,
+            invariantCount: snapshot.invariants.length,
+        };
+    }
     const macroReasons = ['resolve-failed', 'provenance-rejected', 'gate-rejected', 'budget-steps', 'budget-ms',
         'reanchor-failed', 'dispatch-failed', 'dispatch-stale', 'spot-flat'];
     return {
@@ -107,6 +124,7 @@ function safeOutcomeValue(outcome) {
                     tag.slice(6).split('/').every(reason => macroReasons.includes(reason)))) : [],
         } : null,
         actionEvidenceContract: contract,
+        ...(causal ? { causal } : {}),
     };
 }
 export function recordSnapshotEvidence(graph, snapshot, context = {}) {

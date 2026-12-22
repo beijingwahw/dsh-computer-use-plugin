@@ -34,6 +34,7 @@
 import { TaskDeadline } from '../taskDeadline.js';
 import { normalizeTaskSemanticUpdate } from './semanticUpdates.js';
 import { arbitrateSemanticUpdateBatch, digestSemanticUpdate, } from './semanticUpdateArbitration.js';
+import { isCausalChoiceAction } from './causalChoice.js';
 import { validateFinalStateObservation } from './finalStateObserver.js';
 import { auditEvidenceGraphSnapshot, summarizeEvidenceGraphAudit } from '../evidenceGraphAudit.js';
 import { recordFinalStateEvidence, recordInputHoldRecoveryEvidence, recordPredictiveOutcomeEvidence, recordPredictivePlanEvidence, recordRecoveryEvidence, snapshotEvidenceSubject } from './evidenceGraphAdapters.js';
@@ -2272,6 +2273,7 @@ async function driveLoop(deps, opts) {
             lastDhash = null;
             lastGateEligibility = null;
             gateConsecutiveSkips = 0;
+            deps.causalRun?.interrupt('before-perceive');
             recordStep(syntheticDeclareAction('beforePerceive'), 'error', null, `beforePerceive: ${errText(err)}`);
             if (advanceGoal() || fuseGuard())
                 return 'break';
@@ -2356,6 +2358,7 @@ async function driveLoop(deps, opts) {
         catch (err) {
             pendingVlmAdvice = null;
             pendingVlmAdviceRevision = null;
+            deps.causalRun?.interrupt('perceive');
             recordStep(syntheticDeclareAction('perceive'), 'error', null, `perceive: ${errText(err)}`);
             return advanceGoal() ? { flow: 'break' } : { flow: 'continue' };
         }
@@ -2475,7 +2478,10 @@ async function driveLoop(deps, opts) {
             const pendingDecisionState = await decisionStateSync();
             const pendingWorkflowStages = workflowStageSync();
             const pendingEoda = eodaSummary();
+            const priorAction = history.at(-1)?.action;
+            const causalFeedback = priorAction ? deps.causalRun?.feedback(priorAction) : undefined;
             const ctx = {
+                ...(causalFeedback ? { causalFeedback } : {}),
                 snapshot,
                 spec,
                 goal: deps.goal.progress,
@@ -2528,8 +2534,16 @@ async function driveLoop(deps, opts) {
                 }
             }
             decision = tutorialChoice ?? anticipatoryDecision ?? await deadline.observe('policy', () => deps.policy.decide(ctx));
+            // A specialized host planner retains its own candidate contract. The
+            // ordinary loop plans against this frame, upstream of all dispatch gates.
+            if (deps.causalRun && !deps.predictivePlanner && !recoveryPending && !tutorialChoice && !anticipatoryDecision &&
+                !deps.tutorialSteps && !deps.browserGoal && !deps.webBrowserChoice && !deps.nativeText &&
+                isCausalChoiceAction(decision?.action)) {
+                decision = deps.causalRun.choose(ctx, decision, deps.evidenceSurface?.() ?? null, adviceRevision);
+            }
         }
         catch (err) {
+            deps.causalRun?.interrupt('policy');
             recordStep(syntheticDeclareAction('policy'), 'error', lastDhash, `policy: ${errText(err)}`);
             return advanceGoal() ? { flow: 'break' } : { flow: 'continue' };
         }
@@ -2687,7 +2701,8 @@ async function driveLoop(deps, opts) {
     const isWorkflowStop = (action) => action.kind === 'escalate' &&
         typeof action.payload?.reason === 'string' && action.payload.reason.startsWith('workflow-recovery-');
     const explorationIntercept = (decision, action, snapshot) => {
-        if (action.kind === 'escalate' && !isWorkflowStop(action) && w3ExploreAdvise !== null) {
+        if (action.kind === 'escalate' && !isWorkflowStop(action) &&
+            action.payload?.reason !== 'causal-review-exhausted' && w3ExploreAdvise !== null) {
             let advice = null;
             try {
                 advice = w3ExploreAdvise({
@@ -3640,7 +3655,7 @@ async function driveLoop(deps, opts) {
             continue;
         // ①″ W1-3 免看门控先行，随后（未跳过时）② 重型感知 + 预言结算
         // Recovery gate 未确认前禁止门控跳过：必须先获得新鲜同 surface 全量感知。
-        let snapshot = pendingRecovery.length > 0 || pendingInputHoldRecovery.length > 0 ||
+        let snapshot = deps.causalRun?.needsObservation || pendingRecovery.length > 0 || pendingInputHoldRecovery.length > 0 ||
             (trajectory.length > 0 && recoveryDispatch(trajectory[trajectory.length - 1].action))
             ? null
             : await perceptionGate();
@@ -3957,6 +3972,7 @@ async function driveLoop(deps, opts) {
             break;
         }
         prophecyMint(action, snapshot);
+        const reconcileCausal = deps.causalRun?.prepare(action, lastDhash);
         nativeEmit({ type: 'dispatch', at: now(), action });
         // ⑦ 执行（异常/缺 outcome ⇒ error 步收敛）；失败尝试也先结算宿主教程动作。
         let execution;
@@ -3976,6 +3992,7 @@ async function driveLoop(deps, opts) {
                 summaryCore = '提交前无法记录操作，未执行动作';
                 deps.goal.addBlocker(summaryCore);
                 const rejected = { outcome: 'error', physicalDispatches: 0, note: 'reservation-unavailable' };
+                reconcileCausal?.(rejected);
                 try {
                     deps.eodaRuntime?.settle(rejected, 0);
                 }
@@ -4027,6 +4044,7 @@ async function driveLoop(deps, opts) {
             clearSpeculativeExecution(true);
         }
         const executed = execution.result;
+        reconcileCausal?.(executed);
         const recoveryUnconfirmed = !!recoveryDispatch(action) && !settleRecoveryAction(action, executed, now());
         if (recoveryUnconfirmed && (executed.physicalDispatches !== 0 || executed.commitEvidence?.boundaryCrossed ||
             executed.outcome === 'progress'))
@@ -4452,7 +4470,9 @@ async function driveLoop(deps, opts) {
             summaryCore = `claim 级证据支持闸门失败：${detail}`;
         }
     }
+    const causalRun = deps.causalRun?.report();
     const result = {
+        ...(causalRun ? { causalRun } : {}),
         phase: lastPhase,
         steps: stepsTaken,
         durationMs: Math.max(0, now() - startAt, deadline.expiredAt ? Math.floor(performance.now() - started) : 0),

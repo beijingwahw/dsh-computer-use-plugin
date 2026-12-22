@@ -183,8 +183,9 @@ function targetSocketUrl(targets, targetId) {
     }
     return url.href;
 }
-function createSocketTransport(url, timeoutMs) {
-    const Socket = globalThis.WebSocket;
+function createSocketTransport(url, timeoutMs, capturedSocket) {
+    const Socket = capturedSocket === null ? undefined :
+        capturedSocket ?? globalThis.WebSocket;
     if (typeof Socket !== 'function')
         throw new Error('WebSocket is unavailable for the CDP driver');
     return new Promise((resolve, reject) => {
@@ -681,7 +682,7 @@ function validateObservation(raw) {
 // The observer owns the original renderer handle. A second, disposable
 // connection may invoke its one-shot method, but cannot issue a second write.
 // Polling reads are never sent through a connection whose write reply was lost.
-async function dispatchSettledChoice(binding, choice, observer, socket, timeoutMs, outer, changed, begin) {
+async function dispatchSettledChoice(binding, choice, observer, socket, timeoutMs, connect, outer, changed, begin) {
     const { plan } = binding;
     if (choice.label !== plan.label || choice.value !== plan.value || choice.checked !== plan.checked)
         throw new BrowserFormRefused('Unplanned application choice');
@@ -737,7 +738,7 @@ async function dispatchSettledChoice(binding, choice, observer, socket, timeoutM
         }));
         if (await readHandle('function(){return this.prepare()}') !== true)
             throw new Error('Unbound choice');
-        const channel = await connectTransport(createSocketTransport, socket, Math.max(1, Math.ceil(expiry - performance.now())));
+        const channel = await connectTransport(connect, socket, Math.max(1, Math.ceil(expiry - performance.now())));
         if (signal.aborted) {
             await channel.close();
             throw new Error('Choice expired');
@@ -861,7 +862,9 @@ async function openBrowserSession(options, mode) {
     if (expectedPageUrl !== undefined && new URL(socketUrl).host !== endpoint.host) {
         throw new Error('Page WebSocket must match the configured debugger host and port');
     }
-    const connect = customConnect ?? createSocketTransport;
+    const capturedSocket = globalThis.WebSocket ?? null;
+    const nativeConnect = customConnect === undefined;
+    const connect = customConnect ?? ((url, timeout) => createSocketTransport(url, timeout, capturedSocket));
     if (typeof connect !== 'function')
         throw new Error('CDP connection transport is unavailable');
     const transport = await connectTransport(connect, socketUrl, timeoutMs);
@@ -894,7 +897,7 @@ async function openBrowserSession(options, mode) {
     const socket = new URL(socketUrl);
     const bindRequest = () => {
         const send = (method, args) => withDeadline(transport.request(method, args), timeoutMs, 'Browser evidence request timed out');
-        return connect === createSocketTransport ?
+        return nativeConnect ?
             correlatedBrowserRequest(send, (socket.port || '80') + socket.pathname) : send;
     };
     const formRequest = bindRequest();
@@ -959,7 +962,7 @@ async function openBrowserSession(options, mode) {
             const requested = { label: choice.label, value: choice.value, checked: choice.checked };
             return writeForm(signal, async (beginWrite) => {
                 if (settlement) {
-                    return dispatchSettledChoice(settlement, requested, transport, socketUrl, timeoutMs, signal, () => closed || (stillAuthorized !== undefined && stillAuthorized() !== true) ||
+                    return dispatchSettledChoice(settlement, requested, transport, socketUrl, timeoutMs, connect, signal, () => closed || (stillAuthorized !== undefined && stillAuthorized() !== true) ||
                         options.choiceSettlement !== settlementSource ||
                         options.expectedPageUrl !== settlement.plan.pageUrl || options.targetId !== settlement.plan.targetId, beginWrite);
                 }

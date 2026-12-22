@@ -2,6 +2,7 @@
 // Real Windows Notepad/Edge input-target gate probe through autonomous_run.
 import childProcess from 'node:child_process';
 import { processObserver } from './windowsProcessObserver.mjs';
+import { foregroundLoad } from './windowsForegroundStress.mjs';
 import { createHash, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -151,6 +152,7 @@ let ObservationActionLedger;
 let ObservationActionBudget;
 let edgeStartupMs, applicationStartupMs, notepadStartupMs, notepadStarted, notepadGeneration;
 let edgeTarget = null;
+let stress;
 let edgeLauncher;
 let armsStart, armsEnd;
 const measureMs = value => Number(value.toFixed(2));
@@ -183,10 +185,11 @@ async function closeNotepadProbe(probe) {
     const match = (await listNotepadWindows()).find(w => w.window_id === windowId);
     if (!match || !isHostWindow(match) || !match.title?.includes(fileName))
       throw new Error('Notepad ownership changed before tab cleanup');
-    await system.switchWindowById(windowId);
+    const handoff = await system.switchWindowById(windowId);
     if (await waitForForegroundIdentity(windowId) === null) throw new Error('exact Notepad probe window did not reach foreground');
-    return await runJson(PYTHON, [OBSERVER, 'close-tab', windowId, fileName,
+    const receipt = await runJson(PYTHON, [OBSERVER, 'close-tab', windowId, fileName,
       '--pid', String(pid), '--marker-sha256', markerDigest, ...(allowBlank ? ['--allow-blank'] : [])]);
+    return { ...receipt, activation: handoff.activation };
   } catch (error) {
     return { status: 'error', error: error instanceof Error ? error.message : String(error) };
   }
@@ -381,6 +384,7 @@ function notepadCleanupSummary(value) {
   if (!value || typeof value !== 'object') return { status: 'unknown' };
   return {
     status: value.status ?? 'unknown',
+    activation: value.activation ?? null,
     foregroundVerified: value.foreground_verified === true,
     closeSent: value.close_sent === true,
     dontSaveClicked: value.dont_save_clicked === true,
@@ -428,6 +432,7 @@ async function runArm({ name, target, deny, marker }) {
   const budget = new ObservationActionBudget({ maxActions: 8, maxMs: 60_000, maxNoGain: 3 });
   const lastSnapshotRef = { current: null };
   const decisions = [];
+  const feedback = [];
   const typeCalls = [];
   const switchCalls = [];
   let pendingSteal = false;
@@ -441,7 +446,7 @@ async function runArm({ name, target, deny, marker }) {
   const replans = [];
   let previousSnapshot;
   const policy = {
-    decide: async ({ history, snapshot }) => {
+    decide: async ({ history, snapshot, causalFeedback }) => {
       // A stale proposal is never dispatched or appended to history. Replan
       // from the new observation only while no type call has entered the lane.
       const stage = history.length;
@@ -461,6 +466,7 @@ async function runArm({ name, target, deny, marker }) {
       }
       previousSnapshot = snapshot;
       decisions.push(action.kind);
+      feedback.push(causalFeedback ? { ...causalFeedback } : null);
       if (action.kind === 'type') {
         const [selected, , identity] = await joinObservations([
           monitor.readDocument(notepad), checkApplications(notepad), system.getForegroundWindowIdentity(),
@@ -549,10 +555,15 @@ async function runArm({ name, target, deny, marker }) {
     try {
       const result = await originalSwitchWindowById(...args);
       pendingSteal = deny && expected === targetId;
-      switchCalls.push({ ok: true, destination, latencyMs: Number((performance.now() - started).toFixed(2)) });
+      switchCalls.push({ ok: true, destination, activation: result.activation, latencyMs: Number((performance.now() - started).toFixed(2)) });
       return result;
     } catch (error) {
-      switchCalls.push({ ok: false, destination, latencyMs: Number((performance.now() - started).toFixed(2)), errorCode: error instanceof Error ? error.name : 'unknown' });
+      const reason = String(error?.message ?? '').match(/foreground-(?:fallback-unconfirmed|request-refused|handoff-unconfirmed|changed-after-handoff|origin-changed|reacquire-unconfirmed)|window (?:owner )?changed during activation/)?.[0];
+      switchCalls.push({ ok: false, destination, latencyMs: Number((performance.now() - started).toFixed(2)),
+        errorCode: error instanceof Error ? error.name : 'unknown',
+        backendKind: /^[a-z_]{1,40}$/.test(error?.kind ?? '') ? error.kind : 'unknown',
+        delivery: error?.delivery === 'not_sent' ? 'not_sent' : 'unknown',
+        reason: reason ?? 'unclassified', detailDigest: sha256(String(error?.message ?? '')) });
       throw error;
     }
   };
@@ -626,6 +637,7 @@ async function runArm({ name, target, deny, marker }) {
   const typeCall = typeCalls[0];
   const toolLedger = toolOutput?.state_anchor?.observation_actions;
   const toolBudget = toolOutput?.state_anchor?.observation_budget;
+  const causalRun = toolOutput?.state_anchor?.causal_run;
   activeNotepad = null; // A lost close receipt must not cause a second Ctrl+W.
   const notepadCleanup = await closeNotepadProbe(notepad);
   // Both observations are read-only and follow the confirmed tab close.
@@ -656,6 +668,10 @@ async function runArm({ name, target, deny, marker }) {
     ledger_budget_match_tool_anchor: JSON.stringify(toolLedger) === JSON.stringify(ledgerSnapshot) && JSON.stringify(toolBudget) === JSON.stringify(budgetSnapshot),
     budget_one_switch: budgetSnapshot.byKind.switch_window === 1 && budgetSnapshot.usedActions === 1,
     policy_escalate_last: escalateStep?.kind === 'escalate',
+    foreground_confirmed: switchCalls.every(call => call.ok && ['direct', 'delayed', 'fallback', 'late-fallback', 'reacquired'].includes(call.activation)),
+    causal_comparisons: causalRun?.attempts >= 2 && causalRun.comparisons === causalRun.attempts * 4 &&
+      causalRun.interruptions === 0 && causalRun.recent.every(row => row.runtimeDigest) &&
+      feedback.some((row, i) => decisions[i] === 'type' && row?.attempt >= 1),
     notepad_cleanup_residual_zero: notepadCleanup.status === 'ok' && notepadCleanup.closed === true && residualNotepadProcesses.length === 0 && residualNotepadWindows.length === 0,
     zero_remote_fetch: remoteFetchAttempts.length === 0,
   };
@@ -695,6 +711,8 @@ async function runArm({ name, target, deny, marker }) {
     checks,
     markerDigest: sha256(marker),
     decisions,
+    feedback,
+    causalRun,
     replans,
     preTypeIdentity: identitySummary(preTypeIdentity),
     stealIdentity: identitySummary(stealIdentity),
@@ -839,6 +857,29 @@ try {
   await joinObservations([startNotepadHost(), startEdgeHost()]);
   applicationStartupMs = measureMs(performance.now() - appStart);
 
+  if (process.env.DSH_HANDOFF_COUNT) {
+    stress = foregroundLoad(Number(process.env.DSH_HANDOFF_COUNT), Number(process.env.DSH_HANDOFF_WORKERS));
+    await resetEdgeState();
+    // Establish a deterministic origin before the long handoff loop. Windows
+    // may leave the launching shell or Codex window in front even after both
+    // fixtures are fully enumerated. The stress gate only accepts a freshly
+    // read fixture identity, so this exact switch is part of the preflight.
+    await system.switchWindowById(notepadBaseWindowId);
+    const origin = await pollUntil(async () => {
+      const identity = await system.getForegroundWindowIdentity();
+      return identity?.windowId === notepadBaseWindowId && identity.isModal !== true ? identity : null;
+    }, 5000);
+    if (!origin) throw new Error('foreground fixture origin was not established');
+    await stress.run({ system, pad: notepadBaseWindowId, edge: edgeTarget.window_id, digest: windowDigest,
+      verify: async () => {
+        const [, state, inventory] = await joinObservations([verifyBlankHost(), readEdgeState(), system.listWindows()]);
+        if (state.domValue !== '' || state.state.typed !== '' || state.state.events.length ||
+            !inventory.windows.some(w => w.window_id === edgeTarget.window_id && w.title === pageTitle &&
+              w.process_id === edgeTarget.process_id && w.process_started === edgeTarget.process_started))
+          throw new Error('stress fixture changed');
+      } });
+  }
+
   const arms = [
     { name: 'N-allow', target: 'notepad', deny: false, marker: `REAL-N-ALLOW-${process.pid}-${Date.now()}` },
     { name: 'N-deny', target: 'notepad', deny: true, marker: `REAL-N-DENY-${process.pid}-${Date.now()}` },
@@ -891,6 +932,10 @@ try {
 } catch (error) {
   report = {
     status: 'FAIL',
+    platform: process.platform,
+    ...(process.env.DSH_EVIDENCE_RUN && { runId: process.env.DSH_EVIDENCE_RUN }),
+    evidenceCodeSha256: evidenceCodeDigest,
+    distManifestSha256: sha256(readFileSync(join(ROOT, 'dist', '.manifest.json'))),
     scope: 'production buildAllTools/autonomous_run input target binding across real Windows Notepad and Edge',
     error: safeError(error, secrets),
     checks: { setup_completed: false },
@@ -899,6 +944,10 @@ try {
     boundary: { realWindowsApplications: true, userWindowsTargeted: false, crossPlatform: false, topLevelGoalComplete: false },
   };
 } finally {
+  if (stress) {
+    await stress.close();
+    if (report) report.stress = stress.report;
+  }
   edgeSession?.close();
   globalThis.fetch = originalFetch;
   try { if (activeNotepad) await closeNotepadProbe(activeNotepad); } catch { /* best effort */ }
@@ -975,7 +1024,7 @@ try {
       && cleanup.notepadUserTabsPreserved === true && cleanup.notepadUserBuffersPreserved === true
       && cleanup.notepadPreexistingWindowsPreserved === true && cleanup.notepadBaseWindowClosed === true
       && cleanup.notepadUserBufferAdditions <= 1 && cleanup.notepadProbeTabStateResidual === 0 && remoteFetchAttempts.length === 0;
-    report.status = report.status === 'PASS' && cleanupOk ? 'PASS' : 'FAIL';
+    report.status = report.status === 'PASS' && cleanupOk && (!stress || stress.report.stopped) ? 'PASS' : 'FAIL';
     report.evidenceDigest = sha256(canonicalJson(report));
   }
   mkdirSync(dirname(OUT), { recursive: true });

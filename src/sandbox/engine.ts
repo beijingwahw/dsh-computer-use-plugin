@@ -35,6 +35,7 @@ import { sandboxLog, REHEARSAL_FP_FORMAT } from './log';
 // Γ 沙-2（铸世界，融合保留）：mint 单源静态引入（纯函数模块无环 ——
 // engine.mintScene 转发，组合根铸币面；见该方法注）。
 import { mintVirtualScene } from './mint';
+import { verifyCausalSpineSnapshot, type CausalSpineSnapshot } from '../kernel/causalSpine';
 import {
   createDefaultIdGenerator, fpSimilarity, muscleReliability, resolveConsolidation,
   type ActionChain, type FpComparison, type HostChainEffectVerdict,
@@ -927,6 +928,7 @@ export class SandboxEngineImpl implements SandboxEngine {
     // 盲跑）；结局如实入 divergence 与可靠度计数（宿主重放计数是唯一可信源，
     // 成功与否都记 —— 失败也是校准）。
     const divergences: HostReplayDivergence[] = [];
+    let causalEvidence: CausalSpineSnapshot | undefined;
     const createdHoldIds = new Set<string>();
     let executed = 0;
     let dispatchFailed = false;
@@ -939,6 +941,7 @@ export class SandboxEngineImpl implements SandboxEngine {
         // 端口契约本就永不抛 —— 双保险：执行器实现违约也不击穿数据流
         r = { ok: false, note: `executor threw: ${e?.message ?? 'unknown'}` };
       }
+      if (r?.causal && verifyCausalSpineSnapshot(r.causal).ok) causalEvidence = r.causal;
       if (!r || r.ok !== true || r.effectVerified === false) {
         divergences.push({
           stepIndex: i,
@@ -1023,6 +1026,8 @@ export class SandboxEngineImpl implements SandboxEngine {
         journalRefs: 'host action surface exposes no journal hashes (honest empty; '
           + 'per-dispatch SANDBOX_HOST_REPLAY markers submitted via appendMarker)',
       },
+      [],
+      causalEvidence,
     );
   }
 
@@ -1054,8 +1059,10 @@ export class SandboxEngineImpl implements SandboxEngine {
       }
       const divergences: HostReplayOutcome['divergences'] = [];
       const journalRefs: string[] = [];
+      let causalEvidence: CausalSpineSnapshot | undefined;
       results.forEach((r, i) => {
         if (r.journalRef) journalRefs.push(r.journalRef);
+        if (r.causal && verifyCausalSpineSnapshot(r.causal).ok) causalEvidence = r.causal;
         const act = entry.steps[i];
         if (!r.ok) {
           divergences.push({
@@ -1080,7 +1087,7 @@ export class SandboxEngineImpl implements SandboxEngine {
           gate: 'passed', executor: 'wired', verdict,
           steps: entry.steps.length, divergences: divergences.length,
           journalRefs: journalRefs.length, createdAt, ...lane,
-        }, journalRefs);
+        }, journalRefs, causalEvidence);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : String(e);
       return this.settleHostReplay(entryId, createdAt, 'failed', [{
@@ -1105,15 +1112,22 @@ export class SandboxEngineImpl implements SandboxEngine {
     reliabilityAfter: number,
     reportData: Record<string, unknown>,
     journalRefs: string[] = [],
+    causalEvidence?: CausalSpineSnapshot,
   ): Promise<HostReplayOutcome> {
+    const verifiedCausalEvidence = causalEvidence && verifyCausalSpineSnapshot(causalEvidence).ok
+      ? causalEvidence : undefined;
     const outcome: HostReplayOutcome = {
       muscleMemoryId: entryId,
       verdict,
       journalRefs,
       divergences,
       reliabilityAfter,
-      reportPath: this.persistReport(`replay-${entryId}-${createdAt}.json`, reportData),
+      reportPath: this.persistReport(`replay-${entryId}-${createdAt}.json`, {
+        ...reportData,
+        ...(verifiedCausalEvidence ? { causalEvidence: verifiedCausalEvidence } : {}),
+      }),
       createdAt,
+      ...(verifiedCausalEvidence ? { causalEvidence: verifiedCausalEvidence } : {}),
     };
     await sandboxLog.append('host-replay-end', {
       entryId, verdict: outcome.verdict, divergences: divergences.length,

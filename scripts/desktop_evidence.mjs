@@ -143,8 +143,10 @@ export function validateDesktopBatches(batches, { expectedRunId, live = true, sk
   if (typeof runId !== 'string' || !runId.trim()) errors.push('runId:missing');
   if (expectedRunId !== undefined && runId !== expectedRunId)
     errors.push('runId:expected-' + expectedRunId + '-found-' + runId);
+  const manifestBytes = live ? readFileSync(new URL('../dist/.manifest.json', import.meta.url)) : undefined;
+  const contentDigest = live ? JSON.parse(manifestBytes.toString('utf8')).contentDigest : undefined;
   const manifest = live
-    ? createHash('sha256').update(readFileSync(new URL('../dist/.manifest.json', import.meta.url))).digest('hex')
+    ? createHash('sha256').update(manifestBytes).digest('hex')
     : batches[0].cross.distManifestSha256;
   const code = evidenceCodeSha256();
   const manifestsPresent = batches.some(batch => batch.manifest !== undefined);
@@ -196,6 +198,8 @@ export function validateDesktopBatches(batches, { expectedRunId, live = true, sk
     } else {
       add('cross', validateCrossPlatformRealAppsReport(cross, true));
       if (platform === 'win32') {
+        if (live && (typeof contentDigest !== 'string' || !contentDigest || native?.distContentDigest !== contentDigest))
+          errors.push('input:distContentDigest mismatch');
         add('input', validateWindowsInputBinding(cross, native));
       } else {
         series('linux-editor-matrix', native, nativeRepeats, 5);

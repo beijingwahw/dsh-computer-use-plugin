@@ -22,6 +22,8 @@ import {
   type DurableActionLifecyclePhase,
   type DurableActionLifecycleStage,
 } from './actionLifecycleJournal';
+import { CausalSpine, causalEffectStatus, readCausalSpineSnapshot } from './kernel/causalSpine';
+import type { CausalSpineSnapshot, CausalSpineStatus } from './kernel/causalSpine';
 
 export type ActionLifecyclePhase =
   | 'idle' | 'preparing' | 'prepared' | 'reserving' | 'reserved'
@@ -196,6 +198,8 @@ export interface ActionLifecycleHooks<T> {
   compensationTracker?: CompensationTrackerPort;
   /** Optional bounded wait for compensation terminal status; 0 preserves non-blocking behavior. */
   compensationWaitMs?: number;
+  /** Optional digest-only causal trace spanning observe → decide → act → verify → terminal. */
+  causalSpine?: CausalSpine;
   prepare?: () => Promise<{
     targetHint?: RawActionShape;
     escrowPlanId?: string;
@@ -218,6 +222,8 @@ export interface ActionLifecycleOutcome<T> {
   durability?: ActionLifecycleDurabilitySummary;
   phase: ActionLifecyclePhase;
   trace: ActionLifecycleEvent[];
+  /** Optional secret-safe causal spine snapshot. */
+  causal?: CausalSpineSnapshot;
   error?: string;
 }
 
@@ -340,6 +346,8 @@ export interface ActionLifecycleFinalization {
   durability?: ActionLifecycleDurabilitySummary;
   phase: ActionLifecyclePhase;
   trace: ActionLifecycleEvent[];
+  /** Optional secret-safe causal spine snapshot. */
+  causal?: CausalSpineSnapshot;
 }
 
 export interface DeferredActionLifecycleOutcome<T> {
@@ -350,8 +358,67 @@ export interface DeferredActionLifecycleOutcome<T> {
   durability?: ActionLifecycleDurabilitySummary;
   phase: ActionLifecyclePhase;
   trace: ActionLifecycleEvent[];
+  /** Optional secret-safe causal spine snapshot. */
+  causal?: CausalSpineSnapshot;
   error?: string;
   finalize: (input: ActionLifecycleFinalizeInput) => ActionLifecycleFinalization;
+}
+
+function causalStageForPhase(phase: ActionLifecyclePhase): 'observe' | 'decide' | 'act' | 'verify' | 'terminal' {
+  if (phase === 'preparing' || phase === 'prepared') return 'decide';
+  if (phase === 'reserving' || phase === 'reserved' || phase === 'dispatching' || phase === 'dispatched') return 'act';
+  if (phase === 'verifying' || phase === 'settling' || phase === 'settled') return 'verify';
+  if (phase === 'aborted' || phase === 'failed' || phase === 'finished') return 'terminal';
+  return 'observe';
+}
+
+function causalStatusForEvent(event: ActionLifecycleEvent, effect: boolean | null): Exclude<CausalSpineStatus, 'pending'> {
+  if (event.phase === 'aborted') return 'aborted';
+  if (event.phase === 'failed') return 'failed';
+  if (event.phase === 'finished') {
+    if (event.verdict === 'redemption-failed') return 'failed';
+    if (event.verdict === 'attempt-registered') return 'escalated';
+    return causalEffectStatus(true, effect);
+  }
+  if (event.phase === 'settled') {
+    if (event.verdict === 'consumed') return 'completed';
+    if (event.verdict === 'redemption-failed') return 'failed';
+    if (event.verdict === 'attempt-registered') return 'escalated';
+    return 'unknown';
+  }
+  if (event.kind.endsWith('failed') || event.kind === 'reserve-denied') return 'rejected';
+  if (event.kind === 'prepared' || event.kind === 'reserved' || event.kind === 'dispatch-boundary') return 'accepted';
+  return 'started';
+}
+
+function projectLifecycle(spine: CausalSpine | undefined) {
+  let active = spine instanceof CausalSpine;
+  let terminal = false;
+  return {
+    record(event: ActionLifecycleEvent, effect: boolean | null): void {
+      // A bookkeeping finish after an abort or failure carries no new world evidence.
+      if (!active || !spine || terminal) return;
+      try {
+        const stage = causalStageForPhase(event.phase);
+        active = spine.record({
+          stage,
+          status: causalStatusForEvent(event, effect),
+          evidence: {
+            phase: event.phase, kind: event.kind, verdict: event.verdict,
+            actionKey: event.actionKey, surface: event.surface, windowId: event.windowId, planId: event.planId,
+          },
+          ...(event.reason !== undefined ? { reasonCode: event.reason } : {}),
+          at: event.at,
+        }).accepted;
+        terminal = stage === 'terminal';
+      } catch { active = false; }
+    },
+    receipt(): { causal?: CausalSpineSnapshot } {
+      if (!active || !spine) return {};
+      const causal = readCausalSpineSnapshot(spine);
+      return causal ? { causal } : {};
+    },
+  };
 }
 
 function createDurableLifecycleWriter(input: {
@@ -436,6 +503,7 @@ function createDurableLifecycleWriter(input: {
 
 /** 全生命周期 runner；审批/托管事实源仍由 actionSpine 与 approval hook 承担。 */
 export async function runActionLifecycle<T>(hooks: ActionLifecycleHooks<T>): Promise<ActionLifecycleOutcome<T>> {
+  const projection = projectLifecycle(hooks.causalSpine);
   const machine = new ActionLifecycleMachine();
   let targetHint = hooks.targetHint;
   let escrowPlanId: string | undefined = hooks.escrowPlanId;
@@ -466,7 +534,9 @@ export async function runActionLifecycle<T>(hooks: ActionLifecycleHooks<T>): Pro
   const emit = (input: Parameters<ActionLifecycleMachine['dispatch']>[0]): void => {
     const accepted = machine.dispatch(input);
     if (!accepted) return;
-    try { hooks.onEvent?.(machine.snapshot().trace.at(-1)!); } catch { /* 审计旁路不阻断生命周期 */ }
+    const event = machine.snapshot().trace.at(-1)!;
+    projection.record(event, !hooks.dryRun && verification.available ? verification.verified : null);
+    try { hooks.onEvent?.(event); } catch { /* 审计旁路不阻断生命周期 */ }
   };
   const settle = (input: {
     dispatched: boolean;
@@ -536,6 +606,7 @@ export async function runActionLifecycle<T>(hooks: ActionLifecycleHooks<T>): Pro
       ...(compensation ? { compensation } : {}),
       ...(durable ? { durability: { ...durable.summary } } : {}),
       phase: machine.snapshot().phase, trace: machine.snapshot().trace,
+      ...projection.receipt(),
       ...(value !== undefined ? { value } : {}),
       ...(error !== undefined ? { error } : {}),
     };
@@ -646,6 +717,8 @@ export async function runActionLifecycle<T>(hooks: ActionLifecycleHooks<T>): Pro
 export async function runActionLifecycleDeferred<T>(
   hooks: DeferredActionLifecycleHooks<T>,
 ): Promise<DeferredActionLifecycleOutcome<T>> {
+  const projection = projectLifecycle(hooks.causalSpine);
+  let effect: boolean | null = null;
   const machine = new ActionLifecycleMachine();
   let targetHint = hooks.targetHint;
   let escrowPlanId: string | undefined = hooks.escrowPlanId;
@@ -674,7 +747,9 @@ export async function runActionLifecycleDeferred<T>(
   const emit = (input: Parameters<ActionLifecycleMachine['dispatch']>[0]): void => {
     const accepted = machine.dispatch(input);
     if (!accepted) return;
-    try { hooks.onEvent?.(machine.snapshot().trace.at(-1)!); } catch { /* 审计旁路不阻断生命周期 */ }
+    const event = machine.snapshot().trace.at(-1)!;
+    projection.record(event, effect);
+    try { hooks.onEvent?.(event); } catch { /* 审计旁路不阻断生命周期 */ }
   };
   const settleWithTrace = (input: {
     dispatched: boolean;
@@ -729,6 +804,7 @@ export async function runActionLifecycleDeferred<T>(
   ): ActionLifecycleFinalization => {
     if (finalization) return finalization;
     const dispatched = boundaryCrossed;
+    effect = dispatched && !hooks.dryRun && input.available ? input.worldVerified : null;
     const reason = reasonCode(input.reason);
     const terminalReason = reasonCode(terminal?.reason);
     settleWithTrace({
@@ -770,6 +846,7 @@ export async function runActionLifecycleDeferred<T>(
       ...(durable ? { durability: { ...durable.summary } } : {}),
       phase: machine.snapshot().phase,
       trace: machine.snapshot().trace,
+      ...projection.receipt(),
     };
     return finalization;
   };
@@ -783,6 +860,7 @@ export async function runActionLifecycleDeferred<T>(
     ...(durable ? { durability: { ...durable.summary } } : {}),
     phase: machine.snapshot().phase,
     trace: machine.snapshot().trace,
+    ...projection.receipt(),
     ...(error !== undefined ? { error } : {}),
     finalize,
   });
@@ -801,6 +879,7 @@ export async function runActionLifecycleDeferred<T>(
     finalization = {
       settlement, settlementResult, durability: { ...durable.summary },
       phase: machine.snapshot().phase, trace: machine.snapshot().trace,
+      ...projection.receipt(),
     };
     return outcome(false, error);
   }

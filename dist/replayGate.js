@@ -40,6 +40,7 @@ import { assessReplayStep, replayTargetHintOf } from './replayCore.js';
 import { runActionLifecycleDeferred } from './actionLifecycle.js';
 import { compensationStateAnchor } from './compensationRecovery.js';
 import { prepareReplayCompensation } from './replayCompensation.js';
+import { CausalSpine, causalEffectStatus, readCausalSpineSnapshot } from './kernel/causalSpine.js';
 // 纯函数岛再导出（单源在 replayCore —— 既有 import 面零变更）
 export { defaultReplayGateConfig, isSensitiveDescription, assessReplayStep, prescanReplay, } from './replayCore.js';
 export { settleDispatchedApproval as settleReplayApproval } from './approval.ledger.js';
@@ -55,7 +56,27 @@ function blockLine(step, assessment) {
  */
 export async function gatedReplayOne(step, config, opts = {}) {
     const origin = opts.origin ?? 'macro';
+    const causalSpine = opts.causalSpine instanceof CausalSpine ? opts.causalSpine : undefined;
+    const recordCausal = (write) => {
+        try {
+            write();
+        }
+        catch { /* causal telemetry is a fail-open sidecar */ }
+    };
+    let causalStarted = false;
+    const beginCausal = () => {
+        if (!causalSpine || causalStarted)
+            return;
+        causalStarted = true;
+        recordCausal(() => causalSpine.observe('started', { tool: step.tool, origin }, 'replay-observe'));
+        recordCausal(() => causalSpine.decide('started', { tool: step.tool }, 'replay-decide'));
+    };
     const markBlocked = async (assessment) => {
+        beginCausal();
+        if (causalSpine) {
+            recordCausal(() => causalSpine.decide('rejected', { tool: step.tool, kind: assessment.kind }, 'replay-blocked'));
+            recordCausal(() => causalSpine.terminal('failed', { tool: step.tool, kind: assessment.kind }, 'replay-blocked-terminal'));
+        }
         const line = blockLine(step, assessment);
         try {
             await journal.appendMarker({
@@ -64,8 +85,13 @@ export async function gatedReplayOne(step, config, opts = {}) {
             });
         }
         catch { /* 标记失败不改变拦截判决 —— 审计缺席在回执里如实可见 */ }
-        return { line, executed: false, ok: false, danger: assessment.danger, journalRef: null };
+        const causal = readCausalSpineSnapshot(causalSpine);
+        return {
+            line, executed: false, ok: false, danger: assessment.danger, journalRef: null,
+            ...(causal ? { causal } : {}),
+        };
     };
+    beginCausal();
     const assessment = assessReplayStep(step, config);
     if (!assessment.ok)
         return markBlocked(assessment);
@@ -161,6 +187,7 @@ export async function gatedReplayOne(step, config, opts = {}) {
             allowUnverifiedDangerous: config.allowUnverifiedDangerous === true,
             audit: config.actionSpineLifecycleAudit === true,
             durable: config.actionSpineLifecycleDurable === true,
+            causalSpine,
             dispatch: async (boundary) => exec(step, boundary),
         });
         if (!lifecycle.ok) {
@@ -256,6 +283,13 @@ export async function gatedReplayOne(step, config, opts = {}) {
             }
         }
     }
+    if (causalSpine && !lifecycleEnabled) {
+        recordCausal(() => causalSpine.act(ok ? 'accepted' : 'rejected', { tool: step.tool, executed: true }, ok ? 'replay-dispatch' : 'replay-dispatch-failed'));
+        recordCausal(() => causalSpine.verify(effectVerified === true ? 'completed' : effectVerified === false ? 'failed' : 'unknown', { tool: step.tool, effectVerified }, effectVerified === true ? 'replay-effect-verified'
+            : effectVerified === false ? 'replay-effect-missing' : 'replay-effect-unverified'));
+        const status = causalEffectStatus(ok, config.dryRun ? null : effectVerified);
+        recordCausal(() => causalSpine.terminal(status, { tool: step.tool, ok }, `replay-${status}`));
+    }
     let journalRef = null;
     try {
         await journal.append({
@@ -269,6 +303,7 @@ export async function gatedReplayOne(step, config, opts = {}) {
     catch {
         journalRef = null; /* 入链失败不阻断重放 —— 审计缺席如实呈现于回执 */
     }
+    const causal = readCausalSpineSnapshot(causalSpine);
     return {
         line, executed: true, ok, danger: dangerous, journalRef,
         ...(effectVerified !== undefined ? { effectVerified } : {}),
@@ -286,5 +321,6 @@ export async function gatedReplayOne(step, config, opts = {}) {
             ? { reservedTargetHint } : {}),
         ...(reversibilityLane ? { reversibilityLane } : {}),
         ...compensationAnchor,
+        ...(causal ? { causal } : {}),
     };
 }

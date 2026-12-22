@@ -15,6 +15,7 @@
 import { randomUUID } from 'crypto';
 import type { QualityDoctor } from '../doctorTypes';
 import type { DoctorVerdict, Score } from '../doctorEvents';
+import type { CausalSpineSnapshot } from '../kernel/causalSpine';
 
 export type { DoctorVerdict, Score, DoctorVerdictPayload } from '../doctorEvents';
 export type { QualityDoctor };
@@ -244,6 +245,8 @@ export interface HostReplayOutcome {
   reliabilityAfter: number;
   reportPath: string;
   createdAt: number;
+  /** Optional verified digest-only causal spine for the replay chain. */
+  causalEvidence?: CausalSpineSnapshot;
 }
 
 /** Δ 纪元（断桥三）：宿主执行器的单步回执 —— ok=物理执行成败；
@@ -260,6 +263,8 @@ export interface HostReplayStepResult {
   inputHold?: Record<string, unknown>;
   reversibilityLane?: Record<string, unknown>;
   compensation?: Record<string, unknown>;
+  /** Optional verified digest-only causal snapshot for this replay step. */
+  causal?: CausalSpineSnapshot;
 }
 
 /** 宿主重放执行器（函数通道）：冻结步序列 → 每步物理回执（永不 throw ——
@@ -285,6 +290,8 @@ export interface HostExecutorStepResult {
   releasedHoldId?: string;
   releasedAllHolds?: boolean;
   inputHold?: Record<string, unknown>;
+  /** Optional verified digest-only causal snapshot for this physical step. */
+  causal?: CausalSpineSnapshot;
 }
 
 // ── ΠΑΝ-42：链级效果验证端口（可靠度从「派发完成」升级为「效果验证」）──

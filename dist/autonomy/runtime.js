@@ -32,7 +32,7 @@ import { statSync } from 'node:fs';
 import { observeDuringTask, taskExpired, taskTimeRemaining } from '../taskDeadline.js';
 import { createHash } from 'node:crypto';
 import { basename, isAbsolute } from 'node:path';
-import { system, StaleDispatchError } from '../system.js';
+import { system, StaleDispatchError, TypingFocusRejected } from '../system.js';
 import { getSharp } from '../_legacyDeps.js';
 import { dhash } from '../perceptualHash.js';
 // ΑΚΜΗ-1：判据核对先查已证事实账（终局复核经济学 —— 已付费证据不重复付费）
@@ -92,6 +92,7 @@ import { buildActionEvidenceContract } from './actionEvidenceContract.js';
 import { recoveryDispatch } from './workflowRecoveryDispatch.js';
 import { captureRuntime, resolveRuntimeSurface, runtimeEvidenceSurface } from './runtime.surface.js';
 import { runActionLifecycleDeferred, } from '../actionLifecycle.js';
+import { verifyCausalSpineSnapshot } from '../kernel/causalSpine.js';
 import { completeDurableInputHoldAcquire, completeDurableInputHoldRelease, completeDurableInputHoldReleaseAll, durableInputHoldAnchor, prepareDurableInputHoldAcquire, prepareDurableInputHoldRelease, prepareDurableInputHoldReleaseAll, } from '../inputHoldDurability.js';
 class HeldHotkeyRejected extends Error {
 }
@@ -325,6 +326,13 @@ export function createExecute(deps) {
         return surface;
     };
     let pendingRuntimeLifecycles = [];
+    let causalLifecycleProjected = false;
+    const recordCausal = (write) => {
+        try {
+            write();
+        }
+        catch { /* causal telemetry is a fail-open sidecar */ }
+    };
     const lifecycleWindowId = (surface) => {
         if (surface?.startsWith('android:'))
             return undefined;
@@ -478,6 +486,7 @@ export function createExecute(deps) {
             allowUnverifiedDangerous: false,
             audit: deps.actionSpineLifecycleAudit === true,
             durable: deps.actionSpineLifecycleDurable === true,
+            causalSpine: deps.causalSpine,
             dispatch: async (boundary) => {
                 await prepareEodaForDispatch(commitSurface);
                 requireDispatchTime();
@@ -501,6 +510,7 @@ export function createExecute(deps) {
                 }
             },
         });
+        causalLifecycleProjected = true;
         if (!lifecycle.ok) {
             if (!lifecycle.boundaryCrossed)
                 decisionRuntime?.markNotDispatched();
@@ -541,6 +551,17 @@ export function createExecute(deps) {
                 });
             }
             catch { /* lifecycle finalization is an audit sidecar; never block execution */ }
+        }
+        if (!deps.causalSpine)
+            return outcome;
+        try {
+            const causalEvidence = deps.causalSpine.snapshot();
+            return verifyCausalSpineSnapshot(causalEvidence).ok
+                ? { ...outcome, causalEvidence }
+                : outcome;
+        }
+        catch {
+            return outcome;
         }
     };
     const captureCurrent = async () => {
@@ -4274,6 +4295,10 @@ export function createExecute(deps) {
             if (err instanceof VepRuntimeRejection) {
                 return { outcome: 'error', note: clipNote(err.message), physicalDispatches: 0, vepEvidence: err.evidence };
             }
+            if (err instanceof TypingFocusRejected && action.kind === 'type') {
+                // A preceding focus click, if any, remains a physical dispatch.
+                return { outcome: 'error', physicalDispatches, note: clipNote(err.message) };
+            }
             if (err instanceof StaleDispatchError || err instanceof HeldHotkeyRejected)
                 return noWorldAction(err.message);
             return { outcome: 'error', note: clipNote(`execute: ${errText(err)}`) };
@@ -4281,6 +4306,12 @@ export function createExecute(deps) {
     };
     const executeInner = async (action) => {
         pendingRuntimeLifecycles = [];
+        causalLifecycleProjected = false;
+        if (deps.causalSpine) {
+            recordCausal(() => deps.causalSpine.reset());
+            recordCausal(() => deps.causalSpine.observe('started', { kind: action.kind }, 'runtime-observe'));
+            recordCausal(() => deps.causalSpine.decide('started', { kind: action.kind }, 'runtime-decide'));
+        }
         let result;
         try {
             result = await executeAction(action);
@@ -4335,7 +4366,15 @@ export function createExecute(deps) {
             }
             catch { /* EODA receipt failures remain visible in the final snapshot */ }
         }
-        finalizePendingRuntimeLifecycles(result);
+        if (deps.causalSpine && !causalLifecycleProjected) {
+            const dispatches = result.physicalDispatches;
+            recordCausal(() => deps.causalSpine.act(dispatches === undefined ? 'unknown' : dispatches > 0 ? 'completed' : 'rejected', { dispatches, outcome: result.outcome }, dispatches === undefined ? 'runtime-dispatch-unknown' : dispatches > 0 ? 'runtime-dispatch' : 'runtime-no-dispatch'));
+            recordCausal(() => deps.causalSpine.verify(result.outcome === 'progress' ? 'completed' : result.outcome === 'error' ? 'failed' : 'unknown', { outcome: result.outcome }, 'runtime-verify'));
+            if (result.outcome === 'error')
+                recordCausal(() => deps.causalSpine.recover('unknown', { outcome: result.outcome }, 'runtime-recover'));
+            recordCausal(() => deps.causalSpine.terminal(result.outcome === 'error' ? 'failed' : result.outcome === 'progress' ? 'completed' : 'unknown', { outcome: result.outcome }, 'runtime-terminal'));
+        }
+        result = finalizePendingRuntimeLifecycles(result);
         commitRuntime = null;
         commitAction = null;
         decisionRuntime = null;

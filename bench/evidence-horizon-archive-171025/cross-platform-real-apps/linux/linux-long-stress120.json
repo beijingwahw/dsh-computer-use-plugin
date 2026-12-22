@@ -1,0 +1,1726 @@
+{
+  "schema": 1,
+  "runId": "horizon-20261222-171025",
+  "platform": "linux",
+  "scope": "independent native Linux editor input gates under bounded CPU load",
+  "distManifestSha256": "0d0644429f839e9fc8795f08440c772f1cbd265365eef4f2d50db2629147dd5a",
+  "evidenceCodeSha256": "25908f7bdbffa04019a0174c0d11a0b5619a2c8e7677b91163fe18b50d791e71",
+  "stress": {
+    "count": 120,
+    "workers": 16,
+    "capacity": 20,
+    "logical": 20,
+    "stopped": true,
+    "rows": [
+      {
+        "seq": 1,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 2979.04,
+        "latencyMs": 132.8,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 2,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1144.81,
+        "latencyMs": 129.08,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 3,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1104.21,
+        "latencyMs": 130.71,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 4,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1081.59,
+        "latencyMs": 124.81,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 5,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1100.7,
+        "latencyMs": 96.59,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 6,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1012.31,
+        "latencyMs": 95.26,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 7,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1006.87,
+        "latencyMs": 126.6,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 8,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1059.2,
+        "latencyMs": 94.17,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 9,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1026.01,
+        "latencyMs": 91.43,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 10,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1017.32,
+        "latencyMs": 93.79,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 11,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1094.02,
+        "latencyMs": 108.01,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 12,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1060.05,
+        "latencyMs": 98.04,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 13,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1062.9,
+        "latencyMs": 88.72,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 14,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1120,
+        "latencyMs": 117.24,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 15,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1049.03,
+        "latencyMs": 110.21,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 16,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1010.24,
+        "latencyMs": 102.23,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 17,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1171.61,
+        "latencyMs": 110.62,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 18,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1108.04,
+        "latencyMs": 120.58,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 19,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1156.45,
+        "latencyMs": 122.39,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 20,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1284.52,
+        "latencyMs": 138.82,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 21,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1253.07,
+        "latencyMs": 141.01,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 22,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1232.54,
+        "latencyMs": 107.57,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 23,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1134.84,
+        "latencyMs": 122.51,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 24,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1096.34,
+        "latencyMs": 98.42,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 25,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1206.94,
+        "latencyMs": 135.18,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 26,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1239.57,
+        "latencyMs": 102.3,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 27,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1226.26,
+        "latencyMs": 129.56,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 28,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1074.3,
+        "latencyMs": 96.47,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 29,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1468.85,
+        "latencyMs": 161.76,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 30,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1318.53,
+        "latencyMs": 151.43,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 31,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1060.17,
+        "latencyMs": 118.83,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 32,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1102.5,
+        "latencyMs": 115.28,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 33,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1129.36,
+        "latencyMs": 98.89,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 34,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1046.17,
+        "latencyMs": 123.06,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 35,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1155.99,
+        "latencyMs": 92.77,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 36,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1056.8,
+        "latencyMs": 86.21,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 37,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1078.62,
+        "latencyMs": 106.01,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 38,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1089.64,
+        "latencyMs": 116.21,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 39,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1089.9,
+        "latencyMs": 102.5,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 40,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1111.57,
+        "latencyMs": 128.57,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 41,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1048.79,
+        "latencyMs": 102.43,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 42,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1046.48,
+        "latencyMs": 94.62,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 43,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1075.87,
+        "latencyMs": 125.13,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 44,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1100.82,
+        "latencyMs": 125.42,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 45,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1114.76,
+        "latencyMs": 101.88,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 46,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1117.47,
+        "latencyMs": 89.31,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 47,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1207.64,
+        "latencyMs": 133.63,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 48,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1374.84,
+        "latencyMs": 152.43,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 49,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1341.73,
+        "latencyMs": 146.76,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 50,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1209.45,
+        "latencyMs": 127.17,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 51,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1134.53,
+        "latencyMs": 125.34,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 52,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1669.39,
+        "latencyMs": 245.54,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 53,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1905.48,
+        "latencyMs": 221.91,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 54,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1283.11,
+        "latencyMs": 155.65,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 55,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1154.7,
+        "latencyMs": 108.45,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 56,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1198.7,
+        "latencyMs": 122.46,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 57,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1469.38,
+        "latencyMs": 120.69,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 58,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1195.76,
+        "latencyMs": 131.15,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 59,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1348.67,
+        "latencyMs": 146.54,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 60,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1352.47,
+        "latencyMs": 137.16,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 61,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1409.69,
+        "latencyMs": 156.08,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 62,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1489.69,
+        "latencyMs": 155.81,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 63,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1493.84,
+        "latencyMs": 166.43,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 64,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1371.51,
+        "latencyMs": 163.25,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 65,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1389.91,
+        "latencyMs": 119.67,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 66,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1333.37,
+        "latencyMs": 150.18,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 67,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1729.62,
+        "latencyMs": 233.61,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 68,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1337.33,
+        "latencyMs": 146.48,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 69,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1132.77,
+        "latencyMs": 135.66,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 70,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1202.2,
+        "latencyMs": 145.42,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 71,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1422.04,
+        "latencyMs": 158.47,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 72,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1131.65,
+        "latencyMs": 102.36,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 73,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1169.44,
+        "latencyMs": 92.2,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 74,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1438.67,
+        "latencyMs": 142.14,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 75,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1380.12,
+        "latencyMs": 139.04,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 76,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1153.56,
+        "latencyMs": 113.96,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 77,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1213.26,
+        "latencyMs": 111.06,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 78,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1490.33,
+        "latencyMs": 174.48,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 79,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1372.29,
+        "latencyMs": 155.42,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 80,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1277.79,
+        "latencyMs": 169.27,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 81,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1279.57,
+        "latencyMs": 105.77,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 82,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1338.39,
+        "latencyMs": 105.94,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 83,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1176.87,
+        "latencyMs": 136.29,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 84,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1123.2,
+        "latencyMs": 94.13,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 85,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1125.25,
+        "latencyMs": 125.26,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 86,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1128.62,
+        "latencyMs": 110.49,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 87,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1122.42,
+        "latencyMs": 126.72,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 88,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1296.16,
+        "latencyMs": 145.64,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 89,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1108.74,
+        "latencyMs": 133.27,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 90,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1221.94,
+        "latencyMs": 158.25,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 91,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1346.4,
+        "latencyMs": 121.83,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 92,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1212.85,
+        "latencyMs": 111.02,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 93,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1215.5,
+        "latencyMs": 135.01,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 94,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1120.2,
+        "latencyMs": 133.64,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 95,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1086.42,
+        "latencyMs": 92.68,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 96,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1107.49,
+        "latencyMs": 130.9,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 97,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1153.12,
+        "latencyMs": 101.77,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 98,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1119.73,
+        "latencyMs": 108.36,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 99,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1238.92,
+        "latencyMs": 112.94,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 100,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1235.16,
+        "latencyMs": 144.38,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 101,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1086.61,
+        "latencyMs": 91.28,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 102,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1279.86,
+        "latencyMs": 130.85,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 103,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1244.64,
+        "latencyMs": 96.79,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 104,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1152.16,
+        "latencyMs": 152.71,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 105,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1325.01,
+        "latencyMs": 137.58,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 106,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1267.95,
+        "latencyMs": 111.3,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 107,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1380.24,
+        "latencyMs": 165.73,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 108,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1664.43,
+        "latencyMs": 220.61,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 109,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1415.44,
+        "latencyMs": 106.09,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 110,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1169.59,
+        "latencyMs": 151.83,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 111,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1253.84,
+        "latencyMs": 154.03,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 112,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1191.59,
+        "latencyMs": 127.67,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 113,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1235.3,
+        "latencyMs": 122.13,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 114,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1106.44,
+        "latencyMs": 93.65,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 115,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1141.06,
+        "latencyMs": 94.27,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 116,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1167.09,
+        "latencyMs": 145.03,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 117,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1122.07,
+        "latencyMs": 145.36,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 118,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1177.5,
+        "latencyMs": 140.39,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 119,
+        "editor": "gedit",
+        "status": "PASS",
+        "sessionMs": 1113.61,
+        "latencyMs": 122.11,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      },
+      {
+        "seq": 120,
+        "editor": "gnome-text-editor",
+        "status": "PASS",
+        "sessionMs": 1073.66,
+        "latencyMs": 110.82,
+        "cleanup": {
+          "closeSent": true,
+          "closed": true,
+          "residualWindows": 0,
+          "residualProcesses": 0
+        }
+      }
+    ],
+    "samples": [
+      {
+        "through": 5,
+        "total": 153370,
+        "idle": 18990,
+        "wallMs": 1164.11
+      },
+      {
+        "through": 10,
+        "total": 107240,
+        "idle": 13160,
+        "wallMs": 1066.3
+      },
+      {
+        "through": 15,
+        "total": 112960,
+        "idle": 13900,
+        "wallMs": 1103.63
+      },
+      {
+        "through": 20,
+        "total": 119450,
+        "idle": 14620,
+        "wallMs": 1339.06
+      },
+      {
+        "through": 25,
+        "total": 123610,
+        "idle": 15290,
+        "wallMs": 1265.12
+      },
+      {
+        "through": 30,
+        "total": 132270,
+        "idle": 16170,
+        "wallMs": 1399.71
+      },
+      {
+        "through": 35,
+        "total": 114760,
+        "idle": 13990,
+        "wallMs": 1210.63
+      },
+      {
+        "through": 40,
+        "total": 113120,
+        "idle": 13840,
+        "wallMs": 1159.12
+      },
+      {
+        "through": 45,
+        "total": 112190,
+        "idle": 13860,
+        "wallMs": 1168.22
+      },
+      {
+        "through": 50,
+        "total": 130500,
+        "idle": 16280,
+        "wallMs": 1268.26
+      },
+      {
+        "through": 55,
+        "total": 147250,
+        "idle": 19070,
+        "wallMs": 1219.41
+      },
+      {
+        "through": 60,
+        "total": 137170,
+        "idle": 17000,
+        "wallMs": 1415.95
+      },
+      {
+        "through": 65,
+        "total": 148530,
+        "idle": 18530,
+        "wallMs": 1454.86
+      },
+      {
+        "through": 70,
+        "total": 140830,
+        "idle": 17580,
+        "wallMs": 1258.31
+      },
+      {
+        "through": 75,
+        "total": 137220,
+        "idle": 17020,
+        "wallMs": 1471.94
+      },
+      {
+        "through": 80,
+        "total": 135580,
+        "idle": 16550,
+        "wallMs": 1341.97
+      },
+      {
+        "through": 85,
+        "total": 126190,
+        "idle": 15430,
+        "wallMs": 1177.91
+      },
+      {
+        "through": 90,
+        "total": 122640,
+        "idle": 15150,
+        "wallMs": 1272.6
+      },
+      {
+        "through": 95,
+        "total": 124410,
+        "idle": 15380,
+        "wallMs": 1138.75
+      },
+      {
+        "through": 100,
+        "total": 122600,
+        "idle": 15120,
+        "wallMs": 1307.42
+      },
+      {
+        "through": 105,
+        "total": 126500,
+        "idle": 15440,
+        "wallMs": 1379.79
+      },
+      {
+        "through": 110,
+        "total": 143070,
+        "idle": 17760,
+        "wallMs": 1222.37
+      },
+      {
+        "through": 115,
+        "total": 124060,
+        "idle": 15150,
+        "wallMs": 1192.77
+      },
+      {
+        "through": 120,
+        "total": 118000,
+        "idle": 14450,
+        "wallMs": 1129.33
+      }
+    ],
+    "durationMs": 155370.37
+  },
+  "status": "PASS",
+  "evidenceDigest": "fcbddc6ab2f70bb3d8f032d824a9696cadb2755fff1e8faf61c06920b2ff3f4b"
+}

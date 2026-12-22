@@ -501,7 +501,7 @@ export function composeTypeOrDragAction(
           center: finiteCenter(el) ?? { x: 0, y: 0 },
           label,
         },
-        payload: { text },
+        payload: { text, criterion: c.criterion },
         rationale: `判据「${c.criterion}」要求输入内容，向输入框「${label}」键入「${text}」`,
         expectedEffect: `输入框「${label}」获得文本，判据「${c.criterion}」可被验证`,
         utility: clamp01(el.confidence),
@@ -528,7 +528,7 @@ export function composeTypeOrDragAction(
         return {
           kind: 'drag',
           target: { bbox: src.bbox, center: finiteCenter(src) ?? { x: 0, y: 0 }, label: srcLabel },
-          payload: { end: dstCenter, toLabel: dstLabel },
+          payload: { end: dstCenter, toLabel: dstLabel, criterion },
           rationale: `判据「${criterion}」要求拖拽，把「${srcLabel}」拖至「${dstLabel}」`,
           expectedEffect: `「${srcLabel}」被移动到「${dstLabel}」的位置，判据「${criterion}」可被验证`,
           utility: Math.min(clamp01(src.confidence), clamp01(dst.confidence)),

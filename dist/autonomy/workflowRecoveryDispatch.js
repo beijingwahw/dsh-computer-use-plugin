@@ -2,6 +2,7 @@
 import { randomUUID } from 'node:crypto';
 import { canonicalDigest } from '../contentDigest.js';
 import { verifyActionEvidenceContract } from './actionEvidenceContract.js';
+import { verifyCausalSpineSnapshot } from '../kernel/causalSpine.js';
 /** Process identity is deliberately never restored. A serialized recovery
  * action from an earlier process therefore cannot regain physical authority. */
 const recoveryProcessEpoch = randomUUID();
@@ -144,10 +145,14 @@ export function settleRecoveryAction(action, result, at) {
     const current = live.get(action);
     if (!current)
         return true;
+    const causal = result.causalEvidence;
+    const causalInvalid = causal !== undefined && (!verifyCausalSpineSnapshot(causal).ok || causal.stage !== 'terminal' ||
+        (result.outcome === 'progress' && causal.status !== 'completed') ||
+        (result.outcome === 'no_effect' && causal.status === 'completed'));
     current.checkEvidence = undefined;
     if (current.invalidated || current.settled || !Number.isSafeInteger(at) || at < current.binding.foldedAt ||
         result.dispatchFreshness || result.speculativeCommit || result.browserFormCommit ||
-        (result.decisionEvidence && result.decisionEvidence.status !== 'allow')) {
+        (result.decisionEvidence && result.decisionEvidence.status !== 'allow') || causalInvalid) {
         if (!current.invalidated && !current.settled)
             current.invalidated = 'proof-mismatch';
         return false;

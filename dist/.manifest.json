@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "gitHead": "162ae0a",
+  "gitHead": "5782133",
   "node": "24.21.0",
-  "moduleCount": 611,
+  "moduleCount": 616,
   "files": [
     {
       "path": "_legacyDeps.js",
@@ -16,8 +16,8 @@
     },
     {
       "path": "actionLifecycle.js",
-      "sha256": "92d9b95379bbdfe494631a463a4487b8b56780046c0fef2be9eec26c19a4b756",
-      "bytes": 30499
+      "sha256": "cff19b620946479c149a9a539c488a00bb17b6ab21d8d518dbdb5c03608cec8b",
+      "bytes": 33942
     },
     {
       "path": "actionLifecycleJournal.js",
@@ -51,8 +51,8 @@
     },
     {
       "path": "actionVerifier.stable.js",
-      "sha256": "b5cf5527beb603ec06d466e6388b9ee1c2534dfd184e28091cf7f56fdc6d86cc",
-      "bytes": 4997
+      "sha256": "cfc1fbf220a8e337198f9d71df6268111d049d705a04f25a1759d45d6491c4a8",
+      "bytes": 5438
     },
     {
       "path": "approval.bypass.js",
@@ -126,8 +126,8 @@
     },
     {
       "path": "autonomy/autoPilot.js",
-      "sha256": "df160b858d8cb996586f53e687a58620940670632e68907ee30b4536b76f45a4",
-      "bytes": 236906
+      "sha256": "be5d8c77bd8e34f1432c33e123cc29fd9869d43fd7b3ada0b495c50aba27a76e",
+      "bytes": 238283
     },
     {
       "path": "autonomy/autonomyConstitution.js",
@@ -625,6 +625,16 @@
       "bytes": 28667
     },
     {
+      "path": "autonomy/causalChoice.js",
+      "sha256": "1ef16c01adb8892c9bfe04b1036702a233ff42139f2b7e1cef662b9fb742c86d",
+      "bytes": 18864
+    },
+    {
+      "path": "autonomy/causalRun.js",
+      "sha256": "7bd89fc8959006ec71a8b140e2e5d08ddf682ecf2c22db413ff3176a465d3b10",
+      "bytes": 9425
+    },
+    {
       "path": "autonomy/claimSupport.js",
       "sha256": "67896e970eed780dff0682e3bd32d19d065cdb4deb8a81a8f5f94483f58b5713",
       "bytes": 23551
@@ -756,8 +766,8 @@
     },
     {
       "path": "autonomy/evidenceGraphAdapters.js",
-      "sha256": "a1c9977f85c14ca0497d5fd0209c66cfd0caebfeccb13174281ade04a01bbf4a",
-      "bytes": 31379
+      "sha256": "de686a955dd98b3e65a0379efbad4e83eb827baa5fd9832dcc2723c9eaff7d2e",
+      "bytes": 32107
     },
     {
       "path": "autonomy/evidenceGraphProjection.js",
@@ -1056,13 +1066,13 @@
     },
     {
       "path": "autonomy/policyEngine.js",
-      "sha256": "de798815ac664766e49fbe912dbf2779b2cd7d69a776d53bca3667fa21e59b5c",
-      "bytes": 51455
+      "sha256": "92334caa9f9438cfb5e18e973e906af13c46c08ddb6cf9de82f300ade74e53c8",
+      "bytes": 52397
     },
     {
       "path": "autonomy/policyEngineUtil.js",
-      "sha256": "2227f1245857fd313c251f3c885cf6b140122ebfa867b69c5591cd7d50d3d2e7",
-      "bytes": 33180
+      "sha256": "08157d4ba11a2de9358b467618474f424361ca849d2b5e8c0802d4d7fb3b9daa",
+      "bytes": 33215
     },
     {
       "path": "autonomy/predictiveOutcome.js",
@@ -1091,8 +1101,8 @@
     },
     {
       "path": "autonomy/runtime.js",
-      "sha256": "dae7a0fc4b72acf561310816571fa80e41ee69e04e99f64a7537b3950ac5fdda",
-      "bytes": 252483
+      "sha256": "7030e7d1842be8ed7f6e8a8c1ed54cc6325f36707320de743e50ef1cdf8954a1",
+      "bytes": 254829
     },
     {
       "path": "autonomy/runtime.perceive.js",
@@ -1166,8 +1176,8 @@
     },
     {
       "path": "autonomy/semanticReceipts.js",
-      "sha256": "45bd3c531794eea438a48123ef71bc42a053c792ce4ac4e5322df253d70b65cd",
-      "bytes": 9679
+      "sha256": "e611ec22fec762e175749f64a0c92ec4f442706d0700f71eeff688981d272d94",
+      "bytes": 10369
     },
     {
       "path": "autonomy/semanticSpoolProducer.js",
@@ -1311,8 +1321,8 @@
     },
     {
       "path": "autonomy/webBrowser.js",
-      "sha256": "edf2856ac89d271965263468ade410eb73e448a15eb6cae64c11fd929bb34cdf",
-      "bytes": 51717
+      "sha256": "33095f304970ad5a6ccca6ad31ac28aa5815f624867f82d3bd5c83fe36dd75e3",
+      "bytes": 51943
     },
     {
       "path": "autonomy/webTutorial.js",
@@ -1331,8 +1341,8 @@
     },
     {
       "path": "autonomy/workflowRecoveryDispatch.js",
-      "sha256": "45de77b9eed58269d1f3d732e2441ff636a0be3b264d19bf0b9d98ff84aa470b",
-      "bytes": 8032
+      "sha256": "b25d0a6d04a88be1bf7607a7202652dd173e4e3a24ddf2f51ccac57ee0c86290",
+      "bytes": 8436
     },
     {
       "path": "autonomy/workflowRecoveryTarget.js",
@@ -1571,8 +1581,8 @@
     },
     {
       "path": "doctorRules.core.js",
-      "sha256": "3fd40a2b3d8af11e9011e353894d7b0d24f3b7d1738b60cc2208f7e96bc05cce",
-      "bytes": 21618
+      "sha256": "02deb11b773f44916708c540757d63ab908fc33214fc3d0cad7b5a726165bef5",
+      "bytes": 22076
     },
     {
       "path": "doctorRules.exemptions.js",
@@ -1801,8 +1811,8 @@
     },
     {
       "path": "index.js",
-      "sha256": "4a22598a6ac46e10d8578e7df5b6b2636be8eddcf4958bacd4789e14c9428544",
-      "bytes": 164735
+      "sha256": "a2e0457081088dbe2b599331f0db32f3638f282ff6e87aba71d61f32dd4dc5b8",
+      "bytes": 164873
     },
     {
       "path": "inputHoldDurability.js",
@@ -1850,14 +1860,29 @@
       "bytes": 44912
     },
     {
+      "path": "kernel/causalSpine.js",
+      "sha256": "85f7fa245196a9d64d65ba6dac94894a3eb36aa33538b097c3ae2126942a817f",
+      "bytes": 15323
+    },
+    {
+      "path": "kernel/causalSpineFork.js",
+      "sha256": "56fe7b1098afb5602f31e33c1756435b77b926edb81a71aef4f621f5c824d65f",
+      "bytes": 14051
+    },
+    {
+      "path": "kernel/causalSpinePersistence.js",
+      "sha256": "3702b3b8492ce84f0f25f92822ee2c8d72b4763206d2a0e426444000140c6d8a",
+      "bytes": 6609
+    },
+    {
       "path": "kernel/conductor.js",
       "sha256": "644a41ed565b4755be56365be5ece7cd6a66c6bc856c322a8abf9e8450307719",
       "bytes": 4245
     },
     {
       "path": "kernel/index.js",
-      "sha256": "8c6bfc7af20a79bcce9a22260014c45bb993f5013186242a1f2341dcc0fe3e05",
-      "bytes": 7299
+      "sha256": "f43db390e3b914e4ce5e3f1cd373a14f5ddf7150cbbcf18aca201eda3bdee724",
+      "bytes": 7416
     },
     {
       "path": "kernel/lineage.js",
@@ -2296,8 +2321,8 @@
     },
     {
       "path": "replayGate.js",
-      "sha256": "0c033606c07de3076127959cdaf7796c279367d83d2349fd74966ff90b34018f",
-      "bytes": 14991
+      "sha256": "b3a0b97a96fa435a999573a2e1445dbc0a9e9d58f1b4926f5871e4154ae40188",
+      "bytes": 17016
     },
     {
       "path": "replayInputHold.js",
@@ -2356,13 +2381,13 @@
     },
     {
       "path": "sandbox/apply.js",
-      "sha256": "9d88d4dc63566daf25743d8c1240ad8974a3e2771de61ead476c1bd7487553c2",
-      "bytes": 67958
+      "sha256": "8993183e90ff7a1a91ec395aececdfe6c2204a61ad0f693e9e6546404f262f34",
+      "bytes": 70993
     },
     {
       "path": "sandbox/engine.js",
-      "sha256": "081837586697b4cfe67ae7ddb5a375be9838d5fb200ab7e11cf0a4081eab9609",
-      "bytes": 69515
+      "sha256": "be97528bbe101dc46d5a20045ae8f799ff8dffbb0acc2f5a81a57b3ec3f4afb9",
+      "bytes": 70294
     },
     {
       "path": "sandbox/events.js",
@@ -2391,8 +2416,8 @@
     },
     {
       "path": "sandbox/mint.js",
-      "sha256": "2190de118129d105c4ce67d609ccd8af14e98fe05dc00356b400ccc9b13d1a0b",
-      "bytes": 5936
+      "sha256": "427228ec7c5da6998e776e5737537efa09b765c4d72da2e8e95765c138f38dc0",
+      "bytes": 6281
     },
     {
       "path": "sandbox/types.js",
@@ -2526,8 +2551,8 @@
     },
     {
       "path": "system.js",
-      "sha256": "acf1790727bf559e228aba2ce5a4ba422d80e5d75c5ac45160c74b3d5252aac7",
-      "bytes": 48351
+      "sha256": "797b1761d26c3ad1075deb9b884eb9fd303c91ce32d4cae6a95a3d1e763c5b24",
+      "bytes": 48718
     },
     {
       "path": "taint.js",
@@ -2581,8 +2606,8 @@
     },
     {
       "path": "tools/autonomousRun.js",
-      "sha256": "39327e80140ab5c0d4b1e67ad995464837d5edbc749be2a609da3c7cc7f1fddd",
-      "bytes": 194214
+      "sha256": "b2013860512db787206cb48bfeabb7f729eec28d907727f77c4d586ea1c04064",
+      "bytes": 194930
     },
     {
       "path": "tools/autonomyResume.js",
@@ -3061,8 +3086,8 @@
     }
   ],
   "summary": {
-    "totalBytes": 10541493,
-    "count": 611
+    "totalBytes": 10624377,
+    "count": 616
   },
-  "contentDigest": "8f45e06641647aca54351c9beb4dce6deb0d14950162a6dd4eb00651e4508ec5"
+  "contentDigest": "117d41e21bdc4fbd03829b2e00240fc2e9b28b43867d1528d75960973ac145c3"
 }

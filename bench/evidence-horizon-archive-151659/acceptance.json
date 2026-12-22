@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "status": "PARTIAL",
+  "missing": [
+    "darwin"
+  ],
+  "runId": "horizon-20261222-151659",
+  "distManifestSha256": "43742fc9a0cc8a03a90a3fb65997c949ad9555a6f964ce53c375f43b43f63a40",
+  "evidenceCodeSha256": "a8ebddd936f4997b82c4acac287bf99512ee12fda2111e9df9a6f4d0f9f0489d",
+  "hosts": {
+    "win32": {
+      "native": {
+        "scope": "fixture-to-readback",
+        "probeTotalMs": 89216.17,
+        "edgeStartupMs": 1209.42,
+        "notepadStartupMs": 1478.15,
+        "applicationStartupMs": 1478.22,
+        "startupMs": 77997.94,
+        "startupAndReadbackMs": 84563.73,
+        "windows": {
+          "N-allow": {
+            "fileMs": 1.17,
+            "readyMs": 104.79,
+            "openMs": 372.29,
+            "bindMs": 161.52,
+            "baselineMs": 7.07,
+            "setupMs": 0.65,
+            "totalMs": 647.5
+          },
+          "N-deny": {
+            "fileMs": 0.68,
+            "readyMs": 89.67,
+            "openMs": 234.76,
+            "bindMs": 115.25,
+            "baselineMs": 6.11,
+            "setupMs": 0.76,
+            "totalMs": 447.22
+          },
+          "E-allow": {
+            "fileMs": 0.79,
+            "readyMs": 86.67,
+            "openMs": 227.07,
+            "bindMs": 94.83,
+            "baselineMs": 7.83,
+            "setupMs": 0.72,
+            "totalMs": 417.9
+          },
+          "E-deny": {
+            "fileMs": 0.69,
+            "readyMs": 93.66,
+            "openMs": 230.19,
+            "bindMs": 101.35,
+            "baselineMs": 6.11,
+            "setupMs": 0.61,
+            "totalMs": 432.61
+          }
+        },
+        "captures": {
+          "N-allow": {
+            "observations": 9,
+            "reused": 6,
+            "payloadBytes": 571929
+          },
+          "N-deny": {
+            "observations": 8,
+            "reused": 6,
+            "payloadBytes": 375839
+          },
+          "E-allow": {
+            "observations": 9,
+            "reused": 6,
+            "payloadBytes": 560680
+          },
+          "E-deny": {
+            "observations": 8,
+            "reused": 4,
+            "payloadBytes": 762885
+          }
+        },
+        "armsMs": {
+          "N-allow": 2333.95,
+          "N-deny": 1169.31,
+          "E-allow": 1527.04,
+          "E-deny": 1535.49
+        }
+      },
+      "securityRestart": "PASS",
+      "suiteMs": [
+        13604.55,
+        16062.78,
+        21749.08
+      ],
+      "editsPerScenario": 24,
+      "settled": 9,
+      "held": 12,
+      "additionalSaveAttemptsDuringRecovery": 0,
+      "recovery": {
+        "committed": {
+          "decision": "settled",
+          "crashToDecisionMs": [
+            181.74,
+            168.72,
+            320.02
+          ]
+        },
+        "missing": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            164.15,
+            162.53,
+            224.06
+          ]
+        },
+        "stale": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            161.5,
+            168.82,
+            196.27
+          ]
+        },
+        "drift": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            168.48,
+            158.56,
+            314.14
+          ]
+        },
+        "cold": {
+          "decision": "settled",
+          "crashToDecisionMs": [
+            398.38,
+            484.49,
+            511.49
+          ]
+        },
+        "concurrent": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            1174.06,
+            1710.21,
+            2058.5
+          ]
+        },
+        "browser-cold": {
+          "decision": "settled",
+          "crashToDecisionMs": [
+            1095.39,
+            1467,
+            1781.74
+          ]
+        }
+      }
+    },
+    "linux": {
+      "native": {
+        "scope": "editor-activation-to-readback",
+        "editors": {
+          "gedit": {
+            "readbackMs": [
+              48.13,
+              47.62,
+              46.03,
+              48.32,
+              45.81,
+              49.19
+            ],
+            "sessionMs": [
+              907.46,
+              820.72,
+              488.35,
+              488.54,
+              515.84,
+              522.54
+            ]
+          },
+          "gnome-text-editor": {
+            "readbackMs": [
+              49.59,
+              42.1,
+              48.68,
+              46.91,
+              44.63,
+              48.23
+            ],
+            "sessionMs": [
+              475.31,
+              519.07,
+              499.08,
+              503.19,
+              513.68,
+              506.17
+            ]
+          }
+        }
+      },
+      "securityRestart": "PASS",
+      "suiteMs": [
+        12427.03,
+        10516.58,
+        12618.53
+      ],
+      "editsPerScenario": 24,
+      "settled": 9,
+      "held": 12,
+      "additionalSaveAttemptsDuringRecovery": 0,
+      "recovery": {
+        "committed": {
+          "decision": "settled",
+          "crashToDecisionMs": [
+            519.62,
+            321.19,
+            344.37
+          ]
+        },
+        "missing": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            485.8,
+            248.99,
+            283.62
+          ]
+        },
+        "stale": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            456.64,
+            332.66,
+            267.66
+          ]
+        },
+        "drift": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            312.74,
+            266.46,
+            253.6
+          ]
+        },
+        "cold": {
+          "decision": "settled",
+          "crashToDecisionMs": [
+            621.29,
+            684.28,
+            901.62
+          ]
+        },
+        "concurrent": {
+          "decision": "hold",
+          "crashToDecisionMs": [
+            639.93,
+            660.83,
+            1489.37
+          ]
+        },
+        "browser-cold": {
+          "decision": "settled",
+          "crashToDecisionMs": [
+            787.57,
+            748.27,
+            852.32
+          ]
+        }
+      }
+    }
+  },
+  "receiptSha256": {
+    "cross-platform-real-apps/report.json": "cc530fdf119d8cb4ac9e352e147f8f92ddedfdba1248e03a19cffd7a08a9006d",
+    "taint-persistence-restart/report.json": "a0ad3d3299bd18b00ab74028fdb327fb21adadb9bf8311765b443ee34d6ffd8d",
+    "long-horizon-recovery-chain/report.json": "5027fa04de952b69f58034146be2c34bb3b85db5d72c98827bfa0b399743409a",
+    "long-horizon-recovery-chain/long-horizon-repeats.jsonl": "c6280657a0287cf633f439b3af050d5d02f0336ddd547f87256c8fd894ab1d12",
+    "real-app-input-gate-e2e/probe.json": "44cec2b756e0fb814f5b89b617bb0573f35940a385bd567b5cbbaf70d49cb1b7",
+    "win32/runner-manifest.json": "230684fa13ed97eb9235d22384ae769aaf5aa4af513d6c94225450bda53f2d2b",
+    "cross-platform-real-apps/linux/report.json": "9beb6c87886942b0529e925901fc081e178ce969f6493660a8655e6ec7df5c7c",
+    "cross-platform-real-apps/linux/restart.json": "71d6f6096d67c21941c83917e6957a1cbaaa4ca8ab8f0b766be1859093eb6f78",
+    "cross-platform-real-apps/linux/long-horizon.json": "f71230e5f97bd8a69764f1c952454cb08fc1529eb38e529c86d2297807aee3c0",
+    "cross-platform-real-apps/linux/long-horizon-repeats.jsonl": "acdb5b2953db062c1dc7a3613a47b4a4d497ad887b8dbfb1e4bf9027cbe3284e",
+    "cross-platform-real-apps/linux/editor-matrix.json": "1775f69f83b5ac3e151729bcbef4cd930cad9ab2df60ff6b9b39253b98238156",
+    "cross-platform-real-apps/linux/editor-current-repeats.jsonl": "3c1176abd010b926dd3ec2a2fd75fcc72e39e785ae76494288a3246734f44fb6",
+    "linux/runner-manifest.json": "52897c6683c2ba2c2ae30eb74b6d8ce56551d2fcd5a3b44b78a958e2383bdd02",
+    "cross-platform-real-apps/mac-preflight.json": "739938352d9357deb8e963759fc4d26620f42a0adf5d79a7a6396ee9dec03dcd"
+  }
+}

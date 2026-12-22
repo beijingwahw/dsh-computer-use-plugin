@@ -13,6 +13,15 @@ import { validateCurrentEvidenceSet, validateThreePlatformEvidenceSet } from '..
 import { validateCurrentHostEvidenceSet, validateCurrentJobEvidenceSet } from '../scripts/verify_current_host_evidence_set.mjs';
 import { createRunnerManifest } from '../scripts/runner_manifest.mjs';
 
+test('live admission checks the recorded Windows output digest independently of the manifest hash', async () => {
+  const modulePath = '../scripts/desktop_evidence.mjs';
+  const { readDesktopBatch, validateDesktopBatches } = await import(modulePath);
+  const batch = readDesktopBatch(evidenceRoot, 'win32', true);
+  assert.deepEqual(validateDesktopBatches([batch]), []);
+  batch.native.distContentDigest = '0'.repeat(64);
+  assert.ok(validateDesktopBatches([batch]).includes('input:distContentDigest mismatch'));
+});
+
 test('current Windows and Linux receipts form one evidence batch', () => {
   const runId = JSON.parse(readFileSync(windowsEvidence.input, 'utf8')).runId;
   assert.equal(typeof runId, 'string');

@@ -3135,6 +3135,24 @@
       "note": "非激活临时 Win32 测试窗，仅本进程子控件设置状态。通过双 UIA 后端定向读取四种状态，结束销毁。非激活窗覆盖真实单选及复选，两个提供程序分别验证。"
     },
     {
+      "path": "bench/windowsForegroundStress.mjs",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "note": "限定夹具进程与负载上限，逐次交接后独立读回前台，重新核对双向顺序、CPU 采样和退出状态"
+    },
+    {
+      "path": "bench/probe-linux-long-horizon-stress.d.mts",
+      "verdict": "exempt",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "note": "Linux 长程压力验证器的 TypeScript 声明桩，零运行时足迹。"
+    },
+    {
+      "path": "bench/probe-linux-long-horizon-stress.mjs",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "note": "私有 X11 编辑器独立长程样本与 CPU 负载并行，逐轮校验读回、清理和 worker 终止"
+    },
+    {
       "path": "bench/windowsProcessObserver.mjs",
       "verdict": "upgraded",
       "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
@@ -5549,6 +5567,19 @@
       "note": "Frontier Hybrid Capability Router 纯核：有界确定性能力评分与保守 Web choice/文件升级改写；唯一目标、字段/角色精确匹配、快照绑定、能力声明摘要绑定与通道支持检查、既有结构化载荷零像素回退、注入路由风险/目标/载荷语义校验、秘密安全公开摘要与 code-point 稳定排序；不执行工具、不绕过宪法/审批/新鲜度/surface/lifecycle/终局验证。"
     },
     {
+      "path": "src/autonomy/causalChoice.ts",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "note": "受预算约束的多步候选分支，每轮只提交一个经重新观察的动作，未确认结果仅允许一次只读检查"
+    },
+    {
+      "path": "src/autonomy/causalRun.ts",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "loc": 165,
+      "note": "自主执行前封存四种结果预测，执行后核验实际回执并向下一轮策略返回有界反馈"
+    },
+    {
       "path": "src/autonomy/claimSupport.ts",
       "verdict": "clean",
       "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
@@ -7287,6 +7318,27 @@
       "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
       "loc": 975,
       "note": "在线校准器（Beta回归守卫/GP-UCB阈学习/安全分池），健康"
+    },
+    {
+      "path": "src/kernel/causalSpine.ts",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "loc": 450,
+      "note": "有界因果事件链，校验状态转换、保留窗口和效果判定"
+    },
+    {
+      "path": "src/kernel/causalSpineFork.ts",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "loc": 349,
+      "note": "从同一前缀推演候选，只读提案与观测轨迹独立比较"
+    },
+    {
+      "path": "src/kernel/causalSpinePersistence.ts",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "loc": 172,
+      "note": "因果快照的原子保存、运行标识绑定及恢复校验"
     },
     {
       "path": "src/kernel/conductor.ts",
@@ -11734,6 +11786,18 @@
       "verdict": "suite-covered",
       "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
       "note": "测试面：审判权属套件+genesis 审计系统（机械批量类）"
+    },
+    {
+      "path": "test/kernel.causalSpine.test.ts",
+      "verdict": "suite-covered",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "note": "测试面：审判权属套件+genesis 审计系统（机械批量类）"
+    },
+    {
+      "path": "test/kernel.causalSpineFork.test.ts",
+      "verdict": "suite-covered",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "note": "测试面：因果分支隔离、陈旧基线拒绝、封闭摘要账本与显式采纳"
     },
     {
       "path": "test/kernel.conductor.test.ts",

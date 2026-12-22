@@ -1,0 +1,10 @@
+{
+  "experiment": "isolated two-process Win32, injected refusals",
+  "simulatedInitialError": true,
+  "simulatedFirstFallbackFalse": true,
+  "realNativeRequests": 1,
+  "activation": "reacquired",
+  "verifiedTarget": true,
+  "elapsedMs": 811.31,
+  "remainingFixtureProcesses": 0
+}

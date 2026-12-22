@@ -25,6 +25,9 @@ import { disposeOcr, setSemanticVlmOptions } from './textReader.js';
 // 桶文件，宿主 bundler 与测试装载器双方言兼容（兄弟模块 './vlm/glmClient' 同律）。
 import { configureVlm, isGlmConfigured, resetGlmClient, getGlmClient, ConnectionStore, adoptLocalVision, startOnboarding, vlmMeter, resetVerifyGateBudget, rewireVlmRateGate, } from './vlm/index.js';
 import { registerProductionKernels, kernelRegistry, evidenceLedger, KernelStore, KernelCalibrator, EvolutionConductor, } from './kernel/index.js';
+export * from './kernel/causalSpine.js';
+export * from './kernel/causalSpinePersistence.js';
+export * from './kernel/causalSpineFork.js';
 import { configureIoTimeout } from './ioMutex.js';
 import { notary, notaryAutoAnchorIfConfigured } from './notary/index.js';
 import { stopBackend, configurePhysicalRuntimeProfile } from './physicalBackend.js';

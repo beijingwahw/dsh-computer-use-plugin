@@ -36,6 +36,7 @@
 import { matchesRiskPatterns, matchesDangerPatterns, DEFAULT_DANGER_PATTERNS, DEFAULT_RISK_PATTERNS } from './riskGate';
 import { normalizePointerModifiers, type PointerModifier } from './pointerModifiers';
 import type { ActiveInputHold } from './physicalExecution/contracts';
+import type { CausalSpine } from './kernel/causalSpine';
 
 /** 重放步（journal 条目 / 技能步 / 沙箱肌肉步的同构最小面） */
 export interface ReplayStep {
@@ -149,6 +150,8 @@ export interface ReplayGateConfig {
   enableReversibilityLanes?: boolean;
   actionSpineCompensationLifecycle?: boolean;
   actionSpineCompensationWaitMs?: number;
+  /** Optional digest-only causal spine shared by replay steps. */
+  causalSpine?: CausalSpine;
 }
 
 /** 沙箱插件的自持配置面：词表用 riskGate 出册默认值（主插件自定义词表的属主

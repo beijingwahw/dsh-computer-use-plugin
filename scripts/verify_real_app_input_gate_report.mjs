@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../dist/dialects/canonical.js';
+import { evidenceCodeSha256 } from '../bench/evidenceCodeFingerprint.mjs';
+import { checkForegroundStress } from '../bench/windowsForegroundStress.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
-const REPORT_PATH = join(ROOT, 'bench', 'evidence-v18-archive', 'real-app-input-gate-e2e', 'probe.json');
+const REPORT_PATH = join(ROOT, 'bench', 'evidence-horizon-archive', 'real-app-input-gate-e2e', 'probe.json');
 const ARM_NAMES = ['N-allow', 'N-deny', 'E-allow', 'E-deny'];
 
 export function readRealAppInputGateReport(path = REPORT_PATH) {
@@ -20,9 +22,51 @@ const checks = [
   'pre_type_foreground_expected', 'focus_steal_expected', 'type_call_expected_target',
   'type_call_focus_gate_blocked', 'type_step_error', 'notepad_state_expected', 'edge_state_expected',
   'notepad_file_unchanged', 'ledger_budget_match_tool_anchor', 'budget_one_switch', 'policy_escalate_last',
-  'notepad_cleanup_residual_zero', 'zero_remote_fetch',
+  'notepad_cleanup_residual_zero', 'zero_remote_fetch', 'foreground_confirmed', 'causal_comparisons',
 ];
 const finite = value => typeof value === 'number' && Number.isFinite(value) && value >= 0;
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+
+// Independently reconcile the forecast, the pilot's measured outcomes, and what
+// the following decision saw. A stale attempt never contributes dispatch credit.
+function validCausalRun(arm, deny) {
+  const run = arm.causalRun;
+  if (!run || run.version !== 1 || !digest(run.runId) || !digest(run.headDigest) ||
+      !Number.isSafeInteger(run.attempts) || run.attempts < 2 || run.attempts > 4 ||
+      !Array.isArray(run.recent) || run.recent.length !== run.attempts ||
+      run.interruptions !== 0 || run.comparisons !== 4 * run.attempts ||
+      !Array.isArray(arm.feedback) || !Array.isArray(arm.decisions) ||
+      arm.feedback.length !== arm.decisions.length || arm.feedback[0] !== null) return false;
+  const { reportDigest, ...unsigned } = run;
+  if (hash(canonicalJson(unsigned)) !== reportDigest || run.recent.at(-1)?.headDigest !== run.headDigest) return false;
+  const live = [];
+  let divergences = 0;
+  for (const [i, row] of run.recent.entries()) {
+    if (row?.attempt !== i + 1 || row.forecast !== 'effect' ||
+        ![row.actionDigest, row.prefixDigest, row.forecastDigest, row.headDigest, row.runtimeDigest].every(digest)) return false;
+    if (row.observed !== 'effect') {
+      divergences++;
+      if (row.firstDifference !== i * 5 + (row.observed === 'unchanged' ? 4 : 3)) return false;
+    } else if (row.firstDifference !== undefined) return false;
+    if (row.observed === 'stale') {
+      if (row.physicalDispatches !== null && row.physicalDispatches !== 0) return false;
+    } else live.push(row);
+  }
+  if (divergences !== run.divergences || live.length !== 2 || run.attempts > arm.decisions.length - 1 ||
+      new Set(run.recent.map(row => row.headDigest)).size !== run.attempts ||
+      new Set(run.recent.map(row => row.forecastDigest)).size !== run.attempts) return false;
+  for (let i = 0; i < 2; i++) {
+    const row = live[i];
+    const outcome = arm.pilot?.trajectory?.[i]?.outcome;
+    const expected = i === 1 && deny ? 'withheld' : outcome === 'progress' ? 'effect'
+      : outcome === 'no_effect' ? 'unchanged' : null;
+    if (!expected || row.observed !== expected || row.physicalDispatches !== (expected === 'withheld' ? 0 : 1)) return false;
+    const next = arm.feedback[arm.decisions.indexOf(i ? 'escalate' : 'type')];
+    if (!next || ['attempt', 'forecast', 'observed', 'firstDifference', 'physicalDispatches']
+      .some(key => row[key] !== next[key])) return false;
+  }
+  return true;
+}
 function validCapture(row, index) {
   if (!row || !['pixels', 'dxgi-idle', 'dxgi-present', 'dxgi-repeat'].includes(row.source) ||
       !Number.isSafeInteger(row.payloadBytes) || typeof row.reused !== 'boolean') return false;
@@ -100,6 +144,7 @@ export function validateRealAppInputGateReport(report) {
     if (!Array.isArray(arm?.switchCalls) || arm.switchCalls.length !== (index % 2 ? 2 : 1)) fail(`${path}.switchCalls`, 'requires one target switch and exactly one extra switch for denial');
     if (!arm) continue;
     const deny = index % 2 === 1;
+    if (!validCausalRun(arm, deny)) fail(path + '.causalRun', 'must bind actual dispatch, projected branches and policy feedback');
     const retries = arm.replans;
     if (!Array.isArray(retries) || retries.length > 2 ||
         retries.some((row, i) => row?.priorTypeCalls !== 0 || !['switch_window', 'type'].includes(row.kind) ||
@@ -117,6 +162,7 @@ export function validateRealAppInputGateReport(report) {
     const call = arm.typeCalls?.[0];
     if (Array.isArray(arm.switchCalls) && (
         arm.switchCalls.some((item, i) => item?.ok !== true || !finite(item?.latencyMs) ||
+          !['direct', 'delayed', 'fallback', 'late-fallback', 'reacquired'].includes(item?.activation) ||
           item.destination !== (i ? otherWindow : intended)) ||
         arm.switchCalls.reduce((ms, item) => ms + item.latencyMs, call?.latencyMs ?? 0) >
           b?.autonomousExecuteMs + 0.0051 * (arm.switchCalls.length + 2))) {
@@ -130,6 +176,8 @@ export function validateRealAppInputGateReport(report) {
     }
     const pad = arm.notepad;
     const browser = arm.edge;
+    if (!['direct', 'delayed', 'fallback', 'late-fallback', 'reacquired'].includes(pad?.cleanup?.activation))
+      fail(path + '.cleanup.activation', 'missing tab close focus confirmation');
     if (pad?.cleanup?.status !== 'ok' || pad.cleanup.foregroundVerified !== true ||
         pad.cleanup.closeSent !== true || pad.cleanup.closed !== true) fail(path + '.cleanup', 'exact tab close required');
     if (arm.pilot?.trajectory?.[1]?.kind !== 'type' || (arm.pilot.trajectory[1].outcome === 'error') !== deny ||
@@ -176,6 +224,7 @@ export function validateRealAppInputGateReport(report) {
       fail(key, 'must match all four samples for ' + scope);
   }
   if (report.network?.remoteFetchAttemptCount !== 0) fail('network.remoteFetchAttemptCount', 'must be zero');
+  errors.push(...checkForegroundStress(report));
   const cleanup = report.cleanup;
   for (const field of ['residualCreatedWindows', 'notepadProbeWindows', 'notepadProbeProcesses', 'edgeProbeWindows', 'edgeResidualProcesses', 'residualFixtureWindows', 'notepadProbeTabStateResidual']) {
     if (cleanup?.[field] !== 0) fail(`cleanup.${field}`, 'must be zero');
@@ -205,7 +254,44 @@ export function validateRealAppInputGateReport(report) {
   return errors;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
+export function validateWindowsSeries(reports) {
+  if (!Array.isArray(reports) || reports.length < 3) return ['series requires at least three independent probes'];
+  const manifest = readFileSync(join(ROOT, 'dist', '.manifest.json'));
+  const contentDigest = JSON.parse(manifest.toString('utf8')).contentDigest;
+  const code = evidenceCodeSha256();
+  const ids = new Set(), markers = new Set(), generations = new Set(), runs = new Set();
+  const errors = [];
+  for (const [index, report] of reports.entries()) {
+    const invalid = validateRealAppInputGateReport(report);
+    if (invalid.length) { errors.push(...invalid.map(e => index + ':' + e)); continue; }
+    if (!report.runId?.trim() || ids.has(report.runId) || report.distManifestSha256 !== hash(manifest) ||
+        report.distContentDigest !== contentDigest || report.evidenceCodeSha256 !== code)
+      errors.push(index + ':invalid run or build identity');
+    ids.add(report.runId);
+    const generation = report.arms[0].windowBinding.hostGenerationDigest;
+    if (generations.has(generation)) errors.push(index + ':reused Notepad generation');
+    generations.add(generation);
+    for (const arm of report.arms) {
+      if (markers.has(arm.markerDigest) || runs.has(arm.causalRun.runId)) errors.push(index + ':reused fixture or causal run');
+      markers.add(arm.markerDigest);
+      runs.add(arm.causalRun.runId);
+    }
+  }
+  return errors;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url)) &&
+    ['--series', '--stress-series'].includes(process.argv[2])) {
+  const reports = process.argv.slice(3).map(path => readRealAppInputGateReport(resolve(path)));
+  const errors = validateWindowsSeries(reports);
+  if (process.argv[2] === '--stress-series') {
+    for (const [i, report] of reports.entries()) {
+      errors.push(...checkForegroundStress(report, true).map(error => i + ':' + error));
+    }
+  }
+  if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
+  else console.log('Windows independent runs verified:', reports.length);
+} else if (process.argv[1] && resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url))) {
   const path = process.argv[2] ? resolve(process.argv[2]) : REPORT_PATH;
   const report = existsSync(path) && readRealAppInputGateReport(path);
   const errors = report ? validateRealAppInputGateReport(report) : ['report is missing'];

@@ -521,6 +521,8 @@ export interface UiTreeResult {
 }
 
 export interface SwitchWindowResult {
+  /** Only set by the Windows exact-id route after native foreground readback. */
+  activation?: 'direct' | 'delayed' | 'fallback' | 'late-fallback' | 'reacquired';
   method: 'native' | 'hotkey_only';
   matched: string | null;
   keyword: string;

@@ -256,10 +256,10 @@ def _wait_for_foreground_hwnd(hwnd: object, timeout_s: float = 0.75, interval_s:
         time.sleep(min(max(0.0, interval_s), remaining))
 
 
-def _set_foreground_window_win32(hwnd: object) -> bool:
+def _set_foreground_window_win32(hwnd: object) -> bool | None:
     """Short-lived foreground-lock fallback; always detach in finally."""
     if sys.platform != "win32" or not isinstance(hwnd, int) or isinstance(hwnd, bool) or hwnd <= 0:
-        return False
+        return None
     user32 = None
     attached_threads: list[int] = []
     current_thread = 0
@@ -294,7 +294,7 @@ def _set_foreground_window_win32(hwnd: object) -> bool:
         activated = bool(user32.SetForegroundWindow(hwnd))
         return activated or int(user32.GetForegroundWindow()) == hwnd
     except Exception:
-        return False
+        return None  # Unknown delivery is not an explicit native refusal.
     finally:
         if user32 is not None:
             for thread_id in reversed(attached_threads):
@@ -304,18 +304,78 @@ def _set_foreground_window_win32(hwnd: object) -> bool:
                     pass
 
 
-def _activate_window_win32(window, before_retry: Callable[[], None]) -> None:
-    """Use pygetwindow first, then prove the native foreground identity."""
+def _foreground_barrier_win32(hwnd: int) -> None:
+    """Bounded WM_NULL ordering barrier. Only foreground readback proves activation."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        send = ctypes.WinDLL("user32", use_last_error=True).SendMessageTimeoutW
+        send.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM,
+                         wintypes.UINT, wintypes.UINT, ctypes.POINTER(ctypes.c_size_t)]
+        send.restype = ctypes.c_ssize_t
+        # WM_NULL, SMTO_ABORTIFHUNG | SMTO_ERRORONEXIT. Never broadcast.
+        send(hwnd, 0, 0, 0, 0x0002 | 0x0020, 100, None)
+    except (AttributeError, OSError):
+        pass
+
+
+def _focus_origin_win32() -> tuple[int, int, int, int] | None:
+    """A foreground owner and an input tick. Equality is a veto check, never an authorization."""
+    if sys.platform != "win32":
+        return None
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class LastInput(ctypes.Structure):
+            _fields_ = [("cbSize", wintypes.UINT), ("dwTime", wintypes.DWORD)]
+
+        user32 = ctypes.WinDLL("user32", use_last_error=True)
+        user32.GetLastInputInfo.argtypes = [ctypes.POINTER(LastInput)]
+        user32.GetLastInputInfo.restype = wintypes.BOOL
+        info = LastInput(ctypes.sizeof(LastInput), 0)
+        if not user32.GetLastInputInfo(ctypes.byref(info)):
+            return None
+        hwnd = _foreground_hwnd_win32()
+        pid = _window_pid_win32(hwnd) if hwnd else None
+        started = _process_identity_win32(pid)[2] if pid else None
+        if not hwnd or not pid or not started or _foreground_hwnd_win32() != hwnd:
+            return None
+        return hwnd, pid, started, info.dwTime
+    except (AttributeError, OSError):
+        return None
+
+
+def _focus_change_win32(origin: tuple[int, int, int, int]) -> str | None:
+    current = _focus_origin_win32()
+    if current is None:
+        return "foreground-origin-changed-unavailable"
+    if current[0] != origin[0]:
+        return "foreground-origin-changed-window"
+    if current[1:3] != origin[1:3]:
+        return "foreground-origin-changed-owner"
+    if current[3] != origin[3]:
+        return "foreground-origin-changed-input"
+    return None
+
+
+def _activate_window_win32(window, before_retry: Callable[[], None], *, exact: bool = False,
+                           bound_owner: bool = False) -> str:
+    """Confirm exact-id activation even when a native API reports success."""
+    hwnd = getattr(window, "_hWnd", None)
+    origin = _focus_origin_win32() if exact and bound_owner else None
+    check_dispatch()
     try:
         window.activate()
-        return
     except Exception as original:
-        hwnd = getattr(window, "_hWnd", None)
         # SetForegroundWindow may report failure while activation is in flight.
         # Sample a short handoff first. Never spend the old 350 ms grace period
         # on a stable rejection or repeat a write under an expired dispatch.
         if _wait_for_foreground_hwnd(hwnd, 0.032, 0.004):
-            return
+            return "delayed"
         try:
             before_retry()
         except asyncio.CancelledError:
@@ -323,12 +383,55 @@ def _activate_window_win32(window, before_retry: Callable[[], None]) -> None:
             # must remain the native failure, with no further physical write.
             raise original from None
         if _foreground_hwnd_win32() == hwnd:
-            return
+            return "delayed"
+        if exact:
+            check_dispatch()
+            _foreground_barrier_win32(hwnd)
+            before_retry()
+            if _foreground_hwnd_win32() == hwnd:
+                return "delayed"
+        changed = _focus_change_win32(origin) if origin and origin[0] != hwnd else None
+        if changed:
+            if _foreground_hwnd_win32() == hwnd:
+                return "delayed"
+            raise PhysicalError(ErrorKind.WINDOW_UNAVAILABLE, changed) from original
         begin_dispatch()
         accepted = _set_foreground_window_win32(hwnd)
-        if _wait_for_foreground_hwnd(hwnd, 0.7 if accepted else 0.2, 0.008):
-            return
+        # A false return can still race the target thread processing activation.
+        if exact:
+            _foreground_barrier_win32(hwnd)
+        if _wait_for_foreground_hwnd(hwnd, 0.75 if exact else (0.7 if accepted else 0.2), 0.008):
+            return "fallback" if accepted else "late-fallback"
+        # Only an explicit refusal permits one fresh request. Require the
+        # original foreground lifetime, input tick and target binding again.
+        # Unknown or changed origins, accepted requests and late arrivals
+        # never authorize another write. No key or title-based fallback.
+        if accepted is False and origin and origin[0] != hwnd:
+            before_retry()
+            if _foreground_hwnd_win32() == hwnd:
+                return "late-fallback"
+            changed = _focus_change_win32(origin)
+            if changed:
+                raise PhysicalError(ErrorKind.WINDOW_UNAVAILABLE, changed) from original
+            before_retry()
+            begin_dispatch()
+            _set_foreground_window_win32(hwnd)
+            _foreground_barrier_win32(hwnd)
+            if _wait_for_foreground_hwnd(hwnd, 0.25, 0.008):
+                return "reacquired"
+            raise PhysicalError(ErrorKind.WINDOW_UNAVAILABLE, "foreground-reacquire-unconfirmed") from original
+        if exact:
+            raise PhysicalError(ErrorKind.WINDOW_UNAVAILABLE,
+                                "foreground-request-refused" if accepted is False else "foreground-fallback-unconfirmed") from original
         raise original
+    if not exact or _foreground_hwnd_win32() == hwnd:
+        return "direct"
+    before_retry()
+    check_dispatch()
+    _foreground_barrier_win32(hwnd)
+    if _wait_for_foreground_hwnd(hwnd, 0.75, 0.008):
+        return "delayed"
+    raise PhysicalError(ErrorKind.WINDOW_UNAVAILABLE, "foreground-handoff-unconfirmed")
 
 
 def _parse_length_prefixed(text: str, fields_per_record: int) -> list[tuple[str, ...]]:
@@ -1003,7 +1106,7 @@ class WindowManager:
             if cancelled.is_set():
                 raise asyncio.CancelledError("window switch cancelled")
 
-        def _do_switch() -> str | None:
+        def _do_switch() -> tuple[str | None, str]:
             check_cancelled()
             matches = [window for window in gw.getAllWindows() if getattr(window, "_hWnd", None) == hwnd]
             check_cancelled()
@@ -1048,12 +1151,19 @@ class WindowManager:
 
             check_cancelled()
             begin_dispatch()
-            _activate_window_win32(window, before_retry)
-            return title
+            activation = _activate_window_win32(window, before_retry, exact=True,
+                                                 bound_owner=bool(pid and created_at))
+            # An HWND can be recycled while waiting for another process's queue.
+            before_retry()
+            check_dispatch()
+            if _foreground_hwnd_win32() != hwnd:
+                raise PhysicalError(ErrorKind.WINDOW_UNAVAILABLE, "foreground-changed-after-handoff")
+            return title, activation
 
         async with io_lock():
-            title = await _run_in_executor(_do_switch, _cancel_event=cancelled, _preparation=True)
-        return {"method": "native", "matched": title, "keyword": window_id, "window_id": window_id}
+            title, activation = await _run_in_executor(_do_switch, _cancel_event=cancelled, _preparation=True)
+        return {"method": "native", "matched": title, "keyword": window_id, "window_id": window_id,
+                "activation": activation}
 
     async def _switch_by_id_linux(self, window_id: str) -> dict:
         self._require_observed_window(window_id)

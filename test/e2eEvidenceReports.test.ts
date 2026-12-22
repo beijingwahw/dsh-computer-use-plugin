@@ -3,11 +3,90 @@ import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { canonicalJson } from '../src/dialects/canonical.ts';
 import { windowsEvidence } from './lib/appEvidence.ts';
-import { readRealAppInputGateReport, validateRealAppInputGateReport } from '../scripts/verify_real_app_input_gate_report.mjs';
+import { readRealAppInputGateReport, validateRealAppInputGateReport, validateWindowsSeries } from '../scripts/verify_real_app_input_gate_report.mjs';
 import { readTaintPersistenceRestartReport, validateTaintPersistenceRestartReport } from '../scripts/verify_taint_persistence_restart_report.mjs';
 
 test('real Notepad/Edge application evidence passes its machine gate', () => {
   assert.deepEqual(validateRealAppInputGateReport(readRealAppInputGateReport(windowsEvidence.input)), []);
+});
+
+test('stress gate checks every rebound, measured CPU, deadlines, and worker termination', async () => {
+  const file = '../bench/windowsForegroundStress.mjs';
+  const { checkForegroundStress } = await import(file);
+  const rows = Array.from({ length: 300 }, (_, i) => ({ seq: i + 1, from: i % 2 ? 'b' : 'a',
+    to: i % 2 ? 'a' : 'b', readback: i % 2 ? 'a' : 'b', activation: 'fallback', switchMs: 10, elapsedMs: 11 }));
+  const input = { edge: { windowDigest: 'b' }, arms: [{ windowBinding: { hostWindowDigest: 'a' } }],
+    probePhases: { startupMs: 4200 }, stress: { rows, count: 300, workers: 6, logical: 8, capacity: 8,
+      stopped: true, durationMs: 3750, samples: Array.from({ length: 15 }, (_, i) =>
+        ({ through: (i + 1) * 20, total: 2000, idle: 510 })) } };
+  assert.deepEqual(checkForegroundStress(input, true), []);
+  for (const change of [
+    (s: typeof input.stress) => { s.rows[201]!.readback = 'different'; },
+    (s: typeof input.stress) => { s.rows[87]!.seq++; },
+    (s: typeof input.stress) => { s.rows[23]!.elapsedMs = 1; },
+    (s: typeof input.stress) => { s.samples.forEach(p => p.idle = 1500); },
+    (s: typeof input.stress) => { s.samples.pop(); },
+    (s: typeof input.stress) => { s.durationMs = 3150; },
+    (s: typeof input.stress) => { s.stopped = false; },
+  ]) {
+    const tmp = structuredClone(input);
+    change(tmp.stress);
+    assert.ok(checkForegroundStress(tmp, true).length);
+  }
+});
+
+test('Linux long-stress gate binds every editor sample to cleanup and CPU lifecycle', async () => {
+  const { checkLinuxLongStress } = await import('../bench/probe-linux-long-horizon-stress.mjs');
+  const rows = Array.from({ length: 20 }, (_, i) => ({
+    seq: i + 1,
+    editor: i % 2 ? 'gnome-text-editor' : 'gedit',
+    status: 'PASS',
+    sessionMs: 120,
+    latencyMs: 40,
+    cleanup: { residualWindows: 0, residualProcesses: 0 },
+  }));
+  const input = {
+    status: 'PASS',
+    platform: 'linux',
+    stress: {
+      count: 20, workers: 4, capacity: 8, stopped: true, rows,
+      samples: Array.from({ length: 4 }, (_, i) => ({ through: (i + 1) * 5, total: 1000, idle: 400 })),
+      durationMs: 3000,
+    },
+  };
+  assert.deepEqual(checkLinuxLongStress(input, true), []);
+  for (const change of [
+    (s: typeof input.stress) => { s.rows[6]!.cleanup.residualProcesses = 1; },
+    (s: typeof input.stress) => { s.rows[10]!.editor = 'mousepad'; },
+    (s: typeof input.stress) => { s.samples[2]!.through = 11; },
+    (s: typeof input.stress) => { s.stopped = false; },
+  ]) {
+    const copy = structuredClone(input);
+    change(copy.stress);
+    assert.ok(checkLinuxLongStress(copy, true).length);
+  }
+});
+
+test('repeated receipts cannot stand in for independently launched Windows applications', () => {
+  const sample = readRealAppInputGateReport(windowsEvidence.input);
+  const errors = validateWindowsSeries([sample, structuredClone(sample), structuredClone(sample)]);
+  assert.ok(errors.some(error => error.includes('reused Notepad generation')));
+  assert.ok(errors.some(error => error.includes('reused fixture or causal run')));
+});
+
+test('a rewritten causal digest cannot relabel a focus veto as a physical input', () => {
+  const input = readRealAppInputGateReport(windowsEvidence.input);
+  const arm = input.arms[1];
+  const row = arm.causalRun.recent.at(-1);
+  assert.equal(row.observed, 'withheld');
+  assert.equal(row.physicalDispatches, 0);
+  row.physicalDispatches = 1;
+  arm.feedback.at(-1).physicalDispatches = 1;
+  const { reportDigest, ...body } = arm.causalRun;
+  arm.causalRun.reportDigest = createHash('sha256').update(canonicalJson(body)).digest('hex');
+  const { evidenceDigest, ...unsigned } = input;
+  input.evidenceDigest = createHash('sha256').update(canonicalJson(unsigned)).digest('hex');
+  assert.match(validateRealAppInputGateReport(input).join(), /causalRun/);
 });
 
 test('real application evidence gate rejects a nonzero remote fetch count', () => {
@@ -69,8 +148,12 @@ test('Notepad and Edge receipts require independently consistent state, identity
     ['.latencyBreakdown', (r: any) => { r.arms[0].e2eLatencyMs = r.arms[0].phaseLatency.dispatchMs; }],
     ['.latencyBreakdown', (r: any) => { r.arms[2].latencyBreakdown.cleanupMs++; }],
     ['.phaseLatency', (r: any) => { r.arms[2].phaseLatency.setupMs++; r.arms[2].phaseLatency.verificationMs--; }],
+    ['.cleanup.activation', (r: any) => { delete r.arms[0].notepad.cleanup.activation; }],
     ['.switchCalls', (r: any) => { r.arms[0].switchCalls.push({ ...r.arms[0].switchCalls[0] }); }],
     ['.switchCalls', (r: any) => { r.arms[1].switchCalls.reverse(); }],
+    ['.switchCalls', (r: any) => { delete r.arms[1].switchCalls[0].activation; }],
+    ['.causalRun', (r: any) => { r.arms[1].feedback.at(-1).observed = 'effect'; }],
+    ['.causalRun', (r: any) => { r.arms[0].causalRun.comparisons++; }],
     ['.switchCalls', (r: any) => { r.arms[3].switchCalls[0].latencyMs = r.arms[3].e2eLatencyMs; }],
     ['dispatchLatency', (r: any) => { r.dispatchLatency.p95 = r.latency.p95; }],
     ['latency', (r: any) => { r.latency.scope = 'autonomous-run'; }],
@@ -121,11 +204,14 @@ test('a read-only tamper indication is insufficient without a rejected write', (
 test('stale proposals may be replaced before dispatch, only with a new observation', () => {
   const report = readRealAppInputGateReport(windowsEvidence.input);
   const arm = report.arms[1];
+  const switchFeedback = arm.feedback[arm.decisions.indexOf('type')];
+  const typeFeedback = arm.feedback.at(-1);
   arm.replans = [
     { kind: 'switch_window', observed: 2, priorSwitchCalls: 0, priorTypeCalls: 0 },
     { kind: 'type', observed: 4, priorSwitchCalls: 2, priorTypeCalls: 0 },
   ];
   arm.decisions = ['switch_window', 'switch_window', 'type', 'type', 'escalate'];
+  arm.feedback = [null, null, switchFeedback, null, typeFeedback];
   const errors = () => {
     const { evidenceDigest, ...unsigned } = report;
     report.evidenceDigest = createHash('sha256').update(canonicalJson(unsigned)).digest('hex');

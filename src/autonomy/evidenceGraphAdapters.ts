@@ -11,6 +11,7 @@ import type { VerifiedFact } from '../verifiedFacts';
 import type { DurableActionLifecycleRecovery } from '../actionLifecycleJournal';
 import type { InputHoldRecovery, InputHoldRecommendedAction } from '../inputHoldLifecycle';
 import type { PredictiveOutcomeRecord, PredictiveOutcomeStatus, PredictiveCalibrationFeedback } from './predictiveOutcome';
+import { verifyCausalSpineSnapshot, type CausalSpineSnapshot } from '../kernel/causalSpine';
 
 export interface EvidenceContext {
   sessionId?: string;
@@ -120,6 +121,22 @@ function safeOutcomeValue(outcome: ExecOutcome): Record<string, unknown> {
   }
   const verification = outcome.verification;
   const flag = (value: unknown) => typeof value === 'boolean' ? value : null;
+  let causal: Record<string, unknown> | undefined;
+  if (outcome.causalEvidence && verifyCausalSpineSnapshot(outcome.causalEvidence).ok) {
+    const snapshot = outcome.causalEvidence as CausalSpineSnapshot;
+    causal = {
+      version: snapshot.version,
+      runId: snapshot.runId,
+      stage: snapshot.stage,
+      status: snapshot.status,
+      seq: snapshot.seq,
+      anchorDigest: snapshot.anchorDigest,
+      headDigest: snapshot.headDigest,
+      snapshotDigest: snapshot.snapshotDigest,
+      eventCount: snapshot.events.length,
+      invariantCount: snapshot.invariants.length,
+    };
+  }
   const macroReasons = ['resolve-failed', 'provenance-rejected', 'gate-rejected', 'budget-steps', 'budget-ms',
     'reanchor-failed', 'dispatch-failed', 'dispatch-stale', 'spot-flat'];
   return {
@@ -145,6 +162,7 @@ function safeOutcomeValue(outcome: ExecOutcome): Record<string, unknown> {
           tag.slice(6).split('/').every(reason => macroReasons.includes(reason)))) : [],
     } : null,
     actionEvidenceContract: contract,
+    ...(causal ? { causal } : {}),
   };
 }
 

@@ -24,6 +24,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runAutonomousLoop, activeSteerSession } from '../src/autonomy/autoPilot.ts';
+import { AutonomousCausalRun } from '../src/autonomy/causalRun.ts';
+import { ObservationActionBudget } from '../src/autonomy/observationBudget.ts';
+import { PolicyEngine } from '../src/autonomy/policyEngine.ts';
+import { CausalSpine } from '../src/kernel/causalSpine.ts';
 import { auditTrajectory } from '../src/autonomy/selfAudit.ts';
 import '../src/tools/steerTools.ts';
 import { GoalStateMachine } from '../src/autonomy/goalState.ts';
@@ -134,6 +138,393 @@ const ESCALATE_ACTION: Act = {
   utility: 0.1,
   riskTier: 'benign',
 };
+
+test('live pilot seals alternative outcomes before dispatch and hands off only observed feedback', async () => {
+  const causalRun = new AutonomousCausalRun('private-run');
+  const contexts: Ctx[] = [];
+  let dispatches = 0;
+  const result = await runAutonomousLoop({
+    causalRun,
+    perceive: async () => SNAP,
+    policy: { decide: async ctx => {
+      contexts.push(ctx);
+      return { action: ctx.history.length === 2 ? ESCALATE_ACTION : clickAction('private-label'), uncertain: false, degraded: false };
+    } },
+    execute: async () => {
+      dispatches++;
+      assert.equal(causalRun.feedback(), undefined);
+      const runtime = new CausalSpine({ runId: 'private-run' });
+      runtime.terminal(dispatches === 1 ? 'unknown' : 'completed');
+      return { outcome: dispatches === 1 ? 'no_effect' : 'progress', physicalDispatches: 1, causalEvidence: runtime.snapshot() };
+    },
+    goal: new StubGoal(makeSpec({ maxSteps: 4 })) as unknown as Goal,
+  }, { maxSteps: 4 });
+  assert.equal(dispatches, 2);
+  assert.equal(result.escalateReason, 'policy-escalate');
+  assert.equal(contexts[0].causalFeedback, undefined);
+  assert.equal(contexts[1].causalFeedback?.firstDifference, 4);
+  assert.deepEqual(contexts.map(ctx => ctx.causalFeedback?.observed), [undefined, 'unchanged', 'effect']);
+  assert.equal(result.causalRun?.comparisons, 8);
+  assert.equal(result.causalRun?.divergences, 1);
+  assert.doesNotMatch(JSON.stringify(result.causalRun), /private-label|private-run/);
+});
+
+test('built-in policy inspects a repeated click miss only with matching execution evidence', async () => {
+  for (const mode of ['verified', 'missing', 'different-action'] as const) {
+    const run = new AutonomousCausalRun('stuck');
+    const policy = new PolicyEngine({ useVlmWhenUncertain: false });
+    const actions: string[] = [];
+    const result = await runAutonomousLoop({
+      causalRun: run, perceive: async () => SNAP,
+      policy: { decide: async ctx => {
+        if (ctx.history.length < 2) return { action: clickAction('target'), uncertain: false, degraded: false };
+        return policy.decide(ctx);
+      } },
+      execute: async action => {
+        actions.push(action.kind);
+        const trace = new CausalSpine({ runId: 'stuck' });
+        trace.terminal('unknown');
+        if (mode === 'different-action' && actions.length === 2) action.target = clickAction('other').target;
+        return { outcome: 'no_effect', physicalDispatches: 1,
+          ...(mode === 'missing' ? {} : { causalEvidence: trace.snapshot() }) };
+      },
+      goal: new GoalStateMachine(makeSpec({ maxSteps: 3 })),
+    }, { maxSteps: 3 });
+    assert.deepEqual(actions, ['click', 'click', mode === 'verified' ? 'inspect' : 'scroll'], mode);
+    assert.equal(result.causalRun?.comparisons, 12);
+  }
+});
+
+function causalFixture() {
+  const actions: Act[] = ['local-A', 'local-B', 'local-C'].map((label, index) => ({
+    ...clickAction(label),
+    target: { label, center: { x: 40 + index * 90, y: 40 },
+      bbox: { x0: 20 + index * 90, x1: 60 + index * 90, y0: 20, y1: 60 } },
+    payload: { criterion: 'page-ready', matchScore: [0.63, 0.92, 0.4][index]! },
+  }));
+  const frame: Snap = { ...SNAP, elements: actions.map((a, i) => ({ ...a.target!, role: 'button',
+    interactive: true, source: 'local', confidence: [0.9, 0.52, 0.5][i]! })) };
+  const decision = { action: actions[0]!, candidates: actions, degraded: false, uncertain: false };
+  const goal = new GoalStateMachine(makeSpec({ successCriteria: ['page-ready'], maxSteps: 6 }));
+  const ctx: Ctx = { spec: goal.spec, goal: goal.progress, history: [], snapshot: frame,
+    budgetRemaining: { steps: 3, ms: 2000 } };
+  return { actions, frame, decision, ctx, goal };
+}
+
+function causalReceipt(outcome: 'progress' | 'no_effect' | 'error', count = 1): ExecResult {
+  const trace = new CausalSpine({ runId: 'choose' });
+  trace.terminal(outcome === 'progress' ? 'completed' : outcome === 'error' ? 'failed' : 'unknown');
+  return { outcome, physicalDispatches: count, causalEvidence: trace.snapshot() };
+}
+
+test('causal horizon changes the leading action and seals distinct contingent paths under a bounded budget', () => {
+  const { ctx, decision } = causalFixture();
+  for (const steps of [1, 2, 3, 40]) {
+    const run = new AutonomousCausalRun('choose');
+    const plan = run.choose({ ...ctx, budgetRemaining: { steps, ms: 900 } }, decision, 'surface', 'r1');
+    assert.equal(plan.action.target?.label, steps === 1 ? 'local-A' : 'local-B');
+    run.prepare(plan.action, SNAP.dhash)!(causalReceipt('progress'));
+    const report = run.report()!;
+    const choice = report.choices!;
+    assert.equal(choice.paths, 3);
+    assert.equal(choice.last.paths[0]!.steps[0], choice.last.selected);
+    for (const path of choice.last.paths) {
+      assert.equal(path.steps.length, Math.min(steps, 3));
+      assert.equal(new Set(path.steps).size, path.steps.length);
+    }
+    assert.doesNotMatch(JSON.stringify(report), /local-[ABC]|page-ready|surface/);
+    choice.last.paths.length = 0;
+    assert.equal(run.report()!.choices!.last.paths.length, 3);
+  }
+});
+
+test('a single grounded candidate preserves the ordinary policy contract', () => {
+  const { ctx, actions, decision } = causalFixture();
+  const run = new AutonomousCausalRun('single-candidate');
+  const single = {
+    ...decision,
+    action: actions[0]!,
+    candidates: [actions[0]!],
+  };
+  const plan = run.choose({ ...ctx, snapshot: { ...ctx.snapshot, elements: [ctx.snapshot.elements[0]!] } },
+    single, 'surface', 'r1');
+  assert.equal(plan.action, actions[0]);
+  assert.equal(run.report(), undefined);
+});
+
+test('causal choice supports grouped scroll alternatives and rejects unsafe hotkeys', () => {
+  const { ctx } = causalFixture();
+  const down = {
+    kind: 'scroll' as const,
+    payload: { direction: 'down', amount: 5, criterion: 'SCROLL down 5', causalGroup: 'viewport' },
+    rationale: '向下查找', expectedEffect: '视口下移', utility: 0.4, riskTier: 'benign' as const,
+  };
+  const up = {
+    kind: 'scroll' as const,
+    payload: { direction: 'up', amount: 5, criterion: 'SCROLL up 5', causalGroup: 'viewport' },
+    rationale: '向上回看', expectedEffect: '视口上移', utility: 0.95, riskTier: 'benign' as const,
+  };
+  const scrollCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: ['SCROLL down 5', 'SCROLL up 5'] } };
+  const scrollRun = new AutonomousCausalRun('scroll-choice');
+  const scrollPlan = scrollRun.choose(scrollCtx, {
+    action: down, candidates: [down, up], uncertain: false, degraded: false,
+  }, 'surface', 'r1');
+  assert.equal(scrollPlan.action, up);
+
+  const unsafe = {
+    kind: 'hotkey' as const,
+    payload: { keys: ['ctrl', 's'], criterion: 'HOTKEY ctrl+s' },
+    rationale: '保存', expectedEffect: '写入文件', utility: 0.9, riskTier: 'benign' as const,
+  };
+  const unsafeCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: ['HOTKEY ctrl+s'] } };
+  const unsafeRun = new AutonomousCausalRun('unsafe-hotkey');
+  assert.equal(unsafeRun.choose(unsafeCtx, {
+    action: unsafe, candidates: [unsafe], uncertain: false, degraded: false,
+  }, 'surface', 'r1').action, unsafe);
+});
+
+test('causal choice grounds type, drag, and native window alternatives before branching', () => {
+  const { ctx } = causalFixture();
+  const input = { label: 'Name', role: 'input', interactive: true, source: 'local' as const, confidence: 0.93,
+    bbox: { x0: 100, y0: 100, x1: 300, y1: 140 }, center: { x: 200, y: 120 } };
+  const typeA = {
+    kind: 'type' as const, target: { label: input.label, bbox: input.bbox, center: input.center },
+    payload: { text: 'alpha', criterion: 'TYPE "alpha"', causalGroup: 'name-field' },
+    rationale: '输入 alpha', expectedEffect: '字段出现 alpha', utility: 0.4, riskTier: 'benign' as const,
+  };
+  const typeB = { ...typeA, payload: { ...typeA.payload, text: 'beta', criterion: 'TYPE "beta"' }, utility: 0.95 };
+  const typeCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: ['TYPE "alpha"', 'TYPE "beta"'] },
+    snapshot: { ...ctx.snapshot, elements: [input] } };
+  const typePlan = new AutonomousCausalRun('causal-type').choose(typeCtx, {
+    action: typeA, candidates: [typeA, typeB], uncertain: false, degraded: false,
+  }, 'surface', 'r1');
+  assert.equal(typePlan.action, typeB);
+
+  const source = { label: 'Card A', role: 'button', interactive: true, source: 'local' as const, confidence: 0.91,
+    bbox: { x0: 420, y0: 100, x1: 520, y1: 180 }, center: { x: 470, y: 140 } };
+  const destination = { label: 'Lane B', role: 'button', interactive: true, source: 'local' as const, confidence: 0.88,
+    bbox: { x0: 700, y0: 100, x1: 820, y1: 200 }, center: { x: 760, y: 150 } };
+  const destinationAlt = { label: 'Lane C', role: 'button', interactive: true, source: 'local' as const, confidence: 0.96,
+    bbox: { x0: 900, y0: 100, x1: 1020, y1: 200 }, center: { x: 960, y: 150 } };
+  const dragA = {
+    kind: 'drag' as const, target: { label: source.label, bbox: source.bbox, center: source.center },
+    payload: { end: destination.center, toLabel: destination.label, criterion: '拖拽 "Card A" 到 "Lane B"', causalGroup: 'card-move' },
+    rationale: '拖动卡片', expectedEffect: '卡片移动', utility: 0.5, riskTier: 'benign' as const,
+  };
+  const dragB = { ...dragA, payload: { ...dragA.payload, end: destinationAlt.center, toLabel: destinationAlt.label }, utility: 0.9 };
+  const dragCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: [dragA.payload.criterion] },
+    snapshot: { ...ctx.snapshot, elements: [source, destination, destinationAlt] } };
+  const dragPlan = new AutonomousCausalRun('causal-drag').choose(dragCtx, {
+    action: dragA, candidates: [dragA, dragB], uncertain: false, degraded: false,
+  }, 'surface', 'r1');
+  assert.equal(dragPlan.action, dragB);
+
+  const switchA = {
+    kind: 'switch_window' as const,
+    payload: { windowId: 'x11:42', criterion: 'SWITCH_WINDOW x11:42', causalGroup: 'front-window' },
+    rationale: '切换窗口', expectedEffect: '目标窗口前台', utility: 0.45, riskTier: 'sensitive' as const,
+  };
+  const switchB = { ...switchA, payload: { ...switchA.payload, windowId: 'x11:43', criterion: 'SWITCH_WINDOW x11:43' }, utility: 0.92 };
+  const switchCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: ['SWITCH_WINDOW x11:42', 'SWITCH_WINDOW x11:43'] } };
+  const switchPlan = new AutonomousCausalRun('causal-window').choose(switchCtx, {
+    action: switchA, candidates: [switchA, switchB], uncertain: false, degraded: false,
+  }, 'surface', 'r1');
+  assert.equal(switchPlan.action, switchB);
+
+  const unsafeDrag = { ...dragA, riskTier: 'sensitive' as const };
+  assert.equal(new AutonomousCausalRun('causal-drag-risk').choose(dragCtx, {
+    action: unsafeDrag, candidates: [unsafeDrag], uncertain: false, degraded: false,
+  }, 'surface', 'r1').action, unsafeDrag);
+});
+
+test('causal choice supports grounded browser focus and hover alternatives while excluding unsafe or stale gestures', () => {
+  const { ctx } = causalFixture();
+  const input = { label: 'Search', role: 'textbox', interactive: true, source: 'local' as const, confidence: 0.94,
+    bbox: { x0: 100, y0: 100, x1: 360, y1: 145 }, center: { x: 230, y: 122 } };
+  const menu = { label: 'File menu', role: 'button', interactive: true, source: 'local' as const, confidence: 0.88,
+    bbox: { x0: 420, y0: 60, x1: 520, y1: 100 }, center: { x: 470, y: 80 } };
+  const focusA = {
+    kind: 'focus' as const, target: { label: input.label, bbox: input.bbox, center: input.center },
+    payload: { criterion: 'FOCUS WEB TEXTBOX: "Search"', grounding: 'browser-control', evidence: 'textbox', browserStep: 0,
+      causalGroup: 'browser-entry' },
+    rationale: '聚焦搜索框', expectedEffect: '搜索框获得焦点', utility: 0.45, riskTier: 'benign' as const,
+  };
+  const focusB = { ...focusA, payload: { ...focusA.payload, browserStep: 1 }, utility: 0.91 };
+  const focusCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: [focusA.payload.criterion] },
+    snapshot: { ...ctx.snapshot, elements: [input] } };
+  const focusPlan = new AutonomousCausalRun('causal-focus').choose(focusCtx, {
+    action: focusA, candidates: [focusA, focusB], uncertain: false, degraded: false,
+  }, 'browser', 'r1');
+  assert.equal(focusPlan.action, focusB);
+
+  const hoverA = {
+    kind: 'hover' as const, target: { label: menu.label, bbox: menu.bbox, center: menu.center },
+    payload: { criterion: 'CLICK WEB MENU ITEM: "File"', grounding: 'browser-control', evidence: 'menu', browserStep: 0,
+      causalGroup: 'browser-menu' },
+    rationale: '悬停菜单', expectedEffect: '菜单层展开', utility: 0.5, riskTier: 'benign' as const,
+  };
+  const hoverB = { ...hoverA, payload: { ...hoverA.payload, browserStep: 1 }, utility: 0.93 };
+  const hoverCtx = { ...ctx, spec: { ...ctx.spec, successCriteria: [hoverA.payload.criterion] },
+    snapshot: { ...ctx.snapshot, elements: [menu] } };
+  const hoverPlan = new AutonomousCausalRun('causal-hover').choose(hoverCtx, {
+    action: hoverA, candidates: [hoverA, hoverB], uncertain: false, degraded: false,
+  }, 'browser', 'r1');
+  assert.equal(hoverPlan.action, hoverB);
+
+  const unsafe = { ...hoverA, riskTier: 'sensitive' as const };
+  assert.equal(new AutonomousCausalRun('causal-hover-risk').choose(hoverCtx, {
+    action: unsafe, candidates: [unsafe], uncertain: false, degraded: false,
+  }, 'browser', 'r1').action, unsafe);
+  const ungrounded = { ...focusA, target: { ...focusA.target, center: { x: 230, y: 300 } } };
+  assert.equal(new AutonomousCausalRun('causal-focus-drift').choose(focusCtx, {
+    action: ungrounded, candidates: [ungrounded], uncertain: false, degraded: false,
+  }, 'browser', 'r1').action, ungrounded);
+});
+
+test('the real loop replans on a fresh observation, avoids the failed target and credits only observed recovery', async () => {
+  const { frame, decision, goal } = causalFixture();
+  const actions: string[] = [];
+  let observations = 0;
+  const result = await runAutonomousLoop({
+    goal, causalRun: new AutonomousCausalRun('choose'),
+    perceive: async () => ({ ...frame, takenAt: ++observations }),
+    policy: { decide: async () => actions.length < 2 ? decision :
+      { action: ESCALATE_ACTION, degraded: false, uncertain: false } },
+    execute: async a => { actions.push(a.target!.label); return causalReceipt(actions.length === 1 ? 'no_effect' : 'progress'); },
+  }, { maxSteps: 5 });
+  assert.deepEqual(actions, ['local-B', 'local-A']);
+  assert.ok(observations >= 3);
+  assert.equal(result.causalRun?.choices?.paths, 5);
+  assert.equal(result.causalRun?.choices?.alternates, 1);
+  assert.equal(result.causalRun?.choices?.maxDepth, 3);
+  assert.equal(result.causalRun?.choices?.matchedContinuations, 1);
+  assert.equal(result.causalRun?.choices?.recoveredProgress, 1);
+  assert.equal(result.causalRun?.attempts, 2);
+});
+
+test('a missing continuation is discarded rather than dispatched from a stored plan', () => {
+  const { ctx, actions, decision } = causalFixture();
+  const run = new AutonomousCausalRun('choose');
+  const first = run.choose(ctx, decision, 'window', 'r1');
+  run.prepare(first.action, SNAP.dhash)!(causalReceipt('no_effect'));
+  const next = run.choose({ ...ctx, snapshot: { ...ctx.snapshot, elements: ctx.snapshot.elements.slice(1) } },
+    { ...decision, action: actions[1]!, candidates: actions.slice(1) }, 'window', 'r1');
+  assert.equal(next.action, actions[2]);
+  run.prepare(next.action, SNAP.dhash)!(causalReceipt('progress'));
+  assert.equal(run.report()!.choices!.replannedContinuations, 1);
+  assert.equal(run.report()!.choices!.recoveredProgress, 1);
+});
+
+test('unknown delivery cannot become a retry after pixel drift or bypass an exhausted observation budget', () => {
+  const { ctx, decision } = causalFixture();
+  const run = new AutonomousCausalRun('choose');
+  const first = run.choose(ctx, decision, 'window', 'r1');
+  run.prepare(first.action, SNAP.dhash)!({ outcome: 'error' });
+  const changed = { ...ctx, snapshot: { ...ctx.snapshot, dhash: 'abc1' } };
+  const review = run.choose(changed, decision, 'window', 'r1');
+  assert.equal(review.action.kind, 'inspect');
+  const snapshot = new ObservationActionBudget().snapshot();
+  const stopped = run.choose({ ...changed, observationBudget: { ...snapshot, remainingActions: 0 } },
+    decision, 'window', 'r1');
+  assert.equal(stopped.action.kind, 'escalate');
+  assert.equal(run.report()!.choices!.recoveredProgress, 0);
+  assert.equal(run.report()!.choices!.stops, 1);
+});
+
+test('candidate selection still goes through constitution before any dispatch', async () => {
+  const { frame, decision, goal } = causalFixture();
+  let executed = 0;
+  const result = await runAutonomousLoop({ goal, causalRun: new AutonomousCausalRun('choose'),
+    perceive: async () => frame, policy: { decide: async () => decision },
+    execute: async () => { executed++; return causalReceipt('progress'); },
+    constitution: { check: () => ({ allowed: false, riskTier: 'destructive', requiresApproval: false, reason: 'veto' }) },
+  }, { maxSteps: 3 });
+  assert.equal(result.escalateReason, 'constitution-veto');
+  assert.equal(executed, 0);
+  assert.equal(result.causalRun, undefined);
+});
+
+test('execution errors trigger at most one read-only review, then stop without click replay', async () => {
+  const { frame, decision, goal } = causalFixture();
+  const calls: string[] = [];
+  const result = await runAutonomousLoop({ goal, causalRun: new AutonomousCausalRun('choose'),
+    perceive: async () => ({ ...frame }), policy: { decide: async () => decision },
+    execute: async a => { calls.push(a.kind); return a.kind === 'inspect'
+      ? causalReceipt('no_effect', 0) : causalReceipt('error'); },
+  }, { maxSteps: 6 });
+  assert.deepEqual(calls, ['click', 'inspect']);
+  assert.equal(result.escalateReason, 'policy-escalate');
+  assert.equal(result.causalRun?.choices?.reviews, 1);
+  assert.equal(result.causalRun?.choices?.stops, 1);
+  assert.equal(result.causalRun?.choices?.recoveredProgress, 0);
+});
+
+test('a proposal cannot cross a changed frame, acquire a protected candidate, or credit a stale result', () => {
+  const { actions, ctx, decision } = causalFixture();
+  const run = new AutonomousCausalRun('choose');
+  const blocked = [ { ...actions[1]!, riskTier: 'destructive' as const },
+    { ...actions[1]!, payload: { ...actions[1]!.payload, value: 'unbound' } },
+    { ...actions[1]!, payload: { criterion: 'foreign', matchScore: 1 } },
+    { ...actions[1]!, target: { ...actions[1]!.target!, label: 'wrong' } } ];
+  const plan = run.choose(ctx, { ...decision, candidates: blocked }, 'surface', 'r1');
+  assert.equal(plan.action, actions[0]);
+  run.prepare(plan.action, 'foreign')!(causalReceipt('no_effect'));
+  assert.equal(run.report()!.choices, undefined);
+  const selected = run.choose(ctx, decision, 'surface', 'r1');
+  run.prepare(selected.action, SNAP.dhash)!({ ...causalReceipt('no_effect', 0), dispatchFreshness: 'stale' });
+  assert.equal(run.choose(ctx, decision, 'surface', 'r1').action, selected.action);
+  assert.equal(run.report()!.choices!.alternates, 0);
+  assert.equal(run.report()!.choices!.recoveredProgress, 0);
+});
+
+test('causal monitor is bounded, single-settlement and never promotes a stale or foreign trace', () => {
+  const run = new AutonomousCausalRun('bound');
+  const foreign = new CausalSpine({ runId: 'foreign' });
+  foreign.terminal('completed');
+  for (let i = 0; i < 8; i++) {
+    const settle = run.prepare(clickAction('sensitive'), 'frame');
+    assert.ok(settle);
+    settle({ outcome: 'error', physicalDispatches: 0 });
+    settle({ outcome: 'progress', physicalDispatches: 1 });
+    assert.equal(run.feedback()?.observed, 'withheld');
+  }
+  const report = run.report()!;
+  assert.equal(report.comparisons, 32);
+  assert.deepEqual(report.recent.map(r => r.attempt), [5, 6, 7, 8]);
+  report.recent.length = 0;
+  assert.equal(run.report()!.recent.length, 4);
+  run.prepare(clickAction('foreign'), null)!({ outcome: 'progress', physicalDispatches: 1, causalEvidence: foreign.snapshot() });
+  assert.equal(run.feedback(), undefined);
+  assert.equal(run.report()?.recent.at(-1)?.observed, 'interrupted');
+  run.prepare(clickAction('stale'), null)!({ outcome: 'no_effect', dispatchFreshness: 'stale', physicalDispatches: 0 });
+  assert.equal(run.feedback(), undefined);
+  assert.equal(run.report()?.recent.at(-1)?.observed, 'stale');
+  run.interrupt('before-perceive');
+  assert.equal(run.report()?.interruptions, 1);
+  assert.equal(run.report()?.attempts, 10);
+});
+
+test('before-perception failures invalidate feedback without repeating a dispatch', async () => {
+  let observations = 0, executions = 0;
+  const run = new AutonomousCausalRun('handoff');
+  const contexts: Ctx[] = [];
+  const result = await runAutonomousLoop({
+    causalRun: run, perceive: async () => SNAP,
+    beforePerceive: async () => { if (++observations === 2) throw new Error('handoff failed'); },
+    policy: { decide: async ctx => {
+      contexts.push(ctx);
+      return { action: ctx.history.length ? ESCALATE_ACTION : clickAction('first'), uncertain: false, degraded: false };
+    } },
+    execute: async () => { executions++; return { outcome: 'no_effect', physicalDispatches: 1 }; },
+    goal: new StubGoal(makeSpec({ maxSteps: 4 })) as unknown as Goal,
+  }, { maxSteps: 4 });
+  assert.deepEqual(result.trajectory.map(row => row.action.kind), ['click', 'declare', 'escalate']);
+  assert.equal(executions, 1);
+  assert.equal(contexts[1].causalFeedback, undefined);
+  assert.equal(result.causalRun?.interruptions, 1);
+  assert.equal(result.causalRun?.attempts, 1);
+  assert.equal(result.causalRun?.recent.length, 1);
+});
 
 // ─── Σ-3 续跑历史：累计轨迹与本轮预算分离 ───
 

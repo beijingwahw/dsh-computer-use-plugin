@@ -7,6 +7,7 @@ import type { RuntimePolicyAction, ExecOutcome } from './runtime.types';
 import type { StageContract } from './stageContract';
 import type { WorkflowStageSnapshot } from './workflowStageGraph';
 import type { EvidenceGraph } from '../evidenceGraph';
+import { verifyCausalSpineSnapshot } from '../kernel/causalSpine';
 
 interface RecoveryDispatch {
   stage: number;
@@ -170,10 +171,16 @@ export function recoveryStillBound(action: PolicyAction, graph: EvidenceGraph | 
 export function settleRecoveryAction(action: PolicyAction, result: ExecOutcome, at: number): boolean {
   const current = live.get(action);
   if (!current) return true;
+  const causal = result.causalEvidence;
+  const causalInvalid = causal !== undefined && (
+    !verifyCausalSpineSnapshot(causal).ok || causal.stage !== 'terminal' ||
+    (result.outcome === 'progress' && causal.status !== 'completed') ||
+    (result.outcome === 'no_effect' && causal.status === 'completed')
+  );
   current.checkEvidence = undefined;
   if (current.invalidated || current.settled || !Number.isSafeInteger(at) || at < current.binding.foldedAt ||
       result.dispatchFreshness || result.speculativeCommit || result.browserFormCommit ||
-      (result.decisionEvidence && result.decisionEvidence.status !== 'allow')) {
+      (result.decisionEvidence && result.decisionEvidence.status !== 'allow') || causalInvalid) {
     if (!current.invalidated && !current.settled) current.invalidated = 'proof-mismatch';
     return false;
   }

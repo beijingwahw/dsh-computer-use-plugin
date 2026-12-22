@@ -98,6 +98,17 @@ test('D-4 规则: sec.exec-concat —— 未消毒插值违规，Math.round 豁�
   assert.equal(out[0].location.line, 2);
 });
 
+test('D-4 规则: sec.exec-concat —— 注入式执行器的 exec 不算子进程边界', async () => {
+  const src = [
+    'const exec = async (step: unknown) => step;',
+    'try { await exec(step); } catch (e: any) {',
+    '  const receipt = `FAILED: ${e?.message ?? \'executor fault\'}`;',
+    '}',
+  ].join('\n');
+  const out = await R('sec.exec-concat').scan(ctxOf([{ path: 'injected.ts', content: src }]));
+  assert.equal(out.length, 0);
+});
+
 test('D-4 规则: smell.magic-number —— 两位数比较违规，doctor-exempt 豁免', async () => {
   const src = [
     'if (status === 404) retry();',

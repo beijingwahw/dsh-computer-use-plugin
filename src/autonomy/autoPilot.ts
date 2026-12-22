@@ -40,6 +40,7 @@ import {
   type SemanticUpdateArbitrationSummary,
 } from './semanticUpdateArbitration';
 import type { PolicyAction, PolicyContext, PolicyDecision, PolicyRecoverySummary, StepOutcome } from './policyEngine';
+import { isCausalChoiceAction } from './causalChoice';
 import type { WorldSnapshot } from './worldSnapshot';
 import type { ExecOutcome, RuntimeInputHolds } from './runtime.types';
 import type { VepRuntimeEvidence } from './visualEvidencePersistenceRuntime';
@@ -492,6 +493,7 @@ export function releasePilotW4Wire(pilotId: string): void {
 
 /** 闭环一次性运行的总汇报 */
 export interface PilotResult {
+  causalRun?: import('./causalRun').CausalRunReport;
   /** 终局相（取自目标机 evaluate；步保险丝熔断时强制 'aborted'） */
   phase: GoalPhase;
   /** 实际入轨迹的步数（含 error 步与 wait 步） */
@@ -602,6 +604,8 @@ export interface ConstitutionPort {
 
 /** 闭环全部外部依赖（测试全离线注入的生命线） */
 export interface AutonomyDeps {
+  /** Run-level counterfactual monitor. It has no execution or approval capabilities. */
+  causalRun?: import('./causalRun').AutonomousCausalRun;
   /** 世界感知：截屏并结构化为 WorldSnapshot（异常 ⇒ error 步收敛） */
   perceive(): Promise<WorldSnapshot>;
   /** 策略引擎：消费上下文，产出下一步动作（结构性端口 PolicyPort） */
@@ -2700,6 +2704,7 @@ async function driveLoop(
       lastDhash = null;
       lastGateEligibility = null;
       gateConsecutiveSkips = 0;
+      deps.causalRun?.interrupt('before-perceive');
       recordStep(syntheticDeclareAction('beforePerceive'), 'error', null, `beforePerceive: ${errText(err)}`);
       if (advanceGoal() || fuseGuard()) return 'break';
       return 'continue';
@@ -2780,6 +2785,7 @@ async function driveLoop(
     } catch (err) {
       pendingVlmAdvice = null;
       pendingVlmAdviceRevision = null;
+      deps.causalRun?.interrupt('perceive');
       recordStep(syntheticDeclareAction('perceive'), 'error', null, `perceive: ${errText(err)}`);
       return advanceGoal() ? { flow: 'break' } : { flow: 'continue' };
     }
@@ -2896,7 +2902,10 @@ async function driveLoop(
       const pendingDecisionState = await decisionStateSync();
       const pendingWorkflowStages = workflowStageSync();
       const pendingEoda = eodaSummary();
+      const priorAction = history.at(-1)?.action;
+      const causalFeedback = priorAction ? deps.causalRun?.feedback(priorAction) : undefined;
       const ctx: PolicyContext = {
+        ...(causalFeedback ? { causalFeedback } : {}),
         snapshot,
         spec,
         goal: deps.goal.progress,
@@ -2948,7 +2957,15 @@ async function driveLoop(
         }
       }
       decision = tutorialChoice ?? anticipatoryDecision ?? await deadline.observe('policy', () => deps.policy.decide(ctx));
+      // A specialized host planner retains its own candidate contract. The
+      // ordinary loop plans against this frame, upstream of all dispatch gates.
+      if (deps.causalRun && !deps.predictivePlanner && !recoveryPending && !tutorialChoice && !anticipatoryDecision &&
+          !deps.tutorialSteps && !deps.browserGoal && !deps.webBrowserChoice && !deps.nativeText &&
+          isCausalChoiceAction(decision?.action)) {
+        decision = deps.causalRun.choose(ctx, decision, deps.evidenceSurface?.() ?? null, adviceRevision);
+      }
     } catch (err) {
+      deps.causalRun?.interrupt('policy');
       recordStep(syntheticDeclareAction('policy'), 'error', lastDhash, `policy: ${errText(err)}`);
       return advanceGoal() ? { flow: 'break' } : { flow: 'continue' };
     }
@@ -3103,7 +3120,8 @@ async function driveLoop(
     action: PolicyAction,
     snapshot: WorldSnapshot | null,
   ): { decision: PolicyDecision; action: PolicyAction } => {
-    if (action.kind === 'escalate' && !isWorkflowStop(action) && w3ExploreAdvise !== null) {
+    if (action.kind === 'escalate' && !isWorkflowStop(action) &&
+        action.payload?.reason !== 'causal-review-exhausted' && w3ExploreAdvise !== null) {
       let advice: ExplorationAdvice | null = null;
       try {
         advice = w3ExploreAdvise({
@@ -4019,7 +4037,7 @@ async function driveLoop(
 
     // ①″ W1-3 免看门控先行，随后（未跳过时）② 重型感知 + 预言结算
     // Recovery gate 未确认前禁止门控跳过：必须先获得新鲜同 surface 全量感知。
-    let snapshot: WorldSnapshot | null = pendingRecovery.length > 0 || pendingInputHoldRecovery.length > 0 ||
+    let snapshot: WorldSnapshot | null = deps.causalRun?.needsObservation || pendingRecovery.length > 0 || pendingInputHoldRecovery.length > 0 ||
         (trajectory.length > 0 && recoveryDispatch(trajectory[trajectory.length - 1]!.action))
       ? null
       : await perceptionGate();
@@ -4292,6 +4310,7 @@ async function driveLoop(
       break;
     }
     prophecyMint(action, snapshot);
+    const reconcileCausal = deps.causalRun?.prepare(action, lastDhash);
     nativeEmit({ type: 'dispatch', at: now(), action });
 
     // ⑦ 执行（异常/缺 outcome ⇒ error 步收敛）；失败尝试也先结算宿主教程动作。
@@ -4308,6 +4327,7 @@ async function driveLoop(
         summaryCore = '提交前无法记录操作，未执行动作';
         deps.goal.addBlocker(summaryCore);
         const rejected: ExecOutcome = { outcome: 'error', physicalDispatches: 0, note: 'reservation-unavailable' };
+        reconcileCausal?.(rejected);
         try { deps.eodaRuntime?.settle(rejected, 0); } catch { /* no live effect */ }
         nativeEmit({ type: 'outcome', at: now(), outcome: 'error', physicalDispatches: 0 });
         if (tutorialGate.authorization) await acknowledgeTutorialStep(tutorialGate.port, tutorialGate.authorization, rejected);
@@ -4351,6 +4371,7 @@ async function driveLoop(
       clearSpeculativeExecution(true);
     }
     const executed = execution.result;
+    reconcileCausal?.(executed);
     const recoveryUnconfirmed = !!recoveryDispatch(action) && !settleRecoveryAction(action, executed, now());
     if (recoveryUnconfirmed && (executed.physicalDispatches !== 0 || executed.commitEvidence?.boundaryCrossed ||
         executed.outcome === 'progress')) unknownWorkflowRecovery = true;
@@ -4769,7 +4790,9 @@ async function driveLoop(
       summaryCore = `claim 级证据支持闸门失败：${detail}`;
     }
   }
+  const causalRun = deps.causalRun?.report();
   const result: PilotResult = {
+    ...(causalRun ? { causalRun } : {}),
     phase: lastPhase,
     steps: stepsTaken,
     durationMs: Math.max(0, now() - startAt, deadline.expiredAt ? Math.floor(performance.now() - started) : 0),

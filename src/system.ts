@@ -184,6 +184,9 @@ async function guardConfiguredClickFocus(): Promise<string | undefined> {
   return outcome.windowId;
 }
 
+/** This specific rejection happens before the keyboard backend is entered. */
+export class TypingFocusRejected extends Error {}
+
 async function guardConfiguredTypingFocus(expectedWindowId?: string, requireIdentity = false): Promise<string | undefined> {
   if (!typeFocusGuardEnabled && !requireIdentity) return undefined;
   let title: string | null = null;
@@ -194,14 +197,14 @@ async function guardConfiguredTypingFocus(expectedWindowId?: string, requireIden
     windowId = identity?.windowId?.trim() || undefined;
     if (!identity) title = await system.getForegroundWindowTitle();
   } catch {
-    throw new Error('[focus-gate-blocked] foreground probe failed; input target is unknown');
+    throw new TypingFocusRejected('[focus-gate-blocked] foreground probe failed; input target is unknown');
   }
-  if (!title) throw new Error('[focus-gate-blocked] foreground title unavailable; input target is unknown');
+  if (!title) throw new TypingFocusRejected('[focus-gate-blocked] foreground title unavailable; input target is unknown');
   if (isHostWindowTitle(title, typeHostWindowMarkers)) {
-    throw new Error('[focus-gate-blocked] foreground window is the agent host itself; typing was blocked');
+    throw new TypingFocusRejected('[focus-gate-blocked] foreground window is the agent host itself; typing was blocked');
   }
   if (expectedWindowId !== undefined && windowId !== expectedWindowId) {
-    throw new Error('[focus-gate-blocked] foreground window identity is unavailable or does not match the typing target window_id');
+    throw new TypingFocusRejected('[focus-gate-blocked] foreground window identity is unavailable or does not match the typing target window_id');
   }
   return windowId;
 }
@@ -957,7 +960,8 @@ export const system = {
   },
 
   /** D-G59：按稳定 window_id 精确切窗；绝不回退到标题委托或热键轮换。 */
-  async switchWindowById(windowId: string): Promise<{ method: string; matched: string | null; windowId?: string }> {
+  async switchWindowById(windowId: string): Promise<{ method: string; matched: string | null; windowId?: string;
+    activation?: import('./physicalExecution/contracts').SwitchWindowResult['activation'] }> {
     if (typeof windowId !== 'string' || !windowId.trim()) {
       throw new Error('Window id must be non-empty.');
     }
@@ -967,7 +971,9 @@ export const system = {
     const r = await serialize(() => dispatchQueuedInput(() => backend.switchWindowById(windowId.trim())));
     const stableId = typeof r.window_id === 'string' ? r.window_id.trim() : '';
     if (r.matched) recordTargetWindow({ keyword: windowId.trim(), matchedTitle: r.matched, ...(stableId ? { windowId: stableId } : {}) });
-    return { method: r.method, matched: r.matched ?? null, ...(stableId ? { windowId: stableId } : {}) };
+    const activation = r.activation;
+    return { method: r.method, matched: r.matched ?? null, ...(stableId ? { windowId: stableId } : {}),
+      ...(activation && ['direct', 'delayed', 'fallback', 'late-fallback', 'reacquired'].includes(activation) ? { activation } : {}) };
   },
 
   /**

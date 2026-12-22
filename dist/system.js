@@ -142,6 +142,9 @@ async function guardConfiguredClickFocus() {
         throw new Error(`[focus-gate-blocked] ${outcome.reason}`);
     return outcome.windowId;
 }
+/** This specific rejection happens before the keyboard backend is entered. */
+export class TypingFocusRejected extends Error {
+}
 async function guardConfiguredTypingFocus(expectedWindowId, requireIdentity = false) {
     if (!typeFocusGuardEnabled && !requireIdentity)
         return undefined;
@@ -155,15 +158,15 @@ async function guardConfiguredTypingFocus(expectedWindowId, requireIdentity = fa
             title = await system.getForegroundWindowTitle();
     }
     catch {
-        throw new Error('[focus-gate-blocked] foreground probe failed; input target is unknown');
+        throw new TypingFocusRejected('[focus-gate-blocked] foreground probe failed; input target is unknown');
     }
     if (!title)
-        throw new Error('[focus-gate-blocked] foreground title unavailable; input target is unknown');
+        throw new TypingFocusRejected('[focus-gate-blocked] foreground title unavailable; input target is unknown');
     if (isHostWindowTitle(title, typeHostWindowMarkers)) {
-        throw new Error('[focus-gate-blocked] foreground window is the agent host itself; typing was blocked');
+        throw new TypingFocusRejected('[focus-gate-blocked] foreground window is the agent host itself; typing was blocked');
     }
     if (expectedWindowId !== undefined && windowId !== expectedWindowId) {
-        throw new Error('[focus-gate-blocked] foreground window identity is unavailable or does not match the typing target window_id');
+        throw new TypingFocusRejected('[focus-gate-blocked] foreground window identity is unavailable or does not match the typing target window_id');
     }
     return windowId;
 }
@@ -810,7 +813,9 @@ export const system = {
         const stableId = typeof r.window_id === 'string' ? r.window_id.trim() : '';
         if (r.matched)
             recordTargetWindow({ keyword: windowId.trim(), matchedTitle: r.matched, ...(stableId ? { windowId: stableId } : {}) });
-        return { method: r.method, matched: r.matched ?? null, ...(stableId ? { windowId: stableId } : {}) };
+        const activation = r.activation;
+        return { method: r.method, matched: r.matched ?? null, ...(stableId ? { windowId: stableId } : {}),
+            ...(activation && ['direct', 'delayed', 'fallback', 'late-fallback', 'reacquired'].includes(activation) ? { activation } : {}) };
     },
     /**
      * R2-3（焦点保卫）：前台窗口身份只读探测 —— type_text 前置焦点校验与

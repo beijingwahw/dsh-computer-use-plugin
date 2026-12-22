@@ -22,6 +22,9 @@ def expected_files(compact_root=None):
     names = {"package.json", "README.md", "LICENSE", "dsh.plugin.json", "cordis.patch.yml",
              "knowledge/word-choices/NOTICE.txt", "knowledge/word-choices/en.tsv.gz",
              "python_service/pyproject.toml", "python_service/local_grounder.py", "dist/.manifest.json"}
+    # Keep the verifier aligned with package.json's explicit README media set.
+    # These files are shipped unchanged in both normal and compact archives.
+    names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "docs/assets/readme").glob("*.webp"))
     names.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "python_service/dsh_physical").rglob("*.py"))
     source = {p.relative_to(ROOT / "src").with_suffix(".js").as_posix() for p in (ROOT / "src").rglob("*.ts")
               if not p.name.endswith((".d.ts", ".tmp.ts"))}

@@ -10,6 +10,7 @@ import { projectPlannedHotkeyHolds, replayTargetHintOf } from '../replayCore.js'
 import { assertActionAllowed } from '../tools/actionGate.js';
 import { isDeadStep } from '../tools/replayActions.js';
 import * as backend from '../physicalBackend.js';
+import { CausalSpine, causalEffectStatus, readCausalSpineSnapshot } from '../kernel/causalSpine.js';
 import { parseSurfaceId } from '../physicalBackend.surface.js';
 import { normalizePointerModifiers } from '../pointerModifiers.js';
 import { normalizedToPixel } from '../pointerCoordinates.js';
@@ -103,7 +104,7 @@ export function physicalBackendHostExecutor(sys, markerSink, verifyOpts = {}) {
     const actionSurface = (action) => surfaceRoutable(action.kind)
         && typeof action.args?.surface === 'string' && action.args.surface.trim().length > 0
         ? action.args.surface : undefined;
-    return {
+    const executor = {
         async withEffectiveHotkeys(steps) {
             const holdLifecycle = replayInputHoldEnabled(inputHoldConfig);
             const needsHoldBaseline = holdLifecycle && steps.some(step => step.kind === 'release_hold');
@@ -591,17 +592,67 @@ export function physicalBackendHostExecutor(sys, markerSink, verifyOpts = {}) {
             }
         },
     };
+    const causalSpine = verifyOpts.causalSpine instanceof CausalSpine
+        ? verifyOpts.causalSpine : undefined;
+    if (!causalSpine)
+        return executor;
+    const recordCausal = (write) => {
+        try {
+            write();
+        }
+        catch { /* causal telemetry is a fail-open sidecar */ }
+    };
+    return {
+        ...executor,
+        async executeAction(action) {
+            const evidence = { kind: action.kind };
+            recordCausal(() => causalSpine.observe('started', evidence, 'sandbox-host-observe'));
+            recordCausal(() => causalSpine.decide('started', evidence, 'sandbox-host-decide'));
+            let result;
+            try {
+                result = await executor.executeAction(action);
+            }
+            catch (error) {
+                result = { ok: false, note: `executor threw: ${error?.message ?? 'unknown'}` };
+            }
+            recordCausal(() => causalSpine.act(result.ok ? 'accepted' : 'rejected', {
+                ...evidence, dispatched: result.ok,
+            }, result.ok ? 'sandbox-host-dispatch' : 'sandbox-host-dispatch-failed'));
+            recordCausal(() => causalSpine.verify(result.effectVerified === true ? 'completed' : result.effectVerified === false ? 'failed' : 'unknown', { ...evidence, effectVerified: result.effectVerified }, result.effectVerified === true ? 'sandbox-host-effect-verified'
+                : result.effectVerified === false ? 'sandbox-host-effect-missing' : 'sandbox-host-effect-unverified'));
+            const status = causalEffectStatus(result.ok, result.effectVerified);
+            recordCausal(() => causalSpine.terminal(status, { ...evidence, ok: result.ok, effectVerified: result.effectVerified }, `sandbox-host-${status}`));
+            const causal = readCausalSpineSnapshot(causalSpine);
+            return causal ? { ...result, causal } : result;
+        },
+    };
 }
 export function physicalBackendReplayExecutor(gateCfg) {
     return async (steps, ectx) => {
-        const rejected = (reason) => steps.map((_, index) => ({
-            ok: false,
-            detail: index === 0
-                ? `FAILED: [SAFETY_GATE_BLOCK] ${reason}`
-                : `SKIPPED after step 0 failed: ${reason}`,
-            journalRef: null,
-            effectVerified: null,
-        }));
+        const causalSpine = gateCfg.causalSpine instanceof CausalSpine ? gateCfg.causalSpine : undefined;
+        const recordCausal = (write) => {
+            try {
+                write();
+            }
+            catch { /* causal telemetry is a fail-open sidecar */ }
+        };
+        const rejected = (reason) => {
+            if (causalSpine) {
+                recordCausal(() => causalSpine.observe('started', { steps: steps.length }, 'sandbox-replay-observe'));
+                recordCausal(() => causalSpine.decide('rejected', { steps: steps.length, reason }, 'sandbox-replay-blocked'));
+                recordCausal(() => causalSpine.terminal('failed', { steps: steps.length }, 'sandbox-replay-blocked-terminal'));
+            }
+            const verifiedCausal = readCausalSpineSnapshot(causalSpine);
+            return steps.map((_, index) => ({
+                ok: false,
+                detail: index === 0
+                    ? `FAILED: [SAFETY_GATE_BLOCK] ${reason}`
+                    : `SKIPPED after step 0 failed: ${reason}`,
+                journalRef: null,
+                effectVerified: null,
+                ...(index === 0 && verifiedCausal ? { causal: verifiedCausal } : {}),
+            }));
+        };
         const holdLifecycle = replayInputHoldEnabled(gateCfg);
         const needsHoldBaseline = holdLifecycle && steps.some(step => step.kind === 'release_hold');
         const needsHotkeyProjection = steps.some(step => step.kind === 'press_hotkey' || step.kind === 'switch_tab');
@@ -689,6 +740,7 @@ export function physicalBackendReplayExecutor(gateCfg) {
                         return before?.dhash && after?.dhash ? !isDeadStep(before.dhash, after.dhash) : null;
                     },
                 } : {}),
+                causalSpine: gateCfg.causalSpine,
             });
             const effectVerified = g.effectVerified ?? null;
             inputHoldTracker.record(g);
@@ -703,6 +755,7 @@ export function physicalBackendReplayExecutor(gateCfg) {
                 ...(g.inputHold !== undefined ? { inputHold: g.inputHold } : {}),
                 ...(g.reversibilityLane ? { reversibilityLane: g.reversibilityLane } : {}),
                 ...(g.compensation ? { compensation: g.compensation } : {}),
+                ...(g.causal ? { causal: g.causal } : {}),
             });
             if (g.createdHoldId)
                 createdHoldIds.add(g.createdHoldId);

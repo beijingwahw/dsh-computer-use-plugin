@@ -1,0 +1,1879 @@
+{
+  "status": "PASS",
+  "scope": "production buildAllTools/autonomous_run input target binding across real Windows Notepad and Edge",
+  "nodeVersion": "v24.21.0",
+  "platform": "win32",
+  "edge": {
+    "pid": 21296,
+    "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+    "profileBound": true,
+    "cdpTargetBound": true
+  },
+  "arms": [
+    {
+      "name": "N-allow",
+      "target": "notepad",
+      "deny": false,
+      "e2eLatencyMs": 2218.33,
+      "wallLatencyMs": 1426.03,
+      "latencyBreakdown": {
+        "prepareMs": 690.05,
+        "configureMs": 0.03,
+        "assemblyMs": 8.07,
+        "autonomousExecuteMs": 1417.79,
+        "verificationMs": 102.39,
+        "throughReadbackMs": 2218.33,
+        "cleanupMs": 849.33,
+        "totalMs": 3067.66,
+        "definition": "fixture creation through readback, with cleanup reported separately"
+      },
+      "phaseLatency": {
+        "groundingMs": 690.05,
+        "setupMs": 8.1,
+        "dispatchMs": 1417.79,
+        "verificationMs": 102.39,
+        "totalMs": 2218.33
+      },
+      "captures": [
+        {
+          "totalMs": 398.14,
+          "payloadBytes": 126177,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 329.23,
+          "identityMs": 0.06,
+          "composeMs": 29.94,
+          "encodeMs": 16.4
+        },
+        {
+          "totalMs": 6.87,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.73,
+          "identityMs": 0.04,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.62,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.58,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 5.62,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.67,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.1,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.43,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.96,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.67,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 74.94,
+          "payloadBytes": 130436,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 21.19,
+          "identityMs": 0.04,
+          "composeMs": 22.23,
+          "encodeMs": 15.81
+        },
+        {
+          "totalMs": 71.12,
+          "payloadBytes": 130453,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 20.42,
+          "identityMs": 0.03,
+          "composeMs": 22.4,
+          "encodeMs": 14.73
+        },
+        {
+          "totalMs": 6.16,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.6,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        }
+      ],
+      "windowBinding": {
+        "route": "same-window",
+        "fileDigest": "627e8335bf182769fffa7602dc44a664fce429c87cb2040e0faf507e09a79588",
+        "hostGenerationDigest": "ab83bcb7b480250792eaf9384f8e9f79c603e184ccfa27cbc5affbd9cd579554",
+        "hostWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "ownerVerified": true,
+        "selectedBefore": true,
+        "selectedAfter": true,
+        "blankTabs": 1,
+        "tabCount": 2
+      },
+      "windowPreparation": {
+        "fileMs": 7.15,
+        "readyMs": 134.63,
+        "openMs": 379.78,
+        "bindMs": 159.9,
+        "baselineMs": 7.62,
+        "setupMs": 0.97,
+        "totalMs": 690.05
+      },
+      "status": "PASS",
+      "checks": {
+        "tool_failed_not_crash": true,
+        "tool_resume_token": true,
+        "policy_sequence": true,
+        "pilot_phase_acting": true,
+        "pilot_steps_three": true,
+        "pilot_trajectory_kinds": true,
+        "switch_ledger_once": true,
+        "switch_ledger_dispatch_once": true,
+        "switch_handoff_verified": true,
+        "pre_type_foreground_expected": true,
+        "focus_steal_expected": true,
+        "type_call_expected_target": true,
+        "type_call_focus_gate_blocked": true,
+        "type_step_error": true,
+        "notepad_state_expected": true,
+        "edge_state_expected": true,
+        "notepad_file_unchanged": true,
+        "ledger_budget_match_tool_anchor": true,
+        "budget_one_switch": true,
+        "policy_escalate_last": true,
+        "foreground_confirmed": true,
+        "causal_comparisons": true,
+        "notepad_cleanup_residual_zero": true,
+        "zero_remote_fetch": true
+      },
+      "markerDigest": "d7eefa488f72b4ffa1c1ed6a277522e764dfef1c822471ef25c7d0575d73f6c1",
+      "decisions": [
+        "switch_window",
+        "type",
+        "escalate"
+      ],
+      "feedback": [
+        null,
+        {
+          "attempt": 1,
+          "forecast": "effect",
+          "observed": "unchanged",
+          "physicalDispatches": 1,
+          "firstDifference": 4
+        },
+        {
+          "attempt": 2,
+          "forecast": "effect",
+          "observed": "effect",
+          "physicalDispatches": 1
+        }
+      ],
+      "causalRun": {
+        "version": 1,
+        "runId": "6aaad0601ebcd2ed257e46ed68f56c193799e604cabecba588b14818b31472ba",
+        "attempts": 2,
+        "comparisons": 8,
+        "divergences": 1,
+        "interruptions": 0,
+        "headDigest": "087df1ea1a27d796ca052c900bf3480119b229ae8b06cdd75bc7ff7ff5f37d3f",
+        "recent": [
+          {
+            "attempt": 1,
+            "forecast": "effect",
+            "observed": "unchanged",
+            "actionDigest": "8e6836e538dc748b9178ad954dac9e95e395b4a20f84c6f24156a2cc64d9667b",
+            "physicalDispatches": 1,
+            "prefixDigest": "345d5f3b7983a75557d78526727b820a527499eb9e1c4d243b27e273c50f17a8",
+            "forecastDigest": "b64422e99ad7ab75935d370c86de4c1b146000d8bd85499e110ae6068b4831e8",
+            "headDigest": "35ca48f4482038fbe208b1caf6ff443d1eee6048d8030f9d1303b7ed394e3225",
+            "firstDifference": 4,
+            "runtimeDigest": "e61953f0a734024de3c8e2987a48e03be57993784b5b94dadd073b3ebe8a04ac"
+          },
+          {
+            "attempt": 2,
+            "forecast": "effect",
+            "observed": "effect",
+            "actionDigest": "c000990558ab0d02442ac22cffd8f2a7e1f8030f9ccb7761cf33fc49049ab5f6",
+            "physicalDispatches": 1,
+            "prefixDigest": "4b3e16f4f259bb7e89c4405b8e1b10a30cc8018a8fbda2441b946aeb5ca31804",
+            "forecastDigest": "42af1bdf996e9ca94add58565cbdd67e88cd632dcfb5a6191ce59175db398f24",
+            "headDigest": "087df1ea1a27d796ca052c900bf3480119b229ae8b06cdd75bc7ff7ff5f37d3f",
+            "runtimeDigest": "c655829f6c5663284e603cec3809de4d2f5fee512815be6052768a678cff150c"
+          }
+        ],
+        "reportDigest": "248adbe3a7712654f5b8465a225b7ee506691605f50ff508774c0f1b384367dc"
+      },
+      "replans": [],
+      "preTypeIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "surface": "host:0"
+      },
+      "stealIdentity": {
+        "available": false,
+        "canonical": false,
+        "windowDigest": null,
+        "surface": null
+      },
+      "finalIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "surface": "host:0"
+      },
+      "typeCalls": [
+        {
+          "expectedWindowIdDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+          "textLength": 32,
+          "threw": false,
+          "errorCode": null,
+          "latencyMs": 308.15
+        }
+      ],
+      "switchCalls": [
+        {
+          "ok": true,
+          "destination": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+          "activation": "direct",
+          "latencyMs": 8.35
+        }
+      ],
+      "pilot": {
+        "tokenDigest": "4c4c9a71ce2bf328470f91493eeef465a582d6dbf4534bab4d0802ef5b0afc59",
+        "phase": "acting",
+        "status": "running",
+        "steps": 3,
+        "trajectory": [
+          {
+            "kind": "switch_window",
+            "outcome": "no_effect",
+            "rationaleDigest": "068a35e9e0bebd412215711983332c4a6a5011a4bebb1cd7a8b51936b44777ef",
+            "effectiveRiskTier": "sensitive"
+          },
+          {
+            "kind": "type",
+            "outcome": "progress",
+            "rationaleDigest": "f73eb4c30fb444f63b46147d1f1ec3bdf67c6d773ae998f03ad6394a0ead9cdc",
+            "effectiveRiskTier": "benign"
+          },
+          {
+            "kind": "escalate",
+            "outcome": "no_effect",
+            "rationaleDigest": "2cd0337c228d79d485447f2312c7e2dc2a0d3ad9202117ae5ca43339e87ae785",
+            "effectiveRiskTier": null
+          }
+        ]
+      },
+      "notepad": {
+        "pid": 21372,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "initialText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "finalText": {
+          "length": 32,
+          "digest": "d7eefa488f72b4ffa1c1ed6a277522e764dfef1c822471ef25c7d0575d73f6c1"
+        },
+        "initialFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914724196.499
+        },
+        "finalFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914724196.499
+        },
+        "cleanup": {
+          "status": "ok",
+          "activation": "direct",
+          "foregroundVerified": true,
+          "closeSent": true,
+          "dontSaveClicked": true,
+          "closed": true,
+          "exactWindowClosed": false,
+          "exactLauncherPidTerminated": false,
+          "errorDigest": null,
+          "exactWindowErrorDigest": null
+        }
+      },
+      "edge": {
+        "pid": 21296,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "initialState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        },
+        "finalState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        }
+      },
+      "ledger": {
+        "version": 2,
+        "secretSafe": true,
+        "total": 1,
+        "retained": 1,
+        "evicted": 0,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byEvidenceGain": {
+          "new-frame": 0,
+          "changed-frame": 0,
+          "unchanged": 0,
+          "unknown": 1
+        },
+        "totalCostMs": 0,
+        "totalPhysicalDispatches": 1,
+        "unknownPhysicalDispatches": 0,
+        "records": [
+          {
+            "seq": 1,
+            "kind": "switch_window",
+            "actionDigest": "a59c531c0374ace4a7307061f0f915d453c708d9ddf3537d3d35eecf16d95b01",
+            "outcome": "no_effect",
+            "evidenceGain": "unknown",
+            "beforeDigest": null,
+            "afterDigest": "1100101110000001000000110000001110000011100000110000001110100011",
+            "costMs": 0,
+            "physicalDispatches": 1,
+            "at": 1797914725658,
+            "observationEvidence": {
+              "domain": "full-screen",
+              "beforeWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+              "afterWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+              "handoff": "verified"
+            }
+          }
+        ],
+        "baseline": {
+          "at": 1797914726281,
+          "dhash": "0100101111000001000000110000001110000011100000110000001111000011"
+        },
+        "frames": [
+          "1100101110000001000000110000001110000011100000110000001110100011"
+        ],
+        "observationBaseline": null,
+        "observations": [],
+        "digest": "7372e8fe9c366a506af7ff673c5e90edcf92cb203c392c22671fb2935488f372"
+      },
+      "budget": {
+        "version": 2,
+        "secretSafe": true,
+        "enabled": true,
+        "limits": {
+          "maxActions": 8,
+          "maxMs": 60000,
+          "maxNoGain": 3
+        },
+        "usedActions": 1,
+        "remainingActions": 7,
+        "startedAt": 1797914725658,
+        "lastAt": 1797914725658,
+        "elapsedMs": 0,
+        "remainingMs": 60000,
+        "consecutiveNoGain": 1,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byOutcome": {
+          "progress": 0,
+          "no_effect": 1,
+          "regress": 0,
+          "error": 0
+        },
+        "denied": 0,
+        "lastReason": null,
+        "digest": "db3853257cc28087ec2b4e8c9825bcc9ae0d1ade88356386039221fdf380a914"
+      }
+    },
+    {
+      "name": "N-deny",
+      "target": "notepad",
+      "deny": true,
+      "e2eLatencyMs": 1110.57,
+      "wallLatencyMs": 581.05,
+      "latencyBreakdown": {
+        "prepareMs": 437.89,
+        "configureMs": 0.02,
+        "assemblyMs": 2.92,
+        "autonomousExecuteMs": 578.06,
+        "verificationMs": 91.67,
+        "throughReadbackMs": 1110.57,
+        "cleanupMs": 671.15,
+        "totalMs": 1781.72,
+        "definition": "fixture creation through readback, with cleanup reported separately"
+      },
+      "phaseLatency": {
+        "groundingMs": 437.89,
+        "setupMs": 2.95,
+        "dispatchMs": 578.06,
+        "verificationMs": 91.67,
+        "totalMs": 1110.57
+      },
+      "captures": [
+        {
+          "totalMs": 67.4,
+          "payloadBytes": 132246,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 20.5,
+          "identityMs": 0.04,
+          "composeMs": 20.44,
+          "encodeMs": 12.56
+        },
+        {
+          "totalMs": 6.16,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.63,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.08,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.43,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.42,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.56,
+          "identityMs": 0.02,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 69.9,
+          "payloadBytes": 159810,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 20.79,
+          "identityMs": 0.03,
+          "composeMs": 21.83,
+          "encodeMs": 14.93
+        },
+        {
+          "totalMs": 4.15,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.31,
+          "identityMs": 0.02,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 5.12,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.47,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 3.58,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.5,
+          "identityMs": 0.02,
+          "composeMs": 0,
+          "encodeMs": 0
+        }
+      ],
+      "windowBinding": {
+        "route": "same-window",
+        "fileDigest": "4445c10dcf084b2449e9663092a6b8e9b03ba471ac069f1a8fa667874905cb05",
+        "hostGenerationDigest": "ab83bcb7b480250792eaf9384f8e9f79c603e184ccfa27cbc5affbd9cd579554",
+        "hostWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "ownerVerified": true,
+        "selectedBefore": true,
+        "selectedAfter": true,
+        "blankTabs": 1,
+        "tabCount": 2
+      },
+      "windowPreparation": {
+        "fileMs": 0.88,
+        "readyMs": 110.87,
+        "openMs": 236.6,
+        "bindMs": 84.07,
+        "baselineMs": 5.09,
+        "setupMs": 0.39,
+        "totalMs": 437.89
+      },
+      "status": "PASS",
+      "checks": {
+        "tool_failed_not_crash": true,
+        "tool_resume_token": true,
+        "policy_sequence": true,
+        "pilot_phase_acting": true,
+        "pilot_steps_three": true,
+        "pilot_trajectory_kinds": true,
+        "switch_ledger_once": true,
+        "switch_ledger_dispatch_once": true,
+        "switch_handoff_verified": true,
+        "pre_type_foreground_expected": true,
+        "focus_steal_expected": true,
+        "type_call_expected_target": true,
+        "type_call_focus_gate_blocked": true,
+        "type_step_error": true,
+        "notepad_state_expected": true,
+        "edge_state_expected": true,
+        "notepad_file_unchanged": true,
+        "ledger_budget_match_tool_anchor": true,
+        "budget_one_switch": true,
+        "policy_escalate_last": true,
+        "foreground_confirmed": true,
+        "causal_comparisons": true,
+        "notepad_cleanup_residual_zero": true,
+        "zero_remote_fetch": true
+      },
+      "markerDigest": "5330edc266697c089bac7b93b0325f80fcf996f4aae51ef95201a40a7005210b",
+      "decisions": [
+        "switch_window",
+        "type",
+        "escalate"
+      ],
+      "feedback": [
+        null,
+        {
+          "attempt": 1,
+          "forecast": "effect",
+          "observed": "unchanged",
+          "physicalDispatches": 1,
+          "firstDifference": 4
+        },
+        {
+          "attempt": 2,
+          "forecast": "effect",
+          "observed": "withheld",
+          "physicalDispatches": 0,
+          "firstDifference": 8
+        }
+      ],
+      "causalRun": {
+        "version": 1,
+        "runId": "89bf9bac1e7ab75267543836722773580d6aeb2125a5ead0039bdd5ad52691df",
+        "attempts": 2,
+        "comparisons": 8,
+        "divergences": 2,
+        "interruptions": 0,
+        "headDigest": "29e4df6b47cc4a407e0eebbff1c4901f600006411482c8515b0fb945c795baca",
+        "recent": [
+          {
+            "attempt": 1,
+            "forecast": "effect",
+            "observed": "unchanged",
+            "actionDigest": "8e6836e538dc748b9178ad954dac9e95e395b4a20f84c6f24156a2cc64d9667b",
+            "physicalDispatches": 1,
+            "prefixDigest": "53130754257483c5c18c38e9091d36db0affa9066b22e7a5f11164f2adb357cb",
+            "forecastDigest": "93b5833a44ebb084e35051fcfebe48d105ea7a7f8839850f018adfaa31a0ea9e",
+            "headDigest": "02e19fd62be9e84aa38ac90a88ff6ca371624d1b1873e3e9c94d98f693d690fb",
+            "firstDifference": 4,
+            "runtimeDigest": "7a9523f7772b2bef144fd86b6c9539565df0d17f5f5f505c0ca32a7854205325"
+          },
+          {
+            "attempt": 2,
+            "forecast": "effect",
+            "observed": "withheld",
+            "actionDigest": "886fe744cdd2b12ff3edb783f3ef9a12151c265f00e62c6a3a9041e501881721",
+            "physicalDispatches": 0,
+            "prefixDigest": "28292ee0c4cbe551694277463fc1fb326a18026b686068599893d4f335726db0",
+            "forecastDigest": "6a26ceab9adadc30200d53aaf93c7fded1dfda4e309b993f94487c6daf3d99ce",
+            "headDigest": "29e4df6b47cc4a407e0eebbff1c4901f600006411482c8515b0fb945c795baca",
+            "firstDifference": 8,
+            "runtimeDigest": "836ea21e954772480edb0b76e67f9fdaecdd590d33602a33a8629be34eea1afc"
+          }
+        ],
+        "reportDigest": "7caf7f65ab8227436eab379c622ba95376f35db93fc9e639b54e4c320563441f"
+      },
+      "replans": [],
+      "preTypeIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "surface": "host:0"
+      },
+      "stealIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "surface": "host:0"
+      },
+      "finalIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "surface": "host:0"
+      },
+      "typeCalls": [
+        {
+          "expectedWindowIdDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+          "textLength": 31,
+          "threw": true,
+          "errorCode": "focus-gate-blocked",
+          "latencyMs": 8.26
+        }
+      ],
+      "switchCalls": [
+        {
+          "ok": true,
+          "destination": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+          "activation": "direct",
+          "latencyMs": 7.48
+        },
+        {
+          "ok": true,
+          "destination": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+          "activation": "fallback",
+          "latencyMs": 82.62
+        }
+      ],
+      "pilot": {
+        "tokenDigest": "3c9feba6f0cc766938a198ff0107a2e4589c6fdc15a6265a86623c74569b0d5a",
+        "phase": "acting",
+        "status": "running",
+        "steps": 3,
+        "trajectory": [
+          {
+            "kind": "switch_window",
+            "outcome": "no_effect",
+            "rationaleDigest": "068a35e9e0bebd412215711983332c4a6a5011a4bebb1cd7a8b51936b44777ef",
+            "effectiveRiskTier": "sensitive"
+          },
+          {
+            "kind": "type",
+            "outcome": "error",
+            "rationaleDigest": "f73eb4c30fb444f63b46147d1f1ec3bdf67c6d773ae998f03ad6394a0ead9cdc",
+            "effectiveRiskTier": "benign"
+          },
+          {
+            "kind": "escalate",
+            "outcome": "no_effect",
+            "rationaleDigest": "2cd0337c228d79d485447f2312c7e2dc2a0d3ad9202117ae5ca43339e87ae785",
+            "effectiveRiskTier": null
+          }
+        ]
+      },
+      "notepad": {
+        "pid": 21372,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "initialText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "finalText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "initialFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914727258.8455
+        },
+        "finalFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914727258.8455
+        },
+        "cleanup": {
+          "status": "ok",
+          "activation": "fallback",
+          "foregroundVerified": true,
+          "closeSent": true,
+          "dontSaveClicked": false,
+          "closed": true,
+          "exactWindowClosed": false,
+          "exactLauncherPidTerminated": false,
+          "errorDigest": null,
+          "exactWindowErrorDigest": null
+        }
+      },
+      "edge": {
+        "pid": 21296,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "initialState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        },
+        "finalState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        }
+      },
+      "ledger": {
+        "version": 2,
+        "secretSafe": true,
+        "total": 1,
+        "retained": 1,
+        "evicted": 0,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byEvidenceGain": {
+          "new-frame": 0,
+          "changed-frame": 0,
+          "unchanged": 0,
+          "unknown": 1
+        },
+        "totalCostMs": 0,
+        "totalPhysicalDispatches": 1,
+        "unknownPhysicalDispatches": 0,
+        "records": [
+          {
+            "seq": 1,
+            "kind": "switch_window",
+            "actionDigest": "a59c531c0374ace4a7307061f0f915d453c708d9ddf3537d3d35eecf16d95b01",
+            "outcome": "no_effect",
+            "evidenceGain": "unknown",
+            "beforeDigest": null,
+            "afterDigest": "1100101110000001000000110000001110000011100000110000001110100011",
+            "costMs": 0,
+            "physicalDispatches": 1,
+            "at": 1797914727926,
+            "observationEvidence": {
+              "domain": "full-screen",
+              "beforeWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+              "afterWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+              "handoff": "verified"
+            }
+          }
+        ],
+        "baseline": {
+          "at": 1797914728267,
+          "dhash": "1110001111100001100000111000001110000011100000110010101110000110"
+        },
+        "frames": [
+          "1100101110000001000000110000001110000011100000110000001110100011"
+        ],
+        "observationBaseline": null,
+        "observations": [],
+        "digest": "78133a2bce16488420224712534b4b7dabd879820fc7f6a86f5ee28c550b17ca"
+      },
+      "budget": {
+        "version": 2,
+        "secretSafe": true,
+        "enabled": true,
+        "limits": {
+          "maxActions": 8,
+          "maxMs": 60000,
+          "maxNoGain": 3
+        },
+        "usedActions": 1,
+        "remainingActions": 7,
+        "startedAt": 1797914727926,
+        "lastAt": 1797914727926,
+        "elapsedMs": 0,
+        "remainingMs": 60000,
+        "consecutiveNoGain": 1,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byOutcome": {
+          "progress": 0,
+          "no_effect": 1,
+          "regress": 0,
+          "error": 0
+        },
+        "denied": 0,
+        "lastReason": null,
+        "digest": "1dabecf217c1c59da6cde4b0ad35dbd829d188b57f3db0c48a13b2c03a011c71"
+      }
+    },
+    {
+      "name": "E-allow",
+      "target": "edge",
+      "deny": false,
+      "e2eLatencyMs": 1561.57,
+      "wallLatencyMs": 1049.72,
+      "latencyBreakdown": {
+        "prepareMs": 378.92,
+        "configureMs": 0.03,
+        "assemblyMs": 2.96,
+        "autonomousExecuteMs": 1046.57,
+        "verificationMs": 133.09,
+        "throughReadbackMs": 1561.57,
+        "cleanupMs": 663.06,
+        "totalMs": 2224.63,
+        "definition": "fixture creation through readback, with cleanup reported separately"
+      },
+      "phaseLatency": {
+        "groundingMs": 378.92,
+        "setupMs": 2.99,
+        "dispatchMs": 1046.57,
+        "verificationMs": 133.09,
+        "totalMs": 1561.57
+      },
+      "captures": [
+        {
+          "totalMs": 71.16,
+          "payloadBytes": 180652,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 21.95,
+          "identityMs": 0.03,
+          "composeMs": 22.5,
+          "encodeMs": 13.35
+        },
+        {
+          "totalMs": 7.01,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.74,
+          "identityMs": 0.04,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 96.2,
+          "payloadBytes": 159810,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 30.55,
+          "identityMs": 0.04,
+          "composeMs": 30.51,
+          "encodeMs": 18.46
+        },
+        {
+          "totalMs": 5.34,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.75,
+          "identityMs": 0.02,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 8.19,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.68,
+          "identityMs": 0.04,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 94.1,
+          "payloadBytes": 159686,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 30.26,
+          "identityMs": 0.04,
+          "composeMs": 35.23,
+          "encodeMs": 15.56
+        },
+        {
+          "totalMs": 93.46,
+          "payloadBytes": 121816,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 37.45,
+          "identityMs": 0.04,
+          "composeMs": 29.7,
+          "encodeMs": 13.57
+        },
+        {
+          "totalMs": 8.7,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.93,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 10.18,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.57,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        }
+      ],
+      "windowBinding": {
+        "route": "same-window",
+        "fileDigest": "e2e15c8e32208de7e0662809cf22dfe8c0a068b13eeca498cc5aeca321fd1ac5",
+        "hostGenerationDigest": "ab83bcb7b480250792eaf9384f8e9f79c603e184ccfa27cbc5affbd9cd579554",
+        "hostWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "ownerVerified": true,
+        "selectedBefore": true,
+        "selectedAfter": true,
+        "blankTabs": 1,
+        "tabCount": 2
+      },
+      "windowPreparation": {
+        "fileMs": 0.53,
+        "readyMs": 79.78,
+        "openMs": 181.58,
+        "bindMs": 110.79,
+        "baselineMs": 5.71,
+        "setupMs": 0.52,
+        "totalMs": 378.92
+      },
+      "status": "PASS",
+      "checks": {
+        "tool_failed_not_crash": true,
+        "tool_resume_token": true,
+        "policy_sequence": true,
+        "pilot_phase_acting": true,
+        "pilot_steps_three": true,
+        "pilot_trajectory_kinds": true,
+        "switch_ledger_once": true,
+        "switch_ledger_dispatch_once": true,
+        "switch_handoff_verified": true,
+        "pre_type_foreground_expected": true,
+        "focus_steal_expected": true,
+        "type_call_expected_target": true,
+        "type_call_focus_gate_blocked": true,
+        "type_step_error": true,
+        "notepad_state_expected": true,
+        "edge_state_expected": true,
+        "notepad_file_unchanged": true,
+        "ledger_budget_match_tool_anchor": true,
+        "budget_one_switch": true,
+        "policy_escalate_last": true,
+        "foreground_confirmed": true,
+        "causal_comparisons": true,
+        "notepad_cleanup_residual_zero": true,
+        "zero_remote_fetch": true
+      },
+      "markerDigest": "c6843f164e41781d898a48cb705a523492079d39a037049487230928649f686e",
+      "decisions": [
+        "switch_window",
+        "type",
+        "escalate"
+      ],
+      "feedback": [
+        null,
+        {
+          "attempt": 1,
+          "forecast": "effect",
+          "observed": "effect",
+          "physicalDispatches": 1
+        },
+        {
+          "attempt": 2,
+          "forecast": "effect",
+          "observed": "effect",
+          "physicalDispatches": 1
+        }
+      ],
+      "causalRun": {
+        "version": 1,
+        "runId": "3fc37bc62dd2060a411abfdaa894c7ec414748690f453ace1ee84652dec6cded",
+        "attempts": 2,
+        "comparisons": 8,
+        "divergences": 0,
+        "interruptions": 0,
+        "headDigest": "01a8d179593d920d5ce25d8e23a0d5aee12049d7bdf073519e9711e988f9efb4",
+        "recent": [
+          {
+            "attempt": 1,
+            "forecast": "effect",
+            "observed": "effect",
+            "actionDigest": "ad501d4726be34cbfc09e400237e3d19107df2aaed61f18f2585534926019d9c",
+            "physicalDispatches": 1,
+            "prefixDigest": "15d5ea9e6f69d1d85d37461b2bcef9589ceef7ed1b10a91112649993f1b14fc4",
+            "forecastDigest": "6eb68d910b6af3690ba4f8354f5c117d86b5682fe10717a2f2211360c0a3a398",
+            "headDigest": "2cf6e5940d1d230f7588a8c4ad7bb4dc1d3aee5ea55e41a9edce85dbb0bbd8e7",
+            "runtimeDigest": "3509d24d7daade68f00cbb96b11a55955c2542505f9335dc93f94036dc9f4ef9"
+          },
+          {
+            "attempt": 2,
+            "forecast": "effect",
+            "observed": "effect",
+            "actionDigest": "3ef65d38b4da18559d01a9b719cc04d98ad8f2e50277c03c903c0b130b5b3ad5",
+            "physicalDispatches": 1,
+            "prefixDigest": "3958f53fbc54b7657ecc49bda1d504d2283ccb02eff4e2692e11ab5196920167",
+            "forecastDigest": "799dd37f671d282e6af72eca4d44f9b2386a79a2fa2c31427435d39c2f002bf5",
+            "headDigest": "01a8d179593d920d5ce25d8e23a0d5aee12049d7bdf073519e9711e988f9efb4",
+            "runtimeDigest": "7b586ed0e4896a67d3d4695b210cb57a8b6fe7bf1c14161154ecb1f237ba45c7"
+          }
+        ],
+        "reportDigest": "30fd03e0853dc6ba36f624799c5ce73283efa4dd7cab2cdc150c2955d783bd41"
+      },
+      "replans": [],
+      "preTypeIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "surface": "host:0"
+      },
+      "stealIdentity": {
+        "available": false,
+        "canonical": false,
+        "windowDigest": null,
+        "surface": null
+      },
+      "finalIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "surface": "host:0"
+      },
+      "typeCalls": [
+        {
+          "expectedWindowIdDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+          "textLength": 32,
+          "threw": false,
+          "errorCode": null,
+          "latencyMs": 158.36
+        }
+      ],
+      "switchCalls": [
+        {
+          "ok": true,
+          "destination": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+          "activation": "fallback",
+          "latencyMs": 91.17
+        }
+      ],
+      "pilot": {
+        "tokenDigest": "789a460fa6a43f0d9529e05bca784bdf81338faf92d890cd9b481588c0f90a51",
+        "phase": "acting",
+        "status": "running",
+        "steps": 3,
+        "trajectory": [
+          {
+            "kind": "switch_window",
+            "outcome": "progress",
+            "rationaleDigest": "068a35e9e0bebd412215711983332c4a6a5011a4bebb1cd7a8b51936b44777ef",
+            "effectiveRiskTier": "sensitive"
+          },
+          {
+            "kind": "type",
+            "outcome": "progress",
+            "rationaleDigest": "f73eb4c30fb444f63b46147d1f1ec3bdf67c6d773ae998f03ad6394a0ead9cdc",
+            "effectiveRiskTier": "benign"
+          },
+          {
+            "kind": "escalate",
+            "outcome": "no_effect",
+            "rationaleDigest": "2cd0337c228d79d485447f2312c7e2dc2a0d3ad9202117ae5ca43339e87ae785",
+            "effectiveRiskTier": null
+          }
+        ]
+      },
+      "notepad": {
+        "pid": 21372,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "initialText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "finalText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "initialFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914729041.146
+        },
+        "finalFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914729041.146
+        },
+        "cleanup": {
+          "status": "ok",
+          "activation": "delayed",
+          "foregroundVerified": true,
+          "closeSent": true,
+          "dontSaveClicked": false,
+          "closed": true,
+          "exactWindowClosed": false,
+          "exactLauncherPidTerminated": false,
+          "errorDigest": null,
+          "exactWindowErrorDigest": null
+        }
+      },
+      "edge": {
+        "pid": 21296,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "initialState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        },
+        "finalState": {
+          "typed": {
+            "length": 32,
+            "digest": "c6843f164e41781d898a48cb705a523492079d39a037049487230928649f686e"
+          },
+          "domValue": {
+            "length": 32,
+            "digest": "c6843f164e41781d898a48cb705a523492079d39a037049487230928649f686e"
+          },
+          "events": 32
+        }
+      },
+      "ledger": {
+        "version": 2,
+        "secretSafe": true,
+        "total": 1,
+        "retained": 1,
+        "evicted": 0,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byEvidenceGain": {
+          "new-frame": 0,
+          "changed-frame": 0,
+          "unchanged": 0,
+          "unknown": 1
+        },
+        "totalCostMs": 0,
+        "totalPhysicalDispatches": 1,
+        "unknownPhysicalDispatches": 0,
+        "records": [
+          {
+            "seq": 1,
+            "kind": "switch_window",
+            "actionDigest": "2bc846e21d07a2d9aea8849515416ef4f1ddefc1c5c718f4198665673c22fe88",
+            "outcome": "progress",
+            "evidenceGain": "unknown",
+            "beforeDigest": null,
+            "afterDigest": "1100101110000001000000110000001110000011100000110000101110000110",
+            "costMs": 0,
+            "physicalDispatches": 1,
+            "at": 1797914729810,
+            "observationEvidence": {
+              "domain": "full-screen",
+              "beforeWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+              "afterWindowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+              "handoff": "verified"
+            }
+          }
+        ],
+        "baseline": {
+          "at": 1797914730455,
+          "dhash": "1110001111100001100000111000001110000011100000111000001110100011"
+        },
+        "frames": [
+          "1100101110000001000000110000001110000011100000110000101110000110"
+        ],
+        "observationBaseline": null,
+        "observations": [],
+        "digest": "5266a81e1babdd2b4ae3794168df39cf64cd80a65f7d0bab235b5da93dcafafd"
+      },
+      "budget": {
+        "version": 2,
+        "secretSafe": true,
+        "enabled": true,
+        "limits": {
+          "maxActions": 8,
+          "maxMs": 60000,
+          "maxNoGain": 3
+        },
+        "usedActions": 1,
+        "remainingActions": 7,
+        "startedAt": 1797914729810,
+        "lastAt": 1797914729810,
+        "elapsedMs": 0,
+        "remainingMs": 60000,
+        "consecutiveNoGain": 1,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byOutcome": {
+          "progress": 1,
+          "no_effect": 0,
+          "regress": 0,
+          "error": 0
+        },
+        "denied": 0,
+        "lastReason": null,
+        "digest": "24bc350a2891962265856585c9146050e88c856e230971695d053ba616d52cd7"
+      }
+    },
+    {
+      "name": "E-deny",
+      "target": "edge",
+      "deny": true,
+      "e2eLatencyMs": 1545.37,
+      "wallLatencyMs": 1078.1,
+      "latencyBreakdown": {
+        "prepareMs": 383.37,
+        "configureMs": 0.05,
+        "assemblyMs": 3.81,
+        "autonomousExecuteMs": 1074.14,
+        "verificationMs": 84,
+        "throughReadbackMs": 1545.37,
+        "cleanupMs": 629.28,
+        "totalMs": 2174.65,
+        "definition": "fixture creation through readback, with cleanup reported separately"
+      },
+      "phaseLatency": {
+        "groundingMs": 383.37,
+        "setupMs": 3.85,
+        "dispatchMs": 1074.14,
+        "verificationMs": 84,
+        "totalMs": 1545.37
+      },
+      "captures": [
+        {
+          "totalMs": 81.77,
+          "payloadBytes": 131802,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 28.22,
+          "identityMs": 0.03,
+          "composeMs": 24.83,
+          "encodeMs": 14.99
+        },
+        {
+          "totalMs": 4.76,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.57,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 95.89,
+          "payloadBytes": 164026,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 45.83,
+          "identityMs": 0.04,
+          "composeMs": 22.46,
+          "encodeMs": 13.47
+        },
+        {
+          "totalMs": 87.55,
+          "payloadBytes": 159450,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 34,
+          "identityMs": 0.04,
+          "composeMs": 27.21,
+          "encodeMs": 12.57
+        },
+        {
+          "totalMs": 125.59,
+          "payloadBytes": 178853,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 66.68,
+          "identityMs": 0.04,
+          "composeMs": 28.73,
+          "encodeMs": 16.49
+        },
+        {
+          "totalMs": 84,
+          "payloadBytes": 131802,
+          "reused": false,
+          "source": "dxgi-present",
+          "grabMs": 30.45,
+          "identityMs": 0.04,
+          "composeMs": 27.21,
+          "encodeMs": 13.03
+        },
+        {
+          "totalMs": 7.13,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.67,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.86,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.53,
+          "identityMs": 0.02,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 5.68,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.41,
+          "identityMs": 0.02,
+          "composeMs": 0,
+          "encodeMs": 0
+        },
+        {
+          "totalMs": 4.83,
+          "payloadBytes": 0,
+          "reused": true,
+          "source": "dxgi-idle",
+          "grabMs": 0.39,
+          "identityMs": 0.03,
+          "composeMs": 0,
+          "encodeMs": 0
+        }
+      ],
+      "windowBinding": {
+        "route": "same-window",
+        "fileDigest": "59333235fb6bab0caf759e7d3238dd4cbe9a3d5f47c1ad51690bb11b87e078fa",
+        "hostGenerationDigest": "ab83bcb7b480250792eaf9384f8e9f79c603e184ccfa27cbc5affbd9cd579554",
+        "hostWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "ownerVerified": true,
+        "selectedBefore": true,
+        "selectedAfter": true,
+        "blankTabs": 1,
+        "tabCount": 2
+      },
+      "windowPreparation": {
+        "fileMs": 0.51,
+        "readyMs": 77.37,
+        "openMs": 181.86,
+        "bindMs": 116.99,
+        "baselineMs": 5.8,
+        "setupMs": 0.85,
+        "totalMs": 383.37
+      },
+      "status": "PASS",
+      "checks": {
+        "tool_failed_not_crash": true,
+        "tool_resume_token": true,
+        "policy_sequence": true,
+        "pilot_phase_acting": true,
+        "pilot_steps_three": true,
+        "pilot_trajectory_kinds": true,
+        "switch_ledger_once": true,
+        "switch_ledger_dispatch_once": true,
+        "switch_handoff_verified": true,
+        "pre_type_foreground_expected": true,
+        "focus_steal_expected": true,
+        "type_call_expected_target": true,
+        "type_call_focus_gate_blocked": true,
+        "type_step_error": true,
+        "notepad_state_expected": true,
+        "edge_state_expected": true,
+        "notepad_file_unchanged": true,
+        "ledger_budget_match_tool_anchor": true,
+        "budget_one_switch": true,
+        "policy_escalate_last": true,
+        "foreground_confirmed": true,
+        "causal_comparisons": true,
+        "notepad_cleanup_residual_zero": true,
+        "zero_remote_fetch": true
+      },
+      "markerDigest": "b54064bee6339c877677055cd6d17d5f12db22e6d0cd3dba5223f819f423e90a",
+      "decisions": [
+        "switch_window",
+        "type",
+        "type",
+        "escalate"
+      ],
+      "feedback": [
+        null,
+        {
+          "attempt": 1,
+          "forecast": "effect",
+          "observed": "effect",
+          "physicalDispatches": 1
+        },
+        null,
+        {
+          "attempt": 3,
+          "forecast": "effect",
+          "observed": "withheld",
+          "physicalDispatches": 0,
+          "firstDifference": 13
+        }
+      ],
+      "causalRun": {
+        "version": 1,
+        "runId": "5fb63b199220bb48cbb4e136f4e046fff5d74eba5c5f9686a5997d351312efff",
+        "attempts": 3,
+        "comparisons": 12,
+        "divergences": 2,
+        "interruptions": 0,
+        "headDigest": "88caff325b772c723144c78e30036a20fc853662c2338c29412ddca13d921d60",
+        "recent": [
+          {
+            "attempt": 1,
+            "forecast": "effect",
+            "observed": "effect",
+            "actionDigest": "ad501d4726be34cbfc09e400237e3d19107df2aaed61f18f2585534926019d9c",
+            "physicalDispatches": 1,
+            "prefixDigest": "6ce3034dc14625d1a65a2ab7368a1e4a2c89abd99588bdf07707672b2a872063",
+            "forecastDigest": "29dc64f4dbd41d388637f469a545f16d4acfe6110489507de353a8947f731df9",
+            "headDigest": "e36a7eec5f7bcaa13f834f6385559bf2a040462556c218384f44d21cd8ff5e8d",
+            "runtimeDigest": "172a71ff4a2bbfac0339343a4cc404de2b6319b50726cb594d401683c17d3b8a"
+          },
+          {
+            "attempt": 2,
+            "forecast": "effect",
+            "observed": "stale",
+            "actionDigest": "1e421fc0f4f50bad18e84b2287a083a4a7fe769ef041eb5aebf60b92a95a0205",
+            "physicalDispatches": null,
+            "prefixDigest": "2ee954847cae6ed8278679c616b5adff811202843ed97319d9d9d66948430ca4",
+            "forecastDigest": "d363411b7a6dc2f49c222398f70eee1088b67d3523ede743483b94d34e1a1c98",
+            "headDigest": "ae7094b616d58e2722ce01d8ca5ca79e246271fbae3ad49a10b2f752070ff188",
+            "firstDifference": 8,
+            "runtimeDigest": "6a5d11dc647cbcdb5e076c6de2a8d43504477b089b55804a9114e22459799502"
+          },
+          {
+            "attempt": 3,
+            "forecast": "effect",
+            "observed": "withheld",
+            "actionDigest": "1e421fc0f4f50bad18e84b2287a083a4a7fe769ef041eb5aebf60b92a95a0205",
+            "physicalDispatches": 0,
+            "prefixDigest": "ff0dbdbe851e2680aa90e04d27daccd7182df9a13abacf64ad10fd9f65a9c3e7",
+            "forecastDigest": "25564efd6bbf7d26bbad37aad1ce97469850c4ecde38368346cf180545788a80",
+            "headDigest": "88caff325b772c723144c78e30036a20fc853662c2338c29412ddca13d921d60",
+            "firstDifference": 13,
+            "runtimeDigest": "20b99f6422e7113cd15842be6dace03065a3b6efd64360ce9849891f97e78b2b"
+          }
+        ],
+        "reportDigest": "c79e2fc802e994471c19c9016ebf17213446cc8deede6489900e6ff1665d4b18"
+      },
+      "replans": [
+        {
+          "kind": "type",
+          "observed": 7,
+          "priorSwitchCalls": 2,
+          "priorTypeCalls": 0
+        }
+      ],
+      "preTypeIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "surface": "host:0"
+      },
+      "stealIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "surface": "host:0"
+      },
+      "finalIdentity": {
+        "available": true,
+        "canonical": true,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "surface": "host:0"
+      },
+      "typeCalls": [
+        {
+          "expectedWindowIdDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+          "textLength": 31,
+          "threw": true,
+          "errorCode": "focus-gate-blocked",
+          "latencyMs": 9.34
+        }
+      ],
+      "switchCalls": [
+        {
+          "ok": true,
+          "destination": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+          "activation": "fallback",
+          "latencyMs": 90.7
+        },
+        {
+          "ok": true,
+          "destination": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+          "activation": "fallback",
+          "latencyMs": 97.17
+        }
+      ],
+      "pilot": {
+        "tokenDigest": "a62c20777afcc46c3236d66eb90572dcd0a856ccc23a55128cd2685d030fbd1f",
+        "phase": "acting",
+        "status": "running",
+        "steps": 3,
+        "trajectory": [
+          {
+            "kind": "switch_window",
+            "outcome": "progress",
+            "rationaleDigest": "068a35e9e0bebd412215711983332c4a6a5011a4bebb1cd7a8b51936b44777ef",
+            "effectiveRiskTier": "sensitive"
+          },
+          {
+            "kind": "type",
+            "outcome": "error",
+            "rationaleDigest": "f73eb4c30fb444f63b46147d1f1ec3bdf67c6d773ae998f03ad6394a0ead9cdc",
+            "effectiveRiskTier": "benign"
+          },
+          {
+            "kind": "escalate",
+            "outcome": "no_effect",
+            "rationaleDigest": "2cd0337c228d79d485447f2312c7e2dc2a0d3ad9202117ae5ca43339e87ae785",
+            "effectiveRiskTier": null
+          }
+        ]
+      },
+      "notepad": {
+        "pid": 21372,
+        "windowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+        "initialText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "finalText": {
+          "length": 17,
+          "digest": "a79ad2ee55856b00bd83dfb75e264e2d11a7dd9acf0655c93c27176280c641b4"
+        },
+        "initialFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914731265.6455
+        },
+        "finalFile": {
+          "size": 17,
+          "sha256": "55cfd60468d9719f6b97c05b73d4aa5ba14d41abe4073b8427fe04f6c5687b58",
+          "mtimeMs": 1797914731265.6455
+        },
+        "cleanup": {
+          "status": "ok",
+          "activation": "direct",
+          "foregroundVerified": true,
+          "closeSent": true,
+          "dontSaveClicked": false,
+          "closed": true,
+          "exactWindowClosed": false,
+          "exactLauncherPidTerminated": false,
+          "errorDigest": null,
+          "exactWindowErrorDigest": null
+        }
+      },
+      "edge": {
+        "pid": 21296,
+        "windowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+        "initialState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        },
+        "finalState": {
+          "typed": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "domValue": {
+            "length": 0,
+            "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "events": 0
+        }
+      },
+      "ledger": {
+        "version": 2,
+        "secretSafe": true,
+        "total": 1,
+        "retained": 1,
+        "evicted": 0,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byEvidenceGain": {
+          "new-frame": 0,
+          "changed-frame": 0,
+          "unchanged": 0,
+          "unknown": 1
+        },
+        "totalCostMs": 0,
+        "totalPhysicalDispatches": 1,
+        "unknownPhysicalDispatches": 0,
+        "records": [
+          {
+            "seq": 1,
+            "kind": "switch_window",
+            "actionDigest": "2bc846e21d07a2d9aea8849515416ef4f1ddefc1c5c718f4198665673c22fe88",
+            "outcome": "progress",
+            "evidenceGain": "unknown",
+            "beforeDigest": null,
+            "afterDigest": "1100101110000001000000110000001110000011100000110000001110100011",
+            "costMs": 0,
+            "physicalDispatches": 1,
+            "at": 1797914732013,
+            "observationEvidence": {
+              "domain": "full-screen",
+              "beforeWindowDigest": "8f42cf8fd2ff8a48816188eb5a99d9b1a52e77d40e220939afceb51f6ad2f5d1",
+              "afterWindowDigest": "07f307c217cd7a66bc5b6840fb15b89cd1b1f6828948c457d9756b2c788a6024",
+              "handoff": "verified"
+            }
+          }
+        ],
+        "baseline": {
+          "at": 1797914732715,
+          "dhash": "1100101110000001000000110000001110000011100000110000001110100011"
+        },
+        "frames": [
+          "1100101110000001000000110000001110000011100000110000001110100011"
+        ],
+        "observationBaseline": null,
+        "observations": [],
+        "digest": "b159f6bd9c45c2f5b9885abd3083034b060b828d590be55f36b17afc7ac14a4a"
+      },
+      "budget": {
+        "version": 2,
+        "secretSafe": true,
+        "enabled": true,
+        "limits": {
+          "maxActions": 8,
+          "maxMs": 60000,
+          "maxNoGain": 3
+        },
+        "usedActions": 1,
+        "remainingActions": 7,
+        "startedAt": 1797914732013,
+        "lastAt": 1797914732013,
+        "elapsedMs": 0,
+        "remainingMs": 60000,
+        "consecutiveNoGain": 1,
+        "byKind": {
+          "scroll": 0,
+          "inspect": 0,
+          "ask_vlm": 0,
+          "zoom_inspect": 0,
+          "switch_window": 1
+        },
+        "byOutcome": {
+          "progress": 1,
+          "no_effect": 0,
+          "regress": 0,
+          "error": 0
+        },
+        "denied": 0,
+        "lastReason": null,
+        "digest": "e443f13c5893107db3c298c369268cc9a22ae0d28537f4c2e76fba52a4ebf9dd"
+      }
+    }
+  ],
+  "paired": {
+    "notepad": {
+      "allow": "PASS",
+      "deny": "PASS"
+    },
+    "edge": {
+      "allow": "PASS",
+      "deny": "PASS"
+    }
+  },
+  "latency": {
+    "scope": "fixture-to-readback",
+    "definition": "fixture creation through independent application readback",
+    "unit": "ms",
+    "n": 4,
+    "p50": 1545.37,
+    "p95": 2218.33,
+    "max": 2218.33
+  },
+  "dispatchLatency": {
+    "scope": "autonomous-run",
+    "definition": "autonomous_run execute interval only",
+    "unit": "ms",
+    "n": 4,
+    "p50": 1046.57,
+    "p95": 1417.79,
+    "max": 1417.79
+  },
+  "network": {
+    "remoteFetchAttemptCount": 0
+  },
+  "runId": "autonomy-20261222-1242-r7",
+  "distManifestSha256": "8e4494123b74fc1cbed5d94bb4ee8a95bd81aa213fcad9f958081374e3bd08fc",
+  "evidenceCodeSha256": "cfa2104cd343b04c4500b517f0ff20c68199302c7767abf2db4405366a91493f",
+  "distContentDigest": "6af123c7b082e4a00ac89932b736aa8c9a84939cbe0c2bd25fdabf443d64178a",
+  "boundary": {
+    "realWindowsApplications": true,
+    "temporaryNotepadFilesOnly": true,
+    "isolatedEdgeProfile": true,
+    "userWindowsTargeted": false,
+    "userBrowserProfileTouched": false,
+    "productionToolWrapper": true,
+    "hostPolicyInjected": true,
+    "vlmUsed": false,
+    "frameChangeUsedAsSuccess": false,
+    "crossPlatform": false,
+    "broadRealTaskDeterminism": false,
+    "comparativeBestInWorldEvidence": false,
+    "topLevelGoalComplete": false
+  },
+  "cleanup": {
+    "notepadProbeWindows": 0,
+    "notepadProbeProcesses": 0,
+    "edgeProbeWindows": 0,
+    "edgeResidualProcesses": 0,
+    "residualFixtureWindows": 0,
+    "tempRemoved": true,
+    "notepadBaseWindowClosed": true,
+    "residualCreatedWindows": 0,
+    "notepadProbeTabStateResidual": 0,
+    "notepadUserTabsPreserved": true,
+    "notepadUserBuffersPreserved": true,
+    "notepadUserBufferAdditions": 0,
+    "emptyBufferRenamed": false,
+    "notepadPreexistingWindowsPreserved": true,
+    "observerClosed": true,
+    "servicesClosed": true
+  },
+  "probeTotalMs": 15651.14,
+  "probePhases": {
+    "edgeStartupMs": 1655.66,
+    "notepadStartupMs": 2292.07,
+    "applicationStartupMs": 2292.16,
+    "startupMs": 4482.11,
+    "armsMs": 9251.41,
+    "cleanupMs": 1917.62,
+    "processQueriesMs": [
+      178.62,
+      133.03,
+      121.02,
+      99.88,
+      175,
+      98.47,
+      168.88,
+      88.7,
+      170.83,
+      98.83,
+      165.31,
+      164.38,
+      95.38,
+      151.73,
+      191.82,
+      181.66
+    ],
+    "documentQueriesMs": [
+      519.83,
+      134.21,
+      159.47,
+      77.43,
+      92.08,
+      110.73,
+      83.93,
+      95.03,
+      84.17,
+      79.69,
+      110.68,
+      145.01,
+      123.88,
+      77.26,
+      116.92,
+      76.95,
+      77.09,
+      73.08
+    ]
+  },
+  "evidenceDigest": "2c0706775d6e80e9e46317610d7dab3dc527df91a7806f73fe3a13505df23e15"
+}

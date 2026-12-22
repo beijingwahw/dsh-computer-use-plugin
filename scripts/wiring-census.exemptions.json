@@ -5735,6 +5735,20 @@
       "kind": "const",
       "category": "internal-surface",
       "reason": "共享金字塔停止法则的缺省参数事实源，供 tools/zoomInspect 与 autonomy 观察端口共同使用；导出用于测试与兼容再分发，组合根不直接读取常量。"
+    },
+    {
+      "file": "src/kernel/causalSpinePersistence.ts",
+      "name": "CausalSpineStore",
+      "kind": "class",
+      "category": "reserved-api",
+      "reason": "可选的 CausalSpine 原子持久化适配器，作为公开扩展 API 保留；默认不接入运行时组合根，供显式调用方绑定 runId 后使用。"
+    },
+    {
+      "file": "src/kernel/causalSpineFork.ts",
+      "name": "verifyCausalSpineForkLedgerSnapshot",
+      "kind": "function",
+      "category": "reserved-api",
+      "reason": "因果分支摘要账本的公开 fail-closed 校验器；只验证封闭 schema 与摘要，不恢复执行能力。"
     }
   ]
 }

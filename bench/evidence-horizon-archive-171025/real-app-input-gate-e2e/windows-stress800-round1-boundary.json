@@ -1,0 +1,3760 @@
+{
+  "status": "FAIL",
+  "platform": "win32",
+  "runId": "horizon-20261222-171025",
+  "evidenceCodeSha256": "25908f7bdbffa04019a0174c0d11a0b5619a2c8e7677b91163fe18b50d791e71",
+  "distManifestSha256": "0d0644429f839e9fc8795f08440c772f1cbd265365eef4f2d50db2629147dd5a",
+  "scope": "production buildAllTools/autonomous_run input target binding across real Windows Notepad and Edge",
+  "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+  "checks": {
+    "setup_completed": false
+  },
+  "arms": [],
+  "network": {
+    "remoteFetchAttemptCount": 0
+  },
+  "boundary": {
+    "realWindowsApplications": true,
+    "userWindowsTargeted": false,
+    "crossPlatform": false,
+    "topLevelGoalComplete": false
+  },
+  "stress": {
+    "count": 800,
+    "workers": 16,
+    "capacity": 20,
+    "logical": 20,
+    "stopped": true,
+    "rows": [
+      {
+        "seq": 1,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 102.2,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 119.62
+      },
+      {
+        "seq": 2,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.33,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.72
+      },
+      {
+        "seq": 3,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.8,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.73
+      },
+      {
+        "seq": 4,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.83,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 135.96
+      },
+      {
+        "seq": 5,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 100,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.36
+      },
+      {
+        "seq": 6,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.86,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.99
+      },
+      {
+        "seq": 7,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.38,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.55
+      },
+      {
+        "seq": 8,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 121.48,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 142.55
+      },
+      {
+        "seq": 9,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 108.22,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 132.05
+      },
+      {
+        "seq": 10,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 105.88,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 139.98
+      },
+      {
+        "seq": 11,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.87,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.7
+      },
+      {
+        "seq": 12,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.93,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.16
+      },
+      {
+        "seq": 13,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.59,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.82
+      },
+      {
+        "seq": 14,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.31,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.32
+      },
+      {
+        "seq": 15,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.36,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.86
+      },
+      {
+        "seq": 16,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.21,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 121.04
+      },
+      {
+        "seq": 17,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.78,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.06
+      },
+      {
+        "seq": 18,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.24,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.87
+      },
+      {
+        "seq": 19,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.29,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.24
+      },
+      {
+        "seq": 20,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.22,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.47
+      },
+      {
+        "seq": 21,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.89,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 99.71
+      },
+      {
+        "seq": 22,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.92,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.89
+      },
+      {
+        "seq": 23,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.17,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.18
+      },
+      {
+        "seq": 24,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.22,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.34
+      },
+      {
+        "seq": 25,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 84.26,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 98.5
+      },
+      {
+        "seq": 26,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.77,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.79
+      },
+      {
+        "seq": 27,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.54,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 99.19
+      },
+      {
+        "seq": 28,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.11,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.18
+      },
+      {
+        "seq": 29,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.88,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.13
+      },
+      {
+        "seq": 30,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 93.62,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 110.31
+      },
+      {
+        "seq": 31,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.56,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 114.49
+      },
+      {
+        "seq": 32,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.49,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.78
+      },
+      {
+        "seq": 33,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.24,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.1
+      },
+      {
+        "seq": 34,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.63,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.66
+      },
+      {
+        "seq": 35,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.26,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.84
+      },
+      {
+        "seq": 36,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.52,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.67
+      },
+      {
+        "seq": 37,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 98.88,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.89
+      },
+      {
+        "seq": 38,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.39,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.27
+      },
+      {
+        "seq": 39,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.74,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.46
+      },
+      {
+        "seq": 40,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 93.19,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.08
+      },
+      {
+        "seq": 41,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.87,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.41
+      },
+      {
+        "seq": 42,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.15,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.04
+      },
+      {
+        "seq": 43,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.44,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.99
+      },
+      {
+        "seq": 44,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.09,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.72
+      },
+      {
+        "seq": 45,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 83.74,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 98.44
+      },
+      {
+        "seq": 46,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 91.05,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 110.5
+      },
+      {
+        "seq": 47,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.91,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.76
+      },
+      {
+        "seq": 48,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "reacquired",
+        "switchMs": 860.47,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 871.28
+      },
+      {
+        "seq": 49,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.19,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.08
+      },
+      {
+        "seq": 50,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 91.69,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 108.94
+      },
+      {
+        "seq": 51,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.77,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.58
+      },
+      {
+        "seq": 52,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 92.17,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 109.36
+      },
+      {
+        "seq": 53,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.12,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.42
+      },
+      {
+        "seq": 54,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 92.48,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.47
+      },
+      {
+        "seq": 55,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.16,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.23
+      },
+      {
+        "seq": 56,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.31,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.2
+      },
+      {
+        "seq": 57,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.58,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.69
+      },
+      {
+        "seq": 58,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.23,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 111.49
+      },
+      {
+        "seq": 59,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.17,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.15
+      },
+      {
+        "seq": 60,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.09,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.12
+      },
+      {
+        "seq": 61,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.32,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.68
+      },
+      {
+        "seq": 62,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.53,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.86
+      },
+      {
+        "seq": 63,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.24,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.21
+      },
+      {
+        "seq": 64,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.94,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.91
+      },
+      {
+        "seq": 65,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.15,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.03
+      },
+      {
+        "seq": 66,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.16,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.6
+      },
+      {
+        "seq": 67,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.4,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.4
+      },
+      {
+        "seq": 68,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.06,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.08
+      },
+      {
+        "seq": 69,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.61,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.67
+      },
+      {
+        "seq": 70,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.03,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.08
+      },
+      {
+        "seq": 71,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.67,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.93
+      },
+      {
+        "seq": 72,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 106.01,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.11
+      },
+      {
+        "seq": 73,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.95,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.67
+      },
+      {
+        "seq": 74,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.67,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 126.98
+      },
+      {
+        "seq": 75,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.48,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 114.3
+      },
+      {
+        "seq": 76,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.07,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.24
+      },
+      {
+        "seq": 77,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.25,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.69
+      },
+      {
+        "seq": 78,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.09,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.75
+      },
+      {
+        "seq": 79,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.15,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.08
+      },
+      {
+        "seq": 80,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.17,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.42
+      },
+      {
+        "seq": 81,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.22,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.39
+      },
+      {
+        "seq": 82,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.42,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.13
+      },
+      {
+        "seq": 83,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.72,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.35
+      },
+      {
+        "seq": 84,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.48,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.5
+      },
+      {
+        "seq": 85,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 102.72,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 127.65
+      },
+      {
+        "seq": 86,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.35,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.96
+      },
+      {
+        "seq": 87,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.12,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.07
+      },
+      {
+        "seq": 88,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.7,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 127.49
+      },
+      {
+        "seq": 89,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.71,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.42
+      },
+      {
+        "seq": 90,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.62,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124
+      },
+      {
+        "seq": 91,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.58,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.16
+      },
+      {
+        "seq": 92,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.53,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 121.18
+      },
+      {
+        "seq": 93,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.21,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.85
+      },
+      {
+        "seq": 94,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.4,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.77
+      },
+      {
+        "seq": 95,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.23,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 116.28
+      },
+      {
+        "seq": 96,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.04,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 126.63
+      },
+      {
+        "seq": 97,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.96,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 111.55
+      },
+      {
+        "seq": 98,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.86,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 130.18
+      },
+      {
+        "seq": 99,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 107.2,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 122.39
+      },
+      {
+        "seq": 100,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 152.97,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 175.67
+      },
+      {
+        "seq": 101,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.1,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 98.89
+      },
+      {
+        "seq": 102,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.82,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.72
+      },
+      {
+        "seq": 103,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.23,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.81
+      },
+      {
+        "seq": 104,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 90.82,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 108.72
+      },
+      {
+        "seq": 105,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.56,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.03
+      },
+      {
+        "seq": 106,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.6,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.31
+      },
+      {
+        "seq": 107,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.98,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.07
+      },
+      {
+        "seq": 108,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 93.44,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 111.54
+      },
+      {
+        "seq": 109,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.1,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.2
+      },
+      {
+        "seq": 110,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.24,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.36
+      },
+      {
+        "seq": 111,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.18,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.03
+      },
+      {
+        "seq": 112,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.75,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.12
+      },
+      {
+        "seq": 113,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.59,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.25
+      },
+      {
+        "seq": 114,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.77,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.39
+      },
+      {
+        "seq": 115,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.59,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.13
+      },
+      {
+        "seq": 116,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.01,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.98
+      },
+      {
+        "seq": 117,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.19,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.12
+      },
+      {
+        "seq": 118,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 105.93,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 128.48
+      },
+      {
+        "seq": 119,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.05,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.75
+      },
+      {
+        "seq": 120,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.88,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.07
+      },
+      {
+        "seq": 121,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.46,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 100.19
+      },
+      {
+        "seq": 122,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.3,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.83
+      },
+      {
+        "seq": 123,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.86,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.16
+      },
+      {
+        "seq": 124,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.63,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.32
+      },
+      {
+        "seq": 125,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.5,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 100.91
+      },
+      {
+        "seq": 126,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.22,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.64
+      },
+      {
+        "seq": 127,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 84.92,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 100.61
+      },
+      {
+        "seq": 128,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.21,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.95
+      },
+      {
+        "seq": 129,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.72,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.98
+      },
+      {
+        "seq": 130,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.95,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.13
+      },
+      {
+        "seq": 131,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.13,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.28
+      },
+      {
+        "seq": 132,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.47,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.5
+      },
+      {
+        "seq": 133,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.1,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.91
+      },
+      {
+        "seq": 134,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.64,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.86
+      },
+      {
+        "seq": 135,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.75,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.16
+      },
+      {
+        "seq": 136,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.7,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.27
+      },
+      {
+        "seq": 137,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.75,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.63
+      },
+      {
+        "seq": 138,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.38,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.21
+      },
+      {
+        "seq": 139,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.46,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.25
+      },
+      {
+        "seq": 140,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.26,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.74
+      },
+      {
+        "seq": 141,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.15,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.59
+      },
+      {
+        "seq": 142,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.95,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.24
+      },
+      {
+        "seq": 143,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.54,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.39
+      },
+      {
+        "seq": 144,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.88,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.52
+      },
+      {
+        "seq": 145,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.65,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.16
+      },
+      {
+        "seq": 146,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.73,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.6
+      },
+      {
+        "seq": 147,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.24,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.72
+      },
+      {
+        "seq": 148,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.61,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.06
+      },
+      {
+        "seq": 149,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.47,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.78
+      },
+      {
+        "seq": 150,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.24,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.23
+      },
+      {
+        "seq": 151,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.07,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 111.94
+      },
+      {
+        "seq": 152,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.13,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.12
+      },
+      {
+        "seq": 153,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.56,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.26
+      },
+      {
+        "seq": 154,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.6,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 121.24
+      },
+      {
+        "seq": 155,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.85,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.99
+      },
+      {
+        "seq": 156,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.58,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.18
+      },
+      {
+        "seq": 157,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.89,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.26
+      },
+      {
+        "seq": 158,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.51,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.7
+      },
+      {
+        "seq": 159,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 98.92,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 114.16
+      },
+      {
+        "seq": 160,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 105.5,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 126.62
+      },
+      {
+        "seq": 161,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.75,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.94
+      },
+      {
+        "seq": 162,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.35,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.18
+      },
+      {
+        "seq": 163,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.06,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.98
+      },
+      {
+        "seq": 164,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.95,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.05
+      },
+      {
+        "seq": 165,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.75,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.72
+      },
+      {
+        "seq": 166,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 93.11,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 111.79
+      },
+      {
+        "seq": 167,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.25,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.95
+      },
+      {
+        "seq": 168,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.33,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.53
+      },
+      {
+        "seq": 169,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.62,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.87
+      },
+      {
+        "seq": 170,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.76,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.18
+      },
+      {
+        "seq": 171,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.99,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.66
+      },
+      {
+        "seq": 172,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.41,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.99
+      },
+      {
+        "seq": 173,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.87,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.7
+      },
+      {
+        "seq": 174,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 93.97,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 112.74
+      },
+      {
+        "seq": 175,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.99,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.46
+      },
+      {
+        "seq": 176,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.56,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.69
+      },
+      {
+        "seq": 177,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.71,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.72
+      },
+      {
+        "seq": 178,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 106.01,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.39
+      },
+      {
+        "seq": 179,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.95,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.7
+      },
+      {
+        "seq": 180,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.87,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.94
+      },
+      {
+        "seq": 181,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.59,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.31
+      },
+      {
+        "seq": 182,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.83,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.61
+      },
+      {
+        "seq": 183,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.83,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.01
+      },
+      {
+        "seq": 184,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.08,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.55
+      },
+      {
+        "seq": 185,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.28,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.93
+      },
+      {
+        "seq": 186,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.27,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 112.61
+      },
+      {
+        "seq": 187,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.03,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.89
+      },
+      {
+        "seq": 188,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.08,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.77
+      },
+      {
+        "seq": 189,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.41,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.58
+      },
+      {
+        "seq": 190,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 90.64,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 110.65
+      },
+      {
+        "seq": 191,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.99,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.71
+      },
+      {
+        "seq": 192,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 92.43,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.47
+      },
+      {
+        "seq": 193,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.06,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.56
+      },
+      {
+        "seq": 194,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 105.76,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.05
+      },
+      {
+        "seq": 195,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.99,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.96
+      },
+      {
+        "seq": 196,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.6,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.12
+      },
+      {
+        "seq": 197,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.3,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 100.34
+      },
+      {
+        "seq": 198,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 92.81,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.55
+      },
+      {
+        "seq": 199,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.65,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.32
+      },
+      {
+        "seq": 200,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 93.71,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.19
+      },
+      {
+        "seq": 201,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.03,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.01
+      },
+      {
+        "seq": 202,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 90.4,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.42
+      },
+      {
+        "seq": 203,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.36,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.61
+      },
+      {
+        "seq": 204,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.98,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.36
+      },
+      {
+        "seq": 205,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.44,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 118.01
+      },
+      {
+        "seq": 206,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.97,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.44
+      },
+      {
+        "seq": 207,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.69,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.71
+      },
+      {
+        "seq": 208,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 107.5,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 128.31
+      },
+      {
+        "seq": 209,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.69,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.93
+      },
+      {
+        "seq": 210,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.59,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.4
+      },
+      {
+        "seq": 211,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.63,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 122.34
+      },
+      {
+        "seq": 212,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.44,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.88
+      },
+      {
+        "seq": 213,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.73,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.7
+      },
+      {
+        "seq": 214,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.78,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 112.25
+      },
+      {
+        "seq": 215,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.96,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.3
+      },
+      {
+        "seq": 216,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.22,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.47
+      },
+      {
+        "seq": 217,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.23,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.81
+      },
+      {
+        "seq": 218,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.19,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.52
+      },
+      {
+        "seq": 219,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.64,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.08
+      },
+      {
+        "seq": 220,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.36,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.46
+      },
+      {
+        "seq": 221,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.48,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.84
+      },
+      {
+        "seq": 222,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.93,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 112.45
+      },
+      {
+        "seq": 223,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.96,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.38
+      },
+      {
+        "seq": 224,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.98,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124.15
+      },
+      {
+        "seq": 225,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.96,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 118.88
+      },
+      {
+        "seq": 226,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.46,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124.43
+      },
+      {
+        "seq": 227,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 99.02,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 116.68
+      },
+      {
+        "seq": 228,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.35,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124.42
+      },
+      {
+        "seq": 229,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.69,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 114.1
+      },
+      {
+        "seq": 230,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.4,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.76
+      },
+      {
+        "seq": 231,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 101.21,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 117.66
+      },
+      {
+        "seq": 232,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 105.58,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.07
+      },
+      {
+        "seq": 233,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.97,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 111.88
+      },
+      {
+        "seq": 234,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.05,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.98
+      },
+      {
+        "seq": 235,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.76,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.14
+      },
+      {
+        "seq": 236,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.47,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.03
+      },
+      {
+        "seq": 237,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.97,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.44
+      },
+      {
+        "seq": 238,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.08,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 110.62
+      },
+      {
+        "seq": 239,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.31,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.67
+      },
+      {
+        "seq": 240,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.45,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.17
+      },
+      {
+        "seq": 241,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.49,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.61
+      },
+      {
+        "seq": 242,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 92.33,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 110.33
+      },
+      {
+        "seq": 243,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.97,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.03
+      },
+      {
+        "seq": 244,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.21,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.65
+      },
+      {
+        "seq": 245,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.15,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 120.27
+      },
+      {
+        "seq": 246,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.37,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.52
+      },
+      {
+        "seq": 247,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.48,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.8
+      },
+      {
+        "seq": 248,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.95,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.81
+      },
+      {
+        "seq": 249,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.23,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.62
+      },
+      {
+        "seq": 250,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.49,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.27
+      },
+      {
+        "seq": 251,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.98,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.28
+      },
+      {
+        "seq": 252,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.99,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.26
+      },
+      {
+        "seq": 253,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.93,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.91
+      },
+      {
+        "seq": 254,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.39,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.95
+      },
+      {
+        "seq": 255,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.54,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.78
+      },
+      {
+        "seq": 256,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 91.22,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 111.24
+      },
+      {
+        "seq": 257,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.67,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 99.85
+      },
+      {
+        "seq": 258,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.04,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.24
+      },
+      {
+        "seq": 259,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.57,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.38
+      },
+      {
+        "seq": 260,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.26,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117
+      },
+      {
+        "seq": 261,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.73,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 100.93
+      },
+      {
+        "seq": 262,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.1,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.38
+      },
+      {
+        "seq": 263,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.95,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.66
+      },
+      {
+        "seq": 264,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.83,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.84
+      },
+      {
+        "seq": 265,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.63,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 118.1
+      },
+      {
+        "seq": 266,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.2,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.45
+      },
+      {
+        "seq": 267,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.93,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.79
+      },
+      {
+        "seq": 268,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.53,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.78
+      },
+      {
+        "seq": 269,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.03,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.76
+      },
+      {
+        "seq": 270,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.29,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.83
+      },
+      {
+        "seq": 271,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.3,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 103.38
+      },
+      {
+        "seq": 272,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.64,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.82
+      },
+      {
+        "seq": 273,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.02,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.47
+      },
+      {
+        "seq": 274,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.54,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.01
+      },
+      {
+        "seq": 275,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.8,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.23
+      },
+      {
+        "seq": 276,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.79,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.63
+      },
+      {
+        "seq": 277,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.58,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.83
+      },
+      {
+        "seq": 278,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 110.32,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 134.65
+      },
+      {
+        "seq": 279,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 87.9,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 102.73
+      },
+      {
+        "seq": 280,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.9,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.93
+      },
+      {
+        "seq": 281,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.21,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.53
+      },
+      {
+        "seq": 282,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.81,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.41
+      },
+      {
+        "seq": 283,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.39,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.97
+      },
+      {
+        "seq": 284,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.98,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.05
+      },
+      {
+        "seq": 285,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.04,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.1
+      },
+      {
+        "seq": 286,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 106.31,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 126.99
+      },
+      {
+        "seq": 287,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 99.68,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 113.71
+      },
+      {
+        "seq": 288,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.8,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.7
+      },
+      {
+        "seq": 289,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.38,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.27
+      },
+      {
+        "seq": 290,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.54,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.43
+      },
+      {
+        "seq": 291,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.29,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.53
+      },
+      {
+        "seq": 292,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 105.06,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.37
+      },
+      {
+        "seq": 293,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.53,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.78
+      },
+      {
+        "seq": 294,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.87,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.01
+      },
+      {
+        "seq": 295,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 89.8,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.57
+      },
+      {
+        "seq": 296,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.12,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 121.29
+      },
+      {
+        "seq": 297,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 86.56,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 101.07
+      },
+      {
+        "seq": 298,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.72,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.96
+      },
+      {
+        "seq": 299,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.93,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.54
+      },
+      {
+        "seq": 300,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 92.59,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.85
+      },
+      {
+        "seq": 301,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.35,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.36
+      },
+      {
+        "seq": 302,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.99
+      },
+      {
+        "seq": 303,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.44,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.94
+      },
+      {
+        "seq": 304,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.38,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 112.37
+      },
+      {
+        "seq": 305,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.3,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.25
+      },
+      {
+        "seq": 306,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.68,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.38
+      },
+      {
+        "seq": 307,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.84,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.56
+      },
+      {
+        "seq": 308,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.66,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.06
+      },
+      {
+        "seq": 309,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 99.18,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.6
+      },
+      {
+        "seq": 310,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.3,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.31
+      },
+      {
+        "seq": 311,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 103.21,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 116.22
+      },
+      {
+        "seq": 312,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.28
+      },
+      {
+        "seq": 313,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.04,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.27
+      },
+      {
+        "seq": 314,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.47,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.93
+      },
+      {
+        "seq": 315,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.61,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 117.8
+      },
+      {
+        "seq": 316,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.36,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.94
+      },
+      {
+        "seq": 317,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.39,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.74
+      },
+      {
+        "seq": 318,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.23,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.86
+      },
+      {
+        "seq": 319,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.79,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.72
+      },
+      {
+        "seq": 320,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.86,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 130.33
+      },
+      {
+        "seq": 321,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.85,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.7
+      },
+      {
+        "seq": 322,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.65,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.71
+      },
+      {
+        "seq": 323,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.5,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.93
+      },
+      {
+        "seq": 324,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.45,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 132.54
+      },
+      {
+        "seq": 325,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 129.83,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 145.67
+      },
+      {
+        "seq": 326,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 104.62,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 132.61
+      },
+      {
+        "seq": 327,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.74,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.61
+      },
+      {
+        "seq": 328,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.69,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.63
+      },
+      {
+        "seq": 329,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.59,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.12
+      },
+      {
+        "seq": 330,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.11,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.13
+      },
+      {
+        "seq": 331,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.07,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 111.76
+      },
+      {
+        "seq": 332,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.6,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 113.02
+      },
+      {
+        "seq": 333,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.15,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 113.91
+      },
+      {
+        "seq": 334,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.03,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.47
+      },
+      {
+        "seq": 335,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.25,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.27
+      },
+      {
+        "seq": 336,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.67,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124.71
+      },
+      {
+        "seq": 337,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.04,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 111.32
+      },
+      {
+        "seq": 338,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.82,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.46
+      },
+      {
+        "seq": 339,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 98.36,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 111.63
+      },
+      {
+        "seq": 340,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.6,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.78
+      },
+      {
+        "seq": 341,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.25,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.27
+      },
+      {
+        "seq": 342,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.37,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.14
+      },
+      {
+        "seq": 343,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.66,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 113.2
+      },
+      {
+        "seq": 344,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 95.21,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.42
+      },
+      {
+        "seq": 345,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.8,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.2
+      },
+      {
+        "seq": 346,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.25,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.4
+      },
+      {
+        "seq": 347,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 99.02,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.48
+      },
+      {
+        "seq": 348,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.22,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 121.56
+      },
+      {
+        "seq": 349,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.31,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.15
+      },
+      {
+        "seq": 350,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 94.07,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 112.17
+      },
+      {
+        "seq": 351,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.63,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.52
+      },
+      {
+        "seq": 352,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.34,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.22
+      },
+      {
+        "seq": 353,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.29,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 107.67
+      },
+      {
+        "seq": 354,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.93,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.23
+      },
+      {
+        "seq": 355,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.09,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.6
+      },
+      {
+        "seq": 356,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.9,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.36
+      },
+      {
+        "seq": 357,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.32,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.91
+      },
+      {
+        "seq": 358,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.21,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 117.46
+      },
+      {
+        "seq": 359,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.84,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.1
+      },
+      {
+        "seq": 360,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.47,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124.08
+      },
+      {
+        "seq": 361,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.24,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.34
+      },
+      {
+        "seq": 362,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.4,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.11
+      },
+      {
+        "seq": 363,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.27,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.2
+      },
+      {
+        "seq": 364,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.3,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.64
+      },
+      {
+        "seq": 365,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.01,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.32
+      },
+      {
+        "seq": 366,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.71,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 114.21
+      },
+      {
+        "seq": 367,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 98.07,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 115.05
+      },
+      {
+        "seq": 368,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.43,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.66
+      },
+      {
+        "seq": 369,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.37,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.11
+      },
+      {
+        "seq": 370,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.68,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.07
+      },
+      {
+        "seq": 371,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 93.88,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.75
+      },
+      {
+        "seq": 372,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.34,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 116.65
+      },
+      {
+        "seq": 373,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 94.79,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.03
+      },
+      {
+        "seq": 374,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.54,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 123.06
+      },
+      {
+        "seq": 375,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.71,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.38
+      },
+      {
+        "seq": 376,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 99.23,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 119.37
+      },
+      {
+        "seq": 377,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.83,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 106.11
+      },
+      {
+        "seq": 378,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 97.07,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 115.5
+      },
+      {
+        "seq": 379,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 92.41,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 108.64
+      },
+      {
+        "seq": 380,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.97,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.81
+      },
+      {
+        "seq": 381,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 97.27,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.9
+      },
+      {
+        "seq": 382,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.88,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.02
+      },
+      {
+        "seq": 383,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 95.68,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.14
+      },
+      {
+        "seq": 384,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.85,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 124.4
+      },
+      {
+        "seq": 385,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 88.38,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 105.49
+      },
+      {
+        "seq": 386,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.18,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.34
+      },
+      {
+        "seq": 387,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 90.17,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 104.05
+      },
+      {
+        "seq": 388,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 98.92,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 121.45
+      },
+      {
+        "seq": 389,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.61,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.21
+      },
+      {
+        "seq": 390,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 100.09,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.96
+      },
+      {
+        "seq": 391,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 98.36,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 110.79
+      },
+      {
+        "seq": 392,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 103.29,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 122.52
+      },
+      {
+        "seq": 393,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 96.01,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 112.09
+      },
+      {
+        "seq": 394,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 107.71,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 130.37
+      },
+      {
+        "seq": 395,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 99.91,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 116.06
+      },
+      {
+        "seq": 396,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 102.59,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 125.46
+      },
+      {
+        "seq": 397,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 104.45,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 119.06
+      },
+      {
+        "seq": 398,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 101.9,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 120.71
+      },
+      {
+        "seq": 399,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "activation": "fallback",
+        "switchMs": 91.74,
+        "readback": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 109.96
+      },
+      {
+        "seq": 400,
+        "from": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "to": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "activation": "fallback",
+        "switchMs": 96.02,
+        "readback": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "elapsedMs": 118.97
+      },
+      {
+        "seq": 401,
+        "from": "f498ea15e19c00a7fa37ff3afaa1b573b61c9b8e9dafa82c80780c9adf515b60",
+        "to": "ad450c211ce0188cb9243a643b9cb3a11b141f04a3230926ffdcea4c9b925caa",
+        "elapsedMs": 39.23,
+        "failure": "foreground-origin-changed-input"
+      }
+    ],
+    "samples": [
+      {
+        "through": 20,
+        "total": 55059,
+        "idle": 890
+      },
+      {
+        "through": 40,
+        "total": 51381,
+        "idle": 1188
+      },
+      {
+        "through": 60,
+        "total": 66670,
+        "idle": 3736
+      },
+      {
+        "through": 80,
+        "total": 53467,
+        "idle": 967
+      },
+      {
+        "through": 100,
+        "total": 57002,
+        "idle": 359
+      },
+      {
+        "through": 120,
+        "total": 50294,
+        "idle": 2030
+      },
+      {
+        "through": 140,
+        "total": 52005,
+        "idle": 1814
+      },
+      {
+        "through": 160,
+        "total": 52953,
+        "idle": 1594
+      },
+      {
+        "through": 180,
+        "total": 51981,
+        "idle": 1485
+      },
+      {
+        "through": 200,
+        "total": 51109,
+        "idle": 1888
+      },
+      {
+        "through": 220,
+        "total": 51923,
+        "idle": 1363
+      },
+      {
+        "through": 240,
+        "total": 52564,
+        "idle": 1155
+      },
+      {
+        "through": 260,
+        "total": 51736,
+        "idle": 1391
+      },
+      {
+        "through": 280,
+        "total": 51644,
+        "idle": 2220
+      },
+      {
+        "through": 300,
+        "total": 51843,
+        "idle": 1110
+      },
+      {
+        "through": 320,
+        "total": 53511,
+        "idle": 513
+      },
+      {
+        "through": 340,
+        "total": 55096,
+        "idle": 233
+      },
+      {
+        "through": 360,
+        "total": 52153,
+        "idle": 1347
+      },
+      {
+        "through": 380,
+        "total": 53034,
+        "idle": 952
+      },
+      {
+        "through": 400,
+        "total": 53857,
+        "idle": 1154
+      }
+    ]
+  },
+  "cleanup": {
+    "notepadProbeWindows": 0,
+    "notepadProbeProcesses": 0,
+    "edgeProbeWindows": 0,
+    "edgeResidualProcesses": 0,
+    "residualFixtureWindows": 0,
+    "tempRemoved": true,
+    "notepadBaseWindowClosed": true,
+    "residualCreatedWindows": 0,
+    "notepadProbeTabStateResidual": 0,
+    "notepadUserTabsPreserved": true,
+    "notepadUserBuffersPreserved": true,
+    "notepadUserBufferAdditions": 0,
+    "emptyBufferRenamed": false,
+    "notepadPreexistingWindowsPreserved": true,
+    "observerClosed": true,
+    "servicesClosed": true
+  },
+  "probeTotalMs": 58168.1,
+  "evidenceDigest": "b88b996b5480229da7212d818935442842178df7591a9a7e6dcf5db3190163b4"
+}

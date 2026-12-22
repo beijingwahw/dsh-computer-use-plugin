@@ -16,6 +16,7 @@ import { composeSnapshot, type WorldSnapshot } from '../src/autonomy/worldSnapsh
 import { normalizeRuntimeProfile } from '../src/physicalExecution/runtimeProfile.ts';
 import type { SurfaceDirectorPort } from '../src/autonomy/surfaceDirector.ts';
 import { skillLibrary } from '../src/skillLibrary.ts';
+import { CausalSpine } from '../src/kernel/causalSpine.ts';
 
 const HASH_A = 'aaaaaaaaaaaaaaaa';
 const HASH_B = 'bbbbbbbbbbbbbbbb';
@@ -159,6 +160,21 @@ test('autonomy click writes one boundary-crossed lifecycle marker', async t => {
   assert.equal(rows[0]?.args.boundaryCrossed, true);
   assert.equal(rows[0]?.args.settlement, 'not-applicable');
   assert.equal(rows[0]?.args.trace.some((event: any) => event.reason === 'autonomy-progress'), true);
+});
+
+test('autonomy runtime projects a verified causal spine alongside the ordinary outcome', async t => {
+  mockScreenSize(t);
+  t.mock.method(system, 'clickMouse', async (...args: unknown[]) => {
+    await (args[6] as (() => Promise<unknown>) | undefined)?.();
+  });
+  const spine = new CausalSpine({ runId: 'runtime-secret-correlation' });
+  const execute = createExecute(runtimeDeps({ actionSpineLifecycle: true, causalSpine: spine }));
+  const out = await execute(clickAction());
+  assert.equal(out.outcome, 'progress');
+  assert.ok(out.causalEvidence);
+  assert.equal(out.causalEvidence?.stage, 'terminal');
+  assert.equal(spine.validate().ok, true);
+  assert.equal(JSON.stringify(out.causalEvidence).includes('runtime-secret-correlation'), false);
 });
 
 test('autonomy durable lifecycle writes correlated intent, boundary and settlement WAL events', async t => {
