@@ -30,4 +30,5 @@ jobs:
           TAG_NAME: ${{ github.ref_name }}
         run: |
           gh release create "$TAG_NAME" releases/*.tgz releases/*.sha256 releases/*.release.json \
+            releases/windows-action-stress-v1.0.2.json releases/windows-action-stress-v1.0.2.md \
             --title "$TAG_NAME" --generate-notes

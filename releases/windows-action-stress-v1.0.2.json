@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T13:24:48.936Z",
+  "repository": "beijingwahw/dsh-computer-use-plugin",
+  "commit": "cdbef7cac8033394e54492f1b4b097befd948410",
+  "release": "v1.0.2",
+  "platform": "Windows win32",
+  "request": {
+    "handoff500": true,
+    "drag500": true,
+    "inputGate": true,
+    "highLoad": true
+  },
+  "handoff": {
+    "requestedCount": 500,
+    "successfulRounds": [
+      {
+        "round": 2,
+        "file": "tmp/windows-handoff-500-round2.json",
+        "status": "PASS",
+        "count": 500,
+        "rows": 500,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": 66416.16,
+        "stopFailure": null,
+        "error": null,
+        "evidenceDigest": "2352613ad984d4f874a27a54bb2bf0622cbb8446c26f0d92702cee76992c0868",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      },
+      {
+        "round": 5,
+        "file": "tmp/windows-handoff-500-round5.json",
+        "status": "PASS",
+        "count": 500,
+        "rows": 500,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": 76628.18,
+        "stopFailure": null,
+        "error": null,
+        "evidenceDigest": "211bb0272034fda9b665fab6b2605628ca4246e33fefe03d76adc786b68cc128",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      },
+      {
+        "round": 7,
+        "file": "tmp/windows-handoff-500-round7.json",
+        "status": "PASS",
+        "count": 500,
+        "rows": 500,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": 78426.72,
+        "stopFailure": null,
+        "error": null,
+        "evidenceDigest": "6f327a9a2f8b1fb438ecd80f8c77e8d01a539893010540c7144a2db2bb427e48",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      }
+    ],
+    "excludedRounds": [
+      {
+        "round": 1,
+        "file": "tmp/windows-handoff-500-round1.json",
+        "status": "FAIL",
+        "count": 500,
+        "rows": 59,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": null,
+        "stopFailure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+        "evidenceDigest": "e6e854711dded1c42cac75874c6af72f55a04c08188b3de017cf4b2349eb603a",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      },
+      {
+        "round": 3,
+        "file": "tmp/windows-handoff-500-round3.json",
+        "status": "FAIL",
+        "count": 500,
+        "rows": 141,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": null,
+        "stopFailure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+        "evidenceDigest": "6ed9c1ef3d3481deb429dc382e023320a873012d6aa64639790694a9eb4d57e3",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      },
+      {
+        "round": 4,
+        "file": "tmp/windows-handoff-500-round4.json",
+        "status": "FAIL",
+        "count": 500,
+        "rows": 453,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": null,
+        "stopFailure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+        "evidenceDigest": "f8f4914f62381fce2bacecaddccab3fab6dfdc422a92623996665c930b7756bd",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      },
+      {
+        "round": 6,
+        "file": "tmp/windows-handoff-500-round6.json",
+        "status": "FAIL",
+        "count": 500,
+        "rows": 31,
+        "workers": 16,
+        "capacity": 20,
+        "durationMs": null,
+        "stopFailure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input",
+        "evidenceDigest": "963cf817e66536c82c54b33b992f8b8926aa630d76001094b8bea691acaeaf50",
+        "cleanup": {
+          "tempRemoved": true,
+          "userBuffersPreserved": true,
+          "residualWindows": 0
+        }
+      }
+    ],
+    "successfulCompleteRounds": 3
+  },
+  "drag": {
+    "requestedCount": 500,
+    "successfulRounds": [
+      {
+        "round": 1,
+        "file": "tmp/explorer-drag-stress500.json",
+        "status": "PASS",
+        "count": 500,
+        "rows": 500,
+        "workers": 16,
+        "durationMs": 1011688.99,
+        "cpuSamples": 25,
+        "cpuUtilization": 0.3298,
+        "error": null,
+        "cleanup": true
+      },
+      {
+        "round": 3,
+        "file": "tmp/explorer-drag-stress500-round3.json",
+        "status": "PASS",
+        "count": 500,
+        "rows": 500,
+        "workers": 16,
+        "durationMs": 999258.21,
+        "cpuSamples": 25,
+        "cpuUtilization": 0.3315,
+        "error": null,
+        "cleanup": true
+      }
+    ],
+    "excludedRounds": [
+      {
+        "round": 2,
+        "file": "tmp/explorer-drag-stress500-round2.json",
+        "status": "FAIL",
+        "count": null,
+        "rows": 0,
+        "workers": null,
+        "durationMs": null,
+        "cpuSamples": 0,
+        "cpuUtilization": null,
+        "error": "Error: drag stress iteration 143 did not complete\n    at file:///C:/dsh-computer-use-plugin/bench/probe-autonomy-explorer-drag-e2e.mjs:363:109",
+        "cleanup": null
+      }
+    ],
+    "successfulCompleteRounds": 2
+  },
+  "inputGate": {
+    "successfulHandoffRounds": [
+      {
+        "round": 2,
+        "arms": [
+          {
+            "name": "N-allow",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "N-deny",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "E-allow",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "E-deny",
+            "status": "PASS",
+            "checks": true
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "arms": [
+          {
+            "name": "N-allow",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "N-deny",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "E-allow",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "E-deny",
+            "status": "PASS",
+            "checks": true
+          }
+        ]
+      },
+      {
+        "round": 7,
+        "arms": [
+          {
+            "name": "N-allow",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "N-deny",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "E-allow",
+            "status": "PASS",
+            "checks": true
+          },
+          {
+            "name": "E-deny",
+            "status": "PASS",
+            "checks": true
+          }
+        ]
+      }
+    ],
+    "armsPerRound": 4,
+    "description": "Each successful 500-window-handoff run also completed the production Notepad/Edge input gate with four causal arms."
+  },
+  "safety": {
+    "excludedRunsAreNotCounted": true,
+    "foregroundInputClockStops": [
+      {
+        "round": 1,
+        "rows": 59,
+        "failure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input"
+      },
+      {
+        "round": 3,
+        "rows": 141,
+        "failure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input"
+      },
+      {
+        "round": 4,
+        "rows": 453,
+        "failure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input"
+      },
+      {
+        "round": 6,
+        "rows": 31,
+        "failure": "foreground-origin-changed-input",
+        "error": "[physicalBackend] switch_window_by_id failed: window_unavailable: foreground-origin-changed-input"
+      }
+    ],
+    "dragFailures": [
+      {
+        "round": 2,
+        "rows": 0,
+        "error": "Error: drag stress iteration 143 did not complete\n    at file:///C:/dsh-computer-use-plugin/bench/probe-autonomy-explorer-drag-e2e.mjs:363:109"
+      }
+    ]
+  },
+  "verification": {
+    "npmVerify": "PASS",
+    "localTestSuite": "9392 tests, 9391 pass, 1 skipped",
+    "pythonInventory": "1499 tests, 1494 pass, 5 skipped",
+    "ciRun": "https://github.com/beijingwahw/dsh-computer-use-plugin/actions/runs/51048544362"
+  }
+}
