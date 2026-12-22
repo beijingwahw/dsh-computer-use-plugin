@@ -1,5 +1,6 @@
 # dsh-computer-use-plugin · DSH 加载覆盖层（cordis patch）
-# 安装方式：dsh-computer-use-plugin github:beijingwahw/dsh-computer-use-plugin
+# 安装方式：DeepSeek Harness Desktop 的 Plugins 页面选择 release .tgz，
+# 或使用 Desktop 随附的 resources/runtime/cli/bin/dsh(.cmd) 安装器。
 # 注意：本插件经包管理器安装后，name 用包名即可解析（node_modules → package.json main → dist/index.js）；
 # 仅本地源码直载时才需要把 name 写成入口文件的绝对路径。
 # patch 文件只贡献配置层，不改变 loader 解析模块路径的 profile 目录。

@@ -1,11 +1,12 @@
 {
   "name": "dsh-computer-use-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Vision-only desktop automation plugin for DeepSeek Harness (fusion refactor)",
   "main": "dist/index.js",
   "engines": {
-    "node": ">=20 <25"
+    "node": ">=20 <25",
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
   },
   "exports": {
     ".": "./dist/index.js",
@@ -45,6 +46,8 @@
     "smoke:dist": "node scripts/smoke_dist.mjs",
     "verify:pack": "python scripts/verify_package.py",
     "pack:compact": "npm run build && node scripts/compact_package.mjs",
+    "release:package": "node scripts/release_package.mjs",
+    "release": "npm run smoke:dist && npm run verify:pack && npm run release:package",
     "verify": "python scripts/verify_fatal_fixes.py && python scripts/bug_class_lint.py --strict && npm run bench:integrity && npm run lint:cycle && npm run wiring:census && npm run audit:genesis && npm run lint:discard && npm run lint:traversal && npm run mutation:ratchet && npm run judge:coverage",
     "bench:integrity": "node bench/integrity-gate.selftest.mjs",
     "lint:cycle": "node scripts/cycle_lint.mjs",

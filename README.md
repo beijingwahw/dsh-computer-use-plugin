@@ -139,9 +139,22 @@ DSH Computer Use Plugin 用一条可审计的感知闭环处理这些问题。
 
 ### 安装并启动
 
+桌面版优先使用随应用提供的插件管理器。启动 DeepSeek Harness Desktop 一次后完全退出，打开侧栏的
+**Plugins** 页面，选择本仓库 `releases/` 中的 `.tgz` 文件，点击 **Enable now**，再重新打开桌面版。
+这个入口会把插件写入 Desktop 自己的 profile。
+
+也可以使用 Desktop 随附的 CLI。把 `<DeepSeek Harness>` 替换成实际安装目录，Windows 使用 `dsh.cmd`，
+macOS 或 Linux 使用 `dsh`。不要用 npm 全局安装的 `dsh` 修改 Desktop profile。
+
 ```bash
-# 作为 DSH 插件安装
-dsh plugin add beijingwahw/dsh-computer-use-plugin --profile web
+# Desktop Windows
+<DeepSeek Harness>\resources\runtime\cli\bin\dsh.cmd plugin --profile desktop add .\releases\dsh-computer-use-plugin-1.0.1.tgz
+
+# Desktop macOS / Linux
+<DeepSeek Harness>/resources/runtime/cli/bin/dsh plugin --profile desktop add ./releases/dsh-computer-use-plugin-1.0.1.tgz
+
+# Web 或开发 profile
+dsh plugin --profile web add ./releases/dsh-computer-use-plugin-1.0.1.tgz
 
 # 启动 DSH
 pnpm dsh web
@@ -275,7 +288,7 @@ flowchart LR
 - **Govern** sensitive or irreversible work with approvals, risk gates, audit logs, and fail-closed behavior.
 
 ```bash
-dsh plugin add beijingwahw/dsh-computer-use-plugin --profile web
+dsh plugin --profile web add ./releases/dsh-computer-use-plugin-1.0.1.tgz
 pnpm dsh web
 ```
 

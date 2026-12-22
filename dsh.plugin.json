@@ -1,10 +1,13 @@
 {
   "id": "dsh-computer-use-plugin",
   "name": "DSH Computer Use Plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Vision-only desktop automation plugin for DeepSeek Harness: SoM-assisted grounding, Planner-Actor orchestration, effect verification, UI memory, skill library and multi-layer guards.",
   "entry": "dist/index.js",
   "patch": "cordis.patch.yml",
+  "engines": {
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
+  },
   "author": "beijingwahw",
   "license": "MIT",
   "homepage": "https://github.com/beijingwahw/dsh-computer-use-plugin",

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "name": "dsh-computer-use-plugin",
+  "version": "1.0.1",
+  "archive": "dsh-computer-use-plugin-1.0.1.tgz",
+  "sha256": "fc34ee638addcc5802db87193e04d1fcc2f0050cfff97ab00b58e256f893bdba",
+  "engines": {
+    "node": ">=20 <25",
+    "dsh": ">=0.3.0-rc.3 <0.4.0"
+  },
+  "bundle": {
+    "patch": "./cordis.patch.yml"
+  },
+  "install": {
+    "desktopUi": "DeepSeek Harness Desktop > Plugins > Add plugin > select the .tgz > Enable now",
+    "desktopCliWindows": "<DeepSeek Harness>\\resources\\runtime\\cli\\bin\\dsh.cmd plugin --profile desktop add <archive>",
+    "desktopCliPosix": "<DeepSeek Harness>/resources/runtime/cli/bin/dsh plugin --profile desktop add <archive>",
+    "webCli": "dsh plugin --profile web add <archive>"
+  }
+}

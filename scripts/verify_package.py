@@ -66,14 +66,23 @@ def verify(archive, compact_root=None):
         for name in expected_files(compact_root)
     }
     count = len(remaining)
+    package_manifest = None
     with tarfile.open(archive, "r:gz") as stream:
         for member in stream:
             require(member.isfile() and member.name in remaining, "unexpected or duplicate file " + member.name)
             path = remaining.pop(member.name)
             require(not path.is_symlink() and path.resolve().is_relative_to(ROOT), "invalid source path")
-            require(member.size == path.stat().st_size and stream.extractfile(member).read() == path.read_bytes(),
+            payload = stream.extractfile(member).read()
+            require(member.size == path.stat().st_size and payload == path.read_bytes(),
                     "archive content changed " + member.name)
+            if member.name == "package/package.json":
+                package_manifest = json.loads(payload)
     require(not remaining, "missing files " + str(sorted(remaining)))
+    require(package_manifest is not None, "package.json missing from archive")
+    require(package_manifest.get("dsh", {}).get("bundle", {}).get("patch") == "./cordis.patch.yml",
+            "dsh.bundle.patch must point to cordis.patch.yml")
+    require(package_manifest.get("engines", {}).get("dsh") == ">=0.3.0-rc.3 <0.4.0",
+            "engines.dsh must declare Desktop-compatible range")
     return {"files": count, "bytes": archive.stat().st_size, "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
 
 
