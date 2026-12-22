@@ -4292,6 +4292,13 @@
       "note": "校验同批样本后写入暂存区，复核通过再重命名，已有目标拒绝覆盖。"
     },
     {
+      "path": "scripts/release_package.mjs",
+      "verdict": "upgraded",
+      "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
+      "loc": 64,
+      "note": "1.0.1 发布归档生成器：复用 npm pack 生成可安装 tarball，并绑定 SHA-256、Desktop bundle 兼容范围与安装元数据。"
+    },
+    {
       "path": "scripts/python_test_inventory.py",
       "verdict": "upgraded",
       "epoch": "ΠΑΛΙΓΓΕΝΕΣΙΑ",
