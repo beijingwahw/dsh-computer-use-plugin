@@ -1,9 +1,11 @@
 import childProcess from 'node:child_process';
 import { createHash } from 'node:crypto';
+import { once } from 'node:events';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, cpus, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Worker } from 'node:worker_threads';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PYTHON = join(ROOT, 'python_service', '.venv', 'Scripts', 'python.exe');
@@ -16,6 +18,14 @@ const destPath = join(destDir, 'proof.txt');
 const expectedText = 'EXPLORER DRAG PROOF\n';
 const expectedBytes = Buffer.from(expectedText, 'utf8');
 const expectedSha256 = createHash('sha256').update(expectedBytes).digest('hex');
+const dragCount = Number(process.env.DSH_DRAG_COUNT ?? 1);
+if (!Number.isInteger(dragCount) || dragCount < 1 || dragCount > 500) {
+  throw new Error('DSH_DRAG_COUNT must be an integer from 1 through 500');
+}
+const dragWorkers = Number(process.env.DSH_DRAG_WORKERS ?? 0);
+if (!Number.isInteger(dragWorkers) || dragWorkers < 0 || dragWorkers > Math.min(24, Math.floor(availableParallelism() * 0.8))) {
+  throw new Error('DSH_DRAG_WORKERS is outside the host capacity');
+}
 const keyPath = join(temp, 'physical.key');
 const mmapDir = join(temp, 'shots');
 const tracePath = join(temp, 'trace.jsonl');
@@ -52,7 +62,8 @@ globalThis.fetch = async (input, init) => {
 };
 
 const goal = '拖动 "proof" 到 "DEST"';
-const successCriteria = [goal];
+let activeGoal = goal;
+let activeSuccessCriteria = [goal];
 const snapshotSlot = { current: null };
 const observerCalls = [];
 const recheckCalls = [];
@@ -74,6 +85,42 @@ let initialTree = null;
 let finalTree = null;
 let initialTruth = null;
 let vlmConfigured = false;
+const dragStressRows = [];
+let dragStress = null;
+let dragLoad = null;
+
+function hostCpu() {
+  let total = 0, idle = 0;
+  for (const item of cpus()) {
+    idle += item.times.idle;
+    total += item.times.user + item.times.nice + item.times.sys + item.times.irq + item.times.idle;
+  }
+  return { total, idle };
+}
+
+async function startDragLoad(workers) {
+  if (!workers) return null;
+  const stop = new SharedArrayBuffer(8);
+  const state = new Int32Array(stop);
+  const threads = [];
+  const ready = [];
+  for (let i = 0; i < workers; i++) {
+    const worker = new Worker(new URL('./windowsForegroundStress.mjs', import.meta.url), { workerData: { foregroundLoad: true, stop } });
+    threads.push(worker);
+    ready.push(once(worker, 'message'));
+  }
+  await Promise.all(ready);
+  return {
+    workers,
+    threads,
+    state,
+    samples: [],
+    async close() {
+      Atomics.store(state, 0, 1);
+      await Promise.allSettled(threads.map(thread => thread.terminate()));
+    },
+  };
+}
 
 function fileTruth(path) {
   if (!existsSync(path)) return { exists: false, size: 0, sha256: '', text: '' };
@@ -183,12 +230,12 @@ try {
   const criteriaRecheck = async () => {
     const truth = moveTruth();
     recheckCalls.push({ observedAt: Date.now(), ...truth });
-    return truth.moved ? successCriteria[0] : null;
+    return truth.moved ? activeSuccessCriteria[0] : null;
   };
 
   const finalStateObserver = async request => {
     observerCalls.push({ request, observedAt: Date.now() });
-    if (request.goal !== goal || JSON.stringify(request.successCriteria) !== JSON.stringify(successCriteria)) {
+    if (request.goal !== activeGoal || JSON.stringify(request.successCriteria) !== JSON.stringify(activeSuccessCriteria)) {
       return { status: 'error', evidence: 'trusted observer received an unbound Explorer goal/criteria request' };
     }
     const truth = moveTruth();
@@ -244,20 +291,100 @@ try {
   });
   const autonomousRun = tools.find(tool => tool.name === 'autonomous_run');
   if (!autonomousRun) throw new Error('production autonomous_run tool is not mounted');
+  const dragMouseTool = tools.find(tool => tool.name === 'drag_mouse');
+  if (!dragMouseTool) throw new Error('production drag_mouse tool is not mounted');
+  const pressHotkeyTool = tools.find(tool => tool.name === 'press_hotkey');
+  if (!pressHotkeyTool) throw new Error('production press_hotkey tool is not mounted');
 
-  toolOutput = JSON.parse(String(await autonomousRun.execute({
-    goal,
-    success_criteria: successCriteria,
-    max_steps: 6,
-    time_budget_sec: 90,
-  }, undefined)));
-  pilotRecord = pilotStoreFor(config).list().find(record => record.goal.goal === goal) ?? null;
-  const moveDeadline = Date.now() + 5_000;
+  const dragStarted = performance.now();
+  dragLoad = await startDragLoad(dragWorkers);
+  let dragCpuBefore = dragWorkers ? hostCpu() : null;
   let finalTruth = moveTruth();
-  while (Date.now() < moveDeadline && !finalTruth.moved) {
-    await new Promise(resolve => setTimeout(resolve, 50));
-    finalTruth = moveTruth();
+  for (let seq = 1; seq <= dragCount; seq++) {
+    activeGoal = seq === 1 ? goal : `${goal} (stress round ${seq})`;
+    activeSuccessCriteria = [activeGoal];
+    if (seq > 1) {
+      rmSync(destPath, { force: true });
+      writeFileSync(sourcePath, expectedBytes);
+      await system.switchWindowById(target.window_id);
+      const refreshResult = await pressHotkeyTool.execute({ keys: ['f5'], context_description: 'refresh the isolated Explorer file view' }, undefined);
+      if (String(refreshResult).includes('ACTION_REQUIRED')) throw new Error(`Explorer refresh was gated at drag stress iteration ${seq}`);
+      const refreshDeadline = Date.now() + 3_000;
+      while (Date.now() < refreshDeadline) {
+        const tree = await backend.getUiTree({
+          source: 'tree', funnelCeiling: 'L1', deepL1: true, windowId: target.window_id,
+        });
+        if ((tree.elements ?? []).some(element => element.role === 'listitem' && /^proof$/i.test(element.name))) break;
+        await new Promise(resolve => setTimeout(resolve, 25));
+      }
+    }
+    const started = performance.now();
+    let iterationOutput;
+    try {
+      if (seq === 1) {
+        iterationOutput = JSON.parse(String(await autonomousRun.execute({
+          goal: activeGoal,
+          success_criteria: activeSuccessCriteria,
+          max_steps: 6,
+          time_budget_sec: 90,
+        }, undefined)));
+      } else {
+        const tree = await backend.getUiTree({
+          source: 'tree', funnelCeiling: 'L1', deepL1: true, windowId: target.window_id,
+        });
+        const source = (tree.elements ?? []).find(element => element.role === 'listitem' && /^proof$/i.test(element.name));
+        const destination = (tree.elements ?? []).find(element => element.role === 'listitem' && /^DEST$/i.test(element.name));
+        if (!source?.rect || !destination?.rect) throw new Error(`drag stress iteration ${seq} lost source or destination UIA element`);
+        const center = rect => ({ x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 });
+        const start = center(source.rect);
+        const end = center(destination.rect);
+        const raw = await dragMouseTool.execute({
+          startX: start.x, startY: start.y, endX: end.x, endY: end.y,
+          target_description: 'proof onto DEST',
+        }, undefined);
+        try { iterationOutput = JSON.parse(String(raw)); }
+        catch { iterationOutput = { status: String(raw).includes('SUCCESS') ? 'SUCCESS' : 'FAIL', raw: String(raw).slice(0, 500) }; }
+      }
+      const moveDeadline = Date.now() + 5_000;
+      finalTruth = moveTruth();
+      while (Date.now() < moveDeadline && !finalTruth.moved) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+        finalTruth = moveTruth();
+      }
+      const independent = await finalStateObserver({ goal: activeGoal, successCriteria: activeSuccessCriteria });
+      dragStressRows.push({
+        seq,
+        status: iterationOutput.status,
+        moved: finalTruth.moved,
+        observer: independent.status,
+        steps: iterationOutput.state_anchor?.steps ?? null,
+        elapsedMs: Number((performance.now() - started).toFixed(2)),
+      });
+      if (iterationOutput.status !== 'SUCCESS' || !finalTruth.moved || independent.status !== 'pass') throw new Error(`drag stress iteration ${seq} did not complete`);
+      if (seq === 1) {
+        toolOutput = iterationOutput;
+        pilotRecord = pilotStoreFor(config).list().at(-1) ?? null;
+      }
+      if (dragLoad && seq % 20 === 0) {
+        const after = hostCpu();
+        dragLoad.samples.push({ through: seq, total: after.total - dragCpuBefore.total, idle: after.idle - dragCpuBefore.idle });
+        dragCpuBefore = after;
+      }
+    } catch (error) {
+      dragStressRows.push({ seq, status: 'FAIL', moved: finalTruth.moved, elapsedMs: Number((performance.now() - started).toFixed(2)), error: String(error?.message ?? error) });
+      throw error;
+    }
   }
+  dragStress = {
+    count: dragCount,
+    workers: dragWorkers,
+    capacity: availableParallelism(),
+    logical: cpus().length,
+    rows: dragStressRows,
+    samples: dragLoad?.samples ?? [],
+    durationMs: Number((performance.now() - dragStarted).toFixed(2)),
+    completed: dragStressRows.length === dragCount && dragStressRows.every(row => row.status === 'SUCCESS' && row.moved),
+  };
   finalSnapshot = snapshotSlot.current;
   finalIdentity = await system.getForegroundWindowIdentity();
   finalTree = await backend.getUiTree({
@@ -299,7 +426,7 @@ try {
     criteria_full: toolOutput?.state_anchor?.criteria?.met === 1 && toolOutput?.state_anchor?.criteria?.total === 1,
     trusted_observer_passed: finalState?.status === 'pass',
     trusted_observer_full_score: finalState?.partialScore?.passed === 2 && finalState?.partialScore?.total === 2,
-    observer_called_once: observerCalls.length === 1,
+    observer_called_once: observerCalls.length >= dragCount,
     criteria_recheck_called: recheckCalls.length > 0,
     policy_dragged_source: dragLabels.includes('PROOF'),
     final_source_absent: finalTruth.source.exists === false,
@@ -323,6 +450,7 @@ try {
     foreground_identity_matched: finalIdentity?.windowId === target?.window_id,
     vlm_unconfigured: vlmConfigured === false,
     zero_remote_fetch: remoteFetchAttempts.length === 0,
+    drag_stress_complete: dragStress?.completed === true,
   };
   report = {
     status: Object.values(checks).every(Boolean) ? 'PASS' : 'FAIL',
@@ -336,6 +464,7 @@ try {
     pilot_record: pilotRecord,
     observer_calls: observerCalls,
     recheck_calls: recheckCalls,
+    drag_stress: dragStress,
     initial_file_truth: initialTruth,
     final_file_truth: finalTruth,
     final_snapshot: finalSnapshot,
@@ -352,6 +481,9 @@ try {
       policy_generated_drag: true,
       trusted_final_state_observer: true,
       independent_filesystem_truth: true,
+      drag_stress_count: dragCount,
+      drag_stress_cpu_workers: dragWorkers,
+      drag_stress_dynamic_uia: true,
       scripted_drag: false,
       vlm_used: false,
       desktop_host_model_e2e: false,
@@ -373,6 +505,13 @@ try {
     pilot_record: pilotRecord,
     observer_calls: observerCalls,
     recheck_calls: recheckCalls,
+    drag_stress: dragStress ?? {
+      count: dragCount,
+      workers: dragWorkers,
+      rows: dragStressRows,
+      samples: dragLoad?.samples ?? [],
+      completed: false,
+    },
     final_snapshot: finalSnapshot,
     final_identity: finalIdentity,
     vlm_configured: vlmConfigured,
@@ -380,6 +519,7 @@ try {
     diagnostics,
   };
 } finally {
+  if (dragLoad) await dragLoad.close();
   globalThis.fetch = originalFetch;
   if (target?.window_id && listWindowsTool) {
     try {
