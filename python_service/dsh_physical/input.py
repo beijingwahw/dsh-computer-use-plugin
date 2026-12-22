@@ -1607,15 +1607,24 @@ class InputController:
         try:
             await asyncio.sleep(delay_s)
             while True:
+                wait_for_deadline = 0.0
                 async with _get_lock():
                     hold = self._holds.get(hold_id)
-                    if hold is None or time.monotonic() < hold.deadline:
+                    if hold is None:
                         return
-                    try:
-                        await self._release_hold_locked(hold, "expired")
-                        return
-                    except PhysicalError:
-                        pass
+                    wait_for_deadline = hold.deadline - time.monotonic()
+                    if wait_for_deadline <= 0:
+                        try:
+                            await self._release_hold_locked(hold, "expired")
+                            return
+                        except PhysicalError:
+                            pass
+                if wait_for_deadline > 0:
+                    # Timer callbacks can run a few milliseconds early on
+                    # hosted Windows runners. Keep the lease alive until its
+                    # actual deadline instead of silently abandoning it.
+                    await asyncio.sleep(wait_for_deadline)
+                    continue
                 await asyncio.sleep(retry_delay_s)
                 retry_delay_s = min(1.0, retry_delay_s * 2)
         except asyncio.CancelledError:

@@ -77,7 +77,13 @@ class TestInputHolds(unittest.IsolatedAsyncioTestCase):
         self.stack.enter_context(patch.object(dsh_input, "sys", SimpleNamespace(platform="linux")))
         self.real_monotonic = time.monotonic
         self.now = 100.0
-        self.stack.enter_context(patch.object(dsh_input.time, "monotonic", side_effect=lambda: self.now))
+        # ``dsh_input.time`` normally points at the process-wide ``time``
+        # module. Patching its monotonic attribute directly also changes the
+        # clock used by asyncio's event loop, which can freeze sleeps on
+        # Windows. Give the controller a small clock facade so its synthetic
+        # lease time stays isolated from the runner clock.
+        self.clock = SimpleNamespace(monotonic=lambda: self.now, sleep=time.sleep)
+        self.stack.enter_context(patch.object(dsh_input, "time", self.clock))
         self.ctrl = dsh_input.InputController(ActionConfig(pause_after_action_ms=0))
 
     async def asyncTearDown(self):
