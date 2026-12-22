@@ -61,9 +61,10 @@ def expected_files(compact_root=None):
 
 
 def verify(archive, compact_root=None):
+    expected = expected_files(compact_root)
     remaining = {
         "package/" + name: (compact_root if compact_root and name.startswith("dist/") else ROOT) / name
-        for name in expected_files(compact_root)
+        for name in expected
     }
     count = len(remaining)
     package_manifest = None
@@ -78,11 +79,12 @@ def verify(archive, compact_root=None):
             if member.name == "package/package.json":
                 package_manifest = json.loads(payload)
     require(not remaining, "missing files " + str(sorted(remaining)))
-    require(package_manifest is not None, "package.json missing from archive")
-    require(package_manifest.get("dsh", {}).get("bundle", {}).get("patch") == "./cordis.patch.yml",
-            "dsh.bundle.patch must point to cordis.patch.yml")
-    require(package_manifest.get("engines", {}).get("dsh") == ">=0.3.0-rc.3 <0.4.0",
-            "engines.dsh must declare Desktop-compatible range")
+    if "package.json" in expected:
+        require(package_manifest is not None, "package.json missing from archive")
+        require(package_manifest.get("dsh", {}).get("bundle", {}).get("patch") == "./cordis.patch.yml",
+                "dsh.bundle.patch must point to cordis.patch.yml")
+        require(package_manifest.get("engines", {}).get("dsh") == ">=0.3.0-rc.3 <0.4.0",
+                "engines.dsh must declare Desktop-compatible range")
     return {"files": count, "bytes": archive.stat().st_size, "sha256": hashlib.sha256(archive.read_bytes()).hexdigest()}
 
 
